@@ -460,6 +460,16 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
         <p>Redemption count, FNC spent, current stock and processing status for every reward.</p>
         <div class="table-wrap"><table><thead><tr><th>Reward</th><th>Cost</th><th>Stock</th><th>Redeems</th><th>FNC Spent</th><th>Pending</th><th>Sent</th><th>Rejected</th></tr></thead><tbody id="rewardAnalyticsList"><tr><td colspan="8">Not loaded.</td></tr></tbody></table></div>
       </div>
+      <div class="section">
+        <h2>TOP <span style="color:var(--cyan)">PURCHASED ITEMS</span></h2>
+        <p>Most redeemed rewards, ranked by successfully approved or delivered orders. Rejected, cancelled and pending requests are not counted as completed purchases.</p>
+        <div class="table-wrap"><table><thead><tr><th>#</th><th>Reward</th><th>Successful purchases</th><th>FNC spent</th></tr></thead><tbody id="raTopItems"><tr><td colspan="4">Not loaded.</td></tr></tbody></table></div>
+      </div>
+      <div class="section">
+        <h2>TOP <span style="color:var(--cyan)">STORE BUYERS</span></h2>
+        <p>Viewers ranked by completed store purchases, with their total orders and FNC spent.</p>
+        <div class="table-wrap"><table><thead><tr><th>#</th><th>Twitch viewer</th><th>Purchases</th><th>FNC spent</th></tr></thead><tbody id="raTopBuyers"><tr><td colspan="4">Not loaded.</td></tr></tbody></table></div>
+      </div>
     </section>
 
     <section id="fnc-analytics" class="panel">
@@ -479,6 +489,11 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
       <div class="section">
         <h2>FNC <span style="color:var(--cyan)">FLOW</span></h2>
         <div class="table-wrap"><table><thead><tr><th>Type</th><th>Source</th><th>Platform</th><th>Transactions</th><th>Total FNC</th></tr></thead><tbody id="fncAnalyticsList"><tr><td colspan="5">Not loaded.</td></tr></tbody></table></div>
+      </div>
+      <div class="section">
+        <h2>TOP <span style="color:var(--cyan)">FNC EARNERS</span></h2>
+        <p>Lifetime FNC earned per viewer, current FNC balance, XP, level and watch time. Read-only leaderboard.</p>
+        <div class="table-wrap"><table><thead><tr><th>#</th><th>Twitch viewer</th><th>Total FNC earned</th><th>Current FNC</th><th>XP</th><th>Level</th><th>Watch hours</th></tr></thead><tbody id="faTopEarners"><tr><td colspan="7">Not loaded.</td></tr></tbody></table></div>
       </div>
     </section>
 
@@ -1490,43 +1505,89 @@ async function loadAccessCodes(){
   });
 }
 
+async function fetchAllAdminRows(table, columns){
+ const pageSize=1000, all=[];
+ for(let from=0;from<50000;from+=pageSize){
+   const {data,error}=await supabaseClient.from(table).select(columns).range(from,from+pageSize-1);
+   if(error)throw error;
+   const batch=data||[];all.push(...batch);
+   if(batch.length<pageSize)break;
+ }
+ return all;
+}
 async function loadRewardAnalytics(){
  if(!adminReady)return;
  const tbody=document.getElementById('rewardAnalyticsList'); if(!tbody)return;
  tbody.innerHTML='<tr><td colspan="8">Loading…</td></tr>';
- const [rw,rd]=await Promise.all([
-   supabaseClient.from('rewards').select('id,name,fnc_cost,stock,active,display_order').order('display_order',{ascending:true}),
-   supabaseClient.from('redemptions').select('reward_id,fnc_spent,status')
- ]);
- if(rw.error||rd.error){tbody.innerHTML='<tr><td colspan="8">Unable to load analytics.</td></tr>';return;}
- const red=rd.data||[], rewards=rw.data||[];
- const stat={}; red.forEach(x=>{const k=x.reward_id;if(!stat[k])stat[k]={count:0,spent:0,pending:0,sent:0,rejected:0};stat[k].count++;stat[k].spent+=Number(x.fnc_spent||0);if(x.status==='pending')stat[k].pending++;if(x.status==='sent')stat[k].sent++;if(x.status==='rejected')stat[k].rejected++;});
- const totalSpent=red.reduce((s,x)=>s+Number(x.fnc_spent||0),0);
- const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
- set('raTotal',red.length.toLocaleString());set('raSpent',totalSpent.toLocaleString());set('raPending',red.filter(x=>x.status==='pending').length.toLocaleString());set('raSent',red.filter(x=>x.status==='sent').length.toLocaleString());set('raRejected',red.filter(x=>x.status==='rejected').length.toLocaleString());set('raActive',rewards.filter(x=>x.active).length.toLocaleString());
- const rows=rewards.map(r=>{const s=stat[r.id]||{count:0,spent:0,pending:0,sent:0,rejected:0};return '<tr><td>'+escapeHtml(r.name||'—')+'</td><td>'+Number(r.fnc_cost||0).toLocaleString()+'</td><td>'+((r.stock??'∞'))+'</td><td>'+s.count.toLocaleString()+'</td><td>'+s.spent.toLocaleString()+'</td><td>'+s.pending+'</td><td>'+s.sent+'</td><td>'+s.rejected+'</td></tr>';});
- tbody.innerHTML=rows.join('')||'<tr><td colspan="8">No rewards.</td></tr>';
- const u=document.getElementById('raUpdated');if(u)u.textContent='Updated '+new Date().toLocaleTimeString();
+ try{
+   const [rw,red]=await Promise.all([
+     supabaseClient.from('rewards').select('id,name,fnc_cost,stock,active,display_order').order('display_order',{ascending:true}),
+     fetchAllAdminRows('redemptions','id,reward_id,user_id,fnc_spent,status,created_at')
+   ]);
+   if(rw.error)throw rw.error;
+   const rewards=rw.data||[];
+   const usersById={};
+   const userIds=[...new Set(red.map(x=>x.user_id).filter(Boolean))];
+   for(let i=0;i<userIds.length;i+=500){
+     const {data,error}=await supabaseClient.from('users').select('id,twitch_username').in('id',userIds.slice(i,i+500));
+     if(error)throw error;
+     (data||[]).forEach(u=>usersById[u.id]=u);
+   }
+   const rewardById=Object.fromEntries(rewards.map(r=>[r.id,r]));
+   const completed=x=>['sent','approved'].includes(String(x.status||'').toLowerCase());
+   const stat={}; red.forEach(x=>{const k=x.reward_id;if(!stat[k])stat[k]={count:0,spent:0,pending:0,sent:0,rejected:0,completed:0,completedSpent:0};stat[k].count++;stat[k].spent+=Number(x.fnc_spent||0);if(x.status==='pending')stat[k].pending++;if(x.status==='sent')stat[k].sent++;if(x.status==='rejected')stat[k].rejected++;if(completed(x)){stat[k].completed++;stat[k].completedSpent+=Number(x.fnc_spent||0);}});
+   const totalSpent=red.reduce((s,x)=>s+Number(x.fnc_spent||0),0);
+   const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+   set('raTotal',red.length.toLocaleString());set('raSpent',totalSpent.toLocaleString());set('raPending',red.filter(x=>x.status==='pending').length.toLocaleString());set('raSent',red.filter(x=>x.status==='sent').length.toLocaleString());set('raRejected',red.filter(x=>x.status==='rejected').length.toLocaleString());set('raActive',rewards.filter(x=>x.active).length.toLocaleString());
+   const rows=rewards.map(r=>{const s=stat[r.id]||{count:0,spent:0,pending:0,sent:0,rejected:0};return '<tr><td>'+escapeHtml(r.name||'—')+'</td><td>'+Number(r.fnc_cost||0).toLocaleString()+'</td><td>'+((r.stock??'∞'))+'</td><td>'+s.count.toLocaleString()+'</td><td>'+s.spent.toLocaleString()+'</td><td>'+s.pending+'</td><td>'+s.sent+'</td><td>'+s.rejected+'</td></tr>';});
+   tbody.innerHTML=rows.join('')||'<tr><td colspan="8">No rewards.</td></tr>';
+   const itemBody=document.getElementById('raTopItems');
+   if(itemBody){
+     const items=Object.entries(stat).map(([id,s])=>({name:rewardById[id]?.name||'Unknown reward',count:s.completed,spent:s.completedSpent})).filter(x=>x.count>0).sort((a,b)=>b.count-a.count||b.spent-a.spent).slice(0,20);
+     itemBody.innerHTML=items.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+escapeHtml(x.name)+'</td><td>'+x.count.toLocaleString()+'</td><td>'+x.spent.toLocaleString()+'</td></tr>').join('')||'<tr><td colspan="4">No completed purchases yet.</td></tr>';
+   }
+   const buyerBody=document.getElementById('raTopBuyers');
+   if(buyerBody){
+     const buyers={};red.filter(completed).forEach(x=>{const id=x.user_id;if(!id)return;if(!buyers[id])buyers[id]={count:0,spent:0};buyers[id].count++;buyers[id].spent+=Number(x.fnc_spent||0);});
+     const top=Object.entries(buyers).map(([id,s])=>({name:usersById[id]?.twitch_username||'Unknown viewer',count:s.count,spent:s.spent})).sort((a,b)=>b.count-a.count||b.spent-a.spent).slice(0,30);
+     buyerBody.innerHTML=top.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+escapeHtml(x.name)+'</td><td>'+x.count.toLocaleString()+'</td><td>'+x.spent.toLocaleString()+'</td></tr>').join('')||'<tr><td colspan="4">No completed purchases yet.</td></tr>';
+   }
+   const u=document.getElementById('raUpdated');if(u)u.textContent='Updated '+new Date().toLocaleTimeString();
+ }catch(error){
+   console.error('[Admin] Reward analytics failed:',error);
+   tbody.innerHTML='<tr><td colspan="8">Unable to load complete reward analytics. Check Admin read permissions.</td></tr>';
+   ['raTopItems','raTopBuyers'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<tr><td colspan="4">Analytics unavailable.</td></tr>';});
+ }
 }
 async function loadFncAnalytics(){
  if(!adminReady)return;
  const tbody=document.getElementById('fncAnalyticsList'); if(!tbody)return;
  tbody.innerHTML='<tr><td colspan="5">Loading…</td></tr>';
- const {data,error}=await supabaseClient.from('transactions').select('type,source,platform,amount');
- if(error){tbody.innerHTML='<tr><td colspan="5">Unable to load FNC analytics.</td></tr>';return;}
- const rows=data||[];
- const sum=(f)=>rows.filter(f).reduce((s,x)=>s+Number(x.amount||0),0);
- const earned=sum(x=>Number(x.amount||0)>0&&x.type!=='admin_adjustment');
- const spent=Math.abs(sum(x=>x.type==='redemption'&&Number(x.amount||0)<0));
- const refunded=sum(x=>x.type==='admin_adjustment'&&x.source==='redemption_refund');
- const watch=sum(x=>x.type==='watch_fnc');
- const legacy=sum(x=>x.type==='import'&&x.source==='streamelements_legacy');
- const net=earned+refunded-spent;
- const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=Number(v).toLocaleString();};
- set('faEarned',earned);set('faSpent',spent);set('faRefunded',refunded);set('faNet',net);set('faWatch',watch);set('faLegacy',legacy);
- const map={};rows.forEach(x=>{const k=[x.type||'—',x.source||'—',x.platform||'—'].join('|');if(!map[k])map[k]={type:x.type||'—',source:x.source||'—',platform:x.platform||'—',count:0,total:0};map[k].count++;map[k].total+=Number(x.amount||0);});
- tbody.innerHTML=Object.values(map).sort((a,b)=>Math.abs(b.total)-Math.abs(a.total)).map(x=>'<tr><td>'+escapeHtml(x.type)+'</td><td>'+escapeHtml(x.source)+'</td><td>'+escapeHtml(x.platform)+'</td><td>'+x.count.toLocaleString()+'</td><td>'+x.total.toLocaleString()+'</td></tr>').join('')||'<tr><td colspan="5">No transactions.</td></tr>';
- const u=document.getElementById('faUpdated');if(u)u.textContent='Updated '+new Date().toLocaleTimeString();
+ try{
+   const [rows,topUsers]=await Promise.all([
+     fetchAllAdminRows('transactions','type,source,platform,amount'),
+     supabaseClient.from('users').select('id,twitch_username,total_fnc_earned,fnc_points,xp,level,total_watch_minutes,is_test').eq('is_test',false).order('total_fnc_earned',{ascending:false}).limit(30)
+   ]);
+   if(topUsers.error)throw topUsers.error;
+   const sum=(f)=>rows.filter(f).reduce((s,x)=>s+Number(x.amount||0),0);
+   const earned=sum(x=>Number(x.amount||0)>0&&x.type!=='admin_adjustment');
+   const spent=Math.abs(sum(x=>x.type==='redemption'&&Number(x.amount||0)<0));
+   const refunded=sum(x=>x.type==='admin_adjustment'&&x.source==='redemption_refund');
+   const watch=sum(x=>x.type==='watch_fnc');
+   const legacy=sum(x=>x.type==='import'&&x.source==='streamelements_legacy');
+   const net=earned+refunded-spent;
+   const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=Number(v).toLocaleString();};
+   set('faEarned',earned);set('faSpent',spent);set('faRefunded',refunded);set('faNet',net);set('faWatch',watch);set('faLegacy',legacy);
+   const map={};rows.forEach(x=>{const k=[x.type||'—',x.source||'—',x.platform||'—'].join('|');if(!map[k])map[k]={type:x.type||'—',source:x.source||'—',platform:x.platform||'—',count:0,total:0};map[k].count++;map[k].total+=Number(x.amount||0);});
+   tbody.innerHTML=Object.values(map).sort((a,b)=>Math.abs(b.total)-Math.abs(a.total)).map(x=>'<tr><td>'+escapeHtml(x.type)+'</td><td>'+escapeHtml(x.source)+'</td><td>'+escapeHtml(x.platform)+'</td><td>'+x.count.toLocaleString()+'</td><td>'+x.total.toLocaleString()+'</td></tr>').join('')||'<tr><td colspan="5">No transactions.</td></tr>';
+   const earnBody=document.getElementById('faTopEarners');
+   if(earnBody)earnBody.innerHTML=(topUsers.data||[]).map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+escapeHtml(x.twitch_username||'—')+'</td><td>'+Number(x.total_fnc_earned||0).toLocaleString()+'</td><td>'+Number(x.fnc_points||0).toLocaleString()+'</td><td>'+Number(x.xp||0).toLocaleString()+'</td><td>'+Number(x.level||1).toLocaleString()+'</td><td>'+(Number(x.total_watch_minutes||0)/60).toFixed(1)+'</td></tr>').join('')||'<tr><td colspan="7">No viewer data.</td></tr>';
+   const u=document.getElementById('faUpdated');if(u)u.textContent='Updated '+new Date().toLocaleTimeString();
+ }catch(error){
+   console.error('[Admin] FNC analytics failed:',error);
+   tbody.innerHTML='<tr><td colspan="5">Unable to load complete FNC analytics.</td></tr>';
+   const el=document.getElementById('faTopEarners');if(el)el.innerHTML='<tr><td colspan="7">Analytics unavailable.</td></tr>';
+ }
 }
 async function loadWatchMonitor(){
  if(!adminReady||window.__wmLoading)return;
