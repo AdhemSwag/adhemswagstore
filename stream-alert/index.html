@@ -1616,7 +1616,7 @@
         }
 
         const SOUND_PRESETS = {
-            premium: { notes: [659.25, 830.61, 1046.5], step: 0.18, type: 'sine' },
+            premium: { notes: [523.25, 659.25, 783.99, 1046.5, 1318.51, 1046.5, 1318.51], step: 0.24, type: 'sine' },
             cyber: { notes: [659.25, 880, 1174.66, 1318.51], step: 0.13, type: 'triangle' },
             coin: { notes: [987.77, 1318.51], step: 0.09, type: 'square' },
             ping: { notes: [880, 1318.51], step: 0.14, type: 'sine' },
@@ -1643,14 +1643,14 @@
 
                 const premium = cfg.sound === 'premium';
                 const peak = premium ? 0.12 * vol : (preset.type === 'square' ? 0.09 * vol : 0.18 * vol);
-                const noteLength = premium ? 0.42 : 0.24;
+                const noteLength = premium ? 0.68 : 0.24;
                 gain.gain.setValueAtTime(0.0001, at);
                 gain.gain.exponentialRampToValueAtTime(peak, at + (premium ? 0.045 : 0.02));
                 gain.gain.exponentialRampToValueAtTime(0.0001, at + noteLength);
 
                 const subGain = ctx.createGain();
                 subGain.gain.setValueAtTime((premium ? 0.022 : 0.04) * vol, at);
-                subGain.gain.exponentialRampToValueAtTime(0.0001, at + (premium ? 0.34 : 0.20));
+                subGain.gain.exponentialRampToValueAtTime(0.0001, at + (premium ? 0.58 : 0.20));
 
                 osc.connect(gain);
                 sub.connect(subGain);
@@ -1659,8 +1659,8 @@
 
                 osc.start(at);
                 sub.start(at);
-                osc.stop(at + (premium ? 0.44 : 0.25));
-                sub.stop(at + (premium ? 0.36 : 0.25));
+                osc.stop(at + (premium ? 0.72 : 0.25));
+                sub.stop(at + (premium ? 0.62 : 0.25));
             });
         }
 
