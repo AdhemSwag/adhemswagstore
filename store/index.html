@@ -489,7 +489,7 @@ body.mobile-menu-open{overflow:hidden!important}
     <p id="tradeModalText">Enter your Steam Trade Link for this reward. It is saved with the redemption for delivery.</p>
     <div id="flexyAmountWrap" style="display:none;margin-bottom:14px"><label for="flexyAmount">Choose recharge amount</label><select id="flexyAmount"><option value="100">100 DA — 1,500 FNC</option><option value="200">200 DA — 3,000 FNC</option></select></div>
     <div id="flexyOperatorWrap" style="display:none"><label for="flexyOperator">Choose mobile operator</label><select id="flexyOperator"><option value="">Select operator</option><option value="DJEZZY">Djezzy — 07</option><option value="MOBILIS">Mobilis — 06</option><option value="OOREDOO">Ooredoo — 05</option></select></div>
-    <div id="flexyPhoneWrap" style="display:none"><label for="flexyPhone">Mobile phone number</label><input id="flexyPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="07XXXXXXXX / 06XXXXXXXX / 05XXXXXXXX"><p style="margin-top:6px;color:#6f8389;font-size:10px">Enter the 10-digit Algerian number. The prefix must match the selected operator.</p></div>
+    <div id="flexyPhoneWrap" style="display:none"><label for="flexyPhone">Mobile phone number</label><input id="flexyPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="Enter 8 digits (e.g. 12345678)"><p style="margin-top:6px;color:#6f8389;font-size:10px">Enter the 8-digit number. The selected operator prefix is added automatically: Djezzy 07, Mobilis 06, Ooredoo 05.</p></div>
     <label for="tradeUrl">Steam Trade Link</label>
     <input id="tradeUrl" type="url" maxlength="500" placeholder="https://steamcommunity.com/tradeoffer/new/?partner=...">
     <div class="store-message error" id="tradeError" style="display:none;margin-top:16px;white-space:pre-wrap;overflow-wrap:anywhere"></div>
@@ -739,7 +739,7 @@ body.mobile-menu-open{overflow:hidden!important}
     else if (!flexyEnoughMin) flexyStatus = '1,500 FNC REQUIRED FOR THE 100 DA RECHARGE';
     const flexyImageHtml = flexyImage ? '<img class="reward-image" src="'+esc(flexyImage)+'" alt="FLEXY mobile recharge">' : '<div class="reward-image empty">FLEXY RECHARGE</div>';
     const flexyAmountsHtml = '<span class="reward-chip">100 DA · 1,500 FNC</span><span class="reward-chip">200 DA · 3,000 FNC</span>';
-    const flexyCardHtml = flexyRows.length ? '<article class="reward-card" id="flexyRewardCard" data-reward-kind="flexy" data-reward-card-id="'+esc((flexy100 || flexy200).id)+'">'+flexyImageHtml+'<div class="reward-body"><h3>FLEXY — MOBILE RECHARGE</h3><div class="reward-desc">Choose the amount and operator. Your access code is delivered instantly after a successful redemption.</div><div class="reward-meta">'+flexyAmountsHtml+'<span class="reward-chip">LEVEL <strong>'+flexyLevel+'</strong></span></div><div class="reward-status '+(flexySignedIn && active && flexyProfileReady && flexyHasStock && flexyEnoughMin ? 'ready' : '')+'">'+esc(flexyStatus)+'</div><button class="reward-redeem" data-flexy="1" data-signin="'+(!flexySignedIn?'1':'0')+'" '+((!flexySignedIn || (active && flexyProfileReady && flexyHasStock && Number(viewer?.level||1)>=flexyLevel))?'':'disabled')+'>'+(!flexySignedIn?'SIGN IN TO REDEEM':'CHOOSE RECHARGE')+'</button></div></article>' : '';
+    const flexyCardHtml = flexyRows.length ? '<article class="reward-card" id="flexyRewardCard" data-reward-kind="flexy" data-reward-card-id="'+esc((flexy100 || flexy200).id)+'">'+flexyImageHtml+'<div class="reward-body"><h3>FLEXY — MOBILE RECHARGE</h3><div class="reward-desc">Choose 100 or 200 DA, select your operator and enter your number. Manual recharge within 24 hours maximum.</div><div class="reward-meta">'+flexyAmountsHtml+'<span class="reward-chip">LEVEL <strong>'+flexyLevel+'</strong></span></div><div class="reward-status '+(flexySignedIn && active && flexyProfileReady && flexyHasStock && flexyEnoughMin ? 'ready' : '')+'">'+esc(flexyStatus)+'</div><button class="reward-redeem" data-flexy="1" data-signin="'+(!flexySignedIn?'1':'0')+'" '+((!flexySignedIn || (active && flexyProfileReady && flexyHasStock && Number(viewer?.level||1)>=flexyLevel))?'':'disabled')+'>'+(!flexySignedIn?'SIGN IN TO REDEEM':'CHOOSE RECHARGE')+'</button></div></article>' : '';
     grid.innerHTML = flexyCardHtml + visibleRewards.map(r => {
       const stockCount = r.stock == null ? null : Math.max(0, Number(r.stock) || 0);
       const stockAvailable = stockCount == null || stockCount > 0;
@@ -807,7 +807,7 @@ body.mobile-menu-open{overflow:hidden!important}
     const flexyCodeMode = Array.isArray(reward.flexyRewards) && reward.flexyRewards.some(r=>r.uses_access_codes);
     if (!needsTrade && !isFlexy) return redeem(null,null);
     modal.querySelector('#tradeModalTitle').textContent = isFlexy ? 'FLEXY RECHARGE' : 'Steam Trade Link';
-    modal.querySelector('#tradeModalText').textContent = isFlexy ? (flexyCodeMode ? 'Choose the amount and operator. Your code is delivered instantly in MY PROFILE → MY ACCESS CODES.' : 'Enter the mobile number to recharge and choose its operator. AdhemSwag will process the recharge manually.') : 'Enter your Steam Trade Link for this reward. It is saved with the redemption for delivery.';
+    modal.querySelector('#tradeModalText').textContent = isFlexy ? (flexyCodeMode ? 'Choose the amount, operator and mobile number. The recharge is processed manually within 24 hours maximum.') : 'Enter your Steam Trade Link for this reward. It is saved with the redemption for delivery.';
     if(flexyAmountWrap) flexyAmountWrap.style.display = isFlexy ? 'block' : 'none';
     if(flexyOperatorWrap) flexyOperatorWrap.style.display = isFlexy ? 'block' : 'none';
     if(flexyPhoneWrap) flexyPhoneWrap.style.display = isFlexy && !flexyCodeMode ? 'block' : 'none';
@@ -873,10 +873,12 @@ body.mobile-menu-open{overflow:hidden!important}
       if (flexyCodeMode) {
         phoneNumber = null;
       } else {
-        const phone = String(phoneNumber||'').replace(/[\\s().-]/g,'');
+        const rawPhone = String(phoneNumber||'').replace(/[^\\d]/g,'');
+        const prefixByOperator = {DJEZZY:'07',MOBILIS:'06',OOREDOO:'05'};
+        const phone = rawPhone.length===8 ? (prefixByOperator[operator]||'')+rawPhone : rawPhone;
         const prefixOperator = {'07':'DJEZZY','06':'MOBILIS','05':'OOREDOO'}[phone.slice(0,2)];
-        if (!/^0[567]\\d{8}$/.test(phone)) {
-          if (tradeError) { tradeError.textContent='Enter a valid 10-digit Algerian mobile number beginning with 05, 06 or 07.'; tradeError.style.display='block'; }
+        if (!/^\\d{8}$/.test(rawPhone) && !/^0[567]\\d{8}$/.test(rawPhone)) {
+          if (tradeError) { tradeError.textContent='Enter the 8-digit mobile number. The operator prefix will be added automatically.'; tradeError.style.display='block'; }
           return;
         }
         if (prefixOperator !== operator) {
@@ -908,7 +910,7 @@ body.mobile-menu-open{overflow:hidden!important}
     if (data.access_code) {
       showResult('ACCESS CODE DELIVERED',data.operator ? ('Your '+reward.name+' for '+data.operator+' was delivered. Open MY PROFILE → MY ACCESS CODES to copy it.') : 'Your access code was delivered successfully. Open MY PROFILE → MY ACCESS CODES to copy it.','ok');
     } else if (data.operator) {
-      showResult('FLEXY REQUEST RECEIVED','Your '+reward.name+' recharge request for '+data.operator+' was saved. The admin will recharge '+(phoneNumber||'your number')+' manually.','ok');
+      showResult('FLEXY REQUEST RECEIVED','Your '+reward.name+' recharge request for '+data.operator+' was saved for '+(phoneNumber||'your number')+'. Please allow up to 24 hours for the admin to process your manual recharge.','ok');
     } else {
       showResult(data.status==='sent' ? 'REWARD DELIVERED' : 'REDEMPTION SUBMITTED',
         data.status==='sent' ? 'Your reward was delivered successfully.' : 'Your redemption was accepted. FNC has been reserved and the reward is pending admin delivery.',
