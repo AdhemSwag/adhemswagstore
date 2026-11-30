@@ -848,7 +848,7 @@ body.mobile-menu-open{overflow:hidden!important}
       const refreshFlexyChoices=()=>{
         const amount=Number(flexyAmount?.value||100);
         const amountReward=(reward.flexyRewards||[]).find(r=>Number(r.fnc_cost)===(amount===100?1500:3000));
-        [...flexyOperator.options].forEach(opt=>{if(!opt.value)return;const available=(reward.flexyInventory||[]).some(x=>x.reward_id===amountReward?.id&&x.operator===opt.value&&Number(x.quantity||0)>0);opt.disabled=!available;opt.textContent=opt.value==='DJEZZY'?'Djezzy — 07':opt.value==='MOBILIS'?'Mobilis — 06':'Ooredoo — 05';if(!available)opt.textContent+=' — SOLD OUT';});
+        [...flexyOperator.options].forEach(opt=>{if(!opt.value)return;const available=(reward.flexyInventory||[]).some(x=>x.reward_id===amountReward?.id&&x.operator==='ALL'&&Number(x.quantity||0)>0);opt.disabled=!available;opt.textContent=opt.value==='DJEZZY'?'Djezzy — 07':opt.value==='MOBILIS'?'Mobilis — 06':'Ooredoo — 05';if(!available)opt.textContent+=' — SOLD OUT';});
         if(flexyOperator?.selectedOptions?.[0]?.disabled)flexyOperator.value='';
       };
       flexyAmount?.addEventListener('change',refreshFlexyChoices);
