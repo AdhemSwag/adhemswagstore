@@ -711,7 +711,7 @@ body.mobile-menu-open{overflow:hidden!important}
     const typeFilter=document.getElementById('storeTypeFilter')?.value||'all';
     const sortMode=document.getElementById('storeSort')?.value||'featured';
     let visibleRewards=[...(data||[])];
-    if(typeFilter==='skin') visibleRewards=visibleRewards.filter(r=>!r.uses_access_codes);
+    if(typeFilter==='skin') visibleRewards=visibleRewards.filter(r=>!r.uses_access_codes&&!/flexy/i.test(r.name||''));
     if(typeFilter==='code') visibleRewards=visibleRewards.filter(r=>!!r.uses_access_codes);
     if(typeFilter==='subscriber') visibleRewards=visibleRewards.filter(r=>!!r.subscriber_only);
     if(sortMode==='newest') visibleRewards.sort((x,y)=>new Date(y.created_at||0)-new Date(x.created_at||0));
