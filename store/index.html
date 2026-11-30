@@ -723,7 +723,16 @@ body.mobile-menu-open{overflow:hidden!important}
       client.from('rewards').select('id,name,description,fnc_cost,level_required,stock,active,image_url,display_order,uses_access_codes,subscriber_only,created_at').eq('active',true).order('display_order',{ascending:true}).order('created_at',{ascending:false}),
       client.from('flexy_inventory').select('reward_id,operator,quantity')
     ]);
-    if (error || flexyInventoryError) { renderStorePromotions([]); grid.innerHTML='<div class="empty-rewards">UNABLE TO LOAD REWARDS OR FLEXY STOCK.</div>'; return; }
+    if (error) {
+      console.error('[AdhemSwag Store] Rewards query failed:', error);
+      renderStorePromotions([]);
+      grid.innerHTML='<div class="empty-rewards">UNABLE TO LOAD REWARDS. PLEASE TRY AGAIN.</div>';
+      return;
+    }
+    // FLEXY inventory is supplemental: a stock-table read failure must never hide
+    // ExitLag, skins, or the other rewards. Keep FLEXY unavailable until stock can be verified.
+    if (flexyInventoryError) console.error('[AdhemSwag Store] FLEXY inventory query failed:', flexyInventoryError);
+    const safeFlexyInventoryData = flexyInventoryError ? [] : (flexyInventoryData || []);
     renderStorePromotions(data || []);
     if (!data?.length) { grid.innerHTML='<div class="empty-rewards">NO ACTIVE REWARDS YET — CHECK BACK SOON.</div>'; return; }
     const typeFilter=document.getElementById('storeTypeFilter')?.value||'all';
@@ -741,8 +750,9 @@ body.mobile-menu-open{overflow:hidden!important}
     const flexy100 = flexyRewards.find(r => /100\s*(?:da|dzd)/i.test(r.name || ''));
     const flexy200 = flexyRewards.find(r => /200\s*(?:da|dzd)/i.test(r.name || ''));
     const flexyRows = [flexy100, flexy200].filter(Boolean);
-    const flexyInventory = flexyInventoryData || [];
-    const flexyHasStock = flexyInventory.some(x => Number(x.quantity||0)>0);
+    const flexyInventory = safeFlexyInventoryData;
+    const flexyIds = new Set(flexyRows.map(r => r.id));
+    const flexyHasStock = flexyInventory.some(x => flexyIds.has(x.reward_id) && x.operator === 'ALL' && Number(x.quantity||0)>0);
     const flexyImage = flexyRows.find(r => r.image_url)?.image_url;
     const flexyLevel = Math.min(...flexyRows.map(r => Number(r.level_required || 1)));
     const flexySignedIn = !!viewer;
@@ -835,7 +845,7 @@ body.mobile-menu-open{overflow:hidden!important}
       const options = [...flexyAmount.options];
       options.forEach(option => {
         const amountReward = (reward.flexyRewards || []).find(r => Number(r.fnc_cost) === (Number(option.value) === 100 ? 1500 : 3000));
-        const amountHasStock = (reward.flexyInventory||[]).some(x=>x.reward_id===amountReward?.id&&Number(x.quantity||0)>0);
+        const amountHasStock = (reward.flexyInventory||[]).some(x=>x.reward_id===amountReward?.id&&x.operator==='ALL'&&Number(x.quantity||0)>0);
         option.disabled = !amountReward || !amountHasStock;
         option.textContent = (option.value === '100' ? '100 DA — 1,500 FNC' : '200 DA — 3,000 FNC') + (option.disabled ? ' — SOLD OUT' : '');
       });
