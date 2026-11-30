@@ -920,7 +920,7 @@ body.mobile-menu-open{overflow:hidden!important}
     const flexyCodeMode = Array.isArray(reward.flexyRewards) && reward.flexyRewards.some(r=>r.uses_access_codes);
     if (!needsTrade && !isFlexy) return redeem(null,null);
     modal.querySelector('#tradeModalTitle').textContent = isFlexy ? 'FLEXY RECHARGE' : 'Steam Trade Link';
-    modal.querySelector('#tradeModalText').textContent = isFlexy ? (flexyCodeMode ? 'Choose the amount, operator and mobile number. The recharge is processed manually within 24 hours maximum.') : 'Enter your Steam Trade Link for this reward. It is saved with the redemption for delivery.';
+    modal.querySelector('#tradeModalText').textContent = isFlexy ? (flexyCodeMode ? 'Choose the amount, operator and mobile number. The recharge is processed manually within 24 hours maximum.' : 'Choose the amount and operator for your FLEXY recharge. Enter your mobile number for manual processing within 24 hours.') : 'Enter your Steam Trade Link for this reward. It is saved with the redemption for delivery.';
     if(flexyAmountWrap) flexyAmountWrap.style.display = isFlexy ? 'block' : 'none';
     if(flexyOperatorWrap) flexyOperatorWrap.style.display = isFlexy ? 'block' : 'none';
     if(flexyPhoneWrap) flexyPhoneWrap.style.display = isFlexy && !flexyCodeMode ? 'block' : 'none';
