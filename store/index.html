@@ -817,15 +817,23 @@ body.mobile-menu-open{overflow:hidden!important}
     /* Keep ExitLag pinned as the first product, ahead of Flexy and every other reward, regardless of sort selection. */
     const exitlagFirstCard = [...grid.querySelectorAll('.reward-card')].find(card => /exitlag/i.test(card.querySelector('h3')?.textContent || ''));
     if (exitlagFirstCard) grid.prepend(exitlagFirstCard);
-    grid.querySelectorAll('.reward-redeem:not(:disabled)').forEach(btn => btn.addEventListener('click',async()=>{
-      if(btn.dataset.signin==='1'){
-        const {error}=await client.auth.signInWithOAuth({provider:'twitch',options:{redirectTo:window.location.href}});
-        if(error) say('Twitch sign-in failed: '+(error.message||'Unknown error'),'error');
-        return;
-      }
-      if (btn.dataset.flexy === '1') openRedeem({name:'FLEXY RECHARGE',flexyRewards:flexyRows,flexyInventory});
-      else openRedeem(data.find(r=>r.id===btn.dataset.id));
-    }));
+    grid.querySelectorAll('.reward-redeem:not(:disabled)').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        if (btn.dataset.signin === '1') {
+          const { error } = await client.auth.signInWithOAuth({
+            provider: 'twitch',
+            options: { redirectTo: window.location.href }
+          });
+          if (error) say('Twitch sign-in failed: ' + (error.message || 'Unknown error'), 'error');
+          return;
+        }
+        if (btn.dataset.flexy === '1') {
+          openRedeem({ name: 'FLEXY RECHARGE', flexyRewards: flexyRows, flexyInventory: flexyInventory });
+        } else {
+          openRedeem(data.find((r) => r.id === btn.dataset.id));
+        }
+      });
+    });
   }
 
   function openRedeem(reward) {
