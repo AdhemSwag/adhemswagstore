@@ -530,7 +530,13 @@ body.mobile-menu-open{overflow:hidden!important}
 <script src="/auth.js"></script>
 <script>
 (() => {
-  const client = window.AdhemAuth;
+  const STORE_SUPABASE_URL = 'https://lpmocfdfpebcaseffugg.supabase.co';
+  const STORE_SUPABASE_KEY = 'sb_publishable_vNkDqYd81b2krZAisUhb2g_c_uwyvRp';
+  const client = window.AdhemAuth || (window.supabase?.createClient
+    ? window.supabase.createClient(STORE_SUPABASE_URL, STORE_SUPABASE_KEY, {
+        auth: { flowType: 'pkce', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'adhemswag-auth' }
+      })
+    : null);
   const grid = document.getElementById('rewardGrid');
   const message = document.getElementById('storeMessage');
   const balance = document.getElementById('storeFncBalance');
@@ -563,7 +569,13 @@ body.mobile-menu-open{overflow:hidden!important}
   const money = (n) => Number(n||0).toLocaleString('en-US');
 
   async function init() {
-    if (!client) return;
+    if (!client) {
+      statusTitle.textContent = 'STORE CONNECTION UNAVAILABLE';
+      statusText.textContent = 'The store could not connect to its rewards service. Please reload shortly.';
+      grid.innerHTML = '<div class="empty-rewards">STORE CONNECTION UNAVAILABLE — PLEASE RELOAD.</div>';
+      return;
+    }
+    try {
     const [{data: cfg}, {data: sessionData}] = await Promise.all([
       client.from('system_config').select('points_enabled,rewards_enabled,store_exitlag_promo_enabled,store_flexy_promo_enabled').maybeSingle(),
       client.auth.getSession()
@@ -599,6 +611,12 @@ body.mobile-menu-open{overflow:hidden!important}
     }
     viewerStatus.textContent = !viewer ? 'SIGN IN' : (viewer.profile_complete ? '🟢 STORE READY' : '⚠ PROFILE INCOMPLETE');
     await loadRewards(active);
+    } catch (error) {
+      console.error('[AdhemSwag Store] Initialization failed:', error);
+      statusTitle.textContent = 'STORE TEMPORARILY UNAVAILABLE';
+      statusText.textContent = 'The store could not finish loading. Please reload shortly.';
+      grid.innerHTML = '<div class="empty-rewards">STORE TEMPORARILY UNAVAILABLE — PLEASE TRY AGAIN.</div>';
+    }
   }
 
   let promoRotationTimer = null;
