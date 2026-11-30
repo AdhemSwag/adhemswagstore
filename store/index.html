@@ -636,6 +636,11 @@ body.mobile-menu-open{overflow:hidden!important}
   const say = (text, type='') => { message.textContent=text; message.className='store-message '+type; message.style.display='block'; };
   const hideSay = () => { message.style.display='none'; };
   const money = (n) => Number(n||0).toLocaleString('en-US');
+  // Never leave the Store stuck on CHECKING / LOADING if a Supabase request stalls.
+  const withStoreTimeout = (request, label, ms = 12000) => Promise.race([
+    Promise.resolve(request),
+    new Promise((_, reject) => setTimeout(() => reject(new Error(label + ' timed out after ' + ms + 'ms')), ms))
+  ]);
 
   async function init() {
     if (!client) {
@@ -646,13 +651,13 @@ body.mobile-menu-open{overflow:hidden!important}
     }
     try {
     const [{data: cfg}, {data: sessionData}] = await Promise.all([
-      client.from('system_config').select('points_enabled,rewards_enabled,store_exitlag_promo_enabled,store_flexy_promo_enabled').maybeSingle(),
-      client.auth.getSession()
+      withStoreTimeout(client.from('system_config').select('points_enabled,rewards_enabled,store_exitlag_promo_enabled,store_flexy_promo_enabled').maybeSingle(), 'Store settings'),
+      withStoreTimeout(client.auth.getSession(), 'Twitch session check')
     ]);
     let profile = null;
     const authUser = sessionData?.session?.user;
     if (authUser) {
-      let p = await client.from('users').select('id,fnc_points,xp,level,profile_complete,is_blocked,steam_trade_url,twitch_subscription_verified').eq('id',authUser.id).maybeSingle();
+      let p = await withStoreTimeout(client.from('users').select('id,fnc_points,xp,level,profile_complete,is_blocked,steam_trade_url,twitch_subscription_verified').eq('id',authUser.id).maybeSingle(), 'Viewer profile');
       if (p.data) profile = p.data;
       else if (window.AdhemSwagAuth?.ensureProfile) {
         const ensured = await window.AdhemSwagAuth.ensureProfile();
@@ -675,7 +680,7 @@ body.mobile-menu-open{overflow:hidden!important}
     if (viewer) {
       const now = new Date();
       const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).toISOString().slice(0,10);
-      const { data: monthlyRows } = await client.from('reward_monthly_code_purchases').select('reward_id').eq('user_id',viewer.id).eq('month_start',monthStart);
+      const { data: monthlyRows } = await withStoreTimeout(client.from('reward_monthly_code_purchases').select('reward_id').eq('user_id',viewer.id).eq('month_start',monthStart), 'Monthly reward limits');
       (monthlyRows || []).forEach(row => monthlyCodeRewardIds.add(row.reward_id));
     }
     viewerStatus.textContent = !viewer ? 'SIGN IN' : (viewer.profile_complete ? '🟢 STORE READY' : '⚠ PROFILE INCOMPLETE');
@@ -789,8 +794,9 @@ body.mobile-menu-open{overflow:hidden!important}
 
   async function loadRewards(active) {
     const [{data, error}, {data:flexyInventoryData, error:flexyInventoryError}] = await Promise.all([
-      client.from('rewards').select('id,name,description,fnc_cost,level_required,stock,active,image_url,display_order,uses_access_codes,subscriber_only,created_at').eq('active',true).order('display_order',{ascending:true}).order('created_at',{ascending:false}),
-      client.from('flexy_inventory').select('reward_id,operator,quantity')
+      withStoreTimeout(client.from('rewards').select('id,name,description,fnc_cost,level_required,stock,active,image_url,display_order,uses_access_codes,subscriber_only,created_at').eq('active',true).order('display_order',{ascending:true}).order('created_at',{ascending:false}), 'Rewards catalogue'),
+      withStoreTimeout(client.from('flexy_inventory').select('reward_id,operator,quantity'), 'FLEXY stock')
+        .catch(error => ({ data: [], error }))
     ]);
     if (error) {
       console.error('[AdhemSwag Store] Rewards query failed:', error);
