@@ -1409,7 +1409,10 @@ document.getElementById('toggleUserBlock')?.addEventListener('click',()=>{
 async function loadRewards() {
   const tbody = document.getElementById('rewardList');
   if (!tbody) return;
-  const { data, error } = await supabaseClient.from('rewards').select('id,name,description,fnc_cost,level_required,stock,uses_access_codes,subscriber_only,active,image_url,display_order').order('display_order',{ascending:true}).order('created_at',{ascending:false});
+  const [{ data, error }, { data: flexyStockRows, error: flexyStockError }] = await Promise.all([
+    supabaseClient.from('rewards').select('id,name,description,fnc_cost,level_required,stock,uses_access_codes,subscriber_only,active,image_url,display_order').order('display_order',{ascending:true}).order('created_at',{ascending:false}),
+    supabaseClient.from('flexy_inventory').select('reward_id,operator,quantity')
+  ]);
   if (error) {
     tbody.innerHTML = '<tr><td colspan="9">Unable to load rewards.</td></tr>';
     return;
@@ -1418,7 +1421,14 @@ async function loadRewards() {
     tbody.innerHTML = '<tr><td colspan="9">No rewards yet.</td></tr>';
     return;
   }
-  tbody.innerHTML = data.map((r,i) => '<tr><td><button class="btn" data-reward-up="'+r.id+'" '+(i===0?'disabled':'')+'>↑</button> <button class="btn" data-reward-down="'+r.id+'" '+(i===data.length-1?'disabled':'')+'>↓</button></td><td>'+escapeHtml(r.name)+'</td><td>'+Number(r.fnc_cost||0).toLocaleString()+'</td><td>'+Number(r.level_required||1)+'</td><td>'+((r.stock ?? '∞'))+'</td><td>'+ (r.subscriber_only ? 'TWITCH SUB ONLY' : 'ALL VIEWERS') +'</td><td>'+ (r.active ? 'ACTIVE' : 'OFF') +'</td><td>'+ (r.image_url ? '<a href="'+escapeAttr(r.image_url)+'" target="_blank" rel="noopener" style="color:var(--cyan)">VIEW</a>' : '—') +'</td><td><button class="btn" data-reward-edit="'+r.id+'">EDIT</button> <button class="btn" data-reward-toggle="'+r.id+'">'+(r.active?'DISABLE':'ACTIVATE')+'</button> <button class="btn danger" data-reward-delete="'+r.id+'">DELETE</button></td></tr>').join('');
+  const globalFlexyStock = new Map((flexyStockRows || []).filter(x => x.operator === 'ALL').map(x => [x.reward_id, Number(x.quantity || 0)]));
+  tbody.innerHTML = data.map((r,i) => {
+    const isFlexy = /flexy/i.test(r.name || '');
+    const stockLabel = isFlexy
+      ? (flexyStockError ? 'GLOBAL STOCK — SEE FLEXY MANAGER' : String(globalFlexyStock.get(r.id) ?? 0) + ' GLOBAL')
+      : String(r.stock ?? '∞');
+    return '<tr><td><button class="btn" data-reward-up="'+r.id+'" '+(i===0?'disabled':'')+'>↑</button> <button class="btn" data-reward-down="'+r.id+'" '+(i===data.length-1?'disabled':'')+'>↓</button></td><td>'+escapeHtml(r.name)+'</td><td>'+Number(r.fnc_cost||0).toLocaleString()+'</td><td>'+Number(r.level_required||1)+'</td><td>'+stockLabel+'</td><td>'+ (r.subscriber_only ? 'TWITCH SUB ONLY' : 'ALL VIEWERS') +'</td><td>'+ (r.active ? 'ACTIVE' : 'OFF') +'</td><td>'+ (r.image_url ? '<a href="'+escapeAttr(r.image_url)+'" target="_blank" rel="noopener" style="color:var(--cyan)">VIEW</a>' : '—') +'</td><td><button class="btn" data-reward-edit="'+r.id+'">EDIT</button> <button class="btn" data-reward-toggle="'+r.id+'">'+(r.active?'DISABLE':'ACTIVATE')+'</button> <button class="btn danger" data-reward-delete="'+r.id+'">DELETE</button></td></tr>';
+  }).join('');
   tbody.querySelectorAll('[data-reward-edit]').forEach(b=>b.onclick=()=>{
     const row=data.find(x=>x.id===b.dataset.rewardEdit); if(!row)return;
     document.getElementById('rewardEditId').value=row.id;
