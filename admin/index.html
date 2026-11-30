@@ -2724,15 +2724,15 @@ setInterval(()=>{const panel=document.getElementById('watch-monitor');if(adminRe
 async function loadFlexyInventory(){
  const body=document.getElementById('flexyInventoryRows');if(!body||!adminReady)return;
  body.innerHTML='<tr><td colspan="4">Loading…</td></tr>';
- const {data,error}=await supabaseClient.from('flexy_inventory').select('id,operator,quantity,reward:rewards(name,fnc_cost,uses_access_codes)').order('operator').order('reward_id');
+ const {data,error}=await supabaseClient.from('flexy_inventory').select('id,operator,quantity,reward:rewards(name,fnc_cost,uses_access_codes)').order('reward_id');
  if(error){body.innerHTML='<tr><td colspan="4">Unable to load FLEXY stock: '+escapeHtml(error.message)+'</td></tr>';return;}
- body.innerHTML=(data||[]).map(x=>{
-  const codeMode=!!x.reward?.uses_access_codes;
+ const globalRows=(data||[]).filter(x=>x.operator==='ALL');
+ body.innerHTML=globalRows.map(x=>{
   const qty=Number(x.quantity||0);
-  const available=codeMode?'<strong>'+qty+'</strong> <small style="color:var(--muted)">READY CODES · AUTO-SYNC</small>':'<input type="number" min="0" step="1" max="99" value="'+qty+'" data-flexy-qty="'+x.id+'" style="width:85px">';
-  const action=codeMode?'<span style="color:var(--muted)">CODE INVENTORY</span>':'<button class="btn primary" data-flexy-save="'+x.id+'">SAVE</button>';
-  return '<tr><td>'+escapeHtml(x.operator)+'</td><td>'+escapeHtml(String(x.reward?.name||'FLEXY'))+' — '+Number(x.reward?.fnc_cost||0).toLocaleString()+' FNC</td><td>'+available+'</td><td>'+action+'</td></tr>';
- }).join('')||'<tr><td colspan="4">No FLEXY inventory rows found.</td></tr>';
+  const available='<input type="number" min="0" step="1" max="99" value="'+qty+'" data-flexy-qty="'+x.id+'" style="width:85px">';
+  const action='<button class="btn primary" data-flexy-save="'+x.id+'">SAVE GLOBAL STOCK</button>';
+  return '<tr><td><strong>ALL OPERATORS</strong></td><td>'+escapeHtml(String(x.reward?.name||'FLEXY'))+' — '+Number(x.reward?.fnc_cost||0).toLocaleString()+' FNC</td><td>'+available+'</td><td>'+action+'</td></tr>';
+ }).join('')||'<tr><td colspan="4">No global FLEXY stock rows found.</td></tr>';
 }
 document.addEventListener('click',async e=>{
  const btn=e.target.closest('[data-flexy-save]');if(!btn)return;
