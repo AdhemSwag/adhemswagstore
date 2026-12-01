@@ -1788,6 +1788,127 @@ footer .footer-copy .row{margin:0;}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/auth.js"></script>
+
+<script id="adhem-twitch-playback-heartbeat-v1">
+/* FNC watch proof: only count a linked, complete viewer while the embedded Twitch
+   player is actively playing and visible. Twitch chat presence is still required
+   by the server-created watch session; this browser signal never creates sessions. */
+(()=> {
+  'use strict';
+  const frame=document.getElementById('livePlayer');
+  const client=window.AdhemAuth;
+  if(!frame||!client)return;
+
+  let player=null, playing=false, inView=false, started=false, timer=null;
+  let observer=null, lastErrorAt=0;
+
+  function loadSdk(){
+    if(window.Twitch&&window.Twitch.Player)return Promise.resolve();
+    return new Promise((resolve,reject)=>{
+      const existing=document.querySelector('script[data-adhem-twitch-sdk]');
+      if(existing){
+        existing.addEventListener('load',resolve,{once:true});
+        existing.addEventListener('error',reject,{once:true});
+        return;
+      }
+      const script=document.createElement('script');
+      script.src='https://player.twitch.tv/js/embed/v1.js';
+      script.async=true;
+      script.dataset.adhemTwitchSdk='1';
+      script.onload=resolve;
+      script.onerror=reject;
+      document.head.appendChild(script);
+    });
+  }
+
+  async function eligible(){
+    try{
+      const {data:{user},error}=await client.auth.getUser();
+      if(error||!user)return false;
+      const {data,error:profileError}=await client.from('users')
+        .select('profile_complete,is_blocked,is_test,twitch_user_id')
+        .eq('id',user.id).maybeSingle();
+      return !profileError&&!!data&&data.profile_complete===true&&
+        data.is_blocked!==true&&data.is_test!==true&&!!data.twitch_user_id;
+    }catch(_){return false;}
+  }
+
+  function visible(){
+    return document.visibilityState==='visible'&&inView;
+  }
+
+  async function heartbeat(){
+    if(!player)return;
+    let active=false;
+    try{active=playing&&visible()&&!player.isPaused();}catch(_){}
+    try{
+      const {error}=await client.functions.invoke('watch-heartbeat',{body:{activity:active}});
+      if(error&&Date.now()-lastErrorAt>60000){
+        lastErrorAt=Date.now();
+        console.warn('[AdhemSwag] FNC playback heartbeat unavailable:',error.message||error);
+      }
+    }catch(error){
+      if(Date.now()-lastErrorAt>60000){
+        lastErrorAt=Date.now();
+        console.warn('[AdhemSwag] FNC playback heartbeat failed:',error);
+      }
+    }
+  }
+
+  async function start(){
+    if(started||!frame.src||!frame.src.includes('player.twitch.tv'))return;
+    if(!(await eligible()))return;
+    started=true;
+    try{
+      await loadSdk();
+      if(!window.Twitch||!window.Twitch.Player)throw new Error('Twitch player SDK unavailable');
+
+      const container=document.createElement('div');
+      container.id='adhemTwitchPlaybackPlayer';
+      container.style.cssText='position:absolute;inset:0;width:100%;height:100%;';
+      frame.replaceWith(container);
+
+      observer=new IntersectionObserver(entries=>{
+        inView=!!entries[0]&&entries[0].isIntersecting&&entries[0].intersectionRatio>=0.25;
+        if(!visible())heartbeat();
+      },{threshold:[0,0.25,0.5,1]});
+      observer.observe(container);
+      inView=container.getBoundingClientRect().width>0;
+
+      player=new Twitch.Player(container.id,{
+        width:'100%',height:'100%',channel:'adhemswag',
+        parent:[location.hostname],autoplay:true,muted:true
+      });
+      player.addEventListener(Twitch.Player.PLAYING,()=>{playing=true;heartbeat();});
+      player.addEventListener(Twitch.Player.PAUSE,()=>{playing=false;heartbeat();});
+      player.addEventListener(Twitch.Player.ENDED,()=>{playing=false;heartbeat();});
+      player.addEventListener(Twitch.Player.OFFLINE,()=>{playing=false;heartbeat();});
+      player.addEventListener(Twitch.Player.READY,()=>{heartbeat();});
+      document.addEventListener('visibilitychange',()=>{if(!visible())heartbeat();});
+      timer=window.setInterval(heartbeat,60000);
+    }catch(error){
+      console.warn('[AdhemSwag] Twitch playback tracking not initialized:',error);
+      if(timer)window.clearInterval(timer);
+      if(observer)observer.disconnect();
+      if(player&&player.destroy)try{player.destroy();}catch(_){}
+      started=false;
+    }
+  }
+
+  const wait=window.setInterval(()=>{
+    if(frame.src&&frame.src.includes('player.twitch.tv')){
+      window.clearInterval(wait);
+      start();
+    }
+  },1500);
+  window.setTimeout(()=>window.clearInterval(wait),45000);
+  if(frame.src&&frame.src.includes('player.twitch.tv')){
+    window.clearInterval(wait);
+    start();
+  }
+})();
+</script>
+
 <script>
 (()=>{document.addEventListener('click',function(e){const menu=e.target.closest('[data-mobile-menu]');const scrim=e.target.closest('[data-mobile-scrim]');const close=e.target.closest('.mobile-drawer-close');const side=document.querySelector('.sidebar')||document.querySelector('.admin-nav')||document.querySelector('.mobile-fallback-drawer');if(!side)return;if(menu){e.preventDefault();side.classList.add('mobile-open');document.body.classList.add('mobile-menu-open');const s=document.querySelector('[data-mobile-scrim]');if(s)s.classList.add('open');menu.setAttribute('aria-expanded','true');return}if(scrim||close){e.preventDefault();side.classList.remove('mobile-open');document.body.classList.remove('mobile-menu-open');const s=document.querySelector('[data-mobile-scrim]');if(s)s.classList.remove('open');const m=document.querySelector('[data-mobile-menu]');if(m)m.setAttribute('aria-expanded','false');}});document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;const side=document.querySelector('.sidebar.mobile-open,.admin-nav.mobile-open,.mobile-fallback-drawer.mobile-open');if(!side)return;side.classList.remove('mobile-open');document.body.classList.remove('mobile-menu-open');const s=document.querySelector('[data-mobile-scrim]');if(s)s.classList.remove('open');const m=document.querySelector('[data-mobile-menu]');if(m)m.setAttribute('aria-expanded','false');});})();
 </script>
