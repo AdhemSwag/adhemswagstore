@@ -1799,7 +1799,7 @@ footer .footer-copy .row{margin:0;}
   const client=window.AdhemAuth;
   if(!frame||!client)return;
 
-  let player=null, playing=false, inView=false, started=false, timer=null;
+  let player=null, container=null, playing=false, inView=false, started=false, timer=null;
   let observer=null, lastErrorAt=0;
 
   function loadSdk(){
@@ -1863,7 +1863,7 @@ footer .footer-copy .row{margin:0;}
       await loadSdk();
       if(!window.Twitch||!window.Twitch.Player)throw new Error('Twitch player SDK unavailable');
 
-      const container=document.createElement('div');
+      container=document.createElement('div');
       container.id='adhemTwitchPlaybackPlayer';
       container.style.cssText='position:absolute;inset:0;width:100%;height:100%;';
       frame.replaceWith(container);
@@ -1891,6 +1891,7 @@ footer .footer-copy .row{margin:0;}
       if(timer)window.clearInterval(timer);
       if(observer)observer.disconnect();
       if(player&&player.destroy)try{player.destroy();}catch(_){}
+      if(container&&container.isConnected)container.replaceWith(frame);
       started=false;
     }
   }
