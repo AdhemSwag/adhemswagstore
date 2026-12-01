@@ -22,5 +22,8 @@ Receive Twitch `channel.chat.message` notifications through EventSub WebSocket a
 
 ## Current status
 - Dedicated Git branch created.
-- No Worker source deployed from this branch yet.
+- A separate `adhemswag-twitch-eventsub-relay` Worker is deployed on Cloudflare with a SQLite Durable Object (`EventRelay`) and workers.dev enabled.
+- Source and Wrangler configuration are saved under `cloudflare-twitch-chat/relay/` on this branch.
+- The relay forwards the original signed Twitch request unchanged to the existing Supabase `twitch-chat-eventsub` endpoint and keeps a bounded event-ID deduplication record.
+- The relay is deployed but NOT yet connected to Twitch EventSub subscriptions. The current Supabase callback remains the active production receiver; do not switch callbacks until the Twitch OAuth app credential issue is resolved and the relay is end-to-end tested.
 - No Cloudflare secrets or Supabase production reward logic changed.
