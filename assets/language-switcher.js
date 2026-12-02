@@ -1,4 +1,4 @@
-/* AdhemSwag site language switcher: EN default, FR, AR. UI-only; no reward/auth logic. */
+/* AdhemSwag site language switcher: Algerian Darija default, EN, FR. UI-only; no reward/auth logic. */
 (function () {
   'use strict';
   const KEY = 'adhemswag-language';
@@ -922,11 +922,58 @@
     'Enter the 10-digit Algerian number. The prefix must match the selected operator.':'أدخل رقم الهاتف الجزائري المكوّن من 10 أرقام. يجب أن تتطابق البداية مع المشغل المحدد.'
   });
 
-  const labels = { en: 'EN', fr: 'FR', ar: 'AR' };
+  translations.dz = {
+    'Home':'الرئيسية','Dashboard':'الدashboard','Profile':'البروفايل','My Profile':'البروفايل تاعي','Settings':'الإعدادات',
+    'Store':'البوتيك','Leaderboard':'الترتيب','Missions':'المهام','Bonuses':'البونيس','Giveaway':'ڨيف أواي',
+    'Donate':'دعم AdhemSwag','FAQ':'الأسئلة الشائعة','Admin':'الإدارة','Login':'دخول','Logout':'خروج',
+    'Sign in':'دخول','Sign in with Twitch':'ادخل بـ Twitch','Connect Twitch':'ربط Twitch','Connect with Twitch':'اربط حساب Twitch',
+    'Back':'رجوع','Back to AdhemSwag':'ارجع لـ AdhemSwag','Save':'حفظ','Cancel':'إلغاء','Close':'غلق',
+    'Search':'قلب','Search...':'قلب...','Loading...':'راني نحمل...','Loading':'راني نحمل','Refresh':'عاود حدّث',
+    'Submit':'ابعث','Confirm':'أكد','Yes':'إيه','No':'لا','Name':'الاسم','Email':'الإيميل','Password':'كلمة السر',
+    'Username':'اسم المستخدم','Level':'المستوى','Rank':'الرتبة','Points':'النقاط','XP':'XP','FNC Points':'نقاط FNC',
+    'All-time FNC Earned':'مجموع FNC لي جمعتهم','Profile Requirements':'معلومات البروفايل','Required Details':'معلومات لازمة',
+    'Live Code':'كود اللايف','FNC Progression':'تقدم FNC','Watching Now':'راك تتفرج دروك',
+    'Watch • Earn • Redeem':'تفرّج • اربح • بدّل','Watch Live':'شوف اللايف','Redeem':'بدّل','Rewards':'الجوائز',
+    'History':'السجل','Status':'الحالة','Available':'متوفر','Unavailable':'ماهوش متوفر','Ready to redeem':'واجد للتبديل',
+    'Promotion':'عرض','Active':'نشط','Inactive':'غير نشط','Online':'أونلاين','Offline':'أوفلاين',
+    'Required':'لازم','Optional':'اختياري','Profile Active':'البروفايل راهو نشط','Climb the ranks':'طلع في الترتيب',
+    'Global Ranking':'الترتيب العام','Player Profile':'بروفايل اللاعب','Trade URL':'رابط التبادل',
+    'Steam Profile URL':'رابط بروفايل Steam','Language':'اللغة','English':'الإنجليزية','French':'الفرنسية',
+    'Arabic':'الدارجة الجزائرية','Browser alerts enabled':'تنبيهات المتصفح مفعّلين',
+    'Notifications enabled':'الإشعارات مفعّلين','There are no items to display.':'ما كاين حتى عنصر باش يبان.',
+    'No results found':'ما لقينا حتى نتيجة','Copied!':'تنسخ!','Copy':'انسخ','Watch time':'وقت الفرجة',
+    'Daily streak':'السلسلة اليومية','Store unlocks at 10 min':'البوتيك يتحل بعد 10 دقايق',
+    'Points Earned':'النقاط لي ربحتهم','All rights reserved.':'جميع الحقوق محفوظة.','Contact':'اتصل بينا',
+    'Community':'الكوميونيتي','Only during live':'غير وقت اللايف',
+    'Choose a reward from the Store and track your FNC progress. Your existing FNC earning rules stay unchanged.':'اختار جائزة من البوتيك وتبع تقدمك في FNC. قوانين جمع FNC تبقى كيما راهي.',
+    'Everything you need to know about FNC Points, XP, missions, earning and redeeming rewards.':'هنا تلقى كلش لازم تعرفو على نقاط FNC وXP والمهام وكيفاش تجمع وتبدّل الجوائز.',
+    '⚠ TWITCH ONLY — FNC Points are earned from eligible activity on the live Twitch stream. Kick does not earn FNC Points.':'⚠ TWITCH برك — نقاط FNC تربحهم من النشاط المؤهل في لايف Twitch. Kick ما يعطيش نقاط FNC.',
+    'Base rate: 1 FNC every 1 minute. Tier 1 ×2, Tier 2 ×3 and Tier 3 ×4 are active.':'المعدل الأساسي: 1 FNC كل دقيقة. مضاعفات Tier 1 ×2 وTier 2 ×3 وTier 3 ×4 خدامين.',
+    'Top watchers':'أكثر ناس يتفرجو','TODAY':'اليوم','WEEK':'السمانة','MONTH':'الشهر','ALL TIME':'من البداية',
+    'Turn watch time into real rewards':'حوّل وقت الفرجة تاعك لجوائز حقيقية','▶ Watch Live':'▶ تفرّج في اللايف',
+    'JOIN MISSIONS ↗':'انضم للمهام ↗','Follow Twitch':'تابع Twitch','Subscribe Twitch':'دير اشتراك في Twitch',
+    'LIVE CODES':'أكواد اللايف','REDEEM CODE':'استعمل الكود','Choose your dream skin':'اختار السكين لي حابها',
+    'FNC STORE':'بوتيك FNC','FNC POINTS · CURRENT BALANCE':'نقاط FNC · الرصيد الحالي',
+    'FNC available to spend in the store right now. Spending FNC lowers this balance.':'نقاط FNC لي تقدر تصرفهم دروك في البوتيك. كي تصرفهم ينقص الرصيد.',
+    'COMPLETE PROFILE':'كمّل البروفايل','PROFILE STATUS':'حالة البروفايل','EDIT PROFILE':'بدّل البروفايل',
+    'Your profile status updates automatically.':'حالة البروفايل تتحدث وحدها.','SAVE CHANGES':'حفظ التغييرات',
+    'ACCOUNT SETTINGS':'إعدادات الحساب','ACCOUNT STATUS':'حالة الحساب','Steam Trade Link':'رابط تبادل Steam',
+    'REDEEM REWARD':'بدّل الجائزة','CANCEL':'إلغاء','CLOSE ✕':'غلق ✕','Join us on Discord':'التحق بينا في Discord',
+    'Go to page':'روح للصفحة',
+    'Join daily missions after the midnight reset. Only activity after joining counts.':'انضم للمهام اليومية من بعد ما يتبدل النهار. غير النشاط لي تديرو من بعد الانضمام يتحسب.',
+    'Join weekly missions once per week. Progress resets every Monday, using Algeria time.':'انضم للمهام الأسبوعية مرة في السمانة. التقدم يتعاود من الصفر كل نهار الاثنين بتوقيت الجزائر.',
+    'Read the Missions FAQ →':'اقرا الأسئلة الشائعة تاع المهام →','Where do I redeem my points?':'وين نبدّل النقاط تاعي؟',
+    'Steam Trade URL':'رابط تبادل Steam','Where to get Trade URL?':'منين نجيب رابط التبادل؟',
+    'Discord ID':'معرّف Discord','Choose recharge amount':'اختار مبلغ التعبئة',
+    'Choose mobile operator':'اختار متعامل الهاتف','Select operator':'اختار المتعامل',
+    'Mobile phone number':'رقم الهاتف','Enter the 10-digit Algerian number. The prefix must match the selected operator.':'دخل رقم الهاتف الجزائري من 10 أرقام، ولازم البداية توافق المتعامل لي اخترتو.'
+  };
+
+  const labels = { dz: 'DZ', en: 'EN', fr: 'FR' };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function getLang() {
-    try { const v = localStorage.getItem(KEY); return ['en','fr','ar'].includes(v) ? v : 'en'; }
-    catch (_) { return 'en'; }
+    try { const v = localStorage.getItem(KEY); return v === 'ar' ? 'dz' : (['dz','en','fr'].includes(v) ? v : 'dz'); }
+    catch (_) { return 'dz'; }
   }
   const textNodeState = new WeakMap();
   function translateTextNode(node, lang) {
@@ -963,9 +1010,9 @@
     }
   }
   function apply(lang) {
-    if (!['en','fr','ar'].includes(lang)) lang = 'en';
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    if (!['dz','en','fr'].includes(lang)) lang = 'dz';
+    document.documentElement.lang = lang === 'dz' ? 'ar-DZ' : lang;
+    document.documentElement.dir = lang === 'dz' ? 'rtl' : 'ltr';
     document.documentElement.classList.toggle('adhem-lang-ar', lang === 'ar');
     document.body?.classList.toggle('adhem-lang-ar', lang === 'ar');
     const titleEl = document.querySelector('title');
@@ -985,7 +1032,7 @@
     try { localStorage.setItem(KEY, lang); } catch (_) {}
   }
   function applySidebarDirection(lang) {
-    const rtl = lang === 'ar';
+    const rtl = lang === 'dz';
     const mobile = window.matchMedia && window.matchMedia('(max-width:700px)').matches;
     document.querySelectorAll('.sidebar, .admin-nav, .mobile-fallback-drawer').forEach(el => {
       el.style.setProperty('left', rtl ? 'auto' : '0', 'important');
@@ -1052,7 +1099,7 @@
     const wrap = document.createElement('div');
     wrap.id = 'adhemswag-language-switcher';
     wrap.setAttribute('data-no-translate','');
-    wrap.innerHTML = '<label for="adhem-language-select" class="adhem-language-label">LANG</label><select id="adhem-language-select" aria-label="Choose language"><option value="en">EN</option><option value="fr">FR</option><option value="ar">AR</option></select>';
+    wrap.innerHTML = '<label for="adhem-language-select" class="adhem-language-label">LANG</label><select id="adhem-language-select" aria-label="Choose language"><option value="dz">دارجة</option><option value="en">EN</option><option value="fr">FR</option></select>';
     const style = document.createElement('style');
     style.textContent = '#adhemswag-language-switcher{position:fixed;top:12px;right:14px;z-index:2147483005;display:flex;align-items:center;gap:5px;padding:5px 7px;background:rgba(5,10,14,.94);border:1px solid rgba(17,217,247,.42);border-radius:9px;box-shadow:0 4px 18px rgba(0,0,0,.35);font:700 10px/1.2 Inter,Arial,sans-serif;color:#11d9f7;backdrop-filter:blur(12px)}#adhemswag-language-switcher .adhem-language-label{font:700 9px/1 JetBrains Mono,monospace;letter-spacing:.08em;color:#8ca4ac}#adhemswag-language-switcher select{appearance:auto;min-width:47px;padding:5px 4px;background:#0b151b;color:#e9fbff;border:1px solid rgba(17,217,247,.25);border-radius:5px;font:700 11px Inter,Arial,sans-serif;cursor:pointer;outline:none}#adhemswag-language-switcher select:focus{border-color:#11d9f7;box-shadow:0 0 0 2px rgba(17,217,247,.15)}html.adhem-lang-ar body{direction:rtl}html.adhem-lang-ar .ad-container,html.adhem-lang-ar .ad-slot,html.adhem-lang-ar .advertisement,html.adhem-lang-ar .advertisement-container,html.adhem-lang-ar .adsbygoogle,html.adhem-lang-ar [data-ad-slot],html.adhem-lang-ar [data-ad-client],html.adhem-lang-ar [id^="google_ads"],html.adhem-lang-ar [id*="ad-container"],html.adhem-lang-ar [class*="ad-container"],html.adhem-lang-ar [id*="advertisement"],html.adhem-lang-ar [class*="advertisement"]{direction:ltr!important;margin-left:0!important;margin-right:auto!important;justify-self:start!important}html.adhem-lang-ar #adhemswag-language-switcher{right:auto;left:14px;direction:ltr}html.adhem-lang-ar #adhemswag-language-switcher .adhem-language-label{direction:ltr}#adhemswag-language-switcher.adhem-language-in-topbar{position:relative!important;top:auto!important;right:auto!important;left:auto!important;margin-left:auto!important;margin-right:8px!important;flex:none!important;box-shadow:none!important;backdrop-filter:none!important}#adhemswag-language-switcher.adhem-language-in-topbar .adhem-language-label{display:inline!important}#adhemswag-language-switcher.adhem-language-in-topbar + .adhem-account{margin-left:8px!important}@media(max-width:700px){#adhemswag-language-switcher{top:10px;right:10px;padding:4px 5px;gap:3px}#adhemswag-language-switcher select{min-width:42px;padding:4px 3px}#adhemswag-language-switcher.adhem-language-in-topbar{margin-right:6px!important;padding:4px!important}#adhemswag-language-switcher.adhem-language-in-topbar .adhem-language-label{display:none!important}html.adhem-lang-ar #adhemswag-language-switcher{left:10px;right:auto}}';
     document.head.appendChild(style);
