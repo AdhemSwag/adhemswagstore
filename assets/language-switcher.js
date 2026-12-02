@@ -1013,8 +1013,8 @@
     if (!['dz','en','fr'].includes(lang)) lang = 'dz';
     document.documentElement.lang = lang === 'dz' ? 'ar-DZ' : lang;
     document.documentElement.dir = lang === 'dz' ? 'rtl' : 'ltr';
-    document.documentElement.classList.toggle('adhem-lang-ar', lang === 'ar');
-    document.body?.classList.toggle('adhem-lang-ar', lang === 'ar');
+    document.documentElement.classList.toggle('adhem-lang-ar', lang === 'dz');
+    document.body?.classList.toggle('adhem-lang-ar', lang === 'dz');
     const titleEl = document.querySelector('title');
     if (titleEl) {
       if (!titleEl.dataset.adhemOrigTitle) titleEl.dataset.adhemOrigTitle = titleEl.textContent;
@@ -1066,7 +1066,7 @@
     });
   }
   function applyAdDirection(lang) {
-    const rtl = lang === 'ar';
+    const rtl = lang === 'dz';
     const selectors = '.ad-container, .ad-slot, .advertisement, .advertisement-container, .adsbygoogle, [data-ad-slot], [data-ad-client], [id^="google_ads"], [id*="ad-container"], [class*="ad-container"], [id*="advertisement"], [class*="advertisement"], iframe[id*="google_ads"], iframe[src*="doubleclick"], iframe[src*="googlesyndication"]';
     document.querySelectorAll(selectors).forEach(el => {
       const targets = [el, el.parentElement, el.parentElement?.parentElement].filter(Boolean);
