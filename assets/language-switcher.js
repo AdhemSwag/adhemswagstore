@@ -1090,7 +1090,7 @@
     });
   }
   function applyAdDirection(lang) {
-    const rtl = lang === 'ar';
+    const rtl = lang === 'dz';
     const selectors = '.ad-container, .ad-slot, .advertisement, .advertisement-container, .adsbygoogle, [data-ad-slot], [data-ad-client], [id^="google_ads"], [id*="ad-container"], [class*="ad-container"], [id*="advertisement"], [class*="advertisement"], iframe[id*="google_ads"], iframe[src*="doubleclick"], iframe[src*="googlesyndication"]';
     document.querySelectorAll(selectors).forEach(el => {
       const targets = [el, el.parentElement, el.parentElement?.parentElement].filter(Boolean);
