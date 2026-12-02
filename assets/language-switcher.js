@@ -1,4 +1,4 @@
-/* AdhemSwag site language switcher: EN default, FR, AR. UI-only; no reward/auth logic. */
+/* AdhemSwag site language switcher: DZ default, EN secondary, FR tertiary. UI-only; no reward/auth logic. */
 (function () {
   'use strict';
   const KEY = 'adhemswag-language';
