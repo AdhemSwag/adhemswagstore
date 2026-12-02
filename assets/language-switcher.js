@@ -922,11 +922,82 @@
     'Enter the 10-digit Algerian number. The prefix must match the selected operator.':'أدخل رقم الهاتف الجزائري المكوّن من 10 أرقام. يجب أن تتطابق البداية مع المشغل المحدد.'
   });
 
-  const labels = { en: 'EN', fr: 'FR', ar: 'AR' };
+  // Algerian Darija: keep CS2/FACEIT terminology in English.
+  translations.dz = {
+    'Home':'الرئيسية','Dashboard':'Dashboard','Profile':'البروفايل','My Profile':'البروفايل تاعي','Settings':'الإعدادات',
+    'Store':'المتجر','Leaderboard':'الترتيب','Missions':'المهام','Bonuses':'Bonus','Giveaway':'Giveaway',
+    'Donate':'دعم AdhemSwag','Faceit':'FACEIT','FAQ':'FAQ','Admin':'Admin','Login':'دخول','Logout':'خروج',
+    'Sign in':'دير login','Sign in with Twitch':'دير login بـ Twitch','Connect Twitch':'اربط Twitch',
+    'Connect with Twitch':'اربط حساب Twitch','Back':'رجوع','Back to AdhemSwag':'ارجع لـ AdhemSwag',
+    'Save':'حفظ','Cancel':'إلغاء','Close':'غلق','Search':'قلب','Search...':'قلب هنا…',
+    'Loading...':'راني نحمل…','Loading':'راني نحمل','Refresh':'عاود حدّث','Submit':'ابعث','Confirm':'أكد',
+    'Yes':'إيه','No':'لا','Name':'الاسم','Email':'Email','Password':'كلمة السر','Username':'اسم المستخدم',
+    'Level':'Level','Rank':'Rank','Points':'النقاط','XP':'XP','FNC Points':'نقاط FNC',
+    'All-time FNC Earned':'مجموع FNC لي ربحتهم','Profile Requirements':'شروط البروفايل',
+    'Required Details':'معلومات لازمة','Live Code':'كود اللايف','FNC Progression':'تقدم FNC',
+    'Watching Now':'راه يتفرج دروك','Watch • Earn • Redeem':'تفرج • اربح • بدّل',
+    'Watch Live':'شوف اللايف','Redeem':'بدّل','Rewards':'الجوائز','History':'السجل','Status':'الحالة',
+    'Available':'متوفر','Unavailable':'ماهوش متوفر','Ready to redeem':'تقدر تبدّل دروك',
+    'Promotion':'عرض','Active':'نشط','Inactive':'ماهوش نشط','Online':'Online','Offline':'Offline',
+    'Required':'لازم','Optional':'اختياري','Profile Active':'البروفايل راهو نشط',
+    'Climb the ranks':'طلع في الترتيب','Global Ranking':'الترتيب العام','Player Profile':'بروفايل اللاعب',
+    'Trade URL':'رابط Trade','Steam Profile URL':'رابط بروفايل Steam','Language':'اللغة',
+    'English':'English','French':'Français','Arabic':'Darija DZ',
+    'Browser alerts enabled':'تنبيهات المتصفح مفعّلين','Notifications enabled':'الإشعارات مفعّلين',
+    'There are no items to display.':'ما كاين حتى عنصر باش يبان.','No results found':'ما لقينا حتى نتيجة',
+    'Copied!':'تنسخ!','Copy':'انسخ','Watch time':'وقت الفرجة','Daily streak':'السلسلة اليومية',
+    'Store unlocks at 10 min':'المتجر يتحل بعد 10 دقايق','Points Earned':'النقاط لي ربحتهم',
+    'All rights reserved.':'جميع الحقوق محفوظة.','Contact':'تواصل','Community':'المجتمع',
+    'Only during live':'غير وقت اللايف','Rewards / Store':'الجوائز / المتجر','Sponsors':'الشركاء',
+    'Giveaways':'Giveaways','LIVE Codes':'أكواد LIVE','Admin Logs':'سجل Admin',
+    'Redemptions':'طلبات التبديل','Viewers':'المشاهدين','Transactions':'العمليات',
+    'System':'النظام','FNC Economy':'اقتصاد FNC','Security & Audit':'الأمان والمراقبة',
+    'Operations':'العمليات','Stream Control Center':'مركز التحكم في اللايف','ADMIN PANEL':'لوحة Admin',
+    'Reward':'الجائزة','Cost':'السعر','Stock':'الستوك','Redeems':'مرات التبديل',
+    'FNC Spent':'FNC لي تصرفو','Pending':'يستنى','Sent':'تبعت','Rejected':'مرفوض',
+    'Viewer':'المشاهد','Joined':'دخل','Last Seen':'آخر ظهور','Last Activity':'آخر نشاط',
+    'Minutes':'الدقائق','Tier':'Tier','Job':'المهمة','Schedule':'البرنامج',
+    'Last Run':'آخر تشغيل','Message':'الرسالة','Date':'التاريخ',
+    'Partner Bonuses':'عروض الشركاء','Config':'الإعدادات','Menu':'القائمة',
+    'Leader board':'الترتيب','FNC STORE':'متجر FNC','TODAY':'اليوم','WEEK':'السيمانة',
+    'MONTH':'الشهر','ALL TIME':'كامل الوقت','OFFLINE':'OFFLINE',
+    'Follow Twitch':'تابع Twitch','Subscribe Twitch':'اشترك في Twitch',
+    'LIVE CODES':'أكواد LIVE','REDEEM CODE':'استعمل الكود','CODE DROP':'كود جديد',
+    'Choose your dream skin':'اختار الـ skin لي حابو','CHANGE SKIN / CODE':'بدّل الـ skin / الكود',
+    'PROFILE':'البروفايل','SETTINGS':'الإعدادات','DISCONNECT':'قطع الاتصال',
+    'MY PROFILE':'البروفايل تاعي','MISSIONS':'المهام','STORE':'المتجر','FACEIT':'FACEIT',
+    'FNC POINTS · CURRENT BALANCE':'نقاط FNC · الرصيد الحالي',
+    'FNC available to spend in the store right now. Spending FNC lowers this balance.':'هاذو نقاط FNC لي تقدر تصرفهم في المتجر. كي تبدّل جائزة ينقص الرصيد.',
+    'Top watchers':'أكثر ناس يتفرجو','Turn watch time into real rewards':'تفرج واربح جوائز حقيقية',
+    '▶ Watch Live':'▶ شوف اللايف','JOIN MISSIONS ↗':'شارك في المهام ↗',
+    'Your Twitch identity, progression and reward status — all in one place.':'حساب Twitch تاعك، التقدم والجوائز كامل تلقاهم هنا.',
+    'CHECKING':'راني نتحقق','PROFILE STATUS':'حالة البروفايل','EDIT PROFILE':'بدّل البروفايل',
+    'Your profile status updates automatically.':'حالة البروفايل تتحدّث وحدها.',
+    'COMPLETE PROFILE':'كمّل البروفايل','FNC REWARDS':'جوائز FNC',
+    'PROFILE REQUIREMENTS':'شروط البروفايل','SAVE CHANGES':'احفظ التغييرات',
+    'ACCOUNT SETTINGS':'إعدادات الحساب','ACCOUNT STATUS':'حالة الحساب',
+    'Steam Trade Link':'رابط Trade تاع Steam','CANCEL':'إلغاء','REDEEM REWARD':'بدّل الجائزة',
+    'EXITLAG CODE — 7 DAYS':'كود EXITLAG — 7 أيام',
+    'Get your 7-day access code with automatic delivery after a successful redemption.':'تحصل على كود دخول لمدة 7 أيام، يتبعثلك وحدو كي تنجح عملية التبديل.',
+    'CLAIM PROMOTION ↗':'استفد من العرض ↗','REWARDS SYSTEM: STOPPED':'نظام الجوائز: موقف',
+    'All categories':'كامل الفئات','All weapons':'كامل الأسلحة','Pistols':'Pistols',
+    'Rifles':'Rifles','SMGs':'SMGs','Shotguns':'Shotguns','Machine guns':'Machine guns',
+    'Knives':'Knives','Gloves':'Gloves','Agents':'Agents','Stickers':'Stickers',
+    'Collections':'Collections','Cases':'Cases','All rarities':'كامل درجات الندرة',
+    'StatTrak only':'StatTrak برك','Non-StatTrak':'بلا StatTrak','Daily rotation':'تدوير يومي',
+    'Name A → Z':'الاسم A → Z','Name Z → A':'الاسم Z → A',
+    'Loading catalogue…':'راني نحمل الكاتالوغ…','Loading CS2 skins…':'راني نحمل CS2 skins…',
+    'Checking your Twitch-linked profile…':'راني نتحقق من البروفايل المربوط بـ Twitch…',
+    'Choose recharge amount':'اختار مبلغ التعبئة','Choose mobile operator':'اختار المتعامل',
+    'Select operator':'اختار المتعامل','Mobile phone number':'رقم الهاتف',
+    'Enter the 10-digit Algerian number. The prefix must match the selected operator.':'دخل رقم جزائري فيه 10 أرقام، والبداية لازم توافق المتعامل لي اخترتو.'
+  };
+
+  const labels = { dz: 'DZ', en: 'EN', fr: 'FR' };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function getLang() {
-    try { const v = localStorage.getItem(KEY); return ['en','fr','ar'].includes(v) ? v : 'en'; }
-    catch (_) { return 'en'; }
+    try { const v = localStorage.getItem(KEY); return ['dz','en','fr'].includes(v) ? v : 'dz'; }
+    catch (_) { return 'dz'; }
   }
   const textNodeState = new WeakMap();
   function translateTextNode(node, lang) {
@@ -963,11 +1034,11 @@
     }
   }
   function apply(lang) {
-    if (!['en','fr','ar'].includes(lang)) lang = 'en';
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.documentElement.classList.toggle('adhem-lang-ar', lang === 'ar');
-    document.body?.classList.toggle('adhem-lang-ar', lang === 'ar');
+    if (!['dz','en','fr'].includes(lang)) lang = 'dz';
+    document.documentElement.lang = lang === 'dz' ? 'ar-DZ' : lang;
+    document.documentElement.dir = lang === 'dz' ? 'rtl' : 'ltr';
+    document.documentElement.classList.toggle('adhem-lang-ar', lang === 'dz');
+    document.body?.classList.toggle('adhem-lang-ar', lang === 'dz');
     const titleEl = document.querySelector('title');
     if (titleEl) {
       if (!titleEl.dataset.adhemOrigTitle) titleEl.dataset.adhemOrigTitle = titleEl.textContent;
@@ -985,7 +1056,7 @@
     try { localStorage.setItem(KEY, lang); } catch (_) {}
   }
   function applySidebarDirection(lang) {
-    const rtl = lang === 'ar';
+    const rtl = lang === 'dz';
     const mobile = window.matchMedia && window.matchMedia('(max-width:700px)').matches;
     document.querySelectorAll('.sidebar, .admin-nav, .mobile-fallback-drawer').forEach(el => {
       el.style.setProperty('left', rtl ? 'auto' : '0', 'important');
@@ -1052,7 +1123,7 @@
     const wrap = document.createElement('div');
     wrap.id = 'adhemswag-language-switcher';
     wrap.setAttribute('data-no-translate','');
-    wrap.innerHTML = '<label for="adhem-language-select" class="adhem-language-label">LANG</label><select id="adhem-language-select" aria-label="Choose language"><option value="en">EN</option><option value="fr">FR</option><option value="ar">AR</option></select>';
+    wrap.innerHTML = '<label for="adhem-language-select" class="adhem-language-label">LANG</label><select id="adhem-language-select" aria-label="Choose language"><option value="dz">DZ</option><option value="en">EN</option><option value="fr">FR</option></select>';
     const style = document.createElement('style');
     style.textContent = '#adhemswag-language-switcher{position:fixed;top:12px;right:14px;z-index:2147483005;display:flex;align-items:center;gap:5px;padding:5px 7px;background:rgba(5,10,14,.94);border:1px solid rgba(17,217,247,.42);border-radius:9px;box-shadow:0 4px 18px rgba(0,0,0,.35);font:700 10px/1.2 Inter,Arial,sans-serif;color:#11d9f7;backdrop-filter:blur(12px)}#adhemswag-language-switcher .adhem-language-label{font:700 9px/1 JetBrains Mono,monospace;letter-spacing:.08em;color:#8ca4ac}#adhemswag-language-switcher select{appearance:auto;min-width:47px;padding:5px 4px;background:#0b151b;color:#e9fbff;border:1px solid rgba(17,217,247,.25);border-radius:5px;font:700 11px Inter,Arial,sans-serif;cursor:pointer;outline:none}#adhemswag-language-switcher select:focus{border-color:#11d9f7;box-shadow:0 0 0 2px rgba(17,217,247,.15)}html.adhem-lang-ar body{direction:rtl}html.adhem-lang-ar .ad-container,html.adhem-lang-ar .ad-slot,html.adhem-lang-ar .advertisement,html.adhem-lang-ar .advertisement-container,html.adhem-lang-ar .adsbygoogle,html.adhem-lang-ar [data-ad-slot],html.adhem-lang-ar [data-ad-client],html.adhem-lang-ar [id^="google_ads"],html.adhem-lang-ar [id*="ad-container"],html.adhem-lang-ar [class*="ad-container"],html.adhem-lang-ar [id*="advertisement"],html.adhem-lang-ar [class*="advertisement"]{direction:ltr!important;margin-left:0!important;margin-right:auto!important;justify-self:start!important}html.adhem-lang-ar #adhemswag-language-switcher{right:auto;left:14px;direction:ltr}html.adhem-lang-ar #adhemswag-language-switcher .adhem-language-label{direction:ltr}#adhemswag-language-switcher.adhem-language-in-topbar{position:relative!important;top:auto!important;right:auto!important;left:auto!important;margin-left:auto!important;margin-right:8px!important;flex:none!important;box-shadow:none!important;backdrop-filter:none!important}#adhemswag-language-switcher.adhem-language-in-topbar .adhem-language-label{display:inline!important}#adhemswag-language-switcher.adhem-language-in-topbar + .adhem-account{margin-left:8px!important}@media(max-width:700px){#adhemswag-language-switcher{top:10px;right:10px;padding:4px 5px;gap:3px}#adhemswag-language-switcher select{min-width:42px;padding:4px 3px}#adhemswag-language-switcher.adhem-language-in-topbar{margin-right:6px!important;padding:4px!important}#adhemswag-language-switcher.adhem-language-in-topbar .adhem-language-label{display:none!important}html.adhem-lang-ar #adhemswag-language-switcher{left:10px;right:auto}}';
     document.head.appendChild(style);
