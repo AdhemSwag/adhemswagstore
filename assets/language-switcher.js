@@ -1,4 +1,4 @@
-/* AdhemSwag site language switcher: EN default, FR, AR. UI-only; no reward/auth logic. */
+/* AdhemSwag site language switcher: Algerian Darija default, EN, FR. UI-only; no reward/auth logic. */
 (function () {
   'use strict';
   const KEY = 'adhemswag-language';
@@ -34,7 +34,6 @@
       'Use your FNC Points to redeem available AdhemSwag rewards. Every redemption is checked securely on the server before FNC or stock is changed.':'Utilisez vos points FNC pour échanger les récompenses disponibles d’AdhemSwag. Chaque échange est vérifié de façon sécurisée sur le serveur avant toute modification des points FNC ou du stock.',
       'Keep your profile complete. Skin rewards may require your Steam Trade Link so the admin can process delivery. Your FNC is only deducted after the server accepts the redemption.':'Gardez votre profil complet. Les récompenses en skins peuvent nécessiter votre lien d’échange Steam afin que l’admin puisse effectuer la livraison. Vos points FNC ne sont déduits qu’après validation de l’échange par le serveur.',
       'Enter your Steam Trade Link for this reward. It is saved with the redemption for delivery.':'Saisissez votre lien d’échange Steam pour cette récompense. Il sera enregistré avec la demande d’échange pour la livraison.',
-      'Everything I use in CS2 is listed here. Video, crosshair, viewmodel, radar, mouse settings, gear and PC specs.':'Tout ce que j’utilise dans CS2 est répertorié ici : vidéo, viseur, modèle de vue, radar, réglages de souris, équipement et caractéristiques du PC.',
       'Twitch subscriber giveaways are being prepared. The official giveaway schedule, entry conditions, prize details and winner system will be announced here at launch.':'Les concours réservés aux abonnés Twitch sont en préparation. Le calendrier officiel, les conditions de participation, les détails des prix et le système de sélection des gagnants seront annoncés ici au lancement.',
       'Everything you need to know about FNC Points, XP, missions, earning and redeeming rewards.':'Tout ce qu’il faut savoir sur les points FNC, l’XP, les missions, les gains et l’échange de récompenses.',
       '⚠ TWITCH ONLY — FNC Points are earned from eligible activity on the live Twitch stream. Kick does not earn FNC Points.':'⚠ TWITCH UNIQUEMENT — Les points FNC sont gagnés grâce aux activités éligibles sur le live Twitch. Kick ne permet pas de gagner des points FNC.',
@@ -86,7 +85,7 @@
       'ADHEMSWAG AFFILIATE LINK':'LIEN D’AFFILIATION ADHEMSWAG','Join Allstar':'Rejoindre Allstar',
       'Save':'Économisez','instantly + up to':'immédiatement et jusqu’à','40% OFF':'40 % DE RÉDUCTION','for new subscribers':'pour les nouveaux abonnés',
       'Get NoPing':'Obtenir NoPing','Join ESEA':'Rejoindre ESEA',
-      'CS2 Config':'Configuration CS2','Support AdhemSwag':'Soutenir AdhemSwag','// choose your region or send skins directly':'// choisissez votre région ou envoyez directement des skins',
+'Support AdhemSwag':'Soutenir AdhemSwag','// choose your region or send skins directly':'// choisissez votre région ou envoyez directement des skins',
       'Donate — EU via Streamlabs':'Faire un don — UE via Streamlabs','Donate — DZ via Da3amni':'Faire un don — DZ via Da3amni',
       'Send Skins — CS2 via Steam Trade Offer':'Envoyer des skins — CS2 via une offre d’échange Steam',
       'Join my Faceit Club':'Rejoignez mon club FACEIT','// play CS2 with AdhemSwag and the community':'// jouez à CS2 avec AdhemSwag et la communauté',
@@ -205,37 +204,6 @@
       "Click": "Cliquez",
       "above to open ElNahs CLUB (N7s).": "ci-dessus pour ouvrir ElNahs CLUB (N7s).",
       "Hit the join button on the club page, then hop in our Discord to queue up together.": "Cliquez sur le bouton Rejoindre sur la page du club, puis rejoignez notre Discord pour jouer ensemble.",
-      "Updated Today": "Mis à jour aujourd’hui",
-      "Current settings used on stream": "Réglages actuellement utilisés en live",
-      "Mouse": "Souris",
-      "Zoom Sens Multiplier": "Multiplicateur de sensibilité du zoom",
-      "Polling Rate": "Fréquence d’interrogation",
-      "Aspect Ratio": "Format d’image",
-      "Scaling Mode": "Mode de mise à l’échelle",
-      "Display Mode": "Mode d’affichage",
-      "Fullscreen Windowed": "Plein écran fenêtré",
-      "Advanced Video": "Vidéo avancée",
-      "V-Sync": "Synchronisation verticale",
-      "Global Shadow Quality": "Qualité globale des ombres",
-      "Model/Texture Detail": "Détail des modèles/textures",
-      "Shader Detail": "Détail des shaders",
-      "Particle Detail": "Détail des particules",
-      "Anti-Aliasing": "Anticrénelage",
-      "NVIDIA Reflex": "NVIDIA Reflex",
-      "Enabled": "Activé",
-      "Disabled": "Désactivé",
-      "Low": "Faible",
-      "Quality": "Qualité",
-      "HUD / Radar": "HUD / Radar",
-      "Key Binds": "Raccourcis clavier",
-      "Forward / Back": "Avancer / Reculer",
-      "Left / Right": "Gauche / Droite",
-      "Walk": "Marcher",
-      "Duck": "S’accroupir",
-      "Jump": "Sauter",
-      "Use": "Utiliser",
-      "Reload": "Recharger",
-      "Drop Weapon": "Jeter l’arme",
       "ADMIN PREVIEW • PUBLIC VIEW • VIEWER PROFILE": "APERÇU ADMIN • VUE PUBLIQUE • PROFIL SPECTATEUR",
       "OWNER MODE": "MODE PROPRIÉTAIRE",
       "// Viewer Account": "// Compte spectateur",
@@ -349,8 +317,7 @@
       'Use your FNC Points to redeem available AdhemSwag rewards. Every redemption is checked securely on the server before FNC or stock is changed.':'استخدم نقاط FNC لاستبدال مكافآت AdhemSwag المتاحة. يتم التحقق من كل عملية استبدال بأمان على الخادم قبل تغيير النقاط أو المخزون.',
       'Keep your profile complete. Skin rewards may require your Steam Trade Link so the admin can process delivery. Your FNC is only deducted after the server accepts the redemption.':'أكمل ملفك الشخصي. قد تتطلب مكافآت المظاهر رابط تبادل Steam حتى يتمكن المسؤول من تسليمها. لا يتم خصم نقاط FNC إلا بعد قبول الخادم لعملية الاستبدال.',
       'Enter your Steam Trade Link for this reward. It is saved with the redemption for delivery.':'أدخل رابط تبادل Steam لهذه المكافأة. سيتم حفظه مع طلب الاستبدال لإتمام التسليم.',
-      'Everything I use in CS2 is listed here. Video, crosshair, viewmodel, radar, mouse settings, gear and PC specs.':'كل ما أستخدمه في CS2 موجود هنا: إعدادات الفيديو والتصويب ونموذج العرض والرادار والماوس والمعدات ومواصفات الكمبيوتر.',
-      'Twitch subscriber giveaways are being prepared. The official giveaway schedule, entry conditions, prize details and winner system will be announced here at launch.':'يجري إعداد مسابقات مشتركي Twitch. سيتم الإعلان هنا عند الإطلاق عن الجدول الرسمي وشروط المشاركة وتفاصيل الجوائز ونظام اختيار الفائزين.',
+        'Twitch subscriber giveaways are being prepared. The official giveaway schedule, entry conditions, prize details and winner system will be announced here at launch.':'يجري إعداد مسابقات مشتركي Twitch. سيتم الإعلان هنا عند الإطلاق عن الجدول الرسمي وشروط المشاركة وتفاصيل الجوائز ونظام اختيار الفائزين.',
       'Everything you need to know about FNC Points, XP, missions, earning and redeeming rewards.':'كل ما تحتاج إلى معرفته عن نقاط FNC وXP والمهام وكسب المكافآت واستبدالها.',
       '⚠ TWITCH ONLY — FNC Points are earned from eligible activity on the live Twitch stream. Kick does not earn FNC Points.':'⚠ Twitch فقط — يتم كسب نقاط FNC من النشاط المؤهل أثناء بث Twitch المباشر. لا يمنح Kick نقاط FNC.',
       'Base rate: 1 FNC every 1 minute. Tier 1 ×2, Tier 2 ×3 and Tier 3 ×4 are active.':'المعدل الأساسي: نقطة FNC واحدة كل دقيقة. المضاعفات الفعالة: Tier 1 ×2 وTier 2 ×3 وTier 3 ×4.',
@@ -390,7 +357,7 @@
       'ADHEMSWAG AFFILIATE LINK':'رابط الإحالة ADHEMSWAG','Join Allstar':'انضم إلى Allstar',
       'Save':'وفّر','instantly + up to':'فورًا وحتى','40% OFF':'خصم 40%','for new subscribers':'للمشتركين الجدد',
       'Get NoPing':'احصل على NoPing','Join ESEA':'انضم إلى ESEA',
-      'CS2 Config':'إعدادات CS2','Support AdhemSwag':'ادعم AdhemSwag','// choose your region or send skins directly':'// اختر منطقتك أو أرسل المظاهر مباشرة',
+  'Support AdhemSwag':'ادعم AdhemSwag','// choose your region or send skins directly':'// اختر منطقتك أو أرسل المظاهر مباشرة',
       'Donate — EU via Streamlabs':'تبرع — أوروبا عبر Streamlabs','Donate — DZ via Da3amni':'تبرع — الجزائر عبر Da3amni',
       'Send Skins — CS2 via Steam Trade Offer':'إرسال مظاهر — CS2 عبر عرض تبادل Steam',
       'Join my Faceit Club':'انضم إلى نادي FACEIT الخاص بي','// play CS2 with AdhemSwag and the community':'// العب CS2 مع AdhemSwag والمجتمع',
@@ -509,37 +476,6 @@
       "Click": "اضغط",
       "above to open ElNahs CLUB (N7s).": "أعلاه لفتح نادي ElNahs CLUB (N7s).",
       "Hit the join button on the club page, then hop in our Discord to queue up together.": "اضغط زر الانضمام في صفحة النادي، ثم انضم إلى Discord للعب معًا.",
-      "Updated Today": "تم التحديث اليوم",
-      "Current settings used on stream": "الإعدادات المستخدمة حاليًا في البث",
-      "Mouse": "الماوس",
-      "Zoom Sens Multiplier": "مضاعف حساسية التكبير",
-      "Polling Rate": "معدل الاستجابة",
-      "Aspect Ratio": "نسبة العرض إلى الارتفاع",
-      "Scaling Mode": "وضع التحجيم",
-      "Display Mode": "وضع العرض",
-      "Fullscreen Windowed": "نافذة بملء الشاشة",
-      "Advanced Video": "إعدادات الفيديو المتقدمة",
-      "V-Sync": "المزامنة الرأسية",
-      "Global Shadow Quality": "جودة الظلال العامة",
-      "Model/Texture Detail": "تفاصيل النماذج/الخامات",
-      "Shader Detail": "تفاصيل التظليل",
-      "Particle Detail": "تفاصيل الجسيمات",
-      "Anti-Aliasing": "مكافحة التعرج",
-      "NVIDIA Reflex": "NVIDIA Reflex",
-      "Enabled": "مفعّل",
-      "Disabled": "معطّل",
-      "Low": "منخفض",
-      "Quality": "الجودة",
-      "HUD / Radar": "واجهة العرض / الرادار",
-      "Key Binds": "تعيين المفاتيح",
-      "Forward / Back": "تقدم / تراجع",
-      "Left / Right": "يسار / يمين",
-      "Walk": "المشي",
-      "Duck": "انحناء",
-      "Jump": "القفز",
-      "Use": "استخدام",
-      "Reload": "إعادة التلقيم",
-      "Drop Weapon": "إسقاط السلاح",
       "ADMIN PREVIEW • PUBLIC VIEW • VIEWER PROFILE": "معاينة الإدارة • العرض العام • ملف المشاهد",
       "OWNER MODE": "وضع المالك",
       "// Viewer Account": "// حساب المشاهد",
@@ -922,11 +858,282 @@
     'Enter the 10-digit Algerian number. The prefix must match the selected operator.':'أدخل رقم الهاتف الجزائري المكوّن من 10 أرقام. يجب أن تتطابق البداية مع المشغل المحدد.'
   });
 
-  const labels = { en: 'EN', fr: 'FR', ar: 'AR' };
+  translations.dz = {
+    'Home':'الرئيسية','Dashboard':'الدashboard','Profile':'البروفايل','My Profile':'البروفايل تاعي','Settings':'الإعدادات',
+    'Store':'البوتيك','Leaderboard':'الترتيب','Missions':'المهام','Bonuses':'البونيس','Giveaway':'ڨيف أواي',
+    'Donate':'دعم AdhemSwag','FAQ':'الأسئلة الشائعة','Admin':'الإدارة','Login':'دخول','Logout':'خروج',
+    'Sign in':'دخول','Sign in with Twitch':'ادخل بـ Twitch','Connect Twitch':'ربط Twitch','Connect with Twitch':'اربط حساب Twitch',
+    'Back':'رجوع','Back to AdhemSwag':'ارجع لـ AdhemSwag','Save':'حفظ','Cancel':'إلغاء','Close':'غلق',
+    'Search':'قلب','Search...':'قلب...','Loading...':'راني نحمل...','Loading':'راني نحمل','Refresh':'عاود حدّث',
+    'Submit':'ابعث','Confirm':'أكد','Yes':'إيه','No':'لا','Name':'الاسم','Email':'الإيميل','Password':'كلمة السر',
+    'Username':'اسم المستخدم','Level':'المستوى','Rank':'الرتبة','Points':'النقاط','XP':'XP','FNC Points':'نقاط FNC',
+    'All-time FNC Earned':'مجموع FNC لي جمعتهم','Profile Requirements':'معلومات البروفايل','Required Details':'معلومات لازمة',
+    'Live Code':'كود اللايف','FNC Progression':'تقدم FNC','Watching Now':'راك تتفرج دروك',
+    'Watch • Earn • Redeem':'تفرّج • اربح • بدّل','Watch Live':'شوف اللايف','Redeem':'بدّل','Rewards':'الجوائز',
+    'History':'السجل','Status':'الحالة','Available':'متوفر','Unavailable':'ماهوش متوفر','Ready to redeem':'واجد للتبديل',
+    'Promotion':'عرض','Active':'نشط','Inactive':'غير نشط','Online':'أونلاين','Offline':'أوفلاين',
+    'Required':'لازم','Optional':'اختياري','Profile Active':'البروفايل راهو نشط','Climb the ranks':'طلع في الترتيب',
+    'Global Ranking':'الترتيب العام','Player Profile':'بروفايل اللاعب','Trade URL':'رابط التبادل',
+    'Steam Profile URL':'رابط بروفايل Steam','Language':'اللغة','English':'الإنجليزية','French':'الفرنسية',
+    'Arabic':'الدارجة الجزائرية','Browser alerts enabled':'تنبيهات المتصفح مفعّلين',
+    'Notifications enabled':'الإشعارات مفعّلين','There are no items to display.':'ما كاين حتى عنصر باش يبان.',
+    'No results found':'ما لقينا حتى نتيجة','Copied!':'تنسخ!','Copy':'انسخ','Watch time':'وقت الفرجة',
+    'Daily streak':'السلسلة اليومية','Store unlocks at 10 min':'البوتيك يتحل بعد 10 دقايق',
+    'Points Earned':'النقاط لي ربحتهم','All rights reserved.':'جميع الحقوق محفوظة.','Contact':'اتصل بينا',
+    'Community':'الكوميونيتي','Only during live':'غير وقت اللايف',
+    'Choose a reward from the Store and track your FNC progress. Your existing FNC earning rules stay unchanged.':'اختار جائزة من البوتيك وتبع تقدمك في FNC. قوانين جمع FNC تبقى كيما راهي.',
+    'Everything you need to know about FNC Points, XP, missions, earning and redeeming rewards.':'هنا تلقى كلش لازم تعرفو على نقاط FNC وXP والمهام وكيفاش تجمع وتبدّل الجوائز.',
+    '⚠ TWITCH ONLY — FNC Points are earned from eligible activity on the live Twitch stream. Kick does not earn FNC Points.':'⚠ TWITCH برك — نقاط FNC تربحهم من النشاط المؤهل في لايف Twitch. Kick ما يعطيش نقاط FNC.',
+    'Base rate: 1 FNC every 1 minute. Tier 1 ×2, Tier 2 ×3 and Tier 3 ×4 are active.':'المعدل الأساسي: 1 FNC كل دقيقة. مضاعفات Tier 1 ×2 وTier 2 ×3 وTier 3 ×4 خدامين.',
+    'Top watchers':'أكثر ناس يتفرجو','TODAY':'اليوم','WEEK':'السمانة','MONTH':'الشهر','ALL TIME':'من البداية',
+    'Turn watch time into real rewards':'حوّل وقت الفرجة تاعك لجوائز حقيقية','▶ Watch Live':'▶ تفرّج في اللايف',
+    'JOIN MISSIONS ↗':'انضم للمهام ↗','Follow Twitch':'تابع Twitch','Subscribe Twitch':'دير اشتراك في Twitch',
+    'LIVE CODES':'أكواد اللايف','REDEEM CODE':'استعمل الكود','Choose your dream skin':'اختار السكين لي حابها',
+    'FNC STORE':'بوتيك FNC','FNC POINTS · CURRENT BALANCE':'نقاط FNC · الرصيد الحالي',
+    'FNC available to spend in the store right now. Spending FNC lowers this balance.':'نقاط FNC لي تقدر تصرفهم دروك في البوتيك. كي تصرفهم ينقص الرصيد.',
+    'COMPLETE PROFILE':'كمّل البروفايل','PROFILE STATUS':'حالة البروفايل','EDIT PROFILE':'بدّل البروفايل',
+    'Your profile status updates automatically.':'حالة البروفايل تتحدث وحدها.','SAVE CHANGES':'حفظ التغييرات',
+    'ACCOUNT SETTINGS':'إعدادات الحساب','ACCOUNT STATUS':'حالة الحساب','Steam Trade Link':'رابط تبادل Steam',
+    'REDEEM REWARD':'بدّل الجائزة','CANCEL':'إلغاء','CLOSE ✕':'غلق ✕','Join us on Discord':'التحق بينا في Discord',
+    'Go to page':'روح للصفحة',
+    'Join daily missions after the midnight reset. Only activity after joining counts.':'انضم للمهام اليومية من بعد ما يتبدل النهار. غير النشاط لي تديرو من بعد الانضمام يتحسب.',
+    'Join weekly missions once per week. Progress resets every Monday, using Algeria time.':'انضم للمهام الأسبوعية مرة في السمانة. التقدم يتعاود من الصفر كل نهار الاثنين بتوقيت الجزائر.',
+    'Read the Missions FAQ →':'اقرا الأسئلة الشائعة تاع المهام →','Where do I redeem my points?':'وين نبدّل النقاط تاعي؟',
+    'Steam Trade URL':'رابط تبادل Steam','Where to get Trade URL?':'منين نجيب رابط التبادل؟',
+    'Discord ID':'معرّف Discord','Choose recharge amount':'اختار مبلغ التعبئة',
+    'Choose mobile operator':'اختار متعامل الهاتف','Select operator':'اختار المتعامل',
+    'Mobile phone number':'رقم الهاتف','Enter the 10-digit Algerian number. The prefix must match the selected operator.':'دخل رقم الهاتف الجزائري من 10 أرقام، ولازم البداية توافق المتعامل لي اخترتو.'
+,
+    'FNC POINTS, XP & MISSIONS':'نقاط FNC وXP والمهام',
+    'Earning FNC Points':'كيفاش تجمع نقاط FNC',
+    'How do viewers earn points?':'كيفاش يقدرو المتفرجين يجمعو النقاط؟',
+    'Do subscribers earn more?':'المشتركين يربحو نقاط أكثر؟',
+    'Do I earn points if the stream is offline?':'نجمع نقاط كي يكون اللايف طافي؟',
+    'No. FNC Points only accumulate while you\'re actively watching a':'لا. نقاط FNC تجمعهم غير كي تكون تتفرج فعلاً في',
+    'XP System':'نظام XP',
+    'How do viewers earn XP?':'كيفاش تجمع XP؟',
+    'What are the XP subscriber multipliers?':'شحال يضاعف الاشتراك نقاط XP؟',
+    'Does Kick give XP?':'Kick يعطي XP؟',
+    'How does the XP system work?':'كيفاش يخدم نظام XP؟',
+    'Daily & Weekly Missions':'المهام اليومية والأسبوعية',
+    'What are Daily and Weekly Missions?':'واش هما المهام اليومية والأسبوعية؟',
+    'How do I start a mission?':'كيفاش نبدا مهمة؟',
+    'Do chat messages count toward Missions?':'الميساجات في الشات يتحسبو في المهام؟',
+    'Does watching or chatting on Kick count?':'الفرجة ولا الشات في Kick يتحسبو؟',
+    'How do mission rewards work?':'كيفاش تتحصل على جوائز المهام؟',
+    'What are the current mission goals and rewards?':'واش هما أهداف وجوائز المهام الحالية؟',
+    'Daily missions':'المهام اليومية',
+    'Weekly missions':'المهام الأسبوعية',
+    'Daily Watch Check-in — 30 verified minutes:':'تسجيل الفرجة اليومي — 30 دقيقة متحقّق منها:',
+    'Daily Watch Streak — 60 verified minutes:':'مواصلة الفرجة اليومية — 60 دقيقة متحقّق منها:',
+    'Weekly Regular — watch on 3 different days:':'المتابع الأسبوعي — تفرّج في 3 أيام مختلفين:',
+    'Weekly Watch Goal — 360 verified minutes (6 hours):':'هدف الفرجة الأسبوعي — 360 دقيقة (6 سوايع):',
+    'Where can I check my mission progress?':'وين نقدر نشوف التقدم تاعي في المهام؟',
+    'Connect Twitch and complete your viewer profile. On the':'اربط حساب Twitch وكمّل البروفايل تاعك. في',
+    'press':'اضغط على',
+    'each day and':'كل نهار و',
+    'once each week. Only verified watch time and eligible live days after joining count; earlier activity is not added retroactively.':'مرة كل سمانة. يتحسب غير وقت الفرجة المتحقّق منه وأيام اللايف المؤهلة من بعد ما تنضم؛ النشاط القديم ما يتحسبش.',
+    'No. Chat messages are not mission objectives. Normal chat XP, where enabled, remains a separate system and does not affect mission progress.':'لا. الميساجات في الشات ماشي من أهداف المهام. XP تاع الشات، كي يكون مفعّل، يبقى نظام وحدو وما يأثرش على تقدم المهام.',
+    'These missions are Twitch-only. Kick activity and simply visiting the website do not count.':'المهام هاذو خاصين بـ Twitch برك. النشاط في Kick ولا غير كي تزور الموقع ما يتحسبش.',
+    'Mission progress is based on verified Twitch watch time and eligible live days. Check the':'التقدم في المهام يتحسب بوقت الفرجة المتحقّق منه في Twitch وأيام اللايف المؤهلة. شوف',
+    'for your live progress.':'باش تتابع التقدم تاعك مباشرة.',
+    'Open the':'افتح',
+    'or view the Missions Progress section on your viewer profile. Public viewer profiles show current progress without exposing private account information.':'ولا شوف قسم تقدم المهام في البروفايل تاعك. البروفايلات العمومية تورّي التقدم الحالي بلا ما تكشف معلوماتك الخاصة.',
+    'FNC Points are':'نقاط FNC',
+    'Twitch only':'Twitch برك',
+    'for a non-subscriber. You do not need to send chat messages.':'للي ما عندوش اشتراك. ما تحتاجش تبعث ميساجات في الشات.',
+    'No.':'لا.',
+    'Yes. Twitch subscribers earn a multiplier based on their subscription tier while watching live:':'إيه. المشتركين في Twitch يربحو مضاعف حسب نوع الاشتراك تاعهم كي يتفرجو في اللايف:',
+    'No. FNC Points only accumulate while you\'re actively watching a':'لا. نقاط FNC ما يتجمعوش غير كي تكون تتفرج في',
+    'stream.':'اللايف.',
+    'Base rate: 1 XP. Tier 1 ×2, Tier 2 ×3 and Tier 3 ×4 are active.':'المعدل الأساسي 1 XP. Tier 1 يضاعف ×2، وTier 2 ×3، وTier 3 ×4.',
+    'XP is earned from eligible watch activity on':'تجمع XP من الفرجة المؤهلة على',
+    'A normal viewer receives the base':'المشاهد العادي يتحصل على',
+    'rate, and subscriber multipliers match the FNC tiers. Kick and other Twitch channels do not generate watch XP.':'، ومضاعفات المشتركين هي نفسها تاع FNC. Kick وقنوات Twitch الأخرى ما يعطيوش XP تاع الفرجة.',
+    'XP watch progression is Twitch-based. Watching on Kick does not generate XP.':'تقدم XP تاع الفرجة مربوط بـ Twitch. الفرجة في Kick ما تعطيش XP.',
+    'Your XP is calculated from eligible Twitch watch activity and your verified Twitch subscription tier. The system applies the correct multiplier automatically:':'XP تاعك يتحسب حسب الفرجة المؤهلة في Twitch ونوع الاشتراك المتحقق منه. النظام يطبق المضاعف الصحيح وحدو:',
+    '1× normal, 2× Tier 1, 3× Tier 2, 4× Tier 3':'1× عادي، 2× Tier 1، 3× Tier 2، و4× Tier 3',
+    '. XP is used for progression and is separate from your FNC balance.':'. XP تستعملها باش تطلع في المستوى، وهي منفصلة على رصيد FNC تاعك.',
+    '50 XP + 50 FNC':'50 XP + 50 FNC',
+    '75 XP + 75 FNC':'75 XP + 75 FNC',
+    '150 XP + 150 FNC':'150 XP + 150 FNC',
+    '200 XP + 200 FNC':'200 XP + 200 FNC'
+  };
+
+
+  // Reviewed Algerian Darija wording and additional page coverage.
+  Object.assign(translations.dz, {
+    'Dashboard':'لوحة التحكم',
+    'Search':'قلّب','Search...':'قلّب...',
+    'Required':'مطلوب',
+    'There are no items to display.':'ما كاين حتى حاجة باش نعرضوها.',
+    'No results found':'ما لقيناش نتائج',
+    'Choose your dream skin':'اختار الـ Skin لي حابها',
+    'How do viewers earn points?':'كيفاش تقدر تجمع النقاط؟',
+    'Do subscribers earn more?':'لي دايرين Subscribe يربحو نقاط أكثر؟',
+    'Daily & Weekly Missions':'المهام اليومية والسبوعية',
+    'What are Daily and Weekly Missions?':'واش هما المهام اليومية والسبوعية؟',
+    'Weekly missions':'المهام تاع السمانة',
+    'Daily missions':'المهام تاع كل نهار',
+    'MY PROFILE':'البروفايل تاعي','MISSIONS':'المهام','STORE':'البوتيك','PROFILE':'البروفايل',
+    'SETTINGS':'الإعدادات','DISCONNECT':'قطع الاتصال','SIGN IN WITH TWITCH':'ادخل بـ Twitch',
+    'FNC REWARDS':'مكافآت FNC','Viewer':'متفرّج','VIEW FULL FAQ':'شوف الأسئلة الشائعة كامل',
+    'CHECKING…':'راني نتحقق...','CHECKING':'راني نتحقق','OFFLINE':'اللايف طافي',
+    'Twitch and Kick are currently offline.':'Twitch وKick ماهمش Live دروك.',
+    'STATUS':'الحالة','Follow Twitch':'Follow على Twitch','Subscribe Twitch':'دير Subscribe في Twitch',
+    'Follow Kick':'Follow على Kick','Subscribe Kick':'دير Subscribe في Kick',
+    'FNC / 1 min — viewers':'FNC لكل دقيقة — المتفرجين','Twitch Sub — T1 · T2 · T3':'اشتراك Twitch — T1 · T2 · T3',
+    'Store access':'الدخول للبوتيك','Redeem private winner codes to receive':'استعمل كود الفوز الخاص باش تربح',
+    'FNC Points.':'نقاط FNC.','Enter the code given to you after winning an AdhemSwag giveaway.':'دخل الكود لي عطاوهولك كي ربحت في Giveaway تاع AdhemSwag.',
+    'Enter your live code above.':'دخل كود اللايف هنا لفوق.','Only during live':'غير كي يكون اللايف خدام',
+    'Loading Store rewards…':'راني نحمل جوائز البوتيك...','CHOOSE A SKIN OR CODE':'اختار Skin ولا Code',
+    'Click to browse Store rewards':'اضغط باش تشوف جوائز البوتيك','YOUR CURRENT GOAL':'الهدف تاعك دروك',
+    'CHANGE SKIN / CODE':'بدّل الـ Skin ولا الـ Code','CONNECT WITH TWITCH TO SAVE YOUR GOAL':'اربط Twitch باش نحفظولك الهدف',
+    'Choose a Store reward':'اختار جائزة من البوتيك','Skins Delivered':'Skins لي توصلو',
+    'Rewarding our community’s loyalty every day.':'نكافئو وفاء الكوميونيتي كل نهار.',
+    "Rewarding our community's loyalty every day.":'نكافئو وفاء الكوميونيتي كل نهار.',
+    'Thousands of hours turned into real rewards.':'ساعات طويلة تاع الفرجة ولات جوائز حقيقية.',
+    'ADMIN PREVIEW • PUBLIC VIEW • VIEWER PROFILE':'معاينة Admin • العرض العام • بروفايل المتفرّج',
+    'OWNER MODE':'وضع المالك','SHOW OWNER DETAILS':'بيّن معلومات المالك',
+    'Your Twitch identity, progression and reward status — all in one place.':'معلومات Twitch تاعك، التقدم والجوائز كامل تلقاهم هنا.',
+    'PROFILE STATUS':'حالة البروفايل','EDIT PROFILE':'بدّل معلومات البروفايل',
+    'Your profile status updates automatically.':'حالة البروفايل تتبدل وحدها.','COMPLETE PROFILE':'كمّل البروفايل',
+    'PROGRESSION':'التقدم تاعك','FNC PROGRESSION':'تقدم FNC','ROOKIE':'مبتدئ',
+    'LEVEL':'المستوى','FNC POINTS':'نقاط FNC','WATCH TIME':'وقت الفرجة',
+    'TWITCH WATCH STREAK':'عدد لايفات Twitch المتتابعين','CAREER HIGHLIGHTS':'أهم إنجازاتك',
+    'HISTORICAL RECORD':'السجل السابق','HALL OF FAME TITLES':'ألقاب Hall of Fame',
+    'No monthly podium titles yet.':'مازال ما عندك حتى لقب شهري في المنصة.',
+    'PROFILE REQUIREMENTS':'المعلومات اللازمة للبروفايل','Connected / Optional':'مربوط / اختياري',
+    'OWNER VERIFICATION — PRIVATE DETAILS':'التحقق من المالك — معلومات خاصة',
+    'Visible only to the authenticated AdhemSwag owner/admin. Never shown on public viewer profiles.':'هاذ المعلومات يشوفها غير مالك AdhemSwag ولا Admin بعد التحقق. ما تبانش في بروفايلات المتفرجين.',
+    'Email verified':'الإيميل متحقق منو','Verifying admin access…':'راني نتحقق من صلاحيات Admin...',
+    'FNC Rewards are active for eligible viewers.':'مكافآت FNC خدامة للمتفرجين لي يستوفيو الشروط.',
+    'MY ACCESS CODES':'الأكواد تاعي',
+    'Codes from your Store purchases appear here automatically. No email is required.':'الأكواد تاع الشريات من البوتيك يبانولك هنا وحدهم. ما تحتاجش الإيميل.',
+    'No access codes yet.':'مازال ما عندك حتى Code.',
+    'MISSIONS PROGRESS':'التقدم في المهام','CHECKING MISSION STATUS…':'راني نتحقق من حالة المهام...',
+    'OPEN MISSIONS →':'افتح المهام →','Loading Skin Goal…':'راني نحمل الهدف تاع الـ Skin...',
+    'The viewer’s chosen Store reward.':'الجائزة لي اختارها المتفرّج من البوتيك.',
+    'FNC Points & XP are not being awarded or spent yet.':'مازال ما بديناش نزيدو ولا نخصمو نقاط FNC وXP.',
+    'YOUR BALANCE:':'الرصيد تاعك:','VIEWER STATUS:':'حالة المتفرّج:',
+    'ALL PRODUCTS':'كامل المنتجات','SKINS / ITEMS':'SKINS / ITEMS','DIGITAL CODES':'Digital Codes',
+    'TWITCH SUB ONLY':'خاص باشتراك Twitch','SORT BY':'رتّب حسب','FEATURED':'المميّز',
+    'NEWEST':'الجديد','PRICE: LOW TO HIGH':'السعر: من الأرخص للأغلى','PRICE: HIGH TO LOW':'السعر: من الأغلى للأرخص',
+    'LOADING REWARDS…':'راني نحمل الجوائز...','Before you redeem':'قبل ما تبدّل الجائزة',
+    'Check My Settings':'شوف الإعدادات تاعي',
+    'Enter your Steam Trade Link for this reward. It is saved with the redemption for delivery.':'دخل رابط Steam Trade تاعك باش نبعثولك الجائزة. يتحفظ مع طلب التبديل.',
+    'Choose recharge amount':'اختار مبلغ التعبئة','Choose mobile operator':'اختار متعامل الهاتف',
+    'Select operator':'اختار المتعامل','Mobile phone number':'رقم الهاتف',
+    'CANCEL':'إلغاء','REDEEM REWARD':'بدّل الجائزة','REDEEM':'بدّل',
+    'ADHEMSWAG REWARDS / MISSION CONTROL':'مكافآت ADHEMSWAG / مركز المهام',
+    'PLAY YOUR PART.':'شارك معانا.','CLAIM YOUR PROGRESS.':'وخلي تقدمك يتحسب.',
+    'TWITCH VERIFIED':'Twitch متحقق منو','WATCH + DAYS':'فرجة + أيام','AUTO XP + FNC':'XP + FNC يتحسبو وحدهم',
+    'DAILY & WEEKLY':'كل نهار وكل سمانة','Checking your Twitch-linked profile…':'راني نتحقق من البروفايل المربوط بـ Twitch...',
+    'YOUR ACTIVE MISSIONS':'المهام لي راك مشارك فيهم',
+    'Daily: join every day • Weekly: join once each week':'اليومية: انضم كل نهار • الأسبوعية: انضم مرة في السمانة',
+    '01 / DAILY JOIN':'01 / انضم للمهام اليومية','02 / WEEKLY JOIN':'02 / انضم للمهام الأسبوعية',
+    '03 / VERIFIED PROGRESS':'03 / التقدم المتحقق منو','Read the Missions FAQ →':'اقرا الأسئلة الشائعة تاع المهام →',
+    'MISSION ENROLLMENT':'الانضمام للمهام','JOIN DAILY MISSIONS':'انضم للمهام اليومية',
+    'JOIN WEEKLY MISSIONS':'انضم للمهام الأسبوعية','JOINED FOR TODAY':'راك منضم لليوم',
+    'JOIN REQUIRED TODAY':'لازم تنضم اليوم','JOINED THIS WEEK':'راك منضم هاذ السمانة',
+    'JOIN REQUIRED THIS WEEK':'لازم تنضم هاذ السمانة','DAILY JOINED':'منضم للمهام اليومية',
+    'WEEKLY JOINED':'منضم للمهام الأسبوعية','CONNECT WITH TWITCH':'اربط حساب Twitch',
+    'No completed viewer profiles yet.':'مازال ما كاين حتى بروفايل متفرّج كامل.',
+    'Loading top players…':'راني نحمل أحسن اللاعبين...','Loading leaderboard…':'راني نحمل الترتيب...',
+    'Monthly champions archived permanently — Top 3 across all four rankings.':'أبطال كل شهر يبقاو محفوظين — أول 3 في كل ترتيب.',
+    'Loading champions archive…':'راني نحمل أرشيف الأبطال...','Loading watch stats…':'راني نحمل إحصائيات الفرجة...',
+    'Only completed, non-blocked viewer profiles are shown. XP and FNC balances are server-protected.':'يبانو غير بروفايلات المتفرجين لي كملو معلوماتهم وماهمش محظورين. رصيد XP وFNC محمي من السيرفر.',
+    'Previous':'لي قبل','Next':'لي بعد','Page':'الصفحة',
+    'Account':'الحساب','Secure profile':'بروفايل محمي','ACCOUNT STATUS':'حالة الحساب',
+    'Checking connection…':'راني نتحقق من الاتصال...','POINTS ACTIVE / STORE OFF':'النقاط خدامة / البوتيك موقف',
+    'Profile completion':'نسبة إكمال البروفايل','Editable fields':'المعلومات لي تقدر تبدلها',
+    'Connect Twitch first.':'اربط Twitch قبل.','Where to get Trade URL?':'منين تجيب رابط Trade؟',
+    'Email REQUIRED':'الإيميل لازم','Steam Profile URL REQUIRED':'رابط بروفايل Steam لازم',
+    'Discord ID REQUIRED':'Discord ID لازم','SAVE CHANGES':'احفظ التغييرات',
+    'Partner Bonuses':'عروض الشركاء','ADHEMSWAG EXCLUSIVE BONUSES':'عروض خاصة بـ ADHEMSWAG',
+    'The official AdhemSwag Giveaway is coming soon.':'Giveaway الرسمي تاع AdhemSwag قريب.',
+    'Support AdhemSwag':'ساند AdhemSwag','Join my Faceit Club':'انضم لـ FACEIT Club تاعي',
+    'How to join':'كيفاش تنضم','Join the Discord':'ادخل لـ Discord','find teammates & matches':'ولقى teammates وماتشات',
+    'Log in (or create your free account) on Faceit.':'ادخل لحسابك في FACEIT (ولا دير حساب جديد مجاني).',
+    'Hit the join button on the club page, then hop in our Discord to queue up together.':'اضغط Join في صفحة الـ Club، ومن بعد ادخل لـ Discord باش نلعبو مع بعضانا.',
+    '← Back to AdhemSwag':'← ارجع لـ AdhemSwag','TWITCH ACCOUNT ACCESS':'الدخول لحساب Twitch',
+    'Connect your Twitch account to access your AdhemSwag profile, watch rewards, XP and community features.':'اربط حساب Twitch باش تدخل للبروفايل تاعك في AdhemSwag وتشوف مكافآت الفرجة وXP وخدمات الكوميونيتي.',
+    'No activity yet. Your FNC earnings, XP activity, redemptions and refunds will appear here.':'مازال ما كاين حتى نشاط. هنا يبانولك FNC لي جمعتهم ونشاط XP وطلبات التبديل والاسترجاع.',
+    'Turn watch time':'حوّل وقت الفرجة','into':'لـ','real rewards':'جوائز حقيقية',
+    'Admin Panel':'لوحة تحكم Admin','INITIALIZING ADMIN PANEL…':'راني نوجد لوحة Admin...',
+    'SECURE • TWITCH ADMIN • SUPABASE':'مؤمّن • Twitch Admin • Supabase',
+    'Google Analytics':'Google Analytics','Rewards / Store':'الجوائز / البوتيك',
+    'Sponsors':'الشركاء','Giveaways':'Giveaways','LIVE Codes':'أكواد اللايف',
+    'Admin Logs':'سجل Admin','Redemptions':'طلبات التبديل','Viewers':'المتفرجين',
+    'Transactions':'المعاملات','System':'النظام','STREAM CONTROL':'التحكم في اللايف',
+    'FNC Watch Monitoring':'مراقبة مشاهدة FNC','FNC Points':'نقاط FNC',
+    'Users / Member Management':'إدارة المستخدمين والأعضاء','Media':'الوسائط',
+    'Admin Access':'صلاحيات Admin','Reward Analytics':'إحصائيات الجوائز',
+    'FNC Economy':'اقتصاد FNC','Security & Audit':'الأمان والمراجعة','Operations':'العمليات',
+    'Manage FNC rewards, viewers, redemptions and system controls from one place.':'تحكم في مكافآت FNC والمتفرجين وطلبات التبديل وإعدادات النظام من بلاصة وحدة.',
+    'SECURITY:':'الأمان:','checking Twitch admin access…':'راني نتحقق من صلاحيات Twitch Admin...',
+    'Total Users':'عدد المستخدمين','Active Rewards':'الجوائز النشطة','Pending Redemptions':'طلبات التبديل لي تستنى',
+    'Total FNC':'مجموع FNC','Mission':'المهمة','ENROLLMENT':'الانضمام',
+    'Live count of accounts enrolled in the current daily and weekly missions. Counts reset using Algeria time.':'عدد الحسابات لي انضمت للمهام اليومية والأسبوعية الحالية. الحساب يتعاود بتوقيت الجزائر.',
+    'Joined Daily Missions · Today':'عدد لي انضمو للمهام اليومية · اليوم',
+    'Joined Weekly Missions · This Week':'عدد لي انضمو للمهام الأسبوعية · هاذ السمانة',
+    'REFRESH MISSION STATS':'حدّث إحصائيات المهام',
+    'Stats load after secure Admin access is verified.':'الإحصائيات يبانوا كي نتأكدو من صلاحيات Admin.',
+    'Admin workflow':'خدمة Admin','Member':'العضو','ANALYTICS':'الإحصائيات',
+    'Live community overview from members and redemption data. Read-only.':'نظرة مباشرة على الكوميونيتي حسب الأعضاء وطلبات التبديل. للعرض فقط.',
+    'Total Members':'مجموع الأعضاء','New · 7 Days':'جدد · 7 أيام','New · 30 Days':'جدد · 30 يوم',
+    'Complete Profiles':'بروفايلات كاملة','Twitch Connected':'حسابات Twitch مربوطة',
+    'Kick Connected':'حسابات Kick مربوطة','Total Watch Time':'مجموع وقت الفرجة',
+    'Total XP':'مجموع XP','FNC Balance':'رصيد FNC','Total FNC Earned':'مجموع FNC المجموعين',
+    'Total Redemptions':'مجموع طلبات التبديل','Store performance from real redemption records. Read-only — no reward, stock or FNC changes.':'أداء البوتيك حسب طلبات التبديل الحقيقية. للعرض فقط — ما يتبدل لا الجوائز لا الستوك لا FNC.',
+    'Total Redeems':'مجموع عمليات التبديل','FNC Spent':'FNC لي تصرفو','Pending':'يستنى',
+    'Sent':'تبعت','Rejected':'مرفوض','REFRESH ANALYTICS':'حدّث الإحصائيات',
+    'Redemption count, FNC spent, current stock and processing status for every reward.':'عدد طلبات التبديل وFNC المصروفة والستوك الحالي وحالة كل جائزة.',
+    'Cost':'السعر','Stock':'الستوك','Redeems':'عمليات التبديل','Not loaded.':'مازال ما تحمّلتش.',
+    'TOP':'الأكثر','PURCHASED ITEMS':'المنتجات المشراة','Successful purchases':'الشريات الناجحة',
+    'FNC spent':'FNC لي تصرفو','STORE BUYERS':'لي شراو من البوتيك',
+    'Viewers ranked by completed store purchases, with their total orders and FNC spent.':'المتفرجين مرتبين حسب الشريات الكاملة، مع عدد الطلبات وFNC لي صرفو.',
+    'Twitch viewer':'متفرّج Twitch','Purchases':'الشريات','FNC':'FNC',
+    'Read-only overview of FNC inflow, spending and refunds from recorded transactions.':'نظرة للعرض فقط على FNC لي دخلو وتصرفو وترجعو حسب المعاملات المسجلة.',
+    'FNC Refunded':'نقاط FNC لي رجعناهم','Net Economy Flow':'الحركة الصافية تاع FNC',
+    'Watch FNC':'FNC تاع الفرجة','Legacy Imported':'مستورَد من النظام القديم',
+    'REFRESH FNC ANALYTICS':'حدّث إحصائيات FNC','FLOW':'الحركة',
+    'Type':'النوع','Source':'المصدر','Platform':'المنصة','FNC EARNERS':'لي جمعو FNC',
+    'Lifetime FNC earned per viewer, current FNC balance, XP, level and watch time. Read-only leaderboard.':'مجموع FNC لي جمعهم كل متفرّج، الرصيد الحالي، XP، المستوى ووقت الفرجة. ترتيب للعرض فقط.',
+    'Total FNC earned':'مجموع نقاط FNC لي تربحو','Current FNC':'FNC الحالي',
+    'Watch hours':'ساعات الفرجة','WATCH MONITORING':'مراقبة الفرجة',
+    'TWITCH TOKEN':'Token تاع Twitch','NOT CHECKED':'مازال ما تفحصش',
+    'WATCH SYNC CRON':'مزامنة الفرجة التلقائية','CRON SCHEDULE':'برنامج التشغيل',
+    'LAST AUTOMATION RUN':'آخر تشغيل تلقائي','Twitch authorization has not been checked yet.':'مازال ما تحققناش من ربط Twitch.',
+    'OVERALL WATCH HEALTH':'الحالة العامة لنظام الفرجة','TWITCH STREAM':'بث Twitch',
+    'TRACKING SYNC':'مزامنة التتبع','REWARD ENGINE':'نظام توزيع الجوائز',
+    'TWITCH VIEWERS':'متفرجي Twitch','CHATTERS DETECTED':'لي تهدرو في الشات',
+    'MATCHED SITE ACCOUNTS':'الحسابات المطابقة في الموقع','BACKEND ACTIVE SESSIONS':'الجلسات النشطة في السيرفر',
+    'FNC CREDITED · 1H':'FNC تزادو · ساعة','FNC CREDITED · 24H':'FNC تزادو · 24 ساعة',
+    'XP CREDITED · 1H':'XP تزادت · ساعة','CRON FAILURES · 24H':'أخطاء التشغيل · 24 ساعة',
+    'LAST OBSERVATION':'آخر ملاحظة','LAST REWARD TICK':'آخر توزيع نقاط',
+    'STREAM STARTED':'بداية اللايف','AUTOMATIC':'تلقائي','DIAGNOSTICS':'التشخيص',
+    'Check':'تحقق','Details':'التفاصيل','Waiting for monitoring data…':'نستناو بيانات المراقبة...',
+    'ACTIVE VIEWERS · 5 MIN':'المتفرجين النشطين · 5 دقايق',
+    'ACTIVE SESSIONS · 5 MIN':'الجلسات النشطة · 5 دقايق',
+    'FNC · 24H':'FNC · 24 ساعة','XP · 24H':'XP · 24 ساعة',
+    'REWARD TICKS · 24H':'توزيعات الجوائز · 24 ساعة',
+    'REFRESH WATCH MONITOR':'حدّث مراقبة الفرجة',
+    'Waiting for secure Admin access…':'نستناو التحقق الآمن من Admin...',
+    'Recent':'الأخيرة','WATCH HISTORY':'سجل الفرجة',
+    'Last 12 real monitoring observations from the database. Sync warnings are shown separately from normal offline periods.':'آخر 12 ملاحظة مراقبة حقيقية من قاعدة البيانات. تحذيرات المزامنة يبانوا وحدهم وما نخلطوهمش مع وقت Offline العادي.',
+    'Time':'الوقت','Stream':'اللايف','Sync':'المزامنة','Twitch Viewers':'متفرجي Twitch',
+    'Chatters':'لي يكتبو في الشات','Matched Accounts':'الحسابات المطابقة','Sessions':'الجلسات',
+    'Active':'نشط','Joined':'انضم','Last Seen':'آخر ظهور','Last Activity':'آخر نشاط',
+    'Current settings used on stream':'Current settings used on stream',
+    '© 2026 AdhemSwag.com — All Rights Reserved':'© 2026 AdhemSwag.com — جميع الحقوق محفوظة'
+  });
+
+  const labels = { dz: 'DZ', en: 'EN', fr: 'FR' };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function getLang() {
-    try { const v = localStorage.getItem(KEY); return ['en','fr','ar'].includes(v) ? v : 'en'; }
-    catch (_) { return 'en'; }
+    try { const v = localStorage.getItem(KEY); return v === 'ar' ? 'dz' : (['dz','en','fr'].includes(v) ? v : 'dz'); }
+    catch (_) { return 'dz'; }
   }
   const textNodeState = new WeakMap();
   function translateTextNode(node, lang) {
@@ -963,11 +1170,11 @@
     }
   }
   function apply(lang) {
-    if (!['en','fr','ar'].includes(lang)) lang = 'en';
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.documentElement.classList.toggle('adhem-lang-ar', lang === 'ar');
-    document.body?.classList.toggle('adhem-lang-ar', lang === 'ar');
+    if (!['dz','en','fr'].includes(lang)) lang = 'dz';
+    document.documentElement.lang = lang === 'dz' ? 'ar-DZ' : lang;
+    document.documentElement.dir = lang === 'dz' ? 'rtl' : 'ltr';
+    document.documentElement.classList.toggle('adhem-lang-ar', lang === 'dz');
+    document.body?.classList.toggle('adhem-lang-ar', lang === 'dz');
     const titleEl = document.querySelector('title');
     if (titleEl) {
       if (!titleEl.dataset.adhemOrigTitle) titleEl.dataset.adhemOrigTitle = titleEl.textContent;
@@ -985,7 +1192,7 @@
     try { localStorage.setItem(KEY, lang); } catch (_) {}
   }
   function applySidebarDirection(lang) {
-    const rtl = lang === 'ar';
+    const rtl = lang === 'dz';
     const mobile = window.matchMedia && window.matchMedia('(max-width:700px)').matches;
     document.querySelectorAll('.sidebar, .admin-nav, .mobile-fallback-drawer').forEach(el => {
       el.style.setProperty('left', rtl ? 'auto' : '0', 'important');
@@ -1019,7 +1226,7 @@
     });
   }
   function applyAdDirection(lang) {
-    const rtl = lang === 'ar';
+    const rtl = lang === 'dz';
     const selectors = '.ad-container, .ad-slot, .advertisement, .advertisement-container, .adsbygoogle, [data-ad-slot], [data-ad-client], [id^="google_ads"], [id*="ad-container"], [class*="ad-container"], [id*="advertisement"], [class*="advertisement"], iframe[id*="google_ads"], iframe[src*="doubleclick"], iframe[src*="googlesyndication"]';
     document.querySelectorAll(selectors).forEach(el => {
       const targets = [el, el.parentElement, el.parentElement?.parentElement].filter(Boolean);
@@ -1052,7 +1259,7 @@
     const wrap = document.createElement('div');
     wrap.id = 'adhemswag-language-switcher';
     wrap.setAttribute('data-no-translate','');
-    wrap.innerHTML = '<label for="adhem-language-select" class="adhem-language-label">LANG</label><select id="adhem-language-select" aria-label="Choose language"><option value="en">EN</option><option value="fr">FR</option><option value="ar">AR</option></select>';
+    wrap.innerHTML = '<label for="adhem-language-select" class="adhem-language-label">LANG</label><select id="adhem-language-select" aria-label="Choose language"><option value="dz">دارجة</option><option value="en">EN</option><option value="fr">FR</option></select>';
     const style = document.createElement('style');
     style.textContent = '#adhemswag-language-switcher{position:fixed;top:12px;right:14px;z-index:2147483005;display:flex;align-items:center;gap:5px;padding:5px 7px;background:rgba(5,10,14,.94);border:1px solid rgba(17,217,247,.42);border-radius:9px;box-shadow:0 4px 18px rgba(0,0,0,.35);font:700 10px/1.2 Inter,Arial,sans-serif;color:#11d9f7;backdrop-filter:blur(12px)}#adhemswag-language-switcher .adhem-language-label{font:700 9px/1 JetBrains Mono,monospace;letter-spacing:.08em;color:#8ca4ac}#adhemswag-language-switcher select{appearance:auto;min-width:47px;padding:5px 4px;background:#0b151b;color:#e9fbff;border:1px solid rgba(17,217,247,.25);border-radius:5px;font:700 11px Inter,Arial,sans-serif;cursor:pointer;outline:none}#adhemswag-language-switcher select:focus{border-color:#11d9f7;box-shadow:0 0 0 2px rgba(17,217,247,.15)}html.adhem-lang-ar body{direction:rtl}html.adhem-lang-ar .ad-container,html.adhem-lang-ar .ad-slot,html.adhem-lang-ar .advertisement,html.adhem-lang-ar .advertisement-container,html.adhem-lang-ar .adsbygoogle,html.adhem-lang-ar [data-ad-slot],html.adhem-lang-ar [data-ad-client],html.adhem-lang-ar [id^="google_ads"],html.adhem-lang-ar [id*="ad-container"],html.adhem-lang-ar [class*="ad-container"],html.adhem-lang-ar [id*="advertisement"],html.adhem-lang-ar [class*="advertisement"]{direction:ltr!important;margin-left:0!important;margin-right:auto!important;justify-self:start!important}html.adhem-lang-ar #adhemswag-language-switcher{right:auto;left:14px;direction:ltr}html.adhem-lang-ar #adhemswag-language-switcher .adhem-language-label{direction:ltr}#adhemswag-language-switcher.adhem-language-in-topbar{position:relative!important;top:auto!important;right:auto!important;left:auto!important;margin-left:auto!important;margin-right:8px!important;flex:none!important;box-shadow:none!important;backdrop-filter:none!important}#adhemswag-language-switcher.adhem-language-in-topbar .adhem-language-label{display:inline!important}#adhemswag-language-switcher.adhem-language-in-topbar + .adhem-account{margin-left:8px!important}@media(max-width:700px){#adhemswag-language-switcher{top:10px;right:10px;padding:4px 5px;gap:3px}#adhemswag-language-switcher select{min-width:42px;padding:4px 3px}#adhemswag-language-switcher.adhem-language-in-topbar{margin-right:6px!important;padding:4px!important}#adhemswag-language-switcher.adhem-language-in-topbar .adhem-language-label{display:none!important}html.adhem-lang-ar #adhemswag-language-switcher{left:10px;right:auto}}';
     document.head.appendChild(style);
@@ -1060,6 +1267,8 @@
     rtlLayoutStyle.id = 'adhemswag-arabic-layout-fixes';
     rtlLayoutStyle.textContent = `
       html.adhem-lang-ar body { direction: rtl; }
+      html.adhem-lang-ar body:has(.code-block) main { direction: ltr !important; text-align: left !important; }
+      html.adhem-lang-ar .skins-main, html.adhem-lang-ar .skins-sidebar { direction: ltr !important; text-align: left !important; }
       html.adhem-lang-ar .adhem-topbar { direction: rtl !important; flex-direction: row-reverse !important; text-align: right !important; }
       html.adhem-lang-ar .adhem-topbar-left { direction: rtl !important; text-align: right !important; }
       html.adhem-lang-ar .adhem-topbar .adhem-account { margin-left: 0 !important; margin-right: 8px !important; }
