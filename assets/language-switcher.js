@@ -1125,8 +1125,7 @@
     'Time':'الوقت','Stream':'اللايف','Sync':'المزامنة','Twitch Viewers':'متفرجي Twitch',
     'Chatters':'لي يكتبو في الشات','Matched Accounts':'الحسابات المطابقة','Sessions':'الجلسات',
     'Active':'نشط','Joined':'انضم','Last Seen':'آخر ظهور','Last Activity':'آخر نشاط',
-    'Current settings used on stream':'Current settings used on stream'
-
+    'Current settings used on stream':'Current settings used on stream',
     '© 2026 AdhemSwag.com — All Rights Reserved':'© 2026 AdhemSwag.com — جميع الحقوق محفوظة'
   });
 
