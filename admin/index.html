@@ -580,7 +580,7 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
         <div class="form-grid">
           <div class="field"><label>Reward name</label><input placeholder="Sport Gloves | Red Racer"></div>
           <div class="field"><label>FNC cost</label><input type="number" placeholder="20000"></div>
-          <div class="field"><label>Level required</label><input type="number" placeholder="15"></div>
+          <div class="field"><label>Level required · AUTO</label><input id="rewardLevel" type="number" placeholder="5" readonly><small style="color:var(--muted)">Calculated automatically from FNC price and reward type/name.</small></div>
           <div class="field"><label>Reward type</label><select id="rewardType"><option value="item">ITEM / SKIN — MANUAL STOCK</option><option value="access_code">ACCESS CODE — CODE STOCK</option></select><small id="rewardTypeHint" style="color:var(--muted)">ITEM / SKIN: you control the stock quantity manually.</small></div>
           <div class="field"><label>Access</label><label style="display:flex;align-items:center;gap:10px;margin-top:10px;color:var(--white);font:11px 'JetBrains Mono',monospace;text-transform:uppercase"><input id="rewardSubscriberOnly" type="checkbox" style="width:auto;accent-color:var(--cyan)"> ONLY TWITCH SUBSCRIBERS</label><small style="color:var(--muted)">Optional. Requires verified Twitch subscription status.</small></div>
           <div class="field"><label>Stock</label><input id="rewardStock" type="number" min="0" placeholder="0"><small id="rewardStockHint" style="color:var(--muted)">Manual stock. Adding or deleting access codes will never change this stock.</small></div>
@@ -1434,7 +1434,7 @@ async function loadRewards() {
     document.getElementById('rewardEditId').value=row.id;
     document.querySelector('#rewards input[placeholder="Sport Gloves | Red Racer"]').value=row.name||'';
     document.querySelector('#rewards input[placeholder="20000"]').value=Number(row.fnc_cost||0);
-    document.querySelector('#rewards input[placeholder="15"]').value=Number(row.level_required||1);
+    document.getElementById('rewardLevel').value=calculateRewardLevel(row.fnc_cost,row.name);
     document.getElementById('rewardStock').value=(row.stock ?? '');
     document.getElementById('rewardType').value=row.uses_access_codes?'access_code':'item';
     document.getElementById('rewardSubscriberOnly').checked=!!row.subscriber_only;
@@ -2194,11 +2194,36 @@ function updateRewardTypeUI(){
 document.getElementById('rewardType')?.addEventListener('change',updateRewardTypeUI);
 updateRewardTypeUI();
 
+function calculateRewardLevel(fncCost, rewardName='') {
+  const name=String(rewardName||'').toLowerCase();
+  if(name.includes('flexy')) return 10;
+  if(name.includes('exitlag')) return 5;
+  if(/gifted\s*subscription|subscription.*gift|gift.*sub/.test(name)) return 10;
+  const price=Math.max(0,Math.round(Number(fncCost)||0));
+  if(price<=2499) return 5;
+  if(price<=3000) return 6;
+  if(price<=3500) return 7;
+  if(price<=4000) return 8;
+  if(price<=5000) return 9;
+  if(price<=10000) return 10;
+  if(price<=20000) return 11;
+  return 12;
+}
+function refreshRewardLevelPreview() {
+  const name=document.querySelector('#rewards input[placeholder="Sport Gloves | Red Racer"]')?.value||'';
+  const price=document.querySelector('#rewards input[placeholder="20000"]')?.value||0;
+  const level=document.getElementById('rewardLevel');
+  if(level) level.value=calculateRewardLevel(price,name);
+}
+document.querySelector('#rewards input[placeholder="Sport Gloves | Red Racer"]')?.addEventListener('input',refreshRewardLevelPreview);
+document.querySelector('#rewards input[placeholder="20000"]')?.addEventListener('input',refreshRewardLevelPreview);
+refreshRewardLevelPreview();
+
 document.getElementById('saveReward')?.addEventListener('click', async () => {
   if (!adminReady) return;
   const name=document.querySelector('#rewards input[placeholder="Sport Gloves | Red Racer"]')?.value.trim();
   const fnc=Number(document.querySelector('#rewards input[placeholder="20000"]')?.value||0);
-  const level=Number(document.querySelector('#rewards input[placeholder="15"]')?.value||1);
+  const level=calculateRewardLevel(fnc,name);
   const rewardType=document.getElementById('rewardType')?.value||'item';
   const usesAccessCodes=rewardType==='access_code';
   const subscriberOnly=!!document.getElementById('rewardSubscriberOnly')?.checked;
