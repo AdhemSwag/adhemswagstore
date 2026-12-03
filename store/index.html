@@ -793,10 +793,10 @@ body.mobile-menu-open{overflow:hidden!important}
   }
 
   async function loadRewards(active) {
-    const [{data, error}, {data:flexyInventoryData, error:flexyInventoryError}] = await Promise.all([
+    const [{data, error}, {data:flexyStockResponse, error:flexyStockError}] = await Promise.all([
       withStoreTimeout(client.from('rewards').select('id,name,description,fnc_cost,level_required,stock,active,image_url,display_order,uses_access_codes,subscriber_only,created_at').eq('active',true).order('display_order',{ascending:true}).order('created_at',{ascending:false}), 'Rewards catalogue'),
-      withStoreTimeout(client.from('flexy_inventory').select('reward_id,operator,quantity'), 'FLEXY stock')
-        .catch(error => ({ data: [], error }))
+      withStoreTimeout(client.functions.invoke('flexy-stock',{method:'GET'}), 'FLEXY code stock')
+        .catch(error => ({ data: null, error }))
     ]);
     if (error) {
       console.error('[AdhemSwag Store] Rewards query failed:', error);
@@ -804,10 +804,10 @@ body.mobile-menu-open{overflow:hidden!important}
       grid.innerHTML='<div class="empty-rewards">UNABLE TO LOAD REWARDS. PLEASE TRY AGAIN.</div>';
       return;
     }
-    // FLEXY inventory is supplemental: a stock-table read failure must never hide
-    // ExitLag, skins, or the other rewards. Keep FLEXY unavailable until stock can be verified.
-    if (flexyInventoryError) console.error('[AdhemSwag Store] FLEXY inventory query failed:', flexyInventoryError);
-    const safeFlexyInventoryData = flexyInventoryError ? [] : (flexyInventoryData || []);
+    // Only unused, operator-matched FLEXY codes count as available stock.
+    // If the secure stock endpoint fails, keep FLEXY unavailable rather than oversell.
+    if (flexyStockError || !flexyStockResponse?.ok) console.error('[AdhemSwag Store] FLEXY code stock unavailable:', flexyStockError || flexyStockResponse?.error);
+    const safeFlexyCodeStock = flexyStockError || !flexyStockResponse?.ok ? [] : (flexyStockResponse.stock || []);
     renderStorePromotions(data || []);
     if (!data?.length) { grid.innerHTML='<div class="empty-rewards">NO ACTIVE REWARDS YET — CHECK BACK SOON.</div>'; return; }
     const typeFilter=document.getElementById('storeTypeFilter')?.value||'all';
@@ -825,9 +825,10 @@ body.mobile-menu-open{overflow:hidden!important}
     const flexy100 = flexyRewards.find(r => /100\s*(?:da|dzd)/i.test(r.name || ''));
     const flexy200 = flexyRewards.find(r => /200\s*(?:da|dzd)/i.test(r.name || ''));
     const flexyRows = [flexy100, flexy200].filter(Boolean);
-    const flexyInventory = safeFlexyInventoryData;
+    const flexyInventory = safeFlexyCodeStock;
     const flexyIds = new Set(flexyRows.map(r => r.id));
-    const flexyHasStock = flexyInventory.some(x => flexyIds.has(x.reward_id) && x.operator === 'ALL' && Number(x.quantity||0)>0);
+    const flexyHasStock = flexyInventory.some(x => flexyIds.has(x.reward_id) && ['DJEZZY','MOBILIS','OOREDOO'].includes(x.operator) && Number(x.quantity||0)>0);
+    const flexyAvailableCount = rewardId => flexyInventory.filter(x=>x.reward_id===rewardId).reduce((sum,x)=>sum+Number(x.quantity||0),0);
     const flexyImage = flexyRows.find(r => r.image_url)?.image_url;
     const flexyLevel = Math.min(...flexyRows.map(r => Number(r.level_required || 1)));
     const flexySignedIn = !!viewer;
@@ -841,10 +842,10 @@ body.mobile-menu-open{overflow:hidden!important}
     else if (!flexyHasStock) flexyStatus = 'SOLD OUT — CHECK BACK SOON';
     else if (!flexyEnoughMin) flexyStatus = '1,500 FNC REQUIRED FOR THE 100 DA RECHARGE';
     const flexyImageHtml = flexyImage ? '<img class="reward-image" src="'+esc(flexyImage)+'" alt="FLEXY mobile recharge">' : '<div class="reward-image empty">FLEXY RECHARGE</div>';
-    const flexyStock100 = Math.max(0,Number(flexyInventory.find(x=>x.reward_id===flexy100?.id && x.operator==='ALL')?.quantity||0));
-    const flexyStock200 = Math.max(0,Number(flexyInventory.find(x=>x.reward_id===flexy200?.id && x.operator==='ALL')?.quantity||0));
-        const flexyAmountsHtml = '<span class="reward-chip">100 DA · 1,500 FNC · STOCK '+flexyStock100+'</span><span class="reward-chip">200 DA · 3,000 FNC · STOCK '+flexyStock200+'</span>';
-    const flexyCardHtml = flexyRows.length ? '<article class="reward-card" id="flexyRewardCard" data-reward-kind="flexy" data-reward-card-id="'+esc((flexy100 || flexy200).id)+'">'+flexyImageHtml+'<div class="reward-body"><h3>FLEXY — MOBILE RECHARGE</h3><div class="reward-desc">Choose 100 or 200 DA, select your operator and enter your number. Manual recharge within 24 hours maximum.</div><div class="reward-meta">'+flexyAmountsHtml+'<span class="reward-chip">LEVEL <strong>'+flexyLevel+'</strong></span></div><div class="reward-status '+(flexySignedIn && active && flexyProfileReady && flexyHasStock && flexyEnoughMin ? 'ready' : '')+'">'+esc(flexyStatus)+'</div><button class="reward-redeem" data-flexy="1" data-signin="'+(!flexySignedIn?'1':'0')+'" '+((!flexySignedIn || (active && flexyProfileReady && flexyHasStock && Number(viewer?.level||1)>=flexyLevel))?'':'disabled')+'>'+(!flexySignedIn?'SIGN IN TO REDEEM':'CHOOSE RECHARGE')+'</button></div></article>' : '';
+    const flexyStock100 = flexyAvailableCount(flexy100?.id);
+    const flexyStock200 = flexyAvailableCount(flexy200?.id);
+    const flexyAmountsHtml = '<span class="reward-chip">100 DA · 1,500 FNC · '+flexyStock100+' CODES</span><span class="reward-chip">200 DA · 3,000 FNC · '+flexyStock200+' CODES</span>';
+    const flexyCardHtml = flexyRows.length ? '<article class="reward-card" id="flexyRewardCard" data-reward-kind="flexy" data-reward-card-id="'+esc((flexy100 || flexy200).id)+'">'+flexyImageHtml+'<div class="reward-body"><h3>FLEXY — MOBILE RECHARGE</h3><div class="reward-desc">Choose 100 or 200 DA, select Mobilis, Djezzy or Ooredoo and enter your phone number. Your operator code is delivered instantly when available.</div><div class="reward-meta">'+flexyAmountsHtml+'<span class="reward-chip">LEVEL <strong>'+flexyLevel+'</strong></span></div><div class="reward-status '+(flexySignedIn && active && flexyProfileReady && flexyHasStock && flexyEnoughMin ? 'ready' : '')+'">'+esc(flexyStatus)+'</div><button class="reward-redeem" data-flexy="1" data-signin="'+(!flexySignedIn?'1':'0')+'" '+((!flexySignedIn || (active && flexyProfileReady && flexyHasStock && Number(viewer?.level||1)>=flexyLevel))?'':'disabled')+'>'+(!flexySignedIn?'SIGN IN TO REDEEM':'CHOOSE RECHARGE')+'</button></div></article>' : '';
     grid.innerHTML = flexyCardHtml + visibleRewards.map(r => {
       const stockCount = r.stock == null ? null : Math.max(0, Number(r.stock) || 0);
       const stockAvailable = stockCount == null || stockCount > 0;
@@ -920,15 +921,15 @@ body.mobile-menu-open{overflow:hidden!important}
     const flexyCodeMode = Array.isArray(reward.flexyRewards) && reward.flexyRewards.some(r=>r.uses_access_codes);
     if (!needsTrade && !isFlexy) return redeem(null,null);
     modal.querySelector('#tradeModalTitle').textContent = isFlexy ? 'FLEXY RECHARGE' : 'Steam Trade Link';
-    modal.querySelector('#tradeModalText').textContent = isFlexy ? (flexyCodeMode ? 'Choose the amount, operator and mobile number. The recharge is processed manually within 24 hours maximum.' : 'Choose the amount and operator for your FLEXY recharge. Enter your mobile number for manual processing within 24 hours.') : 'Enter your Steam Trade Link for this reward. It is saved with the redemption for delivery.';
+    modal.querySelector('#tradeModalText').textContent = isFlexy ? 'Choose the recharge amount and operator, then enter the mobile number. If a code is available for that operator, it will be delivered immediately and also saved in My Profile.' : 'Enter your Steam Trade Link for this reward. It is saved with the redemption for delivery.';
     if(flexyAmountWrap) flexyAmountWrap.style.display = isFlexy ? 'block' : 'none';
     if(flexyOperatorWrap) flexyOperatorWrap.style.display = isFlexy ? 'block' : 'none';
-    if(flexyPhoneWrap) flexyPhoneWrap.style.display = isFlexy && !flexyCodeMode ? 'block' : 'none';
+    if(flexyPhoneWrap) flexyPhoneWrap.style.display = isFlexy ? 'block' : 'none';
     if(flexyAmount) {
       const options = [...flexyAmount.options];
       options.forEach(option => {
         const amountReward = (reward.flexyRewards || []).find(r => Number(r.fnc_cost) === (Number(option.value) === 100 ? 1500 : 3000));
-        const amountHasStock = (reward.flexyInventory||[]).some(x=>x.reward_id===amountReward?.id&&x.operator==='ALL'&&Number(x.quantity||0)>0);
+        const amountHasStock = (reward.flexyInventory||[]).some(x=>x.reward_id===amountReward?.id&&['DJEZZY','MOBILIS','OOREDOO'].includes(x.operator)&&Number(x.quantity||0)>0);
         option.disabled = !amountReward || !amountHasStock;
         option.textContent = (option.value === '100' ? '100 DA — 1,500 FNC' : '200 DA — 3,000 FNC') + (option.disabled ? ' — SOLD OUT' : '');
       });
@@ -941,7 +942,7 @@ body.mobile-menu-open{overflow:hidden!important}
       const refreshFlexyChoices=()=>{
         const amount=Number(flexyAmount?.value||100);
         const amountReward=(reward.flexyRewards||[]).find(r=>Number(r.fnc_cost)===(amount===100?1500:3000));
-        [...flexyOperator.options].forEach(opt=>{if(!opt.value)return;const available=(reward.flexyInventory||[]).some(x=>x.reward_id===amountReward?.id&&x.operator==='ALL'&&Number(x.quantity||0)>0);opt.disabled=!available;opt.textContent=opt.value==='DJEZZY'?'Djezzy — 07':opt.value==='MOBILIS'?'Mobilis — 06':'Ooredoo — 05';if(!available)opt.textContent+=' — SOLD OUT';});
+        [...flexyOperator.options].forEach(opt=>{if(!opt.value)return;const available=(reward.flexyInventory||[]).some(x=>x.reward_id===amountReward?.id&&x.operator===opt.value&&Number(x.quantity||0)>0);opt.disabled=!available;opt.textContent=opt.value==='DJEZZY'?'Djezzy — 07':opt.value==='MOBILIS'?'Mobilis — 06':'Ooredoo — 05';if(!available)opt.textContent+=' — SOLD OUT';});
         if(flexyOperator?.selectedOptions?.[0]?.disabled)flexyOperator.value='';
       };
       flexyAmount?.addEventListener('change',refreshFlexyChoices);
@@ -982,24 +983,19 @@ body.mobile-menu-open{overflow:hidden!important}
         if (tradeError) { tradeError.textContent='Please choose Djezzy, Mobilis or Ooredoo.'; tradeError.style.display='block'; }
         return;
       }
-      const flexyCodeMode = !!reward.uses_access_codes;
-      if (flexyCodeMode) {
-        phoneNumber = null;
-      } else {
-        const rawPhone = String(phoneNumber||'').replace(/[^\\d]/g,'');
-        const prefixByOperator = {DJEZZY:'07',MOBILIS:'06',OOREDOO:'05'};
-        const phone = rawPhone.length===8 ? (prefixByOperator[operator]||'')+rawPhone : rawPhone;
-        const prefixOperator = {'07':'DJEZZY','06':'MOBILIS','05':'OOREDOO'}[phone.slice(0,2)];
-        if (!/^\\d{8}$/.test(rawPhone) && !/^0[567]\\d{8}$/.test(rawPhone)) {
-          if (tradeError) { tradeError.textContent='Enter the 8-digit mobile number. The operator prefix will be added automatically.'; tradeError.style.display='block'; }
-          return;
-        }
-        if (prefixOperator !== operator) {
-          if (tradeError) { tradeError.textContent='The phone prefix does not match the selected operator (07 Djezzy, 06 Mobilis, 05 Ooredoo).'; tradeError.style.display='block'; }
-          return;
-        }
-        phoneNumber = phone;
+      const rawPhone = String(phoneNumber||'').replace(/[^\d]/g,'');
+      const prefixByOperator = {DJEZZY:'07',MOBILIS:'06',OOREDOO:'05'};
+      const phone = rawPhone.length===8 ? (prefixByOperator[operator]||'')+rawPhone : rawPhone;
+      const prefixOperator = {'07':'DJEZZY','06':'MOBILIS','05':'OOREDOO'}[phone.slice(0,2)];
+      if (!/^\d{8}$/.test(rawPhone) && !/^0[567]\d{8}$/.test(rawPhone)) {
+        if (tradeError) { tradeError.textContent='Enter the 8-digit mobile number. The operator prefix will be added automatically.'; tradeError.style.display='block'; }
+        return;
       }
+      if (prefixOperator !== operator) {
+        if (tradeError) { tradeError.textContent='The phone prefix does not match the selected operator (07 Djezzy, 06 Mobilis, 05 Ooredoo).'; tradeError.style.display='block'; }
+        return;
+      }
+      phoneNumber = phone;
     }
     hideSay();
     if (tradeError) { tradeError.textContent=''; tradeError.style.display='none'; }
@@ -1021,9 +1017,13 @@ body.mobile-menu-open{overflow:hidden!important}
     }
     closeModal();
     if (data.access_code) {
-      showResult('ACCESS CODE DELIVERED',data.operator ? ('Your '+reward.name+' for '+data.operator+' was delivered. Open MY PROFILE → MY ACCESS CODES to copy it.') : 'Your access code was delivered successfully. Open MY PROFILE → MY ACCESS CODES to copy it.','ok');
+      const isFlexyCode = /flexy/i.test(reward.name||'');
+      const deliveredText = isFlexyCode
+        ? 'Your '+data.operator+' code is ready for '+(phoneNumber||'your number')+'. Code: '+data.access_code+'. It is also saved in MY PROFILE → MY ACCESS CODES.'
+        : 'Your '+reward.name+' code: '+data.access_code+'. It is also saved in MY PROFILE → MY ACCESS CODES.';
+      showResult(isFlexyCode?'FLEXY CODE DELIVERED':'ACCESS CODE DELIVERED',deliveredText,'ok');
     } else if (data.operator) {
-      showResult('FLEXY REQUEST RECEIVED','Your '+reward.name+' recharge request for '+data.operator+' was saved for '+(phoneNumber||'your number')+'. Please allow up to 24 hours for the admin to process your manual recharge.','ok');
+      showResult('FLEXY REQUEST RECEIVED','Your '+reward.name+' request for '+data.operator+' and '+(phoneNumber||'your number')+' was received. No code was delivered, so please contact support.','error');
     } else {
       showResult(data.status==='sent' ? 'REWARD DELIVERED' : 'REDEMPTION SUBMITTED',
         data.status==='sent' ? 'Your reward was delivered successfully.' : 'Your redemption was accepted. FNC has been reserved and the reward is pending admin delivery.',
