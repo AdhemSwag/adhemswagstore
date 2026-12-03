@@ -1466,7 +1466,53 @@ async function loadRewards() {
   tbody.querySelectorAll('[data-reward-up]').forEach(b=>b.onclick=()=>moveReward(b.dataset.rewardUp,'up'));
   tbody.querySelectorAll('[data-reward-down]').forEach(b=>b.onclick=()=>moveReward(b.dataset.rewardDown,'down'));
   tbody.querySelectorAll('[data-reward-toggle]').forEach(b=>b.onclick=async()=>{const id=b.dataset.rewardToggle;const row=data.find(x=>x.id===id);if(!row)return;const {error}=await supabaseClient.from('rewards').update({active:!row.active,updated_at:new Date().toISOString()}).eq('id',id);if(error)alert(error.message);await loadRewards();await refreshDashboard();});
-  tbody.querySelectorAll('[data-reward-delete]').forEach(b=>b.onclick=async()=>{if(!confirm('Delete this reward?'))return;const {error}=await supabaseClient.from('rewards').delete().eq('id',b.dataset.rewardDelete);if(error)alert(error.message);await loadRewards();await refreshDashboard();});
+  tbody.querySelectorAll('[data-reward-delete]').forEach(b=>b.onclick=async()=>{
+    const id=b.dataset.rewardDelete;
+    const row=data.find(x=>x.id===id);
+    if(!row)return;
+    const rewardName=String(row.name||'');
+    const isFlexy=/flexy/i.test(rewardName);
+    const displayedStock=Number(row.stock??0);
+    const flexyGlobalStock=isFlexy?(globalFlexyStock.get(id)??0):null;
+    if(isFlexy && (flexyGlobalStock===0 || flexyGlobalStock===null)){
+      alert('FLEXY stock at 0 is protected and was not changed.');
+      return;
+    }
+    if(!confirm('Remove "'+rewardName+'" from the store? If it has redemption history, it will be archived (OFF) so orders and refunds remain intact.'))return;
+
+    const {count, error:historyError}=await supabaseClient
+      .from('redemptions')
+      .select('id',{count:'exact',head:true})
+      .eq('reward_id',id);
+    if(historyError){
+      alert('Could not verify redemption history. Nothing was deleted. '+historyError.message);
+      return;
+    }
+
+    if((count||0)>0){
+      const {error:archiveError}=await supabaseClient
+        .from('rewards')
+        .update({active:false,updated_at:new Date().toISOString()})
+        .eq('id',id);
+      if(archiveError)alert('Could not archive reward: '+archiveError.message);
+      else alert('Reward archived (OFF). Its redemption history, FNC and refunds were preserved.');
+    }else{
+      const {error:deleteError}=await supabaseClient.from('rewards').delete().eq('id',id);
+      if(deleteError){
+        // Another table may still reference this reward; preserve it safely instead of breaking history.
+        const {error:archiveError}=await supabaseClient
+          .from('rewards')
+          .update({active:false,updated_at:new Date().toISOString()})
+          .eq('id',id);
+        if(archiveError)alert('Delete failed: '+deleteError.message+'; archive failed: '+archiveError.message);
+        else alert('The reward is referenced by existing records, so it was archived (OFF). No history or balances were changed.');
+      }else{
+        alert('Reward deleted successfully.');
+      }
+    }
+    await loadRewards();
+    await refreshDashboard();
+  });
 }
 
 
