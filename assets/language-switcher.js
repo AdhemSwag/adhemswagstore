@@ -1,7 +1,7 @@
-/* AdhemSwag site language switcher: DZ default, EN secondary, FR tertiary. UI-only; no reward/auth logic. */
+/* AdhemSwag site language switcher: EN default, DZ and FR secondary. UI-only; no reward/auth logic. */
 (function () {
   'use strict';
-  const KEY = 'adhemswag-language';
+  const KEY = 'adhemswag-language-v2';
   const translations = {
     fr: {
       'Home':'Accueil','Dashboard':'Tableau de bord','Profile':'Profil','My Profile':'Mon profil','Settings':'Paramètres',
@@ -318,7 +318,7 @@
       "AdhemSwag — Sign in with Twitch": "AdhemSwag — Connexion avec Twitch",
       "AdhemSwag — Missions": "AdhemSwag — Missions",
     },
-    ar: {
+    dz: {
       'Home':'الرئيسية','Dashboard':'لوحة التحكم','Profile':'الملف الشخصي','My Profile':'ملفي الشخصي','Settings':'الإعدادات',
       'Store':'المتجر','Leaderboard':'لوحة المتصدرين','Missions':'المهام','Bonuses':'المكافآت الإضافية','Giveaway':'مسابقة',
       'Donate':'تبرع','Faceit':'FACEIT','FAQ':'الأسئلة الشائعة','Admin':'الإدارة','Login':'تسجيل الدخول','Logout':'تسجيل الخروج',
@@ -1156,11 +1156,11 @@
     }
   }
   function apply(lang) {
-    if (!['dz','en','fr'].includes(lang)) lang = 'dz';
+    if (!['en','dz','fr'].includes(lang)) lang = 'en';
     document.documentElement.lang = lang === 'dz' ? 'ar-DZ' : lang;
     document.documentElement.dir = lang === 'dz' ? 'rtl' : 'ltr';
-    document.documentElement.classList.toggle('adhem-lang-ar', lang === 'dz');
-    document.body?.classList.toggle('adhem-lang-ar', lang === 'dz');
+    document.documentElement.classList.toggle('adhem-lang-dz', lang === 'dz');
+    document.body?.classList.toggle('adhem-lang-dz', lang === 'dz');
     const titleEl = document.querySelector('title');
     if (titleEl) {
       if (!titleEl.dataset.adhemOrigTitle) titleEl.dataset.adhemOrigTitle = titleEl.textContent;
@@ -1197,7 +1197,7 @@
       else { el.style.removeProperty('left'); el.style.removeProperty('right'); }
     });
 
-    // Arabic layout: keep the fixed sidebar on the right without covering the page.
+    // Darija RTL layout: keep the fixed sidebar on the right without covering the page.
     const pageSelectors = 'body > main, body > .main, body > .page-content, body > .content, body > .dashboard-content, body > .settings-main, body > .faq-page, body > .store-page, body > .admin-main';
     document.querySelectorAll(pageSelectors).forEach(el => {
       if (rtl && !mobile) {
@@ -1247,23 +1247,23 @@
     wrap.setAttribute('data-no-translate','');
     wrap.innerHTML = '<label for="adhem-language-select" class="adhem-language-label">LANG</label><select id="adhem-language-select" aria-label="Choose language"><option value="dz">DZ</option><option value="en">EN</option><option value="fr">FR</option></select>';
     const style = document.createElement('style');
-    style.textContent = '#adhemswag-language-switcher{position:fixed;top:12px;right:14px;z-index:2147483005;display:flex;align-items:center;gap:5px;padding:5px 7px;background:rgba(5,10,14,.94);border:1px solid rgba(17,217,247,.42);border-radius:9px;box-shadow:0 4px 18px rgba(0,0,0,.35);font:700 10px/1.2 Inter,Arial,sans-serif;color:#11d9f7;backdrop-filter:blur(12px)}#adhemswag-language-switcher .adhem-language-label{font:700 9px/1 JetBrains Mono,monospace;letter-spacing:.08em;color:#8ca4ac}#adhemswag-language-switcher select{appearance:auto;min-width:47px;padding:5px 4px;background:#0b151b;color:#e9fbff;border:1px solid rgba(17,217,247,.25);border-radius:5px;font:700 11px Inter,Arial,sans-serif;cursor:pointer;outline:none}#adhemswag-language-switcher select:focus{border-color:#11d9f7;box-shadow:0 0 0 2px rgba(17,217,247,.15)}html.adhem-lang-ar body{direction:rtl}html.adhem-lang-ar .ad-container,html.adhem-lang-ar .ad-slot,html.adhem-lang-ar .advertisement,html.adhem-lang-ar .advertisement-container,html.adhem-lang-ar .adsbygoogle,html.adhem-lang-ar [data-ad-slot],html.adhem-lang-ar [data-ad-client],html.adhem-lang-ar [id^="google_ads"],html.adhem-lang-ar [id*="ad-container"],html.adhem-lang-ar [class*="ad-container"],html.adhem-lang-ar [id*="advertisement"],html.adhem-lang-ar [class*="advertisement"]{direction:ltr!important;margin-left:0!important;margin-right:auto!important;justify-self:start!important}html.adhem-lang-ar #adhemswag-language-switcher{right:auto;left:14px;direction:ltr}html.adhem-lang-ar #adhemswag-language-switcher .adhem-language-label{direction:ltr}#adhemswag-language-switcher.adhem-language-in-topbar{position:relative!important;top:auto!important;right:auto!important;left:auto!important;margin-left:auto!important;margin-right:8px!important;flex:none!important;box-shadow:none!important;backdrop-filter:none!important}#adhemswag-language-switcher.adhem-language-in-topbar .adhem-language-label{display:inline!important}#adhemswag-language-switcher.adhem-language-in-topbar + .adhem-account{margin-left:8px!important}@media(max-width:700px){#adhemswag-language-switcher{top:10px;right:10px;padding:4px 5px;gap:3px}#adhemswag-language-switcher select{min-width:42px;padding:4px 3px}#adhemswag-language-switcher.adhem-language-in-topbar{margin-right:6px!important;padding:4px!important}#adhemswag-language-switcher.adhem-language-in-topbar .adhem-language-label{display:none!important}html.adhem-lang-ar #adhemswag-language-switcher{left:10px;right:auto}}';
+    style.textContent = '#adhemswag-language-switcher{position:fixed;top:12px;right:14px;z-index:2147483005;display:flex;align-items:center;gap:5px;padding:5px 7px;background:rgba(5,10,14,.94);border:1px solid rgba(17,217,247,.42);border-radius:9px;box-shadow:0 4px 18px rgba(0,0,0,.35);font:700 10px/1.2 Inter,Arial,sans-serif;color:#11d9f7;backdrop-filter:blur(12px)}#adhemswag-language-switcher .adhem-language-label{font:700 9px/1 JetBrains Mono,monospace;letter-spacing:.08em;color:#8ca4ac}#adhemswag-language-switcher select{appearance:auto;min-width:47px;padding:5px 4px;background:#0b151b;color:#e9fbff;border:1px solid rgba(17,217,247,.25);border-radius:5px;font:700 11px Inter,Arial,sans-serif;cursor:pointer;outline:none}#adhemswag-language-switcher select:focus{border-color:#11d9f7;box-shadow:0 0 0 2px rgba(17,217,247,.15)}html.adhem-lang-dz body{direction:rtl}html.adhem-lang-dz .ad-container,html.adhem-lang-dz .ad-slot,html.adhem-lang-dz .advertisement,html.adhem-lang-dz .advertisement-container,html.adhem-lang-dz .adsbygoogle,html.adhem-lang-dz [data-ad-slot],html.adhem-lang-dz [data-ad-client],html.adhem-lang-dz [id^="google_ads"],html.adhem-lang-dz [id*="ad-container"],html.adhem-lang-dz [class*="ad-container"],html.adhem-lang-dz [id*="advertisement"],html.adhem-lang-dz [class*="advertisement"]{direction:ltr!important;margin-left:0!important;margin-right:auto!important;justify-self:start!important}html.adhem-lang-dz #adhemswag-language-switcher{right:auto;left:14px;direction:ltr}html.adhem-lang-dz #adhemswag-language-switcher .adhem-language-label{direction:ltr}#adhemswag-language-switcher.adhem-language-in-topbar{position:relative!important;top:auto!important;right:auto!important;left:auto!important;margin-left:auto!important;margin-right:8px!important;flex:none!important;box-shadow:none!important;backdrop-filter:none!important}#adhemswag-language-switcher.adhem-language-in-topbar .adhem-language-label{display:inline!important}#adhemswag-language-switcher.adhem-language-in-topbar + .adhem-account{margin-left:8px!important}@media(max-width:700px){#adhemswag-language-switcher{top:10px;right:10px;padding:4px 5px;gap:3px}#adhemswag-language-switcher select{min-width:42px;padding:4px 3px}#adhemswag-language-switcher.adhem-language-in-topbar{margin-right:6px!important;padding:4px!important}#adhemswag-language-switcher.adhem-language-in-topbar .adhem-language-label{display:none!important}html.adhem-lang-dz #adhemswag-language-switcher{left:10px;right:auto}}';
     document.head.appendChild(style);
     const rtlLayoutStyle = document.createElement('style');
-    rtlLayoutStyle.id = 'adhemswag-arabic-layout-fixes';
+    rtlLayoutStyle.id = 'adhemswag-dz-layout-fixes';
     rtlLayoutStyle.textContent = `
-      html.adhem-lang-ar body { direction: rtl; }
-      html.adhem-lang-ar .adhem-topbar { direction: rtl !important; flex-direction: row-reverse !important; text-align: right !important; }
-      html.adhem-lang-ar .adhem-topbar-left { direction: rtl !important; text-align: right !important; }
-      html.adhem-lang-ar .adhem-topbar .adhem-account { margin-left: 0 !important; margin-right: 8px !important; }
-      html.adhem-lang-ar header:not(.adhem-topbar), html.adhem-lang-ar .site-header, html.adhem-lang-ar .main-header, html.adhem-lang-ar .missions-site-header { direction: rtl !important; text-align: right !important; }
-      html.adhem-lang-ar footer { direction: rtl !important; text-align: right !important; }
-      html.adhem-lang-ar footer .footer-inner { direction: rtl !important; flex-direction: row-reverse !important; text-align: right !important; }
-      html.adhem-lang-ar footer .footer-socials { direction: ltr !important; }
-      html.adhem-lang-ar footer .footer-inner > * { min-width: 0; }
+      html.adhem-lang-dz body { direction: rtl; }
+      html.adhem-lang-dz .adhem-topbar { direction: rtl !important; flex-direction: row-reverse !important; text-align: right !important; }
+      html.adhem-lang-dz .adhem-topbar-left { direction: rtl !important; text-align: right !important; }
+      html.adhem-lang-dz .adhem-topbar .adhem-account { margin-left: 0 !important; margin-right: 8px !important; }
+      html.adhem-lang-dz header:not(.adhem-topbar), html.adhem-lang-dz .site-header, html.adhem-lang-dz .main-header, html.adhem-lang-dz .missions-site-header { direction: rtl !important; text-align: right !important; }
+      html.adhem-lang-dz footer { direction: rtl !important; text-align: right !important; }
+      html.adhem-lang-dz footer .footer-inner { direction: rtl !important; flex-direction: row-reverse !important; text-align: right !important; }
+      html.adhem-lang-dz footer .footer-socials { direction: ltr !important; }
+      html.adhem-lang-dz footer .footer-inner > * { min-width: 0; }
       @media (max-width:700px) {
-        html.adhem-lang-ar footer .footer-inner { flex-direction: column !important; align-items: flex-start !important; text-align: right !important; }
-        html.adhem-lang-ar .adhem-topbar { flex-wrap: wrap !important; gap: 8px !important; }
+        html.adhem-lang-dz footer .footer-inner { flex-direction: column !important; align-items: flex-start !important; text-align: right !important; }
+        html.adhem-lang-dz .adhem-topbar { flex-wrap: wrap !important; gap: 8px !important; }
       }
     `;
     document.head.appendChild(rtlLayoutStyle);
