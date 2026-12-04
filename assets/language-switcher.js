@@ -1360,18 +1360,18 @@
     rtlLayoutStyle.id = 'adhemswag-dz-layout-fixes';
     rtlLayoutStyle.textContent = `
       html.adhem-lang-dz body { direction: rtl; }
-      html.adhem-lang-dz .adhem-topbar { direction: rtl !important; flex-direction: row-reverse !important; text-align: right !important; }
+      html.adhem-lang-dz .adhem-topbar { direction: rtl !important;  text-align: right !important; }
       @media (min-width:701px) {
         html.adhem-lang-dz .admin-shell { direction: rtl !important; }
         html.adhem-lang-dz .admin-nav { border-right: 0 !important; border-left: 1px solid var(--line, rgba(17,217,247,.25)) !important; text-align: right !important; }
         html.adhem-lang-dz .admin-nav .nav-btn { direction: rtl !important; text-align: right !important; }
-        html.adhem-lang-dz .admin-nav .brand { direction: rtl !important; flex-direction: row-reverse !important; }
+        html.adhem-lang-dz .admin-nav .brand { direction: rtl !important;  }
       }
       html.adhem-lang-dz .adhem-topbar-left { direction: rtl !important; text-align: right !important; }
       html.adhem-lang-dz .adhem-topbar .adhem-account { margin-left: 0 !important; margin-right: 8px !important; }
       html.adhem-lang-dz header:not(.adhem-topbar), html.adhem-lang-dz .site-header, html.adhem-lang-dz .main-header, html.adhem-lang-dz .missions-site-header { direction: rtl !important; text-align: right !important; }
       html.adhem-lang-dz footer { direction: rtl !important; text-align: right !important; }
-      html.adhem-lang-dz footer .footer-inner { direction: rtl !important; flex-direction: row-reverse !important; text-align: right !important; }
+      html.adhem-lang-dz footer .footer-inner { direction: rtl !important;  text-align: right !important; }
       html.adhem-lang-dz footer .footer-socials { direction: ltr !important; }
       html.adhem-lang-dz footer .footer-inner > * { min-width: 0; }
       @media (max-width:700px) {
