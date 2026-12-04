@@ -3,9 +3,11 @@
 Use this prompt whenever you create, translate, review or edit user-facing text for AdhemSwag. The goal is natural Algerian Darija, not literal translation.
 
 ## Language priority
-1. **DZ — Algerian Darija** is the default and primary language.
-2. **EN — English** is the secondary language.
-3. **FR — French** is the tertiary language.
+1. **EN — English** is the default language for now.
+2. **DZ — Algerian Darija** is available as a secondary language while the full RTL and translation audit is completed.
+3. **FR — French** remains available as a secondary language.
+
+Only make DZ the primary/default language after the user explicitly approves it following a complete site-wide audit.
 Do not offer Modern Standard Arabic (الفصحى) as a separate site language. Keep the existing DZ / EN / FR selector and never silently switch the user's saved language.
 
 ## Darija style
