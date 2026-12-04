@@ -30,7 +30,7 @@
       #adhemswag-sponsor-rotation .adhem-sponsor-name{margin-top:7px;text-align:center;font-size:12px;font-weight:800;letter-spacing:.04em}
       #adhemswag-sponsor-rotation .adhem-sponsor-code{margin-top:4px;text-align:center;color:#11d9f7;font:700 10px 'JetBrains Mono',monospace}
       @media(max-width:700px){#adhemswag-sponsor-rotation{right:8px;top:auto;bottom:calc(94px + env(safe-area-inset-bottom,0px));transform:none;width:116px;min-width:116px;max-width:116px;padding:7px;border-radius:9px}#adhemswag-sponsor-rotation img{max-height:84px}#adhemswag-sponsor-rotation .adhem-sponsor-head{font-size:8px}#adhemswag-sponsor-rotation .adhem-sponsor-name{font-size:10px}#adhemswag-sponsor-rotation .adhem-sponsor-code{font-size:9px}}
-      html.adhem-lang-ar #adhemswag-sponsor-rotation{right:auto;left:14px}
+      html.adhem-lang-dz #adhemswag-sponsor-rotation{right:auto;left:14px}
       @media(max-width:700px){html.adhem-lang-ar #adhemswag-sponsor-rotation{left:8px;right:auto}}
     `;
     document.head.appendChild(style);document.body.appendChild(host);return host;
