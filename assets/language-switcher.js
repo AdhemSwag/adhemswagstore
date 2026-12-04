@@ -3,6 +3,8 @@
   'use strict';
   const KEY = 'adhemswag-language-v2';
   const translations = {
+    // Legacy Arabic dictionary retained internally only; DZ is the public RTL option.
+    ar: {},
     fr: {
       'Home':'Accueil','Dashboard':'Tableau de bord','Profile':'Profil','My Profile':'Mon profil','Settings':'Paramètres',
       'Store':'Boutique','Leaderboard':'Classement','Missions':'Missions','Bonuses':'Bonus','Giveaway':'Concours',
