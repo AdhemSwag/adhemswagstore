@@ -4,7 +4,47 @@
   const KEY = 'adhemswag-language-v2';
   const translations = {
     // Legacy Arabic dictionary retained internally only; DZ is the public RTL option.
-    ar: {},
+    ar: {
+      'Home':'الرئيسية','Dashboard':'لوحة التحكم','Profile':'الملف الشخصي','My Profile':'ملفي الشخصي','Settings':'الإعدادات',
+      'Store':'المتجر','Leaderboard':'لوحة المتصدرين','Missions':'المهام','Bonuses':'المكافآت الإضافية','Giveaway':'سحب الجوائز',
+      'Donate':'تبرّع','FAQ':'الأسئلة الشائعة','Admin':'الإدارة','Login':'تسجيل الدخول','Logout':'تسجيل الخروج',
+      'Sign in':'تسجيل الدخول','Sign in with Twitch':'تسجيل الدخول عبر Twitch','Connect Twitch':'ربط Twitch',
+      'Connect with Twitch':'الاتصال عبر Twitch','Back':'رجوع','Back to AdhemSwag':'العودة إلى AdhemSwag',
+      'Save':'حفظ','Cancel':'إلغاء','Close':'إغلاق','Search':'بحث','Search...':'ابحث…','Loading...':'جارٍ التحميل…',
+      'Loading':'جارٍ التحميل','Refresh':'تحديث','Submit':'إرسال','Confirm':'تأكيد','Yes':'نعم','No':'لا',
+      'Name':'الاسم','Email':'البريد الإلكتروني','Password':'كلمة المرور','Username':'اسم المستخدم',
+      'Level':'المستوى','Rank':'الرتبة','Points':'النقاط','XP':'الخبرة','FNC Points':'نقاط FNC',
+      'Profile Requirements':'متطلبات الملف الشخصي','Required Details':'البيانات المطلوبة','Live Code':'رمز البث',
+      'FNC Progression':'تقدّم FNC','Watching Now':'يشاهد الآن','Watch • Earn • Redeem':'شاهد • اجمع • استبدل',
+      'Watch Live':'شاهد البث المباشر','Redeem':'استبدال','Rewards':'المكافآت','History':'السجل','Status':'الحالة',
+      'Available':'متاح','Unavailable':'غير متاح','Ready to redeem':'جاهز للاستبدال','Promotion':'عرض ترويجي',
+      'Active':'نشط','Inactive':'غير نشط','Online':'متصل','Offline':'غير متصل','Required':'مطلوب','Optional':'اختياري',
+      'Profile Active':'الملف الشخصي نشط','Climb the ranks':'تقدّم في الترتيب','Global Ranking':'الترتيب العالمي',
+      'Player Profile':'ملف اللاعب','Trade URL':'رابط التبادل','Steam Profile URL':'رابط ملف Steam',
+      'Discord':'Discord','Twitch':'Twitch','Steam':'Steam','Language':'اللغة','English':'الإنجليزية','French':'الفرنسية','Arabic':'العربية',
+      'There are no items to display.':'لا توجد عناصر لعرضها.','No results found':'لم يتم العثور على نتائج',
+      'Copied!':'تم النسخ!','Copy':'نسخ','Watch time':'وقت المشاهدة','Daily streak':'سلسلة المشاهدة اليومية',
+      'Points Earned':'النقاط المكتسبة','All rights reserved.':'جميع الحقوق محفوظة.','Contact':'اتصل بنا','Community':'المجتمع',
+      'Only during live':'أثناء البث المباشر فقط','History':'السجل','Available':'متاح','Pending':'قيد الانتظار',
+      'Sent':'تم الإرسال','Rejected':'مرفوض','Reward':'المكافأة','Cost':'التكلفة','Stock':'المخزون','Redeems':'عمليات الاستبدال',
+      'FNC Spent':'نقاط FNC المستخدمة','Viewer':'المشاهد','Viewers':'المشاهدون','Transactions':'المعاملات',
+      'System':'النظام','Media':'الوسائط','Operations':'العمليات','Date':'التاريخ','Type':'النوع','Source':'المصدر',
+      'Platform':'المنصة','Total FNC':'إجمالي FNC','Minutes':'الدقائق','Tier':'الفئة','Message':'الرسالة',
+      'Sponsors':'الرعاة','Giveaways':'المسابقات','Redemptions':'طلبات الاستبدال','Admin Logs':'سجلات الإدارة',
+      'Google Analytics':'Google Analytics','Community Voice':'صوت المجتمع','Daily Watch Check-in':'متابعة المشاهدة اليومية',
+      'Daily Watch Streak':'سلسلة المشاهدة اليومية','Chat Regular':'عضو نشط في الدردشة','Weekly Regular':'متابع أسبوعي',
+      'Weekly Watch Goal':'هدف المشاهدة الأسبوعي','WATCH + CHAT':'المشاهدة + الدردشة',
+      'Save Changes':'حفظ التغييرات','SAVE CHANGES':'حفظ التغييرات','CANCEL':'إلغاء','CLOSE ✕':'إغلاق ✕',
+      'MY PROFILE':'ملفي الشخصي','MISSIONS':'المهام','STORE':'المتجر','FACEIT':'FACEIT','PROFILE':'الملف الشخصي',
+      'SETTINGS':'الإعدادات','DISCONNECT':'قطع الاتصال','LOGIN WITH TWITCH':'تسجيل الدخول عبر Twitch',
+      'SUBSCRIBE ON TWITCH':'اشترك على Twitch','EDIT PROFILE':'تعديل الملف الشخصي','COMPLETE PROFILE':'أكمل ملفك الشخصي',
+      'PROFILE STATUS':'حالة الملف الشخصي','FNC REWARDS':'مكافآت FNC','PROFILE REQUIREMENTS':'متطلبات الملف الشخصي',
+      'MY MISSIONS':'مهامي','MY ACCESS CODES':'رموز الوصول الخاصة بي','BADGE COLLECTION':'مجموعة الشارات',
+      'ACCOUNT SETTINGS':'إعدادات الحساب','ACCOUNT STATUS':'حالة الحساب','REDEEM REWARD':'استبدال المكافأة',
+      'EXITLAG CODE — 7 DAYS':'رمز ExitLag — 7 أيام','REWARDING OUR COMMUNITY':'مكافأة مجتمعنا',
+      'OFFLINE':'غير متصل','TODAY':'اليوم','WEEK':'الأسبوع','MONTH':'الشهر','ALL TIME':'كل الأوقات',
+      'Top watchers':'أفضل المشاهدين','Top watchers':'أفضل المشاهدين','Search...':'ابحث…'
+    },
     fr: {
       'Home':'Accueil','Dashboard':'Tableau de bord','Profile':'Profil','My Profile':'Mon profil','Settings':'Paramètres',
       'Store':'Boutique','Leaderboard':'Classement','Missions':'Missions','Bonuses':'Bonus','Giveaway':'Concours',
@@ -1350,7 +1390,11 @@
     const style = document.createElement('style');
     style.id = 'adhem-dz-interface-styles';
     style.textContent = `
-      html.adhem-lang-dz body { direction: rtl; }
+      html.adhem-lang-dz { direction: rtl !important; overflow-y: scroll !important; }
+      html.adhem-lang-dz body { direction: rtl !important; }
+      html.adhem-lang-dz, html.adhem-lang-dz body { scrollbar-gutter: stable; }
+      html.adhem-lang-dz { writing-mode: horizontal-tb; }
+      html.adhem-lang-dz body { min-height: 100vh; }
       html.adhem-lang-dz .adhem-topbar,
       html.adhem-lang-dz header,
       html.adhem-lang-dz footer,
@@ -1466,7 +1510,7 @@
     const rtlLayoutStyle = document.createElement('style');
     rtlLayoutStyle.id = 'adhemswag-dz-layout-fixes';
     rtlLayoutStyle.textContent = `
-      html.adhem-lang-dz body { direction: rtl; }
+      html.adhem-lang-dz body { direction: rtl !important; }
       html.adhem-lang-dz .adhem-topbar { direction: rtl !important;  text-align: right !important; }
       @media (min-width:701px) {
         html.adhem-lang-dz .admin-shell { direction: rtl !important; }
