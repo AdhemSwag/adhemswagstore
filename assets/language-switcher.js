@@ -1334,6 +1334,7 @@
       const originalTitle = titleEl.dataset.adhemOrigTitle;
       titleEl.textContent = lang === 'en' ? originalTitle : ((translations[lang] || {})[originalTitle] || originalTitle);
     }
+    ensureDarijaInterfaceStyles();
     applySidebarDirection(lang);
     applyAdDirection(lang);
     const walker = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT);
@@ -1343,6 +1344,51 @@
     const select = document.querySelector('#adhemswag-language-switcher select');
     if (select) select.value = lang;
     try { localStorage.setItem(KEY, lang); } catch (_) {}
+  }
+  function ensureDarijaInterfaceStyles() {
+    if (document.getElementById('adhem-dz-interface-styles')) return;
+    const style = document.createElement('style');
+    style.id = 'adhem-dz-interface-styles';
+    style.textContent = `
+      html.adhem-lang-dz body { direction: rtl; }
+      html.adhem-lang-dz .adhem-topbar,
+      html.adhem-lang-dz header,
+      html.adhem-lang-dz footer,
+      html.adhem-lang-dz .footer-inner,
+      html.adhem-lang-dz .footer-copy { direction: rtl; }
+      html.adhem-lang-dz [role="alert"],
+      html.adhem-lang-dz [aria-live],
+      html.adhem-lang-dz .toast,
+      html.adhem-lang-dz .toast-container,
+      html.adhem-lang-dz .notification,
+      html.adhem-lang-dz .notification-container,
+      html.adhem-lang-dz .flash-message,
+      html.adhem-lang-dz .alert,
+      html.adhem-lang-dz .status-message { direction: rtl !important; text-align: right !important; }
+      html.adhem-lang-dz [role="dialog"],
+      html.adhem-lang-dz .modal,
+      html.adhem-lang-dz .modal-content,
+      html.adhem-lang-dz .dropdown-menu,
+      html.adhem-lang-dz .popover,
+      html.adhem-lang-dz .context-menu { direction: rtl; text-align: right; }
+      html.adhem-lang-dz table { direction: rtl; }
+      html.adhem-lang-dz th,
+      html.adhem-lang-dz td { text-align: right; }
+      html.adhem-lang-dz input:not([type="email"]):not([type="url"]):not([type="tel"]):not([type="number"]):not([type="password"]),
+      html.adhem-lang-dz textarea,
+      html.adhem-lang-dz select { direction: rtl; text-align: right; }
+      html.adhem-lang-dz input[type="email"],
+      html.adhem-lang-dz input[type="url"],
+      html.adhem-lang-dz input[type="tel"],
+      html.adhem-lang-dz input[type="number"],
+      html.adhem-lang-dz input[type="password"],
+      html.adhem-lang-dz code,
+      html.adhem-lang-dz pre,
+      html.adhem-lang-dz .mono,
+      html.adhem-lang-dz .monospace { direction: ltr; text-align: left; }
+      html.adhem-lang-dz .mobile-bottom-nav { direction: rtl; }
+    `;
+    (document.head || document.documentElement).appendChild(style);
   }
   function applySidebarDirection(lang) {
     const rtl = lang === 'dz';
@@ -1472,6 +1518,10 @@
               translateAttributes(n, lang);
             }
           }
+        }
+        if (lang === 'dz') {
+          ensureDarijaInterfaceStyles();
+          applyAdDirection(lang);
         }
       });
     });
