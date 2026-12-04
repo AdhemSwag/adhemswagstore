@@ -579,7 +579,8 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
         <input type="hidden" id="rewardEditId" value="">
         <div class="form-grid">
           <div class="field"><label>Reward name</label><input placeholder="Sport Gloves | Red Racer"></div>
-          <div class="field"><label>FNC cost</label><input type="number" placeholder="20000"></div>
+          <div class="field"><label>Price in USD</label><input id="rewardUsdPrice" type="number" min="0" step="0.01" placeholder="1.00"><small style="color:var(--muted)">Enter the product price in USD. Conversion: 1 USD = 5,000 FNC.</small></div>
+          <div class="field"><label>Calculated FNC price</label><input id="rewardFncPreview" type="number" placeholder="5000" readonly><small id="rewardFncFormula" style="color:var(--cyan)">0.00 USD × 5,000 = 0 FNC</small></div>
           <div class="field"><label>Level required · AUTO</label><input id="rewardLevel" type="number" placeholder="5" readonly><small style="color:var(--muted)">Calculated automatically from FNC price and reward type/name.</small></div>
           <div class="field"><label>Reward type</label><select id="rewardType"><option value="item">ITEM / SKIN — MANUAL STOCK</option><option value="access_code">ACCESS CODE — CODE STOCK</option></select><small id="rewardTypeHint" style="color:var(--muted)">ITEM / SKIN: you control the stock quantity manually.</small></div>
           <div class="field"><label>Access</label><label style="display:flex;align-items:center;gap:10px;margin-top:10px;color:var(--white);font:11px 'JetBrains Mono',monospace;text-transform:uppercase"><input id="rewardSubscriberOnly" type="checkbox" style="width:auto;accent-color:var(--cyan)"> ONLY TWITCH SUBSCRIBERS</label><small style="color:var(--muted)">Optional. Requires verified Twitch subscription status.</small></div>
@@ -1433,7 +1434,8 @@ async function loadRewards() {
     const row=data.find(x=>x.id===b.dataset.rewardEdit); if(!row)return;
     document.getElementById('rewardEditId').value=row.id;
     document.querySelector('#rewards input[placeholder="Sport Gloves | Red Racer"]').value=row.name||'';
-    document.querySelector('#rewards input[placeholder="20000"]').value=Number(row.fnc_cost||0);
+    document.getElementById('rewardUsdPrice').value=(Number(row.fnc_cost||0)/5000).toFixed(2);
+    refreshRewardPricePreview();
     document.getElementById('rewardLevel').value=calculateRewardLevel(row.fnc_cost,row.name);
     document.getElementById('rewardStock').value=(row.stock ?? '');
     document.getElementById('rewardType').value=row.uses_access_codes?'access_code':'item';
@@ -2196,18 +2198,29 @@ function calculateRewardLevel(fncCost, rewardName='') {
 }
 function refreshRewardLevelPreview() {
   const name=document.querySelector('#rewards input[placeholder="Sport Gloves | Red Racer"]')?.value||'';
-  const price=document.querySelector('#rewards input[placeholder="20000"]')?.value||0;
+  const price=document.getElementById('rewardFncPreview')?.value||0;
   const level=document.getElementById('rewardLevel');
   if(level) level.value=calculateRewardLevel(price,name);
 }
 document.querySelector('#rewards input[placeholder="Sport Gloves | Red Racer"]')?.addEventListener('input',refreshRewardLevelPreview);
-document.querySelector('#rewards input[placeholder="20000"]')?.addEventListener('input',refreshRewardLevelPreview);
-refreshRewardLevelPreview();
+document.getElementById('rewardFncPreview')?.addEventListener('input',refreshRewardLevelPreview);
+function refreshRewardPricePreview(){
+  const usd=Number(document.getElementById('rewardUsdPrice')?.value||0);
+  const fnc=Number.isFinite(usd)&&usd>=0?Math.round(usd*5000):0;
+  const output=document.getElementById('rewardFncPreview');
+  const formula=document.getElementById('rewardFncFormula');
+  if(output)output.value=fnc;
+  if(formula)formula.textContent=(Number.isFinite(usd)?usd.toFixed(2):'0.00')+' USD × 5,000 = '+fnc.toLocaleString()+' FNC';
+  refreshRewardLevelPreview();
+}
+document.getElementById('rewardUsdPrice')?.addEventListener('input',refreshRewardPricePreview);
+refreshRewardPricePreview();
 
 document.getElementById('saveReward')?.addEventListener('click', async () => {
   if (!adminReady) return;
   const name=document.querySelector('#rewards input[placeholder="Sport Gloves | Red Racer"]')?.value.trim();
-  const fnc=Number(document.querySelector('#rewards input[placeholder="20000"]')?.value||0);
+  const usd=Number(document.getElementById('rewardUsdPrice')?.value);
+  const fnc=Math.round(usd*5000);
   const level=calculateRewardLevel(fnc,name);
   const rewardType=document.getElementById('rewardType')?.value||'item';
   const usesAccessCodes=rewardType==='access_code';
@@ -2216,7 +2229,7 @@ document.getElementById('saveReward')?.addEventListener('click', async () => {
   const description=document.querySelector('#rewards textarea')?.value.trim()||null;
   const status=document.getElementById('rewardSaveStatus');
   if(!name){status.style.display='block';status.textContent='Reward name is required.';return;}
-  if(!Number.isFinite(fnc)||fnc<0||!Number.isInteger(level)||level<1){status.style.display='block';status.textContent='Check FNC cost and level.';return;}
+  if(!Number.isFinite(usd)||usd<0||!Number.isFinite(fnc)||fnc<0||!Number.isInteger(level)||level<1){status.style.display='block';status.textContent='Enter a valid USD price. FNC is calculated automatically at 5,000 per USD.';return;}
   let imageUrl=null;
   try {
     if(selectedImage){
