@@ -198,3 +198,21 @@
     text-transform:uppercase!important;
   }
 }
+
+
+/* Darija RTL mirror: mobile drawer opens from the right; desktop sidebar and body offset mirror too. */
+@media (min-width:701px){
+  html.adhem-lang-dz body:has(> .sidebar){padding-left:0!important;padding-right:200px!important}
+  html.adhem-lang-dz .sidebar{left:auto!important;right:0!important;border-right:0!important;border-left:1px solid rgba(17,217,247,.32)!important;box-shadow:-16px 0 55px rgba(0,0,0,.55)!important}
+  html.adhem-lang-dz .sidebar .sidebar-link,html.adhem-lang-dz .sidebar .sidebar-group{direction:rtl!important;text-align:right!important}
+  html.adhem-lang-dz .sidebar .sidebar-link{flex-direction:row-reverse!important;justify-content:flex-start!important}
+}
+@media (max-width:700px){
+  html.adhem-lang-dz .sidebar,html.adhem-lang-dz .admin-nav,html.adhem-lang-dz .mobile-fallback-drawer{
+    left:auto!important;right:0!important;border-right:0!important;border-left:1px solid rgba(17,217,247,.32)!important;
+    box-shadow:-16px 0 55px rgba(0,0,0,.58)!important;transform:translate3d(110%,0,0)!important
+  }
+  html.adhem-lang-dz .sidebar.mobile-open,html.adhem-lang-dz .admin-nav.mobile-open,html.adhem-lang-dz .mobile-fallback-drawer.mobile-open{transform:translate3d(0,0,0)!important}
+  html.adhem-lang-dz .sidebar .sidebar-link,html.adhem-lang-dz .admin-nav .nav-btn{direction:rtl!important;flex-direction:row-reverse!important;text-align:right!important}
+  html.adhem-lang-dz .mobile-bottom-nav{direction:rtl!important}
+}
