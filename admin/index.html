@@ -1478,16 +1478,9 @@ async function loadRewards() {
     const flexyGlobalStock=isFlexy?(globalFlexyStock.get(id)??0):null;
     if(!confirm('Hide "'+rewardName+'" from the Admin stock list? This is NOT a refund. No FNC, stock, transactions or redemption status will be changed. Existing purchase history will be kept.'))return;
 
+    // Keep purchase history through the retained rewards row; do not write to redemptions.
+    // The redemptions table is intentionally read-only for authenticated Admin sessions.
     const deletedAt=new Date().toISOString();
-    const {error:snapshotError}=await supabaseClient.from('redemptions').update({
-      reward_name_snapshot:rewardName,
-      reward_description_snapshot:row.description||null,
-      reward_image_snapshot:row.image_url||null
-    }).eq('reward_id',id).is('reward_name_snapshot',null);
-    if(snapshotError){
-      alert('Could not preserve purchase details. Nothing was hidden. '+snapshotError.message);
-      return;
-    }
     const {error:hideError}=await supabaseClient.from('rewards')
       .update({deleted_at:deletedAt,active:false,updated_at:deletedAt})
       .eq('id',id).is('deleted_at',null);
