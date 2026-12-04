@@ -1463,9 +1463,18 @@
     const placeSponsor = () => {
       const sponsor = document.getElementById('adhemswag-sponsor-rotation');
       if (!sponsor) return false;
-      sponsor.style.setProperty('position', 'fixed', 'important');
-      sponsor.style.setProperty('left', rtl ? (window.matchMedia('(max-width:700px)').matches ? '8px' : '14px') : 'auto', 'important');
-      sponsor.style.setProperty('right', rtl ? 'auto' : (window.matchMedia('(max-width:700px)').matches ? '8px' : '14px'), 'important');
+      const mobile = window.matchMedia('(max-width:700px)').matches;
+      const desired = {
+        position: 'fixed',
+        left: rtl ? (mobile ? '8px' : '14px') : 'auto',
+        right: rtl ? 'auto' : (mobile ? '8px' : '14px')
+      };
+      for (const [property, value] of Object.entries(desired)) {
+        if (sponsor.style.getPropertyValue(property) !== value ||
+            sponsor.style.getPropertyPriority(property) !== 'important') {
+          sponsor.style.setProperty(property, value, 'important');
+        }
+      }
       return true;
     };
     placeSponsor();
