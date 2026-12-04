@@ -2180,14 +2180,9 @@ function calculateRewardLevel(fncCost, rewardName='') {
   if(name.includes('exitlag')) return 5;
   if(/gifted\s*subscription|subscription.*gift|gift.*sub/.test(name)) return 10;
   const price=Math.max(0,Math.round(Number(fncCost)||0));
-  if(price<=2499) return 5;
-  if(price<=3000) return 6;
-  if(price<=3500) return 7;
-  if(price<=4000) return 8;
-  if(price<=5000) return 9;
-  if(price<=10000) return 10;
-  if(price<=20000) return 11;
-  return 12;
+  // Every 5,000 FNC is one level band: 0–5,000 => LVL 5,
+  // 5,001–10,000 => LVL 6, and so on.
+  return Math.max(5,Math.ceil(price/5000)+4);
 }
 function refreshRewardLevelPreview() {
   const name=document.querySelector('#rewards input[placeholder="Sport Gloves | Red Racer"]')?.value||'';
