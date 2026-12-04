@@ -330,7 +330,7 @@
       'Loading':'راه يحمّل','Refresh':'عاود حدّث','Submit':'ابعث','Confirm':'أكد','Yes':'إيه','No':'لا','Name':'الاسم',
       'Email':'الإيميل','Password':'الموط دو باس','Username':'اسم المستخدم','Level':'Level','Rank':'الرتبة',
       'Points':'النقاط','XP':'XP','FNC Points':'FNC Points','All-time FNC Earned':'مجموع FNC اللي ربحتهم',
-      'Profile Requirements':'واش لازم للبروفايل','Required Details':'المعلومات اللازمة','Live Code':'كود اللايف',
+      'Profile Requirements':'واش لازم للبروفايل','Required Details':'المعلومات اللي لازم تدخلها','Live Code':'كود اللايف',
       'FNC Progression':'تقدّم FNC','Watching Now':'راه يتفرّج درك','Watch • Earn • Redeem':'تفرّج • اربح • بدّل',
       'Watch Live':'شوف اللايف','Redeem':'بدّل','Rewards':'الجوائز','History':'السجل','Status':'الحالة',
       'Available':'متوفر','Unavailable':'ماهوش متوفر','Ready to redeem':'تقدر تبدّلو','Promotion':'عرض',
@@ -354,10 +354,10 @@
       'Everything I use in CS2 is listed here. Video, crosshair, viewmodel, radar, mouse settings, gear and PC specs.':'هنا تلقى كامل الإعدادات اللي نستعملهم في CS2: الفيديو، الكروس هير، Viewmodel، الرادار، الماوس، المعدات ومواصفات PC.',
       'Twitch subscriber giveaways are being prepared. The official giveaway schedule, entry conditions, prize details and winner system will be announced here at launch.':'Giveaways تاع مشتركي Twitch مازال نحضّرو فيهم. كي يكونو واجدين نعلنو هنا على المواعيد، الشروط، الجوائز وكيفاش نختارو الفائزين.',
       'Everything you need to know about FNC Points, XP, missions, earning and redeeming rewards.':'هنا تلقى واش لازم تعرف على FNC Points وXP والتحديات وكيفاش تربح وتبدّل الجوائز.',
-      '⚠ TWITCH ONLY — FNC Points are earned from eligible activity on the live Twitch stream. Kick does not earn FNC Points.':'⚠ غير Twitch — تربح FNC Points من النشاط المؤهل في لايف Twitch. Kick ما يعطيش FNC.',
+      '⚠ TWITCH ONLY — FNC Points are earned from eligible activity on the live Twitch stream. Kick does not earn FNC Points.':'⚠ غير Twitch — تربح FNC Points من النشاط اللي يتحسب في لايف Twitch. Kick ما يعطيش FNC.',
       'Base rate: 1 FNC every 1 minute. Tier 1 ×2, Tier 2 ×3 and Tier 3 ×4 are active.':'الأساس 1 FNC كل دقيقة. المشتركين: Tier 1 ×2، Tier 2 ×3 وTier 3 ×4.',
-      'Cheering: 100 FNC per 100 Bits':'Bits: ‏100 FNC لكل 100 Bits','Subscribing: 500 FNC instantly when you subscribe':'الاشتراك: ‏500 FNC فور الاشتراك',
-      'Tipping: 100 FNC per $1 tipped (non-anonymous tips only)':'الإكرامية: ‏100 FNC لكل دولار يتم التبرع به (التبرعات غير المجهولة فقط)','Raiding: 100 FNC for every raider':'الغارة: ‏100 FNC لكل مشارك في الغارة',
+      'Cheering: 100 FNC per 100 Bits':'Bits: ‏100 FNC لكل 100 Bits','Subscribing: 500 FNC instantly when you subscribe':'Sub: 500 FNC كي تشترك',
+      'Tipping: 100 FNC per $1 tipped (non-anonymous tips only)':'Tips: 100 FNC على كل 1$ تبعثو (غير التبرعات اللي ماشي مجهولة)','Raiding: 100 FNC for every raider':'الغارة: ‏100 FNC لكل مشارك في الغارة',
       'Base rate: 1 XP. Tier 1 ×2, Tier 2 ×3 and Tier 3 ×4 are active.':'الأساس 1 XP. المشتركين: Tier 1 ×2، Tier 2 ×3 وTier 3 ×4.',
       'Quick Check-in — 15 verified minutes: 5 XP + 1 FNC':'Check-in سريع — 15 دقيقة مؤكدة: 5 XP + 1 FNC',
       'Daily Twitch Watch — 30 verified minutes: 10 XP + 1 FNC':'فرجة يومية في Twitch — 30 دقيقة مؤكدة: 10 XP + 1 FNC',
@@ -378,7 +378,7 @@
       'REFRESH ANALYTICS':'حدّث الإحصائيات','Reward PERFORMANCE':'أداء الجوائز','Redemption count, FNC spent, current stock and processing status for every reward.':'عدد الطلبات، FNC اللي تصرفو، الستوك الحالي وحالة كل جائزة.',
       'Reward':'الجائزة','Cost':'السعر','Stock':'الستوك','Redeems':'طلبات التبديل','FNC Spent':'FNC اللي تصرفو','Pending':'يستنى','Sent':'تبعت','Rejected':'مرفوض','Not loaded.':'ما تحمّلش.',
       'FNC ECONOMY':'حركة FNC','Read-only overview of FNC inflow, spending and refunds from recorded transactions.':'عرض فقط لحركة FNC: واش دخل، واش تصرف وواش رجع حسب العمليات المسجلة.',
-      'REFRESH FNC ANALYTICS':'حدّث إحصائيات FNC','FNC FLOW':'حركة FNC','Type':'النوع','Source':'المصدر','Platform':'المنصة','Total FNC':'مجموع FNC',
+      'REFRESH FNC ANALYTICS':'حدّث إحصائيات FNC','FNC FLOW':'حركة FNC','Type':'النوع','Source':'المصدر','Platform':'البلاتفورم','Total FNC':'مجموع FNC',
       'Twitch WATCH MONITOR':'مراقبة الفرجة في Twitch','REFRESH WATCH MONITOR':'حدّث مراقبة الفرجة','Active VIEWERS':'المشاهدين النشطين',
       'Viewer':'المشاهد','Joined':'دخل','Last Seen':'آخر مرة بان','Last Activity':'آخر نشاط','Minutes':'الدقايق','Tier':'Tier',
       'System OPERATIONS':'عمليات السيستام','REFRESH OPERATIONS':'حدّث العمليات','Automation STATUS':'حالة الأتمتة',
@@ -400,7 +400,7 @@
       'AdhemSwag Organizer Page on Faceit':'صفحة AdhemSwag كمنظّم في FACEIT','Join the Discord find teammates & matches':'ادخل لـ Discord تلقى تيم وماتشات',
       'GIVEAWAY COMING SOON':'Giveaway قريبًا','The official AdhemSwag Giveaway is coming soon.':'Giveaway الرسمي تاع AdhemSwag قريب يطلق.',
       'Back to Settings':'ارجع للبارامترات','Viewer ⌄':'Viewer ⌄','PROFILE':'البروفايل','SETTINGS':'البارامترات','DISCONNECT':'افصل الحساب',
-      'SHOW OWNER DETAILS':'بيّن معلومات المالك','SIGN IN WITH TWITCH':'دخول بـ Twitch'
+      'SHOW OWNER DETAILS':'ورّي معلومات المالك','SIGN IN WITH TWITCH':'دخول بـ Twitch'
 ,
       'Config':'البارامترات','Menu':'المينو','MY PROFILE':'البروفايل تاعي','MISSIONS':'التحديات','STORE':'الستور','FACEIT':'FACEIT',
       'Leader board':'الترتيب','FNC STORE':'ستور FNC','FNC POINTS · CURRENT BALANCE':'FNC Points · الرصيد الحالي',
@@ -412,7 +412,7 @@
       'LIVE CODES':'أكواد اللايف','REDEEM CODE':'استعمل الكود','CODE DROP':'كود جديد','Choose your dream skin':'اختار الـ Skin اللي حاب عليه',
       'CHANGE SKIN / CODE':'بدّل الـ Skin / الكود','CONNECT WITH TWITCH TO SAVE YOUR GOAL':'اربط Twitch باش يتحفظ الهدف تاعك',
       'Choose a Store reward':'اختار جائزة من الستور','CLOSE ✕':'سد ✕','Partner Bonuses':'مكافآت الشركاء',
-      'Join us on Discord':'انضم لينا في Discord','Go to page':'روح للصفحة','SHOW OWNER DETAILS':'بيّن معلومات المالك',
+      'Join us on Discord':'انضم لينا في Discord','Go to page':'روح للصفحة','SHOW OWNER DETAILS':'ورّي معلومات المالك',
       'Your Twitch identity, progression and reward status — all in one place.':'حساب Twitch تاعك، التقدّم والجوائز كامل في بلاصة وحدة.',
       'CHECKING':'راه يتحقق','PROFILE STATUS':'حالة البروفايل','EDIT PROFILE':'بدّل البروفايل','Your profile status updates automatically.':'حالة البروفايل تتحدّث وحدها.',
       'COMPLETE PROFILE':'كمّل البروفايل','FNC REWARDS':'جوائز FNC','FNC POINTS 0':'FNC Points 0','PROFILE REQUIREMENTS':'واش لازم للبروفايل',
@@ -1077,7 +1077,7 @@
     'Enter your Steam Trade Link for this reward. It is saved with the redemption for delivery.':'دخل Steam Trade Link تاعك باش توصلك هذي الجائزة. يتحفظ مع طلب التبديل.',
     'ADMIN PREVIEW • PUBLIC VIEW • VIEWER PROFILE':'معاينة Admin • العرض العام • بروفايل المشاهد',
     'OWNER MODE':'وضع المالك',
-    'SHOW OWNER DETAILS':'بيّن معلومات المالك',
+    'SHOW OWNER DETAILS':'ورّي معلومات المالك',
     '// Viewer Account':'// حساب المشاهد',
     'Checking…':'راني نتحقق…',
     'PROGRESSION':'التقدّم',
@@ -1257,6 +1257,12 @@
     rtlLayoutStyle.textContent = `
       html.adhem-lang-dz body { direction: rtl; }
       html.adhem-lang-dz .adhem-topbar { direction: rtl !important; flex-direction: row-reverse !important; text-align: right !important; }
+      @media (min-width:701px) {
+        html.adhem-lang-dz .admin-shell { direction: rtl !important; }
+        html.adhem-lang-dz .admin-nav { border-right: 0 !important; border-left: 1px solid var(--line, rgba(17,217,247,.25)) !important; text-align: right !important; }
+        html.adhem-lang-dz .admin-nav .nav-btn { direction: rtl !important; text-align: right !important; }
+        html.adhem-lang-dz .admin-nav .brand { direction: rtl !important; flex-direction: row-reverse !important; }
+      }
       html.adhem-lang-dz .adhem-topbar-left { direction: rtl !important; text-align: right !important; }
       html.adhem-lang-dz .adhem-topbar .adhem-account { margin-left: 0 !important; margin-right: 8px !important; }
       html.adhem-lang-dz header:not(.adhem-topbar), html.adhem-lang-dz .site-header, html.adhem-lang-dz .main-header, html.adhem-lang-dz .missions-site-header { direction: rtl !important; text-align: right !important; }
