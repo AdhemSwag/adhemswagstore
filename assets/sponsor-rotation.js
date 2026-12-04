@@ -17,6 +17,18 @@
     const t=Date.now();
     return s.enabled && s.show_all_pages !== false && (!s.start_at || new Date(s.start_at).getTime()<=t) && (!s.end_at || new Date(s.end_at).getTime()>t);
   }
+  function syncSponsorPosition(){
+    if(!host) return;
+    const rtl=document.documentElement.dir==='rtl' || document.documentElement.classList.contains('adhem-lang-dz');
+    const mobile=window.matchMedia && window.matchMedia('(max-width:700px)').matches;
+    if(rtl){
+      host.style.setProperty('left',mobile?'8px':'14px','important');
+      host.style.setProperty('right','auto','important');
+    }else{
+      host.style.removeProperty('left');
+      host.style.setProperty('right',mobile?'8px':'14px','important');
+    }
+  }
   function ensureHost(){
     if(host) return host;
     host=document.createElement('aside');host.id='adhemswag-sponsor-rotation';host.setAttribute('aria-label','Sponsors');
@@ -40,7 +52,7 @@
         body.adhem-lang-dz #adhemswag-sponsor-rotation{left:8px!important;right:auto!important}
       }
     `;
-    document.head.appendChild(style);document.body.appendChild(host);return host;
+    document.head.appendChild(style);document.body.appendChild(host);syncSponsorPosition();return host;
   }
   function render(){
     if(dismissed || !campaigns.length) return;
@@ -48,6 +60,7 @@
     const image=s.image_url ? '<img src="'+esc(s.image_url)+'" alt="'+esc(s.name)+'" loading="lazy">' : '';
     const content='<div class="adhem-sponsor-head"><span>SPONSORED</span>'+(s.closeable?'<button class="adhem-sponsor-close" type="button" aria-label="Close sponsor">×</button>':'')+'</div><a href="'+esc(s.target_url||'#')+'" target="_blank" rel="noopener sponsored" data-sponsor-click="'+esc(s.id)+'">'+image+'<div class="adhem-sponsor-name">'+esc(s.name)+'</div>'+(s.promo_code?'<div class="adhem-sponsor-code">'+esc(s.promo_code)+'</div>':'')+'</a>';
     box.innerHTML=content;
+    syncSponsorPosition();
     box.querySelector('[data-sponsor-click]')?.addEventListener('click',()=>rpc('record_sponsor_click',s.id));
     box.querySelector('.adhem-sponsor-close')?.addEventListener('click',()=>{dismissed=true;box.remove();if(timer)clearInterval(timer)});
     rpc('record_sponsor_impression',s.id);
@@ -62,5 +75,8 @@
       if(campaigns.length>1) timer=setInterval(()=>{index=(index+1)%campaigns.length;render()},INTERVAL);
     }catch(err){console.warn('Sponsor rotation unavailable',err)}
   }
+  const languageObserver=new MutationObserver(syncSponsorPosition);
+  languageObserver.observe(document.documentElement,{attributes:true,attributeFilter:['dir','class']});
+  window.addEventListener('resize',syncSponsorPosition,{passive:true});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
