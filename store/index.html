@@ -556,7 +556,7 @@ body.mobile-menu-open{overflow:hidden!important}
   <div class="store-modal-card">
     <h2 id="tradeModalTitle">Steam Trade Link</h2>
     <p id="tradeModalText">Enter your Steam Trade Link for this reward. It is saved with the redemption for delivery.</p>
-    <div id="flexyAmountWrap" style="display:none;margin-bottom:14px"><label for="flexyAmount">Choose recharge amount</label><select id="flexyAmount"><option value="100">100 DA — 1,500 FNC</option><option value="200">200 DA — 3,000 FNC</option></select></div>
+    <div id="flexyAmountWrap" style="display:none;margin-bottom:14px"><label for="flexyAmount">Choose recharge amount</label><select id="flexyAmount"><option value="100">100 DA — 2,000 FNC</option><option value="200">200 DA — 4,000 FNC</option></select></div>
     <div id="flexyOperatorWrap" style="display:none"><label for="flexyOperator">Choose mobile operator</label><select id="flexyOperator"><option value="">Select operator</option><option value="DJEZZY">Djezzy — 07</option><option value="MOBILIS">Mobilis — 06</option><option value="OOREDOO">Ooredoo — 05</option></select></div>
     <div id="flexyPhoneWrap" style="display:none"><label for="flexyPhone">Mobile phone number</label><input id="flexyPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="Enter 8 digits (e.g. 12345678)"><p style="margin-top:6px;color:#6f8389;font-size:10px">Enter the 8-digit number. The selected operator prefix is added automatically: Djezzy 07, Mobilis 06, Ooredoo 05.</p></div>
     <label for="tradeUrl">Steam Trade Link</label>
@@ -739,7 +739,7 @@ body.mobile-menu-open{overflow:hidden!important}
     if (storePromoSettings.flexy && (flexy100 || flexy200)) promos.push({
       type:'flexy', id:(flexy100 || flexy200).id, name:'FLEXY — MOBILE RECHARGE',
       desc:'Recharge your Algerian mobile line. Choose your amount and operator before redeeming.',
-      heading:'FLEXY RECHARGE • ALGERIA', end:'DJEZZY • OOREDOO • MOBILIS'
+      heading:'FLEXY RECHARGE • ALGERIA', price100:Number(flexy100?.fnc_cost||0), price200:Number(flexy200?.fnc_cost||0), end:'DJEZZY • OOREDOO • MOBILIS'
     });
     (rewards || []).forEach(r => {
       if (!r || /exitlag/i.test(r.name || '') || /flexy/i.test(r.name || '')) return;
@@ -769,7 +769,7 @@ body.mobile-menu-open{overflow:hidden!important}
       if (p.type === 'flexy') {
         banner.classList.add('flexy-promo-banner');
         pill.textContent = p.end;
-        content.innerHTML = '<div class="exitlag-promo-copy flexy-promo-copy"><div class="exitlag-promo-kicker">FLEXY • RECHARGE MOBILE ALGÉRIE</div><h2>FLEXY — Recharge ton mobile</h2><p>' + esc(p.desc) + '</p><div class="flexy-promo-prices"><div class="flexy-promo-price">100 DA <strong>1,500 FNC</strong></div><div class="flexy-promo-price">200 DA <strong>3,000 FNC</strong></div></div><div class="flexy-promo-logos" aria-label="Available mobile operators"><span class="flexy-promo-logo flexy">FLEXY</span><span class="flexy-promo-logo djezzy">DJEZZY</span><span class="flexy-promo-logo ooredoo">OOREDOO</span><span class="flexy-promo-logo mobilis">MOBILIS</span></div><a class="exitlag-promo-cta" href="#rewardGrid" data-promo-target="' + esc(p.id) + '">CHOISIR MA RECHARGE <span>↗</span></a></div><div class="exitlag-promo-stamp flexy-promo-stamp"><span>RECHARGE</span><strong>FLEXY</strong><span>ALGÉRIE</span></div>';
+        content.innerHTML = '<div class="exitlag-promo-copy flexy-promo-copy"><div class="exitlag-promo-kicker">FLEXY • RECHARGE MOBILE ALGÉRIE</div><h2>FLEXY — Recharge ton mobile</h2><p>' + esc(p.desc) + '</p><div class="flexy-promo-prices"><div class="flexy-promo-price">100 DA <strong>' + money(p.price100) + ' FNC</strong></div><div class="flexy-promo-price">200 DA <strong>' + money(p.price200) + ' FNC</strong></div></div><div class="flexy-promo-logos" aria-label="Available mobile operators"><span class="flexy-promo-logo flexy">FLEXY</span><span class="flexy-promo-logo djezzy">DJEZZY</span><span class="flexy-promo-logo ooredoo">OOREDOO</span><span class="flexy-promo-logo mobilis">MOBILIS</span></div><a class="exitlag-promo-cta" href="#rewardGrid" data-promo-target="' + esc(p.id) + '">CHOISIR MA RECHARGE <span>↗</span></a></div><div class="exitlag-promo-stamp flexy-promo-stamp"><span>RECHARGE</span><strong>FLEXY</strong><span>ALGÉRIE</span></div>';
       } else {
         banner.classList.remove('flexy-promo-banner');
         pill.textContent = p.discount ? '−' + p.discount + '% • ' + p.end : p.end;
@@ -833,18 +833,18 @@ body.mobile-menu-open{overflow:hidden!important}
     const flexyLevel = Math.min(...flexyRows.map(r => Number(r.level_required || 1)));
     const flexySignedIn = !!viewer;
     const flexyProfileReady = !!viewer?.profile_complete && !viewer?.is_blocked;
-    const flexyEnoughMin = Number(viewer?.fnc_points || 0) >= 1500;
+    const flexyEnoughMin = Number(viewer?.fnc_points || 0) >= Number(flexy100?.fnc_cost || 2000);
     let flexyStatus = 'CHOOSE YOUR AMOUNT AND OPERATOR';
     if (!flexySignedIn) flexyStatus = 'SIGN IN WITH TWITCH TO REDEEM';
     else if (!active) flexyStatus = 'REWARDS SYSTEM IS CURRENTLY STOPPED';
     else if (viewer?.is_blocked) flexyStatus = 'ACCOUNT BLOCKED';
     else if (!viewer?.profile_complete) flexyStatus = 'PROFILE INCOMPLETE — COMPLETE YOUR PROFILE';
     else if (!flexyHasStock) flexyStatus = 'SOLD OUT — CHECK BACK SOON';
-    else if (!flexyEnoughMin) flexyStatus = '1,500 FNC REQUIRED FOR THE 100 DA RECHARGE';
+    else if (!flexyEnoughMin) flexyStatus = money(Number(flexy100?.fnc_cost || 2000)) + ' FNC REQUIRED FOR THE 100 DA RECHARGE';
     const flexyImageHtml = flexyImage ? '<img class="reward-image" src="'+esc(flexyImage)+'" alt="FLEXY mobile recharge">' : '<div class="reward-image empty">FLEXY RECHARGE</div>';
     const flexyStock100 = flexyAvailableCount(flexy100?.id);
     const flexyStock200 = flexyAvailableCount(flexy200?.id);
-    const flexyAmountsHtml = '<span class="reward-chip">100 DA · 1,500 FNC · '+flexyStock100+' CODES</span><span class="reward-chip">200 DA · 3,000 FNC · '+flexyStock200+' CODES</span>';
+    const flexyAmountsHtml = '<span class="reward-chip">100 DA · '+money(Number(flexy100?.fnc_cost||0))+' FNC · '+flexyStock100+' CODES</span><span class="reward-chip">200 DA · '+money(Number(flexy200?.fnc_cost||0))+' FNC · '+flexyStock200+' CODES</span>';
     const flexyCardHtml = flexyRows.length ? '<article class="reward-card" id="flexyRewardCard" data-reward-kind="flexy" data-reward-card-id="'+esc((flexy100 || flexy200).id)+'">'+flexyImageHtml+'<div class="reward-body"><h3>FLEXY — MOBILE RECHARGE</h3><div class="reward-desc">Choose 100 or 200 DA, select Mobilis, Djezzy or Ooredoo and enter your phone number. Your operator code is delivered instantly when available.</div><div class="reward-meta">'+flexyAmountsHtml+'<span class="reward-chip">LEVEL <strong>'+flexyLevel+'</strong></span></div><div class="reward-status '+(flexySignedIn && active && flexyProfileReady && flexyHasStock && flexyEnoughMin ? 'ready' : '')+'">'+esc(flexyStatus)+'</div><button class="reward-redeem" data-flexy="1" data-signin="'+(!flexySignedIn?'1':'0')+'" '+((!flexySignedIn || (active && flexyProfileReady && flexyHasStock && flexyEnoughMin && Number(viewer?.level||1)>=flexyLevel))?'':'disabled')+'>'+(!flexySignedIn?'SIGN IN TO REDEEM':'CHOOSE RECHARGE')+'</button></div></article>' : '';
     grid.innerHTML = flexyCardHtml + visibleRewards.map(r => {
       const stockCount = r.stock == null ? null : Math.max(0, Number(r.stock) || 0);
@@ -927,10 +927,10 @@ body.mobile-menu-open{overflow:hidden!important}
     if(flexyAmount) {
       const options = [...flexyAmount.options];
       options.forEach(option => {
-        const amountReward = (reward.flexyRewards || []).find(r => Number(r.fnc_cost) === (Number(option.value) === 100 ? 1500 : 3000));
+        const amountReward = (reward.flexyRewards || []).find(r => (Number(option.value) === 100 ? /100\\s*(?:da|dzd)/i.test(r.name||'') : /200\\s*(?:da|dzd)/i.test(r.name||'')));
         const amountHasStock = (reward.flexyInventory||[]).some(x=>x.reward_id===amountReward?.id&&['DJEZZY','MOBILIS','OOREDOO'].includes(x.operator)&&Number(x.quantity||0)>0);
         option.disabled = !amountReward || !amountHasStock;
-        option.textContent = (option.value === '100' ? '100 DA — 1,500 FNC' : '200 DA — 3,000 FNC') + (option.disabled ? ' — SOLD OUT' : '');
+        option.textContent = (option.value === '100' ? '100 DA — ' + money(Number((reward.flexyRewards||[]).find(r=>/100\\s*(?:da|dzd)/i.test(r.name||''))?.fnc_cost||0)) + ' FNC' : '200 DA — ' + money(Number((reward.flexyRewards||[]).find(r=>/200\\s*(?:da|dzd)/i.test(r.name||''))?.fnc_cost||0)) + ' FNC') + (option.disabled ? ' — SOLD OUT' : '');
       });
       const firstAvailable = options.find(option => !option.disabled);
       if(firstAvailable) flexyAmount.value = firstAvailable.value;
@@ -940,7 +940,7 @@ body.mobile-menu-open{overflow:hidden!important}
     if(isFlexy){
       const refreshFlexyChoices=()=>{
         const amount=Number(flexyAmount?.value||100);
-        const amountReward=(reward.flexyRewards||[]).find(r=>Number(r.fnc_cost)===(amount===100?1500:3000));
+        const amountReward=(reward.flexyRewards||[]).find(r=>(amount===100 ? /100\\s*(?:da|dzd)/i.test(r.name||'') : /200\\s*(?:da|dzd)/i.test(r.name||'')));
         [...flexyOperator.options].forEach(opt=>{if(!opt.value)return;const available=(reward.flexyInventory||[]).some(x=>x.reward_id===amountReward?.id&&x.operator===opt.value&&Number(x.quantity||0)>0);opt.disabled=!available;opt.textContent=opt.value==='DJEZZY'?'Djezzy — 07':opt.value==='MOBILIS'?'Mobilis — 06':'Ooredoo — 05';if(!available)opt.textContent+=' — SOLD OUT';});
         if(flexyOperator?.selectedOptions?.[0]?.disabled)flexyOperator.value='';
       };
@@ -973,7 +973,7 @@ body.mobile-menu-open{overflow:hidden!important}
     if (!reward) return;
     if (Array.isArray(reward.flexyRewards)) {
       const amount = Number(flexyAmount?.value || 0);
-      reward = reward.flexyRewards.find(r => Number(r.fnc_cost) === (amount === 100 ? 1500 : amount === 200 ? 3000 : -1));
+      reward = reward.flexyRewards.find(r => (amount === 100 ? /100\\s*(?:da|dzd)/i.test(r.name||'') : amount === 200 ? /200\\s*(?:da|dzd)/i.test(r.name||'') : false));
       if (!reward) {
         if (tradeError) { tradeError.textContent='This recharge amount is not configured yet.'; tradeError.style.display='block'; }
         return;
