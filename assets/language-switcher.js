@@ -1454,19 +1454,8 @@
       else { el.style.removeProperty('left'); el.style.removeProperty('right'); }
     });
 
-    // Darija RTL layout: keep the fixed sidebar on the right without covering the page.
-    const pageSelectors = 'body > main, body > .main, body > .page-content, body > .content, body > .dashboard-content, body > .settings-main, body > .faq-page, body > .store-page, body > .admin-main';
-    document.querySelectorAll(pageSelectors).forEach(el => {
-      if (rtl && !mobile) {
-        el.style.setProperty('margin-left', '0', 'important');
-        el.style.setProperty('margin-right', '285px', 'important');
-        el.style.setProperty('width', 'calc(100% - 285px)', 'important');
-        el.style.setProperty('max-width', 'calc(100% - 285px)', 'important');
-        el.style.setProperty('box-sizing', 'border-box', 'important');
-      } else {
-        ['margin-left', 'margin-right', 'width', 'max-width', 'box-sizing'].forEach(p => el.style.removeProperty(p));
-      }
-    });
+    // Do not add a second 285px gutter here: page layouts already reserve their own sidebar space.
+    // A duplicate forced margin caused a large empty strip on some page templates.
   }
   function applyAdDirection(lang) {
     const rtl = lang === 'dz';
@@ -1523,10 +1512,11 @@
       html.adhem-lang-dz body { direction: rtl !important; }
       html.adhem-lang-dz .adhem-topbar { direction: rtl !important;  text-align: right !important; }
       @media (min-width:701px) {
-        html.adhem-lang-dz .admin-shell { direction: rtl !important; }
-        html.adhem-lang-dz .admin-nav { border-right: 0 !important; border-left: 1px solid var(--line, rgba(17,217,247,.25)) !important; text-align: right !important; }
+        html.adhem-lang-dz .admin-shell { direction: rtl !important; grid-template-columns: 220px minmax(0,1fr) !important; }
+        html.adhem-lang-dz .admin-nav { grid-column: 1 !important; grid-row: 1 !important; width: auto !important; min-width: 0 !important; margin: 0 !important; border-right: 0 !important; border-left: 1px solid var(--line, rgba(17,217,247,.25)) !important; text-align: right !important; }
+        html.adhem-lang-dz .admin-shell > .main { grid-column: 2 !important; grid-row: 1 !important; width: 100% !important; max-width: none !important; min-width: 0 !important; margin: 0 !important; direction: rtl !important; text-align: right !important; }
         html.adhem-lang-dz .admin-nav .nav-btn { direction: rtl !important; text-align: right !important; }
-        html.adhem-lang-dz .admin-nav .brand { direction: rtl !important;  }
+        html.adhem-lang-dz .admin-nav .brand { direction: rtl !important; }
       }
       html.adhem-lang-dz .adhem-topbar-left { direction: rtl !important; text-align: right !important; }
       html.adhem-lang-dz .adhem-topbar .adhem-account { margin-left: 0 !important; margin-right: 8px !important; }
@@ -1609,4 +1599,4 @@
 })();
 
 /* Load the site-wide sponsor rotation on pages using the shared language script. */
-(function(){if(document.querySelector('script[data-adhem-sponsor-rotation]'))return;var s=document.createElement('script');s.src='/assets/sponsor-rotation.js?v=3';s.defer=true;s.setAttribute('data-adhem-sponsor-rotation','1');document.head.appendChild(s);})();
+(function(){if(document.querySelector('script[data-adhem-sponsor-rotation]'))return;var s=document.createElement('script');s.src='/assets/sponsor-rotation.js?v=4';s.defer=true;s.setAttribute('data-adhem-sponsor-rotation','1');document.head.appendChild(s);})();
