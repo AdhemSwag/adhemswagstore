@@ -1457,16 +1457,31 @@
     // Do not add a second 285px gutter here: page layouts already reserve their own sidebar space.
     // A duplicate forced margin caused a large empty strip on some page templates.
   }
+  let sponsorPositionObserver = null;
   function applyAdDirection(lang) {
     const rtl = lang === 'dz';
-    const sponsor = document.getElementById('adhemswag-sponsor-rotation');
-    if (!sponsor) return;
-    if (rtl) {
-      sponsor.style.setProperty('left', '14px', 'important');
-      sponsor.style.setProperty('right', 'auto', 'important');
-    } else {
-      sponsor.style.removeProperty('left');
-      sponsor.style.removeProperty('right');
+    const placeSponsor = () => {
+      const sponsor = document.getElementById('adhemswag-sponsor-rotation');
+      if (!sponsor) return false;
+      sponsor.style.setProperty('position', 'fixed', 'important');
+      sponsor.style.setProperty('left', rtl ? (window.matchMedia('(max-width:700px)').matches ? '8px' : '14px') : 'auto', 'important');
+      sponsor.style.setProperty('right', rtl ? 'auto' : (window.matchMedia('(max-width:700px)').matches ? '8px' : '14px'), 'important');
+      return true;
+    };
+    placeSponsor();
+    // The sponsor is created asynchronously after its campaign request. Keep its
+    // physical edge synchronized even if another script rewrites its inline styles.
+    if (!sponsorPositionObserver && document.body) {
+      sponsorPositionObserver = new MutationObserver(records => {
+        const changedSponsor = records.some(record =>
+          record.target?.id === 'adhemswag-sponsor-rotation' ||
+          [...(record.addedNodes || [])].some(node =>
+            node.nodeType === 1 && (node.id === 'adhemswag-sponsor-rotation' || node.querySelector?.('#adhemswag-sponsor-rotation'))
+          )
+        );
+        if (changedSponsor) placeSponsor();
+      });
+      sponsorPositionObserver.observe(document.body, {subtree:true, childList:true, attributes:true, attributeFilter:['style']});
     }
   }
   function addSelector() {
