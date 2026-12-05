@@ -1740,8 +1740,43 @@ footer .footer-copy .row{margin:0;}
       withTimeout(getTwitch(), 8000, {live:false, viewers:null, error:true, timeout:true}),
       withTimeout(getKick(), 6000, {live:false, viewers:null, error:true, timeout:true})
     ]);
+    // Keep a recently confirmed LIVE state during temporary API failures.
+    // An unavailable endpoint is UNKNOWN, never proof that the channel is OFFLINE.
+    const liveCacheKey = 'adhemswag_home_live_status_v1';
+    const hasStatusError = !!(twitch.error || kick.error || twitch.timeout || kick.timeout);
+    let cachedLive = null;
+    try {
+      const rawCache = sessionStorage.getItem(liveCacheKey);
+      if (rawCache) {
+        const parsed = JSON.parse(rawCache);
+        if (parsed && Date.now() - Number(parsed.checkedAt) <= 180000 &&
+            ['TWITCH','KICK'].includes(parsed.platform)) cachedLive = parsed;
+      }
+    } catch (_) {}
+
+    if (twitch.live || kick.live) {
+      const confirmedPlatform = twitch.live ? 'TWITCH' : 'KICK';
+      try {
+        sessionStorage.setItem(liveCacheKey, JSON.stringify({
+          platform: confirmedPlatform, checkedAt: Date.now(),
+          twitchViewers: twitch.viewers ?? null, kickViewers: kick.viewers ?? null
+        }));
+      } catch (_) {}
+    } else if (!hasStatusError) {
+      // Both providers answered successfully and confirmed offline.
+      try { sessionStorage.removeItem(liveCacheKey); } catch (_) {}
+    } else if (cachedLive) {
+      if (cachedLive.platform === 'TWITCH') {
+        twitch.live = true;
+        if (twitch.viewers == null) twitch.viewers = cachedLive.twitchViewers;
+      } else {
+        kick.live = true;
+        if (kick.viewers == null) kick.viewers = cachedLive.kickViewers;
+      }
+    }
+
     const bothLive = twitch.live && kick.live;
-    const selected = twitch.live ? 'TWITCH' : (kick.live ? 'KICK' : 'OFFLINE');
+    const selected = twitch.live ? 'TWITCH' : (kick.live ? 'KICK' : (hasStatusError ? 'CHECKING' : 'OFFLINE'));
 
     const viewerLabel = (name, value, cls) => '<span class="'+cls+'">'+name+' '+(value == null ? '—' : value.toLocaleString())+' viewers</span>';
 
@@ -1772,9 +1807,25 @@ footer .footer-copy .row{margin:0;}
       platformStatus.innerHTML = viewerLabel('KICK', kick.viewers, 'viewer-platform viewer-kick');
       viewerCounts.hidden = true;
       viewerCounts.textContent = '';
+    }else if(selected === 'CHECKING'){
+      // Keep the player hidden, but do not show a false OFFLINE label.
+      player.style.display = 'none';
+      offline.hidden = false;
+      offline.querySelector('strong').textContent = 'CHECKING…';
+      offline.querySelector('span').textContent = 'Verifying Twitch and Kick stream status.';
+      tag.classList.add('offline'); dot.classList.add('offline');
+      label.textContent = 'CHECKING…';
+      status.textContent = 'CHECKING…';
+      status.classList.remove('status-live');
+      platform.textContent = '';
+      platformStatus.textContent = '';
+      viewerCounts.hidden = true;
+      viewerCounts.textContent = '';
     }else{
       player.style.display = 'none';
       offline.hidden = false;
+      offline.querySelector('strong').textContent = 'OFFLINE';
+      offline.querySelector('span').textContent = 'Twitch and Kick are currently offline.';
       tag.classList.add('offline'); dot.classList.add('offline');
       label.textContent = 'OFFLINE';
       status.textContent = 'OFFLINE';
