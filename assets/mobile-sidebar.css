@@ -12,8 +12,8 @@
 
 /* Tablet: keep the desktop sidebar readable without changing phone layout. */
 @media (min-width:701px) and (max-width:1024px){
-  .sidebar{width:200px!important}
-  body{padding-left:200px!important}
+  .sidebar{width:220px!important}
+  body{padding-left:220px!important}
   .sidebar-section-label{display:block!important;visibility:visible!important;opacity:1!important}
   .sidebar-link{justify-content:flex-start!important;padding:10px 10px!important}
   .sidebar-link span{display:inline!important;visibility:visible!important;opacity:1!important}
@@ -73,9 +73,9 @@
 
 /* Desktop PC sidebar categories: override legacy collapsed icon-only rules. */
 @media (min-width:701px){
-  body:has(> .sidebar){padding-left:200px!important}
+  body:has(> .sidebar){padding-left:220px!important}
   .sidebar{
-    width:200px!important;min-width:200px!important;max-width:200px!important;
+    width:220px!important;min-width:220px!important;max-width:220px!important;
     display:flex!important;flex-direction:column!important;align-items:stretch!important;
     padding:22px 12px!important;gap:2px!important;overflow-y:auto!important;overflow-x:hidden!important;
   }
@@ -202,7 +202,7 @@
 
 /* Darija RTL mirror: mobile drawer opens from the right; desktop sidebar and body offset mirror too. */
 @media (min-width:701px){
-  html.adhem-lang-dz body:has(> .sidebar){padding-left:0!important;padding-right:200px!important}
+  html.adhem-lang-dz body:has(> .sidebar){padding-left:0!important;padding-right:220px!important}
   html.adhem-lang-dz .sidebar{left:auto!important;right:0!important;border-right:0!important;border-left:1px solid rgba(17,217,247,.32)!important;box-shadow:-16px 0 55px rgba(0,0,0,.55)!important}
   html.adhem-lang-dz .sidebar .sidebar-link,html.adhem-lang-dz .sidebar .sidebar-group{direction:rtl!important;text-align:right!important}
   html.adhem-lang-dz .sidebar .sidebar-link{justify-content:flex-start!important}
