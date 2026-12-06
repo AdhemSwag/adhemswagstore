@@ -1584,7 +1584,11 @@
       if (records.some(r => r.attributeName === 'class')) applySidebarDirection(getLang());
     });
     document.querySelectorAll('.sidebar, .admin-nav, .mobile-fallback-drawer').forEach(el => sidebarObserver.observe(el, {attributes:true, attributeFilter:['class']}));
-    window.addEventListener('resize', () => applySidebarDirection(getLang()));
+    window.addEventListener('resize', () => {
+      const lang = getLang();
+      applySidebarDirection(lang);
+      applyAdDirection(lang);
+    });
     document.addEventListener('change', e => {
       if (e.target?.id === 'adhem-language-select') return;
       if (getLang() !== 'en') translateAttributes(e.target, getLang());
