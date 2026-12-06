@@ -1520,6 +1520,16 @@
       }
       html.adhem-lang-dz .adhem-topbar-left { direction: rtl !important; text-align: right !important; }
       html.adhem-lang-dz .adhem-topbar .adhem-account { margin-left: 0 !important; margin-right: 8px !important; }
+      /* Account dropdowns sit under the account control, which moves to the left in RTL. */
+      html.adhem-lang-dz .adhem-account { direction: rtl !important; }
+      html.adhem-lang-dz .adhem-account-menu {
+        left: 0 !important; right: auto !important;
+        direction: rtl !important; text-align: right !important;
+      }
+      html.adhem-lang-dz .adhem-account-menu a,
+      html.adhem-lang-dz .adhem-account-menu button {
+        direction: rtl !important; text-align: right !important;
+      }
       html.adhem-lang-dz header:not(.adhem-topbar), html.adhem-lang-dz .site-header, html.adhem-lang-dz .main-header, html.adhem-lang-dz .missions-site-header { direction: rtl !important; text-align: right !important; }
       html.adhem-lang-dz footer { direction: rtl !important; text-align: right !important; }
       html.adhem-lang-dz footer .footer-inner { direction: rtl !important;  text-align: right !important; }
