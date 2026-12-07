@@ -46,11 +46,16 @@ td{color:#d5e2e5}tbody tr:last-child td{border-bottom:0}
 </header>
 <main class="wrap">
  <h1>PICK'EM <span>ADMIN</span></h1>
- <p class="muted">Automatic tournament tracking. No manual event creation, match entry, result validation or reward editing.</p>
+ <p class="muted">Automatic tournament tracking. Read-only statistics, participants, match activity, leaderboard and FNC payouts.</p>
  <div id="message" class="notice" role="status">Checking admin access…</div>
  <section id="workspace" hidden>
-  <div class="notice"><span class="status">AUTO MODE</span><br><b>Everything is handled automatically.</b> Official results update the bracket, rankings and Top 10 FNC rewards. This panel is read-only: history, leaderboard and winners only. The Major bracket and its teams remain in place until the tournament is completed.</div>
+  <div class="notice"><span class="status">AUTO MODE</span><br><b>Everything is handled automatically.</b> Official results update the bracket, rankings and Top 10 FNC rewards. This panel is read-only: participation statistics, match activity, history, leaderboard and winners only. The Major bracket and its teams remain in place until the tournament is completed.</div>
   <div id="summary" class="summary"></div>
+  <section class="panel">
+   <h2>Participation & match activity</h2>
+   <p id="activityEventLabel" class="muted">Automatic statistics for the active tournament.</p>
+   <div id="matchActivity" class="table-wrap"><div class="empty">Loading match activity…</div></div>
+  </section>
   <section class="panel">
    <h2>Current leaderboard · Top 10</h2>
    <p id="currentEventLabel" class="muted">Loading current Major…</p>
@@ -87,12 +92,18 @@ td{color:#d5e2e5}tbody tr:last-child td{border-bottom:0}
   const paidPlayers=events.reduce((s,e)=>s+(e.top10||[]).filter(x=>x.paid).length,0);
   $('summary').innerHTML=[
    ['TOURNAMENTS',events.length],
-   ['MATCHES VERIFIED',events.reduce((s,e)=>s+Number(e.finished_matches||0),0)+' / '+events.reduce((s,e)=>s+Number(e.total_matches||0),0)],
+   ['PARTICIPANTS',fmt(events.reduce((s,e)=>s+Number(e.participants||0),0))],
+   ['PICKS SUBMITTED',fmt(events.reduce((s,e)=>s+Number(e.total_predictions||0),0))],
+   ['MATCHES LOCKED',fmt(events.reduce((s,e)=>s+Number(e.locked_matches||0),0))],
+   ['RESULTS VERIFIED',events.reduce((s,e)=>s+Number(e.finished_matches||0),0)+' / '+events.reduce((s,e)=>s+Number(e.total_matches||0),0)],
    ['FNC PAID',fmt(totalPaid)],
    ['WINNERS PAID',paidPlayers]
   ].map(x=>'<div class="metric"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join('');
   $('currentEventLabel').textContent=current?current.name+' · '+statusLabel(current.status)+' · '+fmt(current.participants)+' participants':'No Major event configured';
   $('currentTop10').innerHTML=current?rankTable(current.top10):'<div class="empty">No active Major event.</div>';
+  $('activityEventLabel').textContent=current?current.name+' · '+fmt(current.participants)+' unique participants · '+fmt(current.total_predictions)+' submitted picks':'No active event';
+  const activity=current?.match_activity||[];
+  $('matchActivity').innerHTML=activity.length?'<table><thead><tr><th>Match</th><th>Teams</th><th>Predictions</th><th>Players</th><th>Lock</th><th>Status</th></tr></thead><tbody>'+activity.map(m=>'<tr><td><b>'+esc(m.match_code)+'</b><br><small>'+esc(m.stage)+'</small></td><td>'+esc(m.team_a)+' vs '+esc(m.team_b)+'</td><td>'+fmt(m.predictions)+'</td><td>'+fmt(m.participants)+'</td><td>'+new Date(m.lock_at).toLocaleString()+'</td><td>'+(m.finished?'<span class="paid">RESULT VERIFIED</span>':m.locked?'<span class="unpaid">LOCKED</span>':'<span class="status">OPEN</span>')+'</td></tr>').join('')+'</tbody></table>':'<div class="empty">No match activity yet.</div>';
   $('history').innerHTML=completed.length?completed.map(e=>'<article class="history-item"><div class="history-head"><div><h3>'+esc(e.name)+'</h3><div class="history-meta">'+esc(e.tier||'')+' · '+fmt(e.finished_matches)+'/'+fmt(e.total_matches)+' matches verified · '+fmt(e.participants)+' players</div></div><span class="status done">COMPLETED</span></div><div class="history-body">'+rankTable(e.top10)+'</div></article>').join(''):'<div class="empty">No completed tournament yet. The Major history and its Top 10 winners will appear here automatically after the final results are confirmed.</div>';
   $('updatedAt').textContent='Last updated: '+new Date(data.generated_at||Date.now()).toLocaleString();
  }
