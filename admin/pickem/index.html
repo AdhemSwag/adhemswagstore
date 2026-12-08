@@ -169,7 +169,8 @@ table{font-size:14px}th,td{padding:11px 12px}small{font-size:12px}
    <div id="pandaCandidates" style="display:grid;gap:10px;margin-top:14px"></div>
    <div id="pandaInspection" style="margin-top:14px"></div>
   </section>
- <div class="notice"><span class="status">AUTO MODE</span><br><b>Everything is handled automatically.</b> Official results update the bracket, rankings and Top 10 FNC rewards. This panel is read-only: participation statistics, match activity, history, leaderboard and winners only. The Major bracket and its teams remain in place until the tournament is completed.</div>
+ <section class="panel" id="tournamentManager"><h2>Tournament Manager · overview</h2><p class="muted">Tournament configuration, match schedule, provider links and result status. Read-only overview protects live predictions and rewards.</p><div id="managerSummary" class="summary"></div><div id="managerEvents"><div class="empty">Loading tournaments…</div></div><div id="managerMatches" style="margin-top:14px"></div></section>
+<section class="panel" id="pickemTestCenter"><h2>Pick’em Test Center</h2><p class="muted">Simulate hypothetical picks locally. No predictions, results or FNC are changed.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px"><label class="muted">Tournament<select id="testEvent" style="display:block;width:100%;margin-top:6px;padding:11px;background:#111;color:#fff;border:1px solid #444;border-radius:8px"></select></label><label class="muted">Match<select id="testMatch" style="display:block;width:100%;margin-top:6px;padding:11px;background:#111;color:#fff;border:1px solid #444;border-radius:8px"></select></label><label class="muted">Player pick<select id="testPick" style="display:block;width:100%;margin-top:6px;padding:11px;background:#111;color:#fff;border:1px solid #444;border-radius:8px"></select></label><label class="muted">Hypothetical winner<select id="testWinner" style="display:block;width:100%;margin-top:6px;padding:11px;background:#111;color:#fff;border:1px solid #444;border-radius:8px"></select></label></div><div id="testResult" class="notice" style="margin-top:14px">Choose a tournament and match to run a safe simulation.</div><button id="runPickemTest" type="button" style="margin-top:12px;padding:11px 16px;border:1px solid rgba(255,106,0,.55);background:rgba(255,106,0,.12);color:#ff6a00;font:700 11px 'JetBrains Mono',monospace;cursor:pointer">RUN SIMULATION</button></section><div class="notice"><span class="status">AUTO MODE</span><br><b>Everything is handled automatically.</b> Official results update the bracket, rankings and Top 10 FNC rewards. This panel is read-only: participation statistics, match activity, history, leaderboard and winners only. The Major bracket and its teams remain in place until the tournament is completed.</div>
   <div id="summary" class="summary"></div>
   <section class="panel">
    <h2>Participation & match activity</h2>
@@ -217,6 +218,18 @@ table{font-size:14px}th,td{padding:11px 12px}small{font-size:12px}
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const fmt=v=>Number(v||0).toLocaleString('en-US');
  const statusLabel=s=>s==='completed'?'COMPLETED':String(s||'').toUpperCase();
+ let dashboardData={events:[]},testMatches=[];
+ function renderManager(events){
+  const active=events.filter(e=>e.status!=='archived');
+  $('managerSummary').innerHTML=[['EVENTS',events.length],['OPEN',active.filter(e=>e.status==='open').length],['COMPLETED',events.filter(e=>e.status==='completed').length],['PROVIDER LINKED',events.filter(e=>e.external_provider&&e.external_event_id).length]].map(x=>'<div class="metric"><small>'+x[0]+'</small><b>'+fmt(x[1])+'</b></div>').join('');
+  $('managerEvents').innerHTML=events.length?'<div class="table-wrap"><table><thead><tr><th>Tournament</th><th>Status</th><th>Tier</th><th>Matches</th><th>Predictions</th><th>Official source</th></tr></thead><tbody>'+events.map(e=>'<tr><td><b>'+esc(e.name)+'</b><br><small>'+esc(e.slug)+'</small></td><td>'+esc(statusLabel(e.status))+'</td><td>'+esc(e.tier||'—')+'</td><td>'+fmt(e.total_matches)+'</td><td>'+fmt(e.total_predictions)+'</td><td>'+esc(e.external_provider||'Not linked')+(e.external_event_id?' · '+esc(e.external_event_id):'')+'<br><small>'+esc(e.discovery_status||'manual')+'</small></td></tr>').join('')+'</tbody></table></div>':'<div class="empty">No tournaments configured.</div>';
+  const current=events.find(e=>e.status!=='completed'&&e.tier==='major')||events.find(e=>e.status!=='completed')||events[0],matches=current?.match_activity||[];
+  $('managerMatches').innerHTML=current?'<h3 style="margin:0 0 10px">'+esc(current.name)+' · match configuration</h3><div class="table-wrap"><table><thead><tr><th>Match</th><th>Teams</th><th>Schedule / lock</th><th>Points</th><th>Result</th><th>Provider ID</th></tr></thead><tbody>'+matches.map(m=>'<tr><td><b>'+esc(m.match_code||m.stage)+'</b><br><small>'+esc(m.stage)+'</small></td><td>'+esc(m.team_a)+' vs '+esc(m.team_b)+'</td><td>'+(m.starts_at?new Date(m.starts_at).toLocaleString():'TBA')+'<br><small>Lock: '+(m.lock_at?new Date(m.lock_at).toLocaleString():'—')+'</small></td><td>'+fmt(m.points)+'</td><td>'+(m.finished?'<span class="paid">'+esc(m.winner_team)+' · '+fmt(m.score_team_a)+':'+fmt(m.score_team_b)+'</span>':'<span class="unpaid">NOT VERIFIED</span>')+'</td><td>'+esc(m.external_match_id||'Not linked')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">No active tournament.</div>';
+ }
+ function updateTestOptions(){const e=dashboardData.events.find(x=>x.id===$('testEvent').value);testMatches=e?.match_activity||[];$('testMatch').innerHTML=testMatches.length?testMatches.map((m,i)=>'<option value="'+i+'">'+esc(m.match_code||m.stage)+' · '+esc(m.team_a)+' vs '+esc(m.team_b)+'</option>').join(''):'<option value="">No matches</option>';updateTestTeams();}
+ function updateTestTeams(){const m=testMatches[Number($('testMatch').value)],opts=m?'<option value="a">'+esc(m.team_a)+'</option><option value="b">'+esc(m.team_b)+'</option>':'<option value="">Unavailable</option>';$('testPick').innerHTML=opts;$('testWinner').innerHTML=opts;$('testResult').textContent=m?'Ready · simulation is isolated from the real tournament.':'No match available.';}
+ function runTest(){const m=testMatches[Number($('testMatch').value)];if(!m){$('testResult').textContent='No match selected.';return;}const correct=$('testPick').value===$('testWinner').value,points=Number(m.points||1);$('testResult').innerHTML='<b>SIMULATION ONLY · '+(correct?'CORRECT PICK':'INCORRECT PICK')+'</b><br>Player pick: '+esc($('testPick').value==='a'?m.team_a:m.team_b)+'<br>Hypothetical winner: '+esc($('testWinner').value==='a'?m.team_a:m.team_b)+'<br>Simulated points: <b>'+fmt(correct?points:0)+'</b> / '+fmt(points)+'<br><small>No database write · no real prediction · no FNC transaction.</small>';}
+
  function rankTable(rows){
   if(!rows?.length)return '<div class="empty">No confirmed leaderboard yet. Rankings appear automatically when official match results are verified.</div>';
   return '<div class="table-wrap"><table><thead><tr><th>Rank</th><th>Twitch player</th><th>Points</th><th>Correct picks</th><th>Accuracy</th><th>FNC prize</th><th>Payout</th></tr></thead><tbody>'+
@@ -224,6 +237,8 @@ table{font-size:14px}th,td{padding:11px 12px}small{font-size:12px}
    '</tbody></table></div>';
  }
  function render(data){
+  dashboardData=data||{events:[]};
+  renderManager(data.events||[]);
   const events=data.events||[];
   const current=events.find(e=>e.status!=='completed'&&e.tier==='major')||events.find(e=>e.status!=='completed')||events[0];
   const completed=events.filter(e=>e.status==='completed');
@@ -283,6 +298,9 @@ table{font-size:14px}th,td{padding:11px 12px}small{font-size:12px}
   }catch(e){status.textContent='Inspection error: '+(e.message||String(e));out.innerHTML='<div class="notice">'+esc(e.message||String(e))+'</div>';}
   finally{if(button)button.disabled=false;}
  }
+ $('testEvent').addEventListener('change',updateTestOptions);
+ $('testMatch').addEventListener('change',updateTestTeams);
+ $('runPickemTest').addEventListener('click',runTest);
  $('discoverPanda').addEventListener('click',discoverPanda);
  $('pandaCandidates').addEventListener('click',e=>{
   const button=e.target.closest('[data-inspect-panda]');
