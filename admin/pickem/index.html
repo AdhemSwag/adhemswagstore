@@ -159,7 +159,17 @@ table{font-size:14px}th,td{padding:11px 12px}small{font-size:12px}
  <p class="muted">Automatic tournament tracking. Read-only statistics, participants, match activity, leaderboard and FNC payouts.</p>
  <div id="message" class="notice" role="status">Checking admin access…</div>
  <section id="workspace" hidden>
-  <div class="notice"><span class="status">AUTO MODE</span><br><b>Everything is handled automatically.</b> Official results update the bracket, rankings and Top 10 FNC rewards. This panel is read-only: participation statistics, match activity, history, leaderboard and winners only. The Major bracket and its teams remain in place until the tournament is completed.</div>
+   <section class="panel" id="providerPanel">
+   <h2>Official data source · PandaScore</h2>
+   <p class="muted">Read-only discovery and tournament inspection. This tool does not edit the event, matches, predictions, FNC rewards or player balances.</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+    <button id="discoverPanda" type="button" style="padding:11px 15px;border:1px solid rgba(255,106,0,.5);background:rgba(255,106,0,.1);color:#ff6a00;font:700 11px 'JetBrains Mono',monospace;cursor:pointer">FIND CS2 TOURNAMENTS</button>
+    <span id="pandaStatus" class="muted" role="status">Waiting for admin action.</span>
+   </div>
+   <div id="pandaCandidates" style="display:grid;gap:10px;margin-top:14px"></div>
+   <div id="pandaInspection" style="margin-top:14px"></div>
+  </section>
+ <div class="notice"><span class="status">AUTO MODE</span><br><b>Everything is handled automatically.</b> Official results update the bracket, rankings and Top 10 FNC rewards. This panel is read-only: participation statistics, match activity, history, leaderboard and winners only. The Major bracket and its teams remain in place until the tournament is completed.</div>
   <div id="summary" class="summary"></div>
   <section class="panel">
    <h2>Participation & match activity</h2>
@@ -241,6 +251,43 @@ table{font-size:14px}th,td{padding:11px 12px}small{font-size:12px}
   if(r.error)throw r.error;
   render(r.data||{});
  }
+ async function discoverPanda(){
+  const button=$('discoverPanda'),status=$('pandaStatus'),list=$('pandaCandidates'),inspection=$('pandaInspection');
+  button.disabled=true;status.textContent='Connecting to PandaScore…';list.innerHTML='';inspection.innerHTML='';
+  try{
+   const r=await db.functions.invoke('pandascore-cs2-discovery',{body:{action:'discover'}});
+   if(r.error)throw r.error;
+   const d=r.data||{};
+   if(!d.ok)throw new Error((d.source_endpoints||[]).map(x=>x.key+': '+(x.error||x.status)).join(' · ')||d.error||'Discovery failed');
+   const items=d.tournaments||[];
+   status.textContent='PandaScore connected · '+items.length+' tournaments found · read-only';
+   if(!items.length){list.innerHTML='<div class="empty">No upcoming or running CS2 tournaments returned by PandaScore.</div>';return;}
+   list.innerHTML=items.map(t=>'<article class="history-item" style="padding:13px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><b>'+esc(t.name)+'</b><div class="history-meta">'+esc(t.league||'')+' · '+esc(t.serie||'')+' · '+esc(t.tier||'Tier unknown')+' · '+(t.begin_at?new Date(t.begin_at).toLocaleDateString():'Date TBA')+'</div><small class="muted">PandaScore ID: '+esc(t.id)+'</small></div><button type="button" data-inspect-panda="'+esc(t.id)+'" style="padding:9px 12px;border:1px solid rgba(255,106,0,.5);background:rgba(255,106,0,.08);color:#ff6a00;font:700 10px JetBrains Mono,monospace;cursor:pointer">INSPECT BRACKET</button></article>').join('');
+  }catch(e){status.textContent='PandaScore error: '+(e.message||String(e));}
+  finally{button.disabled=false;}
+ }
+ async function inspectPanda(id,button){
+  const status=$('pandaStatus'),out=$('pandaInspection');
+  if(!/^\\d{1,20}$/.test(String(id)))return;
+  if(button)button.disabled=true;
+  status.textContent='Inspecting tournament '+id+'…';out.innerHTML='<div class="empty">Reading official tournament, matches and bracket…</div>';
+  try{
+   const r=await db.functions.invoke('pandascore-cs2-discovery',{body:{action:'inspect_tournament',tournament_id:String(id)}});
+   if(r.error)throw r.error;
+   const d=r.data||{};
+   if(!d.ok)throw new Error(d.error||'Inspection failed · '+JSON.stringify(d.endpoints||[]));
+   const t=d.tournament||{},matches=d.matches||[];
+   status.textContent='Inspection complete · no database changes made';
+   out.innerHTML='<div class="notice"><b>'+esc(t.name||'Tournament')+'</b><br>'+esc(t.league||'')+' · '+esc(t.serie||'')+' · '+esc(t.tier||'Tier unknown')+'<br><b>'+Number(d.counts?.matches||matches.length)+'</b> matches · <b>'+Number(d.counts?.bracket_nodes||0)+'</b> bracket nodes · '+(d.has_bracket?'Bracket available':'No bracket reported')+'<br><small>'+esc(d.note||'Read-only inspection.')+'</small></div>'+
+    (matches.length?'<div class="table-wrap"><table><thead><tr><th>Match</th><th>Teams</th><th>Status</th><th>Start</th><th>Score</th><th>Winner</th></tr></thead><tbody>'+matches.map(m=>'<tr><td>'+esc(m.name||m.id||'—')+'<br><small>ID '+esc(m.id)+'</small></td><td>'+esc((m.opponents||[]).map(o=>o.name).filter(Boolean).join(' vs ')||'TBD')+'</td><td>'+esc(m.status||'—')+'</td><td>'+(m.begin_at?new Date(m.begin_at).toLocaleString():'—')+'</td><td>'+esc((m.results||[]).map(x=>x.score).join(' : ')||'—')+'</td><td>'+esc(m.winner?.name||'—')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">PandaScore returned no matches for this tournament.</div>');
+  }catch(e){status.textContent='Inspection error: '+(e.message||String(e));out.innerHTML='<div class="notice">'+esc(e.message||String(e))+'</div>';}
+  finally{if(button)button.disabled=false;}
+ }
+ $('discoverPanda').addEventListener('click',discoverPanda);
+ $('pandaCandidates').addEventListener('click',e=>{
+  const button=e.target.closest('[data-inspect-panda]');
+  if(button)inspectPanda(button.getAttribute('data-inspect-panda'),button);
+ });
  async function boot(){
   const s=await db.auth.getSession();
   if(!s.data?.session?.user){$('message').textContent='Please sign in with your Twitch account.';return;}
