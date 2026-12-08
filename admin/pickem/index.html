@@ -304,7 +304,7 @@ table{font-size:14px}th,td{padding:11px 12px}small{font-size:12px}
  $('teamLogoLookupResults').addEventListener('click',e=>{
   const b=e.target.closest('[data-logo-index]');if(!b)return;
   const t=logoLookupCandidates[Number(b.dataset.logoIndex)];if(!t?.image_url)return;
-  const target=$('logoLookupTarget').value;$ (target).value=t.image_url;
+  const target=$('logoLookupTarget').value;$(target).value=t.image_url;
   $('teamLogoLookupStatus').textContent='Selected '+t.name+'. Review the match and click SAVE MATCH CHANGES to store the logo.';
  });
  async function saveMatchEdit(){const m=testMatches[Number($('testMatch').value)];if(!m?.id){$('editMatchStatus').textContent='Match ID unavailable.';return;}const starts=new Date($('editStarts').value),lock=new Date($('editLock').value),points=Number($('editPoints').value);if(!$('editTeamA').value.trim()||!$('editTeamB').value.trim()||!Number.isFinite(starts.getTime())||!Number.isFinite(lock.getTime())||lock>starts||!Number.isInteger(points)||points<1||points>100){$('editMatchStatus').textContent='Invalid team names, dates, lock time or points.';return;}const b=$('saveMatchEdit');b.disabled=true;try{const r=await db.rpc('admin_pickem_update_match',{p_match_id:m.id,p_team_a:$('editTeamA').value.trim(),p_team_b:$('editTeamB').value.trim(),p_team_a_logo_url:$('editLogoA').value.trim()||null,p_team_b_logo_url:$('editLogoB').value.trim()||null,p_starts_at:starts.toISOString(),p_lock_at:lock.toISOString(),p_points:points});if(r.error)throw r.error;$('editMatchStatus').textContent='Match saved. Refreshing…';await refresh();}catch(e){$('editMatchStatus').textContent='Not saved: '+(e.message||String(e));b.disabled=false;}}
