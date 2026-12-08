@@ -169,6 +169,13 @@ table{font-size:14px}th,td{padding:11px 12px}small{font-size:12px}
    </div>
    <div id="pandaCandidates" style="display:grid;gap:10px;margin-top:14px"></div>
    <div id="pandaInspection" style="margin-top:14px"></div>
+   <div class="admin-divider"></div>
+   <h3 style="color:#ff6a00;margin:14px 0 8px">LINK TO AN ADHEMSWAG TOURNAMENT</h3>
+   <p class="muted">Manual match association after inspecting the official bracket. Only external IDs are saved; team names, schedules, predictions, results and FNC balances are not changed.</p>
+   <label class="muted">Pick'em tournament<select id="pandaLinkEvent" style="display:block;width:100%;max-width:520px;margin-top:6px;padding:11px;background:#111;color:#fff;border:1px solid #444;border-radius:8px"></select></label>
+   <div id="pandaLinkPreview" style="margin-top:12px"><div class="empty">Inspect a PandaScore tournament first.</div></div>
+   <button id="applyPandaLinks" type="button" class="admin-action" disabled>CONFIRM MATCH LINKS</button>
+   <div id="pandaLinkStatus" class="notice">No provider IDs have been linked.</div>
   </section>
  <section class="panel" id="tournamentManager"><h2>Tournament Manager · overview</h2><p class="muted">Tournament configuration, match schedule, provider links and result status. Read-only overview protects live predictions and rewards.</p><div id="managerSummary" class="summary"></div><div id="managerEvents"><div class="empty">Loading tournaments…</div></div><div id="managerMatches" style="margin-top:14px"></div></section>
 <section class="panel" id="eventAdminPanel"><h2>Tournament administration</h2><p class="muted">Create a CS2 event, safely archive an old one, and configure the Top 10 FNC prize table. Archiving preserves matches, predictions, rankings and payout history.</p>
@@ -236,7 +243,7 @@ table{font-size:14px}th,td{padding:11px 12px}small{font-size:12px}
  const fmt=v=>Number(v||0).toLocaleString('en-US');
  const statusLabel=s=>s==='completed'?'COMPLETED':String(s||'').toUpperCase();
  const teamCell=(name,url)=>'<span class="admin-team-cell">'+(url&&/^https:\/\//i.test(url)?'<img class="admin-team-logo" src="'+esc(url)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true">':'<span class="admin-team-logo-fallback">'+esc(String(name||'?').slice(0,2).toUpperCase())+'</span>')+'<b>'+esc(name||'TBD')+'</b></span>';
- let dashboardData={events:[]},testMatches=[],rewardsLoadedEvent=null;
+ let dashboardData={events:[]},testMatches=[],rewardsLoadedEvent=null,pandaInspectionData=null;
  function renderManager(events){
   const active=events.filter(e=>e.status!=='archived');
   $('managerSummary').innerHTML=[['EVENTS',events.length],['OPEN',active.filter(e=>e.status==='open').length],['COMPLETED',events.filter(e=>e.status==='completed').length],['PROVIDER LINKED',events.filter(e=>e.external_provider&&e.external_event_id).length]].map(x=>'<div class="metric"><small>'+x[0]+'</small><b>'+fmt(x[1])+'</b></div>').join('');
@@ -245,6 +252,33 @@ table{font-size:14px}th,td{padding:11px 12px}small{font-size:12px}
   $('managerMatches').innerHTML=current?'<h3 style="margin:0 0 10px">'+esc(current.name)+' · match configuration</h3><div class="table-wrap"><table><thead><tr><th>Match</th><th>Teams</th><th>Schedule / lock</th><th>Points</th><th>Result</th><th>Provider ID</th></tr></thead><tbody>'+matches.map(m=>'<tr><td><b>'+esc(m.match_code||m.stage)+'</b><br><small>'+esc(m.stage)+'</small></td><td><div class="admin-team-pair">'+teamCell(m.team_a,m.team_a_logo_url)+teamCell(m.team_b,m.team_b_logo_url)+'</div></td><td>'+(m.starts_at?new Date(m.starts_at).toLocaleString():'TBA')+'<br><small>Lock: '+(m.lock_at?new Date(m.lock_at).toLocaleString():'—')+'</small></td><td>'+fmt(m.points)+'</td><td>'+(m.finished?'<span class="paid">'+esc(m.winner_team)+' · '+fmt(m.score_team_a)+':'+fmt(m.score_team_b)+'</span>':'<span class="unpaid">NOT VERIFIED</span>')+'</td><td>'+esc(m.external_match_id||'Not linked')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">No active tournament.</div>';
  }
 
+ function syncPandaLinkEvents(){const select=$('pandaLinkEvent');if(!select)return;const previous=select.value;select.innerHTML=(dashboardData.events||[]).filter(e=>!['archived','completed'].includes(e.status)).map(e=>'<option value="'+esc(e.id)+'">'+esc(e.name)+' · '+esc(statusLabel(e.status))+'</option>').join('')||'<option value="">No linkable tournaments</option>';if((dashboardData.events||[]).some(e=>e.id===previous))select.value=previous;}
+ function normalizeTeamName(value){return String(value||'').toLowerCase().replace(/[^a-z0-9]/g,'');}
+ function renderPandaLinkPreview(){
+  const out=$('pandaLinkPreview'),button=$('applyPandaLinks'),event=dashboardData.events.find(e=>e.id===$('pandaLinkEvent').value),matches=event?.match_activity||[],provider=pandaInspectionData?.matches||[];
+  if(!pandaInspectionData){out.innerHTML='<div class="empty">Inspect a PandaScore tournament first.</div>';button.disabled=true;return;}
+  if(!event||!matches.length||!provider.length){out.innerHTML='<div class="empty">Choose a tournament with configured matches and inspect a PandaScore event containing matches.</div>';button.disabled=true;return;}
+  const options=provider.map(m=>{const names=(m.opponents||[]).map(o=>o.name).filter(Boolean);const label=(names.join(' vs ')||'Teams TBA')+' · '+(m.begin_at?new Date(m.begin_at).toLocaleString():'Date TBA')+' · ID '+m.id;return '<option value="'+esc(m.id)+'">'+esc(label)+'</option>';}).join('');
+  out.innerHTML='<div class="table-wrap"><table><thead><tr><th>AdhemSwag match</th><th>PandaScore match</th></tr></thead><tbody>'+matches.map(m=>{
+   const a=normalizeTeamName(m.team_a),b=normalizeTeamName(m.team_b);
+   const auto=provider.find(p=>{const names=(p.opponents||[]).map(o=>normalizeTeamName(o.name));return names.length===2&&names.includes(a)&&names.includes(b)&&a&&b;});
+   const selected=auto?String(auto.id):'';
+   return '<tr><td><b>'+esc(m.match_code||m.stage)+'</b><br>'+esc(m.team_a)+' vs '+esc(m.team_b)+'<br><small>'+esc(m.starts_at?new Date(m.starts_at).toLocaleString():'Date TBA')+' · '+(Number(m.predictions)||0)+' picks</small></td><td><select data-panda-link-match="'+esc(m.id)+'" style="width:100%;min-width:220px;padding:9px;background:#111;color:#fff;border:1px solid #444;border-radius:6px"><option value="">Do not link</option>'+options+'</select></td></tr>';
+  }).join('')+'</tbody></table></div><p class="muted">Automatic suggestions appear only when both team names match exactly. Check every selected pair before confirming.</p>';
+  out.querySelectorAll('[data-panda-link-match]').forEach(el=>{const m=matches.find(x=>x.id===el.dataset.pandaLinkMatch),a=normalizeTeamName(m?.team_a),b=normalizeTeamName(m?.team_b),auto=provider.find(p=>{const names=(p.opponents||[]).map(o=>normalizeTeamName(o.name));return names.length===2&&names.includes(a)&&names.includes(b)&&a&&b;});if(auto)el.value=String(auto.id);});
+  button.disabled=false;
+ }
+ async function applyPandaLinks(){
+  const eventId=$('pandaLinkEvent').value,event=dashboardData.events.find(e=>e.id===eventId),externalEventId=String(pandaInspectionData?.tournament?.id||'');
+  const links=[...$('pandaLinkPreview').querySelectorAll('[data-panda-link-match]')].filter(el=>el.value).map(el=>({match_id:el.dataset.pandaLinkMatch,external_match_id:String(el.value)}));
+  if(!event||!/^\d{1,20}$/.test(externalEventId)||!links.length){$('pandaLinkStatus').textContent='Select a tournament and at least one verified match pair.';return;}
+  const unique=new Set(links.map(x=>x.external_match_id));if(unique.size!==links.length){$('pandaLinkStatus').textContent='A PandaScore match is selected more than once. Correct the duplicates.';return;}
+  if(!confirm('Link '+links.length+' PandaScore matches to '+event.name+'? This saves provider IDs only. It does not change team names, schedules, picks, results or FNC.'))return;
+  const button=$('applyPandaLinks');button.disabled=true;
+  try{const r=await db.rpc('admin_pickem_link_pandascore',{p_event_id:eventId,p_external_event_id:externalEventId,p_links:links});if(r.error)throw r.error;$('pandaLinkStatus').textContent='Linked '+Number(r.data?.matches_linked||links.length)+' match IDs to '+event.name+'. Predictions and FNC balances unchanged.';await refresh();renderPandaLinkPreview();}
+  catch(e){$('pandaLinkStatus').textContent='Links not saved: '+(e.message||String(e));}
+  finally{button.disabled=false;}
+ }
  function eventOptions(){const events=dashboardData.events||[];const opts=events.map(e=>'<option value="'+esc(e.id)+'">'+esc(e.name)+' · '+esc(statusLabel(e.status))+'</option>').join('');const archiveValue=$('archiveEventSelect').value,rewardValue=$('rewardEventSelect').value;$('archiveEventSelect').innerHTML=opts||'<option value="">No tournaments</option>';$('rewardEventSelect').innerHTML=opts||'<option value="">No tournaments</option>';if(events.some(e=>e.id===archiveValue))$('archiveEventSelect').value=archiveValue;if(events.some(e=>e.id===rewardValue))$('rewardEventSelect').value=rewardValue;if(events.length&&rewardsLoadedEvent!==$('rewardEventSelect').value)loadRewards().catch(e=>$('rewardStatus').textContent='Could not load rewards: '+e.message);}
  async function createEvent(){const b=$('createEventBtn'),start=new Date($('newEventStart').value),end=new Date($('newEventEnd').value);const name=$('newEventName').value.trim(),slug=$('newEventSlug').value.trim().toLowerCase(),organizer=$('newEventOrganizer').value.trim();if(!name||!slug||!organizer||!Number.isFinite(start.getTime())||!Number.isFinite(end.getTime())||end<start){$('createEventStatus').textContent='Complete name, slug, organizer and valid dates.';return;}b.disabled=true;try{const r=await db.rpc('admin_pickem_create_event',{p_slug:slug,p_name:name,p_tier:$('newEventTier').value,p_organizer:organizer,p_starts_at:start.toISOString(),p_ends_at:end.toISOString(),p_description:$('newEventDescription').value.trim()||null});if(r.error)throw r.error;$('createEventStatus').textContent='Tournament created. ID: '+r.data+'. Refreshing…';await refresh();$('newEventName').value='';$('newEventSlug').value='';$('newEventDescription').value='';}catch(e){$('createEventStatus').textContent='Not created: '+(e.message||String(e));}finally{b.disabled=false;}}
  async function archiveEvent(){const id=$('archiveEventSelect').value,e=dashboardData.events.find(x=>x.id===id);if(!id||!e){$('archiveEventStatus').textContent='Select a tournament first.';return;}if(!confirm('Archive '+e.name+'? All historical data will be preserved.'))return;const b=$('archiveEventBtn');b.disabled=true;try{const r=await db.rpc('admin_pickem_archive_event',{p_event_id:id});if(r.error)throw r.error;$('archiveEventStatus').textContent='Tournament archived. Historical data preserved.';await refresh();}catch(err){$('archiveEventStatus').textContent='Archive failed: '+(err.message||String(err));}finally{b.disabled=false;}}
@@ -266,6 +300,7 @@ table{font-size:14px}th,td{padding:11px 12px}small{font-size:12px}
   dashboardData=data||{events:[]};
   renderManager(data.events||[]);
   eventOptions();
+  syncPandaLinkEvents();
   $('testEvent').innerHTML=(data.events||[]).map(e=>'<option value="'+esc(e.id)+'">'+esc(e.name)+' · '+esc(statusLabel(e.status))+'</option>').join('');
   updateTestOptions();
   const events=data.events||[];
@@ -297,7 +332,7 @@ table{font-size:14px}th,td{padding:11px 12px}small{font-size:12px}
  }
  async function discoverPanda(){
   const button=$('discoverPanda'),status=$('pandaStatus'),list=$('pandaCandidates'),inspection=$('pandaInspection');
-  button.disabled=true;status.textContent='Connecting to PandaScore…';list.innerHTML='';inspection.innerHTML='';
+  button.disabled=true;status.textContent='Connecting to PandaScore…';list.innerHTML='';inspection.innerHTML='';pandaInspectionData=null;renderPandaLinkPreview();
   try{
    const r=await db.functions.invoke('pandascore-cs2-discovery',{body:{action:'discover'}});
    if(r.error)throw r.error;
@@ -321,9 +356,11 @@ table{font-size:14px}th,td{padding:11px 12px}small{font-size:12px}
    const d=r.data||{};
    if(!d.ok)throw new Error(d.error||'Inspection failed · '+JSON.stringify(d.endpoints||[]));
    const t=d.tournament||{},matches=d.matches||[];
+   pandaInspectionData=d;
    status.textContent='Inspection complete · no database changes made';
    out.innerHTML='<div class="notice"><b>'+esc(t.name||'Tournament')+'</b><br>'+esc(t.league||'')+' · '+esc(t.serie||'')+' · '+esc(t.tier||'Tier unknown')+'<br><b>'+Number(d.counts?.matches||matches.length)+'</b> matches · <b>'+Number(d.counts?.bracket_nodes||0)+'</b> bracket nodes · '+(d.has_bracket?'Bracket available':'No bracket reported')+'<br><small>'+esc(d.note||'Read-only inspection.')+'</small></div>'+
     (matches.length?'<div class="table-wrap"><table><thead><tr><th>Match</th><th>Teams</th><th>Status</th><th>Start</th><th>Score</th><th>Winner</th></tr></thead><tbody>'+matches.map(m=>'<tr><td>'+esc(m.name||m.id||'—')+'<br><small>ID '+esc(m.id)+'</small></td><td>'+esc((m.opponents||[]).map(o=>o.name).filter(Boolean).join(' vs ')||'TBD')+'</td><td>'+esc(m.status||'—')+'</td><td>'+(m.begin_at?new Date(m.begin_at).toLocaleString():'—')+'</td><td>'+esc((m.results||[]).map(x=>x.score).join(' : ')||'—')+'</td><td>'+esc(m.winner?.name||'—')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">PandaScore returned no matches for this tournament.</div>');
+   renderPandaLinkPreview();
   }catch(e){status.textContent='Inspection error: '+(e.message||String(e));out.innerHTML='<div class="notice">'+esc(e.message||String(e))+'</div>';}
   finally{if(button)button.disabled=false;}
  }
@@ -336,6 +373,8 @@ table{font-size:14px}th,td{padding:11px 12px}small{font-size:12px}
  $('saveMatchEdit').addEventListener('click',saveMatchEdit);
  $('runPickemTest').addEventListener('click',runTest);
  $('discoverPanda').addEventListener('click',discoverPanda);
+ $('pandaLinkEvent').addEventListener('change',renderPandaLinkPreview);
+ $('applyPandaLinks').addEventListener('click',applyPandaLinks);
  $('pandaCandidates').addEventListener('click',e=>{
   const button=e.target.closest('[data-inspect-panda]');
   if(button)inspectPanda(button.getAttribute('data-inspect-panda'),button);
