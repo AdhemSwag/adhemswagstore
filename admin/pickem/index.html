@@ -358,7 +358,7 @@ table{font-size:14px}th,td{padding:11px 12px}small{font-size:12px}
    const r=await db.functions.invoke('pandascore-cs2-discovery',{body:{action:'inspect_tournament',tournament_id:String(id)}});
    if(r.error)throw r.error;
    const d=r.data||{};
-   if(!d.ok)throw new Error(d.error||'Inspection failed · '+JSON.stringify(d.endpoints||[]));
+   if(!d.ok){const endpoints=(d.endpoints||[]).map(x=>x.key+': HTTP '+x.status+(x.required?' (required)':' (optional)')).join(' · ');throw new Error((d.error||'Inspection failed')+(endpoints?' · '+endpoints:''));}
    const t=d.tournament||{},matches=d.matches||[];
    pandaInspectionData=d;
    status.textContent='Inspection complete · no database changes made';
