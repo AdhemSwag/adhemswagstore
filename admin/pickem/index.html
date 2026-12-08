@@ -209,8 +209,8 @@ table{font-size:14px}th,td{padding:11px 12px}small{font-size:12px}
  const statusLabel=s=>s==='completed'?'COMPLETED':String(s||'').toUpperCase();
  function rankTable(rows){
   if(!rows?.length)return '<div class="empty">No confirmed leaderboard yet. Rankings appear automatically when official match results are verified.</div>';
-  return '<div class="table-wrap"><table><thead><tr><th>Rank</th><th>Twitch player</th><th>Points</th><th>Correct picks</th><th>FNC prize</th><th>Payout</th></tr></thead><tbody>'+
-   rows.map(x=>'<tr><td class="rank">#'+fmt(x.place)+'</td><td><b>'+esc(x.username||'Unknown')+'</b></td><td>'+fmt(x.points)+'</td><td>'+fmt(x.correct)+' / '+fmt(x.submitted)+'</td><td class="prize">'+fmt(x.prize_fnc)+' FNC</td><td>'+(x.paid?'<span class="paid">PAID</span>':'<span class="unpaid">'+(x.prize_fnc?'PENDING':'—')+'</span>')+'</td></tr>').join('')+
+  return '<div class="table-wrap"><table><thead><tr><th>Rank</th><th>Twitch player</th><th>Points</th><th>Correct picks</th><th>Accuracy</th><th>FNC prize</th><th>Payout</th></tr></thead><tbody>'+
+   rows.map(x=>'<tr><td class="rank">#'+fmt(x.place)+'</td><td><b>'+esc(x.username||'Unknown')+'</b></td><td>'+fmt(x.points)+'</td><td>'+fmt(x.correct)+' / '+fmt(x.submitted)+'</td><td>'+((Number(x.submitted)||0)>0?Math.round((Number(x.correct)||0)/Number(x.submitted)*100):0)+'%</td><td class="prize">'+fmt(x.prize_fnc)+' FNC</td><td>'+(x.paid?'<span class="paid">PAID</span>':'<span class="unpaid">'+(x.prize_fnc?'PENDING':'—')+'</span>')+'</td></tr>').join('')+
    '</tbody></table></div>';
  }
  function render(data){
