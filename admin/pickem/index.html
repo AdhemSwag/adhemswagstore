@@ -365,7 +365,12 @@ table{font-size:14px}th,td{padding:11px 12px}small{font-size:12px}
    out.innerHTML='<div class="notice"><b>'+esc(t.name||'Tournament')+'</b><br>'+esc(t.league||'')+' · '+esc(t.serie||'')+' · '+esc(t.tier||'Tier unknown')+'<br><b>'+Number(d.counts?.matches||matches.length)+'</b> matches · <b>'+Number(d.counts?.bracket_nodes||0)+'</b> bracket nodes · '+(d.has_bracket?'Bracket available':'No bracket reported')+'<br><small>'+esc(d.note||'Read-only inspection.')+'</small>'+(d.warning?'<br><small class="muted">'+esc(d.warning)+'</small>':'')+'</div>'+
     (matches.length?'<div class="table-wrap"><table><thead><tr><th>Match</th><th>Teams</th><th>Status</th><th>Start</th><th>Score</th><th>Winner</th></tr></thead><tbody>'+matches.map(m=>'<tr><td>'+esc(m.name||m.id||'—')+'<br><small>ID '+esc(m.id)+'</small></td><td>'+esc((m.opponents||[]).map(o=>o.name).filter(Boolean).join(' vs ')||'TBD')+'</td><td>'+esc(m.status||'—')+'</td><td>'+(m.begin_at?new Date(m.begin_at).toLocaleString():'—')+'</td><td>'+esc((m.results||[]).map(x=>x.score).join(' : ')||'—')+'</td><td>'+esc(m.winner?.name||'—')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">PandaScore returned no matches for this tournament.</div>');
    renderPandaLinkPreview();
-  }catch(e){status.textContent='Inspection error: '+(e.message||String(e));out.innerHTML='<div class="notice">'+esc(e.message||String(e))+'</div>';}
+  }catch(e){
+   let detail=e.message||String(e);
+   try{const response=e.context;if(response&&typeof response.clone==='function'){const payload=await response.clone().json();detail=payload.error||detail;if(payload.endpoints)detail+=' · '+payload.endpoints.map(x=>x.key+': HTTP '+x.status+(x.required?' (required)':' (optional)')).join(' · ');}}
+   catch{}
+   status.textContent='Inspection error: '+detail;out.innerHTML='<div class="notice">'+esc(detail)+'</div>';
+  }
   finally{if(button)button.disabled=false;}
  }
  $('createEventBtn').addEventListener('click',createEvent);
