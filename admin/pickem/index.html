@@ -268,7 +268,7 @@ table{font-size:14px}th,td{padding:11px 12px}small{font-size:12px}
  }
  async function inspectPanda(id,button){
   const status=$('pandaStatus'),out=$('pandaInspection');
-  if(!/^\\d{1,20}$/.test(String(id)))return;
+  if(!/^[0-9]{1,20}$/.test(String(id)))return;
   if(button)button.disabled=true;
   status.textContent='Inspecting tournament '+id+'…';out.innerHTML='<div class="empty">Reading official tournament, matches and bracket…</div>';
   try{
