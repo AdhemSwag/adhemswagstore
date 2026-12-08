@@ -6,7 +6,7 @@
 <link rel="icon" href="/favicon.ico">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#05070a;--panel:#0b1116;--cyan:#ff6a00;--white:#eaf6f8;--muted:#82949b;--line:rgba(255,106,0,.18);--green:#39e58c;--red:#ff7373;--gold:#ffc857}
+:root{--bg:#05070a;--panel:#0b1116;--cyan:#11d9f7;--white:#eaf6f8;--muted:#82949b;--line:rgba(17,217,247,.18);--green:#39e58c;--red:#ff7373;--gold:#ffc857}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.65 Inter,sans-serif}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px clamp(16px,4vw,40px);border-bottom:1px solid var(--line);background:#080d11}
 .brand{font:800 14px 'JetBrains Mono',monospace;letter-spacing:.12em}.brand span{color:var(--cyan)}
@@ -15,7 +15,7 @@ a{color:var(--cyan);text-decoration:none}.account a{display:inline-block;border:
 h1{font:800 clamp(27px,4vw,39px) 'JetBrains Mono',monospace;margin:0 0 6px}h1 span{color:var(--cyan)}
 h2{font:700 17px 'JetBrains Mono',monospace;color:var(--cyan);margin:0 0 14px;text-transform:uppercase}
 h3{font-size:15px;margin:0}.muted{color:var(--muted);font-size:14px;line-height:1.8}
-.notice{padding:15px 17px;margin:17px 0;border:1px solid var(--line);background:rgba(255,106,0,.04);border-radius:9px;color:#b8c9ce;line-height:1.75}
+.notice{padding:15px 17px;margin:17px 0;border:1px solid var(--line);background:rgba(17,217,247,.04);border-radius:9px;color:#b8c9ce;line-height:1.75}
 .panel{padding:20px;border:1px solid var(--line);border-radius:11px;background:linear-gradient(145deg,#0d151a,#080d10);margin-top:16px}
 .status{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border:1px solid var(--line);border-radius:99px;color:var(--cyan);font:10px 'JetBrains Mono',monospace;text-transform:uppercase}
 .status.done{color:var(--green);border-color:rgba(57,229,140,.3)}.status.pending{color:var(--gold);border-color:rgba(255,200,87,.3)}
@@ -29,7 +29,7 @@ th,td{padding:13px 14px;text-align:left;border-bottom:1px solid rgba(130,148,155
 th{color:var(--muted);font:11px 'JetBrains Mono',monospace;text-transform:uppercase}
 td{color:#d5e2e5}tbody tr:last-child td{border-bottom:0}
 .rank{font:700 14px 'JetBrains Mono',monospace;color:var(--cyan)}
-.admin-team-pair{display:grid;gap:7px;min-width:210px}.admin-team-cell{display:flex;align-items:center;gap:9px;min-height:34px}.admin-team-logo,.admin-team-logo-fallback{width:30px;height:30px;flex:0 0 30px;object-fit:contain;border-radius:5px;background:rgba(255,255,255,.035)}.admin-team-logo-fallback{display:inline-flex;align-items:center;justify-content:center;color:#ff6a00;border:1px solid rgba(255,106,0,.25);font:700 10px 'JetBrains Mono',monospace}.admin-team-cell b{font-size:12px;line-height:1.3}
+.admin-team-pair{display:grid;gap:7px;min-width:210px}.admin-team-cell{display:flex;align-items:center;gap:9px;min-height:34px}.admin-team-logo,.admin-team-logo-fallback{width:30px;height:30px;flex:0 0 30px;object-fit:contain;border-radius:5px;background:rgba(255,255,255,.035)}.admin-team-logo-fallback{display:inline-flex;align-items:center;justify-content:center;color:#11d9f7;border:1px solid rgba(17,217,247,.25);font:700 10px 'JetBrains Mono',monospace}.admin-team-cell b{font-size:12px;line-height:1.3}
 .prize{font-weight:700;color:var(--gold)}.paid{color:var(--green);font-weight:700}.unpaid{color:var(--gold);font-weight:700}
 .history-item{border:1px solid rgba(130,148,155,.18);border-radius:9px;margin-top:12px;overflow:hidden}
 .history-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px;background:#0a1217}
@@ -40,49 +40,49 @@ td{color:#d5e2e5}tbody tr:last-child td{border-bottom:0}
 @media(max-width:760px){.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:23px 13px 50px}.panel{padding:15px}.top{align-items:flex-start;flex-wrap:wrap}.account{display:flex;gap:8px}.account a{font-size:10px}.metric b{font-size:21px}table{font-size:12px}th,td{padding:11px 10px}}
 </style>
 <style id="adhemswag-pickem-admin-shell-v2">body{padding-left:200px!important;background:#05070a;color:#eaf6f8;font-family:Inter,sans-serif}
-.sidebar{position:fixed;top:0;left:0;width:200px;height:100vh;z-index:100;background:rgba(5,7,10,.96);border-right:1px solid rgba(255,106,0,.16);display:flex;flex-direction:column;padding:22px 12px;gap:2px;overflow-y:auto}
+.sidebar{position:fixed;top:0;left:0;width:200px;height:100vh;z-index:100;background:rgba(5,7,10,.96);border-right:1px solid rgba(17,217,247,.16);display:flex;flex-direction:column;padding:22px 12px;gap:2px;overflow-y:auto}
 .sidebar-brand{display:flex;align-items:center;justify-content:center;padding:10px 8px 20px}.sidebar-brand img{width:100%;max-width:190px;height:auto;object-fit:contain}
 .sidebar-link{display:flex;align-items:center;gap:12px;min-height:44px;padding:11px 12px;color:#9aaeb5;text-decoration:none;font:600 13px/1.25 Inter,sans-serif;border-radius:6px}
-.sidebar-link svg,.sidebar-link img{width:18px;height:18px;flex:0 0 18px}.sidebar-link:hover{color:#ff6a00;background:rgba(255,106,0,.06)}
-.sidebar-divider{height:1px;background:rgba(255,106,0,.16);margin:10px}.sidebar-section-label{font:600 10px/1.4 'JetBrains Mono',monospace;color:#82949b;letter-spacing:.14em;text-transform:uppercase;margin:14px 10px 7px}
+.sidebar-link svg,.sidebar-link img{width:18px;height:18px;flex:0 0 18px}.sidebar-link:hover{color:#11d9f7;background:rgba(17,217,247,.06)}
+.sidebar-divider{height:1px;background:rgba(17,217,247,.16);margin:10px}.sidebar-section-label{font:600 10px/1.4 'JetBrains Mono',monospace;color:#82949b;letter-spacing:.14em;text-transform:uppercase;margin:14px 10px 7px}
 .mobile-nav-scrim{display:none}
-.adhem-topbar{position:sticky;top:0;z-index:80;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px clamp(16px,3vw,36px);border-bottom:1px solid rgba(255,106,0,.16);background:rgba(5,7,10,.96);backdrop-filter:blur(8px)}
-.adhem-topbar-left{display:flex;align-items:center;gap:10px;color:#82949b;font:600 12px 'JetBrains Mono',monospace;letter-spacing:.08em}.adhem-topbar-mark{width:7px;height:7px;background:#ff6a00;box-shadow:0 0 9px rgba(255,106,0,.7)}
-.adhem-topbar-brand{color:#eaf6f8}.adhem-topbar-brand span{color:#ff6a00}
-.account{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.account a{display:inline-flex;align-items:center;min-height:36px;padding:7px 12px;border:1px solid rgba(255,106,0,.3);color:#ff6a00;text-decoration:none;font:700 12px 'JetBrains Mono',monospace}
+.adhem-topbar{position:sticky;top:0;z-index:80;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px clamp(16px,3vw,36px);border-bottom:1px solid rgba(17,217,247,.16);background:rgba(5,7,10,.96);backdrop-filter:blur(8px)}
+.adhem-topbar-left{display:flex;align-items:center;gap:10px;color:#82949b;font:600 12px 'JetBrains Mono',monospace;letter-spacing:.08em}.adhem-topbar-mark{width:7px;height:7px;background:#11d9f7;box-shadow:0 0 9px rgba(17,217,247,.7)}
+.adhem-topbar-brand{color:#eaf6f8}.adhem-topbar-brand span{color:#11d9f7}
+.account{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.account a{display:inline-flex;align-items:center;min-height:36px;padding:7px 12px;border:1px solid rgba(17,217,247,.3);color:#11d9f7;text-decoration:none;font:700 12px 'JetBrains Mono',monospace}
 .wrap{width:min(1180px,calc(100% - 48px));max-width:1180px;margin:0 auto;padding:26px 0 40px}
-footer{position:relative;z-index:1;text-align:center;padding:28px 20px 38px;border-top:1px solid rgba(255,106,0,.16);font:12px/1.6 'JetBrains Mono',monospace;color:#82949b}
-footer a{color:#ff6a00;text-decoration:none}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1180px;margin:0 auto}
-.footer-socials{display:flex;gap:10px;flex-wrap:wrap}.footer-socials a{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,106,0,.5)}.footer-socials svg{width:19px;height:19px;fill:#ff6a00}
+footer{position:relative;z-index:1;text-align:center;padding:28px 20px 38px;border-top:1px solid rgba(17,217,247,.16);font:12px/1.6 'JetBrains Mono',monospace;color:#82949b}
+footer a{color:#11d9f7;text-decoration:none}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1180px;margin:0 auto}
+.footer-socials{display:flex;gap:10px;flex-wrap:wrap}.footer-socials a{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(17,217,247,.5)}.footer-socials svg{width:19px;height:19px;fill:#11d9f7}
 h1{font-size:clamp(24px,3vw,32px);line-height:1.15}.panel h2{font-size:20px;line-height:1.3}
 .muted,.notice,.empty{font-size:14px;line-height:1.55}.status,.paid,.unpaid{font-size:12px;line-height:1.4}
 table{font-size:14px}th,td{padding:11px 12px}small{font-size:12px}
 @media(max-width:1024px){body{padding-left:64px!important}.sidebar{width:64px}.sidebar-brand{padding:8px 4px 14px}.sidebar-link{justify-content:center;padding:12px 4px}.sidebar-link span,.sidebar-section-label{display:none}}
-@media(max-width:700px){body{padding:0 0 88px!important;overflow-x:hidden}.sidebar{position:fixed!important;top:0!important;left:0!important;bottom:0!important;width:min(330px,88vw)!important;height:100dvh!important;max-width:88vw!important;z-index:10020!important;transform:translateX(-110%);transition:transform .28s ease;padding:18px 16px 28px!important;background:rgba(5,8,12,.98)!important;box-shadow:16px 0 55px rgba(0,0,0,.55)}.sidebar.mobile-open{transform:translateX(0)}.sidebar-brand{justify-content:center!important;padding:12px 10px 24px!important}.sidebar-brand img{max-width:230px!important;max-height:74px!important}.sidebar-link{justify-content:flex-start!important;min-height:48px!important;padding:12px 13px!important;font-size:13px!important}.sidebar-link span{display:inline!important}.sidebar-section-label{display:block!important}.mobile-nav-scrim{display:block;position:fixed;inset:0;z-index:10010;background:rgba(0,0,0,.62);opacity:0;visibility:hidden}.mobile-nav-scrim.open{opacity:1;visibility:visible}.mobile-bottom-nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:10000;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:8px;background:rgba(8,13,18,.96);border:1px solid rgba(255,106,0,.22);border-radius:18px}.mobile-bottom-nav a,.mobile-bottom-nav button{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;background:transparent;color:#809197;text-decoration:none;font:700 10px 'JetBrains Mono',monospace}.mobile-bottom-nav .mbn-icon{width:21px;height:21px}.adhem-topbar{min-height:52px;padding:8px 12px}.adhem-topbar-left{font-size:10px}.adhem-topbar-left>span:last-child{display:none}.account{gap:5px}.account a{min-height:36px;padding:6px 8px;font-size:11px}.wrap{width:calc(100% - 24px);padding:18px 0 28px}.footer-inner{flex-direction:column;text-align:center}.footer-socials{justify-content:center}}
+@media(max-width:700px){body{padding:0 0 88px!important;overflow-x:hidden}.sidebar{position:fixed!important;top:0!important;left:0!important;bottom:0!important;width:min(330px,88vw)!important;height:100dvh!important;max-width:88vw!important;z-index:10020!important;transform:translateX(-110%);transition:transform .28s ease;padding:18px 16px 28px!important;background:rgba(5,8,12,.98)!important;box-shadow:16px 0 55px rgba(0,0,0,.55)}.sidebar.mobile-open{transform:translateX(0)}.sidebar-brand{justify-content:center!important;padding:12px 10px 24px!important}.sidebar-brand img{max-width:230px!important;max-height:74px!important}.sidebar-link{justify-content:flex-start!important;min-height:48px!important;padding:12px 13px!important;font-size:13px!important}.sidebar-link span{display:inline!important}.sidebar-section-label{display:block!important}.mobile-nav-scrim{display:block;position:fixed;inset:0;z-index:10010;background:rgba(0,0,0,.62);opacity:0;visibility:hidden}.mobile-nav-scrim.open{opacity:1;visibility:visible}.mobile-bottom-nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:10000;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:8px;background:rgba(8,13,18,.96);border:1px solid rgba(17,217,247,.22);border-radius:18px}.mobile-bottom-nav a,.mobile-bottom-nav button{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;background:transparent;color:#809197;text-decoration:none;font:700 10px 'JetBrains Mono',monospace}.mobile-bottom-nav .mbn-icon{width:21px;height:21px}.adhem-topbar{min-height:52px;padding:8px 12px}.adhem-topbar-left{font-size:10px}.adhem-topbar-left>span:last-child{display:none}.account{gap:5px}.account a{min-height:36px;padding:6px 8px;font-size:11px}.wrap{width:calc(100% - 24px);padding:18px 0 28px}.footer-inner{flex-direction:column;text-align:center}.footer-socials{justify-content:center}}
 @media(min-width:701px){.mobile-bottom-nav,.mobile-nav-scrim{display:none!important}}
 .match-top,.match-meta,.match-status,.match-points,.match-time,.stage-tab{font-size:12px!important;line-height:1.45!important}.team-name,.team-identity .team-name{font-size:14px!important;line-height:1.35!important}
 .team-logo,.team-logo-wrap,.team-logo-fallback{width:42px!important;height:42px!important;object-fit:contain!important}.team-logo img,.team-logo-wrap img{width:100%!important;height:100%!important;object-fit:contain!important}
 </style><style id="adhemswag-pickem-admin-theme-v2">
-:root{--bg:#07090c;--panel:#10161c;--cyan:#ff6a00;--white:#f4f7f8;--muted:#91a0a7;--line:rgba(255,106,0,.22)}
+:root{--bg:#07090c;--panel:#10161c;--cyan:#11d9f7;--white:#f4f7f8;--muted:#91a0a7;--line:rgba(17,217,247,.22)}
 html{scroll-behavior:smooth}
-body{background-color:#07090c!important;background-image:radial-gradient(ellipse at 82% 0%,rgba(255,106,0,.075),transparent 34%),linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.012) 1px,transparent 1px)!important;background-size:auto,44px 44px,44px 44px}
-.sidebar{background:rgba(7,10,14,.97)!important;border-right-color:rgba(255,106,0,.2)!important}
+body{background-color:#07090c!important;background-image:radial-gradient(ellipse at 82% 0%,rgba(17,217,247,.075),transparent 34%),linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.012) 1px,transparent 1px)!important;background-size:auto,44px 44px,44px 44px}
+.sidebar{background:rgba(7,10,14,.97)!important;border-right-color:rgba(17,217,247,.2)!important}
 .sidebar-link{transition:background .18s ease,border-color .18s ease,color .18s ease}
-.sidebar-link:hover,.sidebar-link.active{background:rgba(255,106,0,.09)!important;border-color:rgba(255,106,0,.18)!important;color:#ff8a36!important}
-.adhem-topbar{background:rgba(7,10,14,.95)!important;border-bottom-color:rgba(255,106,0,.22)!important;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.sidebar-link:hover,.sidebar-link.active{background:rgba(17,217,247,.09)!important;border-color:rgba(17,217,247,.18)!important;color:#11d9f7!important}
+.adhem-topbar{background:rgba(7,10,14,.95)!important;border-bottom-color:rgba(17,217,247,.22)!important;box-shadow:0 8px 28px rgba(0,0,0,.18)}
 .wrap{max-width:1320px!important;padding:clamp(20px,3vw,38px) clamp(14px,2.5vw,30px) 72px!important}
 .wrap>h1{letter-spacing:-.04em}
-.panel{border-radius:14px!important;border-color:rgba(255,106,0,.22)!important;background:linear-gradient(145deg,rgba(17,25,32,.97),rgba(8,12,16,.98))!important;box-shadow:0 12px 32px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.02)!important;padding:clamp(16px,2vw,23px)!important}
+.panel{border-radius:14px!important;border-color:rgba(17,217,247,.22)!important;background:linear-gradient(145deg,rgba(17,25,32,.97),rgba(8,12,16,.98))!important;box-shadow:0 12px 32px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.02)!important;padding:clamp(16px,2vw,23px)!important}
 .panel h2{letter-spacing:.04em}
-.notice{border-radius:11px!important;background:linear-gradient(110deg,rgba(255,106,0,.075),rgba(12,18,23,.82))!important;border-color:rgba(255,106,0,.24)!important}
-.status{background:rgba(255,106,0,.055)!important}
-.empty{border:1px dashed rgba(255,106,0,.2);border-radius:11px;background:rgba(255,255,255,.012)}
+.notice{border-radius:11px!important;background:linear-gradient(110deg,rgba(17,217,247,.075),rgba(12,18,23,.82))!important;border-color:rgba(17,217,247,.24)!important}
+.status{background:rgba(17,217,247,.055)!important}
+.empty{border:1px dashed rgba(17,217,247,.2);border-radius:11px;background:rgba(255,255,255,.012)}
 .wrap button{border-radius:9px;transition:filter .16s ease,transform .16s ease,border-color .16s ease}
 .wrap button:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}
-.wrap button:focus-visible,.wrap a:focus-visible,.wrap input:focus-visible,.wrap select:focus-visible{outline:2px solid #ff8a36!important;outline-offset:3px}
+.wrap button:focus-visible,.wrap a:focus-visible,.wrap input:focus-visible,.wrap select:focus-visible{outline:2px solid #11d9f7!important;outline-offset:3px}
 .wrap input,.wrap select,.wrap textarea{border-radius:8px!important}
-.table-wrap{border-radius:11px;border:1px solid rgba(255,106,0,.14)}
-footer{border-top-color:rgba(255,106,0,.2)!important;background:#070b0f!important}
+.table-wrap{border-radius:11px;border:1px solid rgba(17,217,247,.14)}
+footer{border-top-color:rgba(17,217,247,.2)!important;background:#070b0f!important}
 @media(max-width:700px){.wrap{padding:18px 12px 54px!important}.panel{padding:15px!important;border-radius:12px!important}.adhem-topbar{gap:8px;flex-wrap:wrap}.account{display:flex;flex-wrap:wrap;gap:6px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -188,13 +188,13 @@ footer{border-top-color:rgba(255,106,0,.2)!important;background:#070b0f!importan
    <h2>Official data source · PandaScore</h2>
    <p class="muted">Read-only discovery and tournament inspection. This tool does not edit the event, matches, predictions, FNC rewards or player balances.</p>
    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-    <button id="discoverPanda" type="button" style="padding:11px 15px;border:1px solid rgba(255,106,0,.5);background:rgba(255,106,0,.1);color:#ff6a00;font:700 11px 'JetBrains Mono',monospace;cursor:pointer">FIND CS2 TOURNAMENTS</button>
+    <button id="discoverPanda" type="button" style="padding:11px 15px;border:1px solid rgba(17,217,247,.5);background:rgba(17,217,247,.1);color:#11d9f7;font:700 11px 'JetBrains Mono',monospace;cursor:pointer">FIND CS2 TOURNAMENTS</button>
     <span id="pandaStatus" class="muted" role="status">Waiting for admin action.</span>
    </div>
    <div id="pandaCandidates" style="display:grid;gap:10px;margin-top:14px"></div>
    <div id="pandaInspection" style="margin-top:14px"></div>
    <div class="admin-divider"></div>
-   <h3 style="color:#ff6a00;margin:14px 0 8px">LINK TO AN ADHEMSWAG TOURNAMENT</h3>
+   <h3 style="color:#11d9f7;margin:14px 0 8px">LINK TO AN ADHEMSWAG TOURNAMENT</h3>
    <p class="muted">Manual match association after inspecting the official bracket. Only external IDs are saved; team names, schedules, predictions, results and FNC balances are not changed.</p>
    <label class="muted">Pick'em tournament<select id="pandaLinkEvent" style="display:block;width:100%;max-width:520px;margin-top:6px;padding:11px;background:#111;color:#fff;border:1px solid #444;border-radius:8px"></select></label>
    <div id="pandaLinkPreview" style="margin-top:12px"><div class="empty">Inspect a PandaScore tournament first.</div></div>
@@ -203,7 +203,7 @@ footer{border-top-color:rgba(255,106,0,.2)!important;background:#070b0f!importan
   </section>
  <section class="panel" id="tournamentManager"><h2>Tournament Manager · overview</h2><p class="muted">Tournament configuration, match schedule, provider links and result status. Read-only overview protects live predictions and rewards.</p><div id="managerSummary" class="summary"></div><div id="managerEvents"><div class="empty">Loading tournaments…</div></div><div id="managerMatches" style="margin-top:14px"></div></section>
 <section class="panel" id="eventAdminPanel"><h2>Tournament administration</h2><p class="muted">Create a CS2 event, safely archive an old one, and configure the Top 10 FNC prize table. Archiving preserves matches, predictions, rankings and payout history.</p>
-<h3 style="color:#ff6a00;margin:14px 0 8px">CREATE TOURNAMENT</h3>
+<h3 style="color:#11d9f7;margin:14px 0 8px">CREATE TOURNAMENT</h3>
 <div class="admin-form-grid">
 <label class="muted">Tournament name<input id="newEventName" maxlength="120" placeholder="ESL Pro League Season 24"></label>
 <label class="muted">URL slug<input id="newEventSlug" maxlength="100" placeholder="esl-pro-league-season-24"></label>
@@ -213,12 +213,12 @@ footer{border-top-color:rgba(255,106,0,.2)!important;background:#070b0f!importan
 <label class="muted">End date<input id="newEventEnd" type="datetime-local"></label>
 <label class="muted" style="grid-column:1/-1">Description<input id="newEventDescription" maxlength="500" placeholder="Optional details"></label>
 </div><button id="createEventBtn" type="button" class="admin-action">CREATE TOURNAMENT</button><div id="createEventStatus" class="notice">New tournaments start as UPCOMING. No matches or rewards are created automatically.</div>
-<div class="admin-divider"></div><h3 style="color:#ff6a00;margin:14px 0 8px">ARCHIVE TOURNAMENT</h3>
+<div class="admin-divider"></div><h3 style="color:#11d9f7;margin:14px 0 8px">ARCHIVE TOURNAMENT</h3>
 <div class="admin-form-grid"><label class="muted">Select tournament<select id="archiveEventSelect"></select></label></div><button id="archiveEventBtn" type="button" class="admin-action danger">ARCHIVE SELECTED TOURNAMENT</button><div id="archiveEventStatus" class="notice">Archive preserves all historical data. No payout is triggered.</div>
-<div class="admin-divider"></div><h3 style="color:#ff6a00;margin:14px 0 8px">TOP 10 FNC REWARDS</h3>
+<div class="admin-divider"></div><h3 style="color:#11d9f7;margin:14px 0 8px">TOP 10 FNC REWARDS</h3>
 <div class="admin-form-grid"><label class="muted">Tournament<select id="rewardEventSelect"></select></label></div><div id="rewardInputs" class="admin-reward-grid"></div><button id="saveRewardsBtn" type="button" class="admin-action">SAVE TOP 10 REWARDS</button><div id="rewardStatus" class="notice">Configure rank 1–10. Saving never triggers a payout.</div>
 </section>
-<style>.admin-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}.admin-form-grid label{display:block}.admin-form-grid input,.admin-form-grid select{display:block;width:100%;margin-top:6px;padding:11px;background:#111;color:#fff;border:1px solid #444;border-radius:7px;min-width:0}.admin-action{padding:11px 15px;margin:6px 8px 6px 0;border:1px solid rgba(255,106,0,.55);background:rgba(255,106,0,.12);color:#ff6a00;font:700 11px 'JetBrains Mono',monospace;cursor:pointer}.admin-action:disabled{opacity:.45;cursor:not-allowed}.admin-action.danger{border-color:rgba(255,115,115,.5);color:#ff7373;background:rgba(255,115,115,.07)}.admin-divider{height:1px;background:rgba(255,106,0,.18);margin:22px 0}.admin-reward-grid{display:grid;grid-template-columns:repeat(5,minmax(100px,1fr));gap:9px;margin:14px 0}.admin-reward-grid label{font-size:12px;color:#82949b}.admin-reward-grid input{display:block;width:100%;margin-top:5px;padding:10px;background:#111;color:white;border:1px solid #444;border-radius:7px}@media(max-width:650px){.admin-reward-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><div class="panel" id="matchEditor"><h3 style="color:#ff6a00">EDIT UPCOMING MATCH</h3><p class="muted">Only unlocked matches without predictions can be changed. Completed, locked or predicted matches are protected.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:12px"><label class="muted">Team A<input id="editTeamA" maxlength="80" style="display:block;width:100%;padding:10px;background:#111;color:white"></label><label class="muted">Team B<input id="editTeamB" maxlength="80" style="display:block;width:100%;padding:10px;background:#111;color:white"></label><label class="muted">Team A logo URL<input id="editLogoA" type="url" style="display:block;width:100%;padding:10px;background:#111;color:white"></label><label class="muted">Team B logo URL<input id="editLogoB" type="url" style="display:block;width:100%;padding:10px;background:#111;color:white"></label><label class="muted">Start<input id="editStarts" type="datetime-local" style="display:block;width:100%;padding:10px;background:#111;color:white"></label><label class="muted">Prediction lock<input id="editLock" type="datetime-local" style="display:block;width:100%;padding:10px;background:#111;color:white"></label><label class="muted">Points<input id="editPoints" type="number" min="1" max="100" style="display:block;width:100%;padding:10px;background:#111;color:white"></label></div><div class="admin-divider"></div><h3 style="color:#ff6a00;margin:12px 0 6px">OFFICIAL TEAM LOGO LOOKUP</h3><p class="muted">Search PandaScore team assets. Choose the exact team logo, then save the match normally. No changes are made until you click SAVE MATCH CHANGES.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px"><label class="muted">Team name to search<input id="logoLookupName" maxlength="100" placeholder="Ninjas in Pyjamas" style="display:block;width:100%;margin-top:6px;padding:10px;background:#111;color:white;border:1px solid #444"></label><label class="muted">Apply logo to<select id="logoLookupTarget" style="display:block;width:100%;margin-top:6px;padding:10px;background:#111;color:white;border:1px solid #444"><option value="editLogoA">Team A</option><option value="editLogoB" selected>Team B</option></select></label></div><button id="findTeamLogo" type="button" class="admin-action">FIND OFFICIAL LOGO</button><div id="teamLogoLookupStatus" class="notice">Search NIP, FURIA or THE ONE. Verify the team name before applying.</div><div id="teamLogoLookupResults" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"></div><div id="editMatchStatus" class="notice">Select a match in the Test Center above.</div><button id="saveMatchEdit" type="button" style="padding:10px 14px;background:rgba(255,106,0,.12);border:1px solid #ff6a00;color:#ff6a00">SAVE MATCH CHANGES</button></div><section class="panel" id="pickemTestCenter"><h2>Pick’em Test Center</h2><p class="muted">Simulate hypothetical picks locally. No predictions, results or FNC are changed.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px"><label class="muted">Tournament<select id="testEvent" style="display:block;width:100%;margin-top:6px;padding:11px;background:#111;color:#fff;border:1px solid #444;border-radius:8px"></select></label><label class="muted">Match<select id="testMatch" style="display:block;width:100%;margin-top:6px;padding:11px;background:#111;color:#fff;border:1px solid #444;border-radius:8px"></select></label><label class="muted">Player pick<select id="testPick" style="display:block;width:100%;margin-top:6px;padding:11px;background:#111;color:#fff;border:1px solid #444;border-radius:8px"></select></label><label class="muted">Hypothetical winner<select id="testWinner" style="display:block;width:100%;margin-top:6px;padding:11px;background:#111;color:#fff;border:1px solid #444;border-radius:8px"></select></label></div><div id="testResult" class="notice" style="margin-top:14px">Choose a tournament and match to run a safe simulation.</div><button id="runPickemTest" type="button" style="margin-top:12px;padding:11px 16px;border:1px solid rgba(255,106,0,.55);background:rgba(255,106,0,.12);color:#ff6a00;font:700 11px 'JetBrains Mono',monospace;cursor:pointer">RUN SIMULATION</button></section><div class="notice"><span class="status">AUTO MODE</span><br><b>Everything is handled automatically.</b> Official results update the bracket, rankings and Top 10 FNC rewards. This panel is read-only: participation statistics, match activity, history, leaderboard and winners only. The Major bracket and its teams remain in place until the tournament is completed.</div>
+<style>.admin-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}.admin-form-grid label{display:block}.admin-form-grid input,.admin-form-grid select{display:block;width:100%;margin-top:6px;padding:11px;background:#111;color:#fff;border:1px solid #444;border-radius:7px;min-width:0}.admin-action{padding:11px 15px;margin:6px 8px 6px 0;border:1px solid rgba(17,217,247,.55);background:rgba(17,217,247,.12);color:#11d9f7;font:700 11px 'JetBrains Mono',monospace;cursor:pointer}.admin-action:disabled{opacity:.45;cursor:not-allowed}.admin-action.danger{border-color:rgba(255,115,115,.5);color:#ff7373;background:rgba(255,115,115,.07)}.admin-divider{height:1px;background:rgba(17,217,247,.18);margin:22px 0}.admin-reward-grid{display:grid;grid-template-columns:repeat(5,minmax(100px,1fr));gap:9px;margin:14px 0}.admin-reward-grid label{font-size:12px;color:#82949b}.admin-reward-grid input{display:block;width:100%;margin-top:5px;padding:10px;background:#111;color:white;border:1px solid #444;border-radius:7px}@media(max-width:650px){.admin-reward-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}</style><div class="panel" id="matchEditor"><h3 style="color:#11d9f7">EDIT UPCOMING MATCH</h3><p class="muted">Only unlocked matches without predictions can be changed. Completed, locked or predicted matches are protected.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:12px"><label class="muted">Team A<input id="editTeamA" maxlength="80" style="display:block;width:100%;padding:10px;background:#111;color:white"></label><label class="muted">Team B<input id="editTeamB" maxlength="80" style="display:block;width:100%;padding:10px;background:#111;color:white"></label><label class="muted">Team A logo URL<input id="editLogoA" type="url" style="display:block;width:100%;padding:10px;background:#111;color:white"></label><label class="muted">Team B logo URL<input id="editLogoB" type="url" style="display:block;width:100%;padding:10px;background:#111;color:white"></label><label class="muted">Start<input id="editStarts" type="datetime-local" style="display:block;width:100%;padding:10px;background:#111;color:white"></label><label class="muted">Prediction lock<input id="editLock" type="datetime-local" style="display:block;width:100%;padding:10px;background:#111;color:white"></label><label class="muted">Points<input id="editPoints" type="number" min="1" max="100" style="display:block;width:100%;padding:10px;background:#111;color:white"></label></div><div class="admin-divider"></div><h3 style="color:#11d9f7;margin:12px 0 6px">OFFICIAL TEAM LOGO LOOKUP</h3><p class="muted">Search PandaScore team assets. Choose the exact team logo, then save the match normally. No changes are made until you click SAVE MATCH CHANGES.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px"><label class="muted">Team name to search<input id="logoLookupName" maxlength="100" placeholder="Ninjas in Pyjamas" style="display:block;width:100%;margin-top:6px;padding:10px;background:#111;color:white;border:1px solid #444"></label><label class="muted">Apply logo to<select id="logoLookupTarget" style="display:block;width:100%;margin-top:6px;padding:10px;background:#111;color:white;border:1px solid #444"><option value="editLogoA">Team A</option><option value="editLogoB" selected>Team B</option></select></label></div><button id="findTeamLogo" type="button" class="admin-action">FIND OFFICIAL LOGO</button><div id="teamLogoLookupStatus" class="notice">Search NIP, FURIA or THE ONE. Verify the team name before applying.</div><div id="majorLogoRepairStatus" class="notice" role="status" aria-live="polite">Automatic official logo check will run after Admin access is verified.</div><div id="teamLogoLookupResults" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"></div><div id="editMatchStatus" class="notice">Select a match in the Test Center above.</div><button id="saveMatchEdit" type="button" style="padding:10px 14px;background:rgba(17,217,247,.12);border:1px solid #11d9f7;color:#11d9f7">SAVE MATCH CHANGES</button></div><section class="panel" id="pickemTestCenter"><h2>Pick’em Test Center</h2><p class="muted">Simulate hypothetical picks locally. No predictions, results or FNC are changed.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px"><label class="muted">Tournament<select id="testEvent" style="display:block;width:100%;margin-top:6px;padding:11px;background:#111;color:#fff;border:1px solid #444;border-radius:8px"></select></label><label class="muted">Match<select id="testMatch" style="display:block;width:100%;margin-top:6px;padding:11px;background:#111;color:#fff;border:1px solid #444;border-radius:8px"></select></label><label class="muted">Player pick<select id="testPick" style="display:block;width:100%;margin-top:6px;padding:11px;background:#111;color:#fff;border:1px solid #444;border-radius:8px"></select></label><label class="muted">Hypothetical winner<select id="testWinner" style="display:block;width:100%;margin-top:6px;padding:11px;background:#111;color:#fff;border:1px solid #444;border-radius:8px"></select></label></div><div id="testResult" class="notice" style="margin-top:14px">Choose a tournament and match to run a safe simulation.</div><button id="runPickemTest" type="button" style="margin-top:12px;padding:11px 16px;border:1px solid rgba(17,217,247,.55);background:rgba(17,217,247,.12);color:#11d9f7;font:700 11px 'JetBrains Mono',monospace;cursor:pointer">RUN SIMULATION</button></section><div class="notice"><span class="status">AUTO MODE</span><br><b>Everything is handled automatically.</b> Official results update the bracket, rankings and Top 10 FNC rewards. This panel is read-only: participation statistics, match activity, history, leaderboard and winners only. The Major bracket and its teams remain in place until the tournament is completed.</div>
   <div id="summary" class="summary"></div>
   <section class="panel">
    <h2>Participation & match activity</h2>
@@ -320,7 +320,7 @@ footer{border-top-color:rgba(255,106,0,.2)!important;background:#070b0f!importan
    const teams=r.data?.teams||[];logoLookupCandidates=teams.filter(t=>t.image_url);
    if(!logoLookupCandidates.length){status.textContent='No logo result found for this name. Try the official team name or alias.';return;}
    status.textContent=logoLookupCandidates.length+' logo candidate(s) found. Check the team name and select the matching one.';
-   out.innerHTML=logoLookupCandidates.map((t,i)=>'<button type="button" data-logo-index="'+i+'" class="panel" style="display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;margin:0;padding:10px;color:#eaf6f8"><img src="'+esc(t.image_url)+'" alt="" style="width:48px;height:48px;object-fit:contain" onerror="this.style.opacity=.25"><span><b>'+esc(t.name)+'</b><br><small>'+esc(t.acronym||t.slug||'PandaScore')+'</small><br><small style="color:#ff6a00">USE THIS LOGO</small></span></button>').join('');
+   out.innerHTML=logoLookupCandidates.map((t,i)=>'<button type="button" data-logo-index="'+i+'" class="panel" style="display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;margin:0;padding:10px;color:#eaf6f8"><img src="'+esc(t.image_url)+'" alt="" style="width:48px;height:48px;object-fit:contain" onerror="this.style.opacity=.25"><span><b>'+esc(t.name)+'</b><br><small>'+esc(t.acronym||t.slug||'PandaScore')+'</small><br><small style="color:#11d9f7">USE THIS LOGO</small></span></button>').join('');
   }catch(e){status.textContent='Logo lookup failed: '+(e.message||String(e));}
   finally{btn.disabled=false;}
  }
@@ -391,7 +391,7 @@ footer{border-top-color:rgba(255,106,0,.2)!important;background:#070b0f!importan
    });
    status.textContent='PandaScore connected · '+items.length+' tournaments found · sorted by date · read-only';
    if(!items.length){list.innerHTML='<div class="empty">No upcoming or running CS2 tournaments returned by PandaScore.</div>';return;}
-   list.innerHTML=items.map(t=>'<article class="history-item" style="padding:13px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><b>'+esc(t.name)+'</b><div class="history-meta">'+esc(t.league||'')+' · '+esc(t.serie||'')+' · '+esc(t.tier||'Tier unknown')+' · '+(t.begin_at?new Date(t.begin_at).toLocaleDateString():'Date TBA')+'</div><small class="muted">PandaScore ID: '+esc(t.id)+'</small></div><button type="button" data-inspect-panda="'+esc(t.id)+'" style="padding:9px 12px;border:1px solid rgba(255,106,0,.5);background:rgba(255,106,0,.08);color:#ff6a00;font:700 10px JetBrains Mono,monospace;cursor:pointer">INSPECT BRACKET</button></article>').join('');
+   list.innerHTML=items.map(t=>'<article class="history-item" style="padding:13px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><b>'+esc(t.name)+'</b><div class="history-meta">'+esc(t.league||'')+' · '+esc(t.serie||'')+' · '+esc(t.tier||'Tier unknown')+' · '+(t.begin_at?new Date(t.begin_at).toLocaleDateString():'Date TBA')+'</div><small class="muted">PandaScore ID: '+esc(t.id)+'</small></div><button type="button" data-inspect-panda="'+esc(t.id)+'" style="padding:9px 12px;border:1px solid rgba(17,217,247,.5);background:rgba(17,217,247,.08);color:#11d9f7;font:700 10px JetBrains Mono,monospace;cursor:pointer">INSPECT BRACKET</button></article>').join('');
   }catch(e){status.textContent='PandaScore error: '+(e.message||String(e));}
   finally{button.disabled=false;}
  }
@@ -434,6 +434,60 @@ footer{border-top-color:rgba(255,106,0,.2)!important;background:#070b0f!importan
   const button=e.target.closest('[data-inspect-panda]');
   if(button)inspectPanda(button.getAttribute('data-inspect-panda'),button);
  });
+
+ let majorLogoRepairStarted=false;
+ function waitForLogo(url){
+  return new Promise(resolve=>{
+   const img=new Image();let settled=false;
+   const finish=ok=>{if(settled)return;settled=true;clearTimeout(timer);resolve(ok);};
+   const timer=setTimeout(()=>finish(false),9000);
+   img.onload=()=>finish(img.naturalWidth>0&&img.naturalHeight>0);
+   img.onerror=()=>finish(false);
+   img.referrerPolicy='no-referrer';img.src=url;
+  });
+ }
+ async function autoRepairMajorLogos(){
+  const status=$('majorLogoRepairStatus');
+  if(!status)return;
+  status.textContent='Checking official PandaScore logos for 1WIN, Ninjas in Pyjamas and FURIA…';
+  try{
+   const eventResult=await db.from('pickem_events').select('id').eq('slug','pgl-major-singapore-2026').maybeSingle();
+   if(eventResult.error)throw eventResult.error;
+   if(!eventResult.data?.id)throw new Error('PGL Major event not found.');
+   const matchesResult=await db.from('pickem_matches').select('id,match_code,team_a,team_b,team_a_logo_url,team_b_logo_url,starts_at,lock_at,winner_team,points').eq('event_id',eventResult.data.id).in('match_code',['QF1','QF3','QF4']);
+   if(matchesResult.error)throw matchesResult.error;
+   const matches=matchesResult.data||[];
+   const tasks=[
+    {code:'QF1',side:'b',query:'Ninjas in Pyjamas',expected:'ninjasinpyjamas'},
+    {code:'QF3',side:'b',query:'1win',expected:'1win'},
+    {code:'QF4',side:'a',query:'FURIA',expected:'furia'}
+   ];
+   const results=[];
+   for(const task of tasks){
+    const match=matches.find(m=>m.match_code===task.code);
+    if(!match){results.push(task.code+': match missing');continue;}
+    if(match.winner_team||new Date(match.starts_at).getTime()<=Date.now()){results.push(task.code+': protected/locked, skipped');continue;}
+    const lookup=await db.functions.invoke('pandascore-cs2-discovery',{body:{action:'team_lookup',team_name:task.query}});
+    if(lookup.error)throw lookup.error;
+    const teams=lookup.data?.teams||[];
+    const candidate=teams.find(t=>String(t.name||'').toLowerCase().replace(/[^a-z0-9]/g,'')===task.expected&&typeof t.image_url==='string'&&t.image_url.startsWith('https://'));
+    if(!candidate){results.push(task.code+': exact '+task.query+' logo not returned');continue;}
+    if(!(await waitForLogo(candidate.image_url))){results.push(task.code+': image failed to load, not saved');continue;}
+    const logoA=task.side==='a'?candidate.image_url:match.team_a_logo_url;
+    const logoB=task.side==='b'?candidate.image_url:match.team_b_logo_url;
+    if((task.side==='a'?match.team_a_logo_url:match.team_b_logo_url)===candidate.image_url){results.push(task.code+': already current');continue;}
+    const saved=await db.rpc('admin_pickem_update_match',{
+     p_match_id:match.id,p_team_a:match.team_a,p_team_b:match.team_b,
+     p_team_a_logo_url:logoA,p_team_b_logo_url:logoB,
+     p_starts_at:match.starts_at,p_lock_at:match.lock_at,p_points:match.points||1
+    });
+    if(saved.error)throw saved.error;
+    results.push(task.code+': '+candidate.name+' logo verified and saved');
+   }
+   status.textContent='Logo audit complete · '+results.join(' · ');
+  }catch(e){status.textContent='Logo audit not completed: '+(e.message||String(e))+'. No unsafe database write was attempted.';}
+ }
+
  async function boot(){
   const s=await db.auth.getSession();
   if(!s.data?.session?.user){$('message').textContent='Please sign in with your Twitch account.';return;}
@@ -442,6 +496,7 @@ footer{border-top-color:rgba(255,106,0,.2)!important;background:#070b0f!importan
   $('login').hidden=true;$('workspace').hidden=false;
   $('message').textContent='Admin access verified · read-only automatic dashboard.';
   await refresh();
+  if(!majorLogoRepairStarted){majorLogoRepairStarted=true;await autoRepairMajorLogos();}
   setInterval(()=>refresh().catch(e=>{$('message').textContent='Dashboard refresh error: '+e.message}),30000);
  }
  db.auth.onAuthStateChange(()=>setTimeout(()=>boot().catch(e=>{$('message').textContent='Admin panel error: '+e.message}),0));
@@ -470,4 +525,4 @@ footer{border-top-color:rgba(255,106,0,.2)!important;background:#070b0f!importan
  #pandaInspection td,#pandaInspection th{white-space:normal}
  .panel{overflow:hidden}
 }
-</style></body></html>
+</style><style id="adhemswag-pickem-admin-site-theme-v3">:root{--accent:#11d9f7;--cyan:#11d9f7;--line:rgba(17,217,247,.2)}body{background-color:#070b0e}.sidebar-link:hover,.sidebar-link.active{color:#11d9f7}.admin-action,.admin-action:hover{border-color:rgba(17,217,247,.45)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #11d9f7;outline-offset:3px}</style></body></html>
