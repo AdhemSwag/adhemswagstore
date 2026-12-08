@@ -242,7 +242,7 @@ table{font-size:14px}th,td{padding:11px 12px}small{font-size:12px}
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const fmt=v=>Number(v||0).toLocaleString('en-US');
  const statusLabel=s=>s==='completed'?'COMPLETED':String(s||'').toUpperCase();
- const teamCell=(name,url)=>'<span class="admin-team-cell">'+(url&&/^https:\/\//i.test(url)?'<img class="admin-team-logo" src="'+esc(url)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'admin-team-logo-fallback\',textContent:'+JSON.stringify(String('??'))+'}))">':'<span class="admin-team-logo-fallback">'+esc(String(name||'?').slice(0,2).toUpperCase())+'</span>')+'<b>'+esc(name||'TBD')+'</b></span>';
+ const teamCell=(name,url)=>'<span class="admin-team-cell">'+(url&&/^https:\/\//i.test(url)?'<img class="admin-team-logo" src="'+esc(url)+'" alt="'+esc(String(name||'?'))+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'admin-team-logo-fallback\',textContent:(this.alt||'?').slice(0,2).toUpperCase()+'}))">':'<span class="admin-team-logo-fallback">'+esc(String(name||'?').slice(0,2).toUpperCase())+'</span>')+'<b>'+esc(name||'TBD')+'</b></span>';
  let dashboardData={events:[]},testMatches=[],rewardsLoadedEvent=null,pandaInspectionData=null;
  function renderManager(events){
   const active=events.filter(e=>e.status!=='archived');
