@@ -807,12 +807,12 @@ main#home{
 document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.sidebar a[href="/pickem/"]').forEach(a=>a.classList.add('active'));});
 (()=>{const URL='https://lpmocfdfpebcaseffugg.supabase.co',KEY='sb_publishable_vNkDqYd81b2krZAisUhb2g_c_uwyvRp';const db=window.AdhemSwagAuth?.client||window.supabase.createClient(URL,KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'adhemswag-auth'}});const list=document.getElementById('matchList'),box=document.getElementById('pickemStatus'),count=document.getElementById('pickedCount'),eventSelect=document.getElementById('eventSelect');let events=[],eventRow=null,matches=[],user=null,profile=null,canPick=false,eligibilityReason='signin',picks={},savedPicks={},dirtyPicks=new Set();const fmt=v=>new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Algiers',weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(v))+' · DZ';const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const resolvedTeamLogos={};const teamMark=(url,name)=>{const initial=esc(String(name||'?').trim().charAt(0).toUpperCase());const logo=url||resolvedTeamLogos[String(name||'').toLowerCase()];return logo&&/^https:\/\//i.test(logo)?'<span class="team-logo-wrap"><span class="team-logo-fallback">'+initial+'</span><img class="team-logo" src="'+esc(logo)+'" alt="'+esc(name||'')+' logo" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>':'<span class="team-logo-fallback">'+initial+'</span>';};const teamLabel=(url,name)=>'<span class="bracket-team">'+teamMark(url,name)+esc(name)+'</span>';function msg(t,ok){box.innerHTML='<span class="notice-icon">'+(ok?'✓':'✦')+'</span><div>'+t+'</div>';}
 async function resolveTeamLogos(){
- const names=[...new Set(matches.flatMap(m=>[m.team_a,m.team_b]).filter(n=>n&&!/^(winner|loser)\s/i.test(n)))];
+ const names=[...new Set(matches.flatMap(m=>[m.team_a_display||m.team_a,m.team_b_display||m.team_b]).filter(n=>n&&!/^(winner|loser)\s/i.test(n)))];
  const norm=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]/g,'');
  const missing=[];
  for(const name of names){
-  const match=matches.find(m=>m.team_a===name||m.team_b===name);
-  const existing=match&&(match.team_a===name?match.team_a_logo_url:match.team_b_logo_url);
+  const match=matches.find(m=>(m.team_a_display||m.team_a)===name||(m.team_b_display||m.team_b)===name);
+  const existing=match&&((match.team_a_display||match.team_a)===name?match.team_a_logo_url:match.team_b_logo_url);
   if(existing){resolvedTeamLogos[name.toLowerCase()]=existing;continue;}
   try{const cached=sessionStorage.getItem('adhem_pickem_logo_'+norm(name));if(cached){const item=JSON.parse(cached);if(Date.now()-item.ts<(item.url?30*24*60*60*1000:5*60*1000)){if(item.url)resolvedTeamLogos[name.toLowerCase()]=item.url;continue;}}}catch{}
   missing.push(name);
