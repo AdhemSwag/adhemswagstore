@@ -338,8 +338,12 @@ table{font-size:14px}th,td{padding:11px 12px}small{font-size:12px}
    if(r.error)throw r.error;
    const d=r.data||{};
    if(!d.ok)throw new Error((d.source_endpoints||[]).map(x=>x.key+': '+(x.error||x.status)).join(' · ')||d.error||'Discovery failed');
-   const items=d.tournaments||[];
-   status.textContent='PandaScore connected · '+items.length+' tournaments found · read-only';
+   const items=[...(d.tournaments||[])].sort((a,b)=>{
+    if(!a.begin_at&&!b.begin_at)return String(a.name||'').localeCompare(String(b.name||''));
+    if(!a.begin_at)return 1;if(!b.begin_at)return -1;
+    return new Date(a.begin_at).getTime()-new Date(b.begin_at).getTime();
+   });
+   status.textContent='PandaScore connected · '+items.length+' tournaments found · sorted by date · read-only';
    if(!items.length){list.innerHTML='<div class="empty">No upcoming or running CS2 tournaments returned by PandaScore.</div>';return;}
    list.innerHTML=items.map(t=>'<article class="history-item" style="padding:13px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><b>'+esc(t.name)+'</b><div class="history-meta">'+esc(t.league||'')+' · '+esc(t.serie||'')+' · '+esc(t.tier||'Tier unknown')+' · '+(t.begin_at?new Date(t.begin_at).toLocaleDateString():'Date TBA')+'</div><small class="muted">PandaScore ID: '+esc(t.id)+'</small></div><button type="button" data-inspect-panda="'+esc(t.id)+'" style="padding:9px 12px;border:1px solid rgba(255,106,0,.5);background:rgba(255,106,0,.08);color:#ff6a00;font:700 10px JetBrains Mono,monospace;cursor:pointer">INSPECT BRACKET</button></article>').join('');
   }catch(e){status.textContent='PandaScore error: '+(e.message||String(e));}
@@ -358,7 +362,7 @@ table{font-size:14px}th,td{padding:11px 12px}small{font-size:12px}
    const t=d.tournament||{},matches=d.matches||[];
    pandaInspectionData=d;
    status.textContent='Inspection complete · no database changes made';
-   out.innerHTML='<div class="notice"><b>'+esc(t.name||'Tournament')+'</b><br>'+esc(t.league||'')+' · '+esc(t.serie||'')+' · '+esc(t.tier||'Tier unknown')+'<br><b>'+Number(d.counts?.matches||matches.length)+'</b> matches · <b>'+Number(d.counts?.bracket_nodes||0)+'</b> bracket nodes · '+(d.has_bracket?'Bracket available':'No bracket reported')+'<br><small>'+esc(d.note||'Read-only inspection.')+'</small></div>'+
+   out.innerHTML='<div class="notice"><b>'+esc(t.name||'Tournament')+'</b><br>'+esc(t.league||'')+' · '+esc(t.serie||'')+' · '+esc(t.tier||'Tier unknown')+'<br><b>'+Number(d.counts?.matches||matches.length)+'</b> matches · <b>'+Number(d.counts?.bracket_nodes||0)+'</b> bracket nodes · '+(d.has_bracket?'Bracket available':'No bracket reported')+'<br><small>'+esc(d.note||'Read-only inspection.')+'</small>'+(d.warning?'<br><small class="muted">'+esc(d.warning)+'</small>':'')+'</div>'+
     (matches.length?'<div class="table-wrap"><table><thead><tr><th>Match</th><th>Teams</th><th>Status</th><th>Start</th><th>Score</th><th>Winner</th></tr></thead><tbody>'+matches.map(m=>'<tr><td>'+esc(m.name||m.id||'—')+'<br><small>ID '+esc(m.id)+'</small></td><td>'+esc((m.opponents||[]).map(o=>o.name).filter(Boolean).join(' vs ')||'TBD')+'</td><td>'+esc(m.status||'—')+'</td><td>'+(m.begin_at?new Date(m.begin_at).toLocaleString():'—')+'</td><td>'+esc((m.results||[]).map(x=>x.score).join(' : ')||'—')+'</td><td>'+esc(m.winner?.name||'—')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">PandaScore returned no matches for this tournament.</div>');
    renderPandaLinkPreview();
   }catch(e){status.textContent='Inspection error: '+(e.message||String(e));out.innerHTML='<div class="notice">'+esc(e.message||String(e))+'</div>';}
