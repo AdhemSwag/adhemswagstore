@@ -242,7 +242,7 @@ table{font-size:14px}th,td{padding:11px 12px}small{font-size:12px}
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const fmt=v=>Number(v||0).toLocaleString('en-US');
  const statusLabel=s=>s==='completed'?'COMPLETED':String(s||'').toUpperCase();
- const teamCell=(name,url)=>'<span class="admin-team-cell">'+(url&&/^https:\/\//i.test(url)?'<img class="admin-team-logo" src="'+esc(url)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true">':'<span class="admin-team-logo-fallback">'+esc(String(name||'?').slice(0,2).toUpperCase())+'</span>')+'<b>'+esc(name||'TBD')+'</b></span>';
+ const teamCell=(name,url)=>'<span class="admin-team-cell">'+(url&&/^https:\/\//i.test(url)?'<img class="admin-team-logo" src="'+esc(url)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'admin-team-logo-fallback\',textContent:'+JSON.stringify(String('??'))+'}))">':'<span class="admin-team-logo-fallback">'+esc(String(name||'?').slice(0,2).toUpperCase())+'</span>')+'<b>'+esc(name||'TBD')+'</b></span>';
  let dashboardData={events:[]},testMatches=[],rewardsLoadedEvent=null,pandaInspectionData=null;
  function renderManager(events){
   const active=events.filter(e=>e.status!=='archived');
@@ -402,4 +402,26 @@ table{font-size:14px}th,td{padding:11px 12px}small{font-size:12px}
  boot().catch(e=>{$('message').textContent='Admin panel error: '+e.message});
 })();
 </script>
-<script src="/assets/language-switcher.js?v=19" defer></script><script src="/assets/sidebar-categories.js?v=13" defer></script><link rel="stylesheet" href="/assets/mobile-sidebar.css?v=10"></body></html>
+<script src="/assets/language-switcher.js?v=19" defer></script><script src="/assets/sidebar-categories.js?v=13" defer></script><link rel="stylesheet" href="/assets/mobile-sidebar.css?v=10"><style id="pickem-admin-mobile-polish">
+/* Pick'em admin: keep controls readable and make data tables usable on phones. */
+#eventAdminPanel .admin-form-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+#eventAdminPanel .admin-reward-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#eventAdminPanel .admin-reward-grid label{min-width:0}
+#eventAdminPanel .admin-reward-grid input{width:100%;min-width:0}
+#managerMatches .table-wrap,#managerEvents .table-wrap,#pandaInspection .table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#managerMatches table,#managerEvents table,#pandaInspection table{min-width:640px}
+.admin-team-logo{padding:2px}
+@media(max-width:700px){
+ #eventAdminPanel .admin-form-grid{grid-template-columns:minmax(0,1fr)!important}
+ #eventAdminPanel .admin-reward-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #eventAdminPanel .admin-reward-grid label{font-size:12px}
+ #eventAdminPanel .admin-reward-grid input{min-height:42px;font-size:16px}
+ #eventAdminPanel input,#eventAdminPanel select{font-size:16px;min-height:44px}
+ #managerMatches .table-wrap:after,#managerEvents .table-wrap:after{content:'Swipe horizontally to see all columns';display:block;padding:7px 10px;color:#82949b;font-size:11px}
+ #managerMatches td,#managerMatches th,#managerEvents td,#managerEvents th{white-space:normal}
+ #managerMatches td:nth-child(2){min-width:185px}
+ #managerMatches td:nth-child(3){min-width:150px}
+ #pandaInspection td,#pandaInspection th{white-space:normal}
+ .panel{overflow:hidden}
+}
+</style></body></html>
