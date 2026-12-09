@@ -963,4 +963,73 @@ html,body{background-color:#070b0e;color:#eaf6f8}
 .tag,.event-switcher select{border-color:rgba(17,217,247,.24)}
 a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #11d9f7;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style><style id="adhemswag-pickem-layout-polish-v1">
+/* Final public Pick'em layout pass: consistent desktop grid, compact tablet and phone layouts. */
+main#home{width:min(1240px,100%);min-width:0}
+.hero,.match,.bracket-col,.reward-card,.pickem-savebar,.notice{min-width:0}
+.hero-row,.hero-tags,.event-switcher{min-width:0}
+.hero-score{flex-wrap:wrap}
+.hero-score .score-box{flex:1 1 110px;min-width:0}
+.event-switcher{flex-wrap:wrap}
+.event-switcher select{width:min(100%,520px);max-width:100%;min-width:0}
+.section-head>div{min-width:0}
+.matches{align-items:stretch}
+.match{display:flex;flex-direction:column;height:100%}
+.match-top{align-items:flex-start}
+.match-time{max-width:58%;line-height:1.55;overflow-wrap:anywhere}
+.match-teams,.score-side,.score-side .team-identity{min-width:0}
+.score-side .team-identity .team-name{max-width:100%;overflow-wrap:anywhere;word-break:normal}
+.match-bottom{margin-top:auto}
+.points-breakdown span{min-width:0;overflow-wrap:anywhere}
+.pickem-savebar>div{min-width:0}
+.pickem-savebar small{display:block}
+.bracket{grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}
+.bracket-col{min-width:0}
+.bracket-slot{overflow-wrap:anywhere}
+.bracket-team{max-width:100%;flex-wrap:wrap}
+.leaderboard-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.leaderboard{min-width:540px}
+#pickemLeaderboard,#pickemSeasonLeaderboard,#pickemRewardPlan{min-width:0}
+#savePicks{white-space:normal}
+@media(max-width:1100px){.bracket{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ main#home{padding:18px 14px 34px!important}
+ .hero{width:100%;padding:24px 18px!important}
+ .hero-row{align-items:stretch;gap:14px}
+ .hero-tags{gap:6px}
+ .tag{max-width:100%;white-space:normal;line-height:1.4}
+ .hero-score{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ .score-box{min-width:0}
+ .event-switcher{align-items:stretch;gap:8px}
+ .event-switcher label{width:100%}
+ .event-switcher select{width:100%;min-height:46px}
+ .matches{grid-template-columns:minmax(0,1fr);gap:12px}
+ .match{padding:14px!important}
+ .match-teams{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:5px}
+ .score-side .team-identity{gap:5px}
+ .score-side .team-identity .team-name{font-size:15px;line-height:1.2}
+ .score-side .team-logo-wrap,.score-side .team-logo,.score-side .team-logo-fallback{width:34px;height:34px;flex-basis:34px}
+ .score-mid{font-size:18px}
+ .score-controls{gap:9px}
+ .score-controls button{width:34px;height:34px}
+ .points-breakdown{gap:5px}
+ .points-breakdown span{padding:7px 4px;font-size:8px}
+ .points-breakdown b{font-size:10px}
+ .pickem-savebar{gap:12px;padding:14px}
+ .pickem-savebar button{min-height:48px}
+ .bracket{grid-template-columns:minmax(0,1fr);gap:10px}
+ .bracket-col{padding:14px}
+ .section-head{gap:6px}
+ .section-head h2{font-size:23px}
+ footer{padding:26px 14px 34px}
+}
+@media(max-width:380px){
+ .match-teams{grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);gap:3px}
+ .score-side .team-identity .team-name{font-size:13px}
+ .score-side .team-logo-wrap,.score-side .team-logo,.score-side .team-logo-fallback{width:30px;height:30px;flex-basis:30px}
+ .score-controls{gap:6px}
+ .score-controls button{width:30px;height:30px}
+ .score-mid{font-size:16px}
+ .points-breakdown span{font-size:7px}
+}
 </style><script src="/assets/sponsor-rotation.js?v=1" defer></script></body></html>
