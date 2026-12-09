@@ -854,7 +854,7 @@ let logoResolvePromise=null;
 function resolveTeamLogos(){
  if(logoResolvePromise)return logoResolvePromise;
  logoResolvePromise=(async()=>{
-  const names=[...new Set(matches.flatMap(m=>[m.team_a_display||m.team_a,m.team_b_display||m.team_b]).filter(n=>n&&!/^(winner|loser)\\s/i.test(n)))];
+  const names=[...new Set(matches.flatMap(m=>[m.team_a_display||m.team_a,m.team_b_display||m.team_b]).filter(n=>n&&!/^(winner|loser)\s/i.test(n)))];
   const norm=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]/g,'');
   const missing=[];
   for(const name of names){
