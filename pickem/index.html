@@ -883,7 +883,7 @@ function resolveTeamLogos(){
     if(result.error)throw result.error;
     const aliases=key==='ninjasinpyjamas'?['ninjasinpyjamas','nip']:key==='furia'?['furia','furiaesports']:[norm(lookupName)];
     const teams=result.data?.teams||[];
-    const candidates=teams.filter(t=>(aliases.includes(norm(t.name))||(key==='ninjasinpyjamas'&&norm(t.acronym)==='nip'))&&typeof t.image_url==='string'&&/^https:\\/\\//i.test(t.image_url));
+    const candidates=teams.filter(t=>(aliases.includes(norm(t.name))||(key==='ninjasinpyjamas'&&norm(t.acronym)==='nip'))&&typeof t.image_url==='string'&&/^https:\/\//i.test(t.image_url));
     let url=null;
     for(const candidate of candidates){if(await verifyTeamLogo(candidate.image_url)){url=candidate.image_url;break;}}
     if(url){resolvedTeamLogos[name.toLowerCase()]=url;changed=true;}
