@@ -905,6 +905,8 @@
   }
 
   async function init() {
+    // Pick'em Admin reuses this exact auth client, but must not inject public-site UI.
+    if (window.location.pathname.replace(/\\/+$/, '') === '/admin/pickem') return;
     injectAccountRewards();
     loadActiveSponsor();
     startTopbarStatus();
