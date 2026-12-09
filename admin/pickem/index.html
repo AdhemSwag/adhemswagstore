@@ -493,12 +493,14 @@ window.__adhemPickemAuthReady=(async()=>{
   }catch(e){status.textContent='Logo audit not completed: '+(e.message||String(e))+'. No unsafe database write was attempted.';}
  }
 
- let bootInFlight=false,refreshTimer=null,authEventReceived=false;
+ let bootInFlight=false,queuedBoot=false,queuedSession=null,refreshTimer=null,authEventReceived=false;
  function withTimeout(promise,label,ms=12000){
   return Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label+' timed out. Please reload the page and sign in again.')),ms))]);
  }
  async function boot(session){
-  if(bootInFlight)return;
+  // INITIAL_SESSION and getSession can resolve almost together. Queue the newest
+  // session instead of dropping it while another boot is still checking access.
+  if(bootInFlight){queuedBoot=true;queuedSession=session;return;}
   bootInFlight=true;
   try{
    $('message').textContent='Checking admin access…';
@@ -525,15 +527,20 @@ window.__adhemPickemAuthReady=(async()=>{
    }
    rewardsLoadedEvent=null;
    await withTimeout(loadRewards(),'Reward editor refresh').catch(rewardError=>{$('rewardStatus').textContent='Dashboard is available. Reward editor error: '+(rewardError.message||String(rewardError));});
-   if(!majorLogoRepairStarted){majorLogoRepairStarted=true;await autoRepairMajorLogos();}
+   // Logo maintenance is non-critical: run it in the background so slow image
+   // hosts never block the Admin workspace or make its controls appear frozen.
+   if(!majorLogoRepairStarted){majorLogoRepairStarted=true;autoRepairMajorLogos();}
    if(!refreshTimer)refreshTimer=setInterval(()=>refresh().catch(e=>{$('message').textContent='Dashboard refresh error: '+e.message}),30000);
    $('message').textContent='Admin access verified · dashboard ready.';
   }catch(e){
    $('message').textContent='Admin panel error: '+(e.message||String(e));
-  }finally{bootInFlight=false;}
+  }finally{
+   bootInFlight=false;
+   if(queuedBoot){const nextSession=queuedSession;queuedBoot=false;queuedSession=null;setTimeout(()=>boot(nextSession),0);}
+  }
  }
  db.auth.onAuthStateChange((event,session)=>{
-  if(event==='INITIAL_SESSION'||event==='SIGNED_IN'||event==='TOKEN_REFRESHED'){
+  if(event==='INITIAL_SESSION'||event==='SIGNED_IN'){
    authEventReceived=true;
    setTimeout(()=>boot(session),0);
   }else if(event==='SIGNED_OUT'){
