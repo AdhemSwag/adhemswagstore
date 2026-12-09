@@ -1839,6 +1839,20 @@ footer .footer-copy .row{margin:0;}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/auth.js"></script>
+<script id="adhem-pickem-admin-oauth-return-v1">
+(()=> {
+  const params=new URLSearchParams(window.location.search);
+  if(params.get('return')!=='admin')return;
+  let redirected=false;
+  const go=session=>{if(redirected||!session?.user)return;redirected=true;window.location.replace('/admin/pickem/');};
+  const client=window.AdhemAuth;
+  if(!client?.auth)return;
+  client.auth.onAuthStateChange((_event,session)=>go(session));
+  let attempts=0;
+  const poll=async()=>{if(redirected)return;attempts++;try{const {data,error}=await client.auth.getSession();if(!error)go(data?.session||null);}catch(_){}if(!redirected&&attempts<40)window.setTimeout(poll,250);};
+  poll();
+})();
+</script>
 
 <script id="adhem-twitch-playback-heartbeat-v1">
 /* FNC watch proof: only count a linked, complete viewer while the embedded Twitch
