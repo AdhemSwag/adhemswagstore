@@ -537,6 +537,8 @@ footer{border-top-color:rgba(17,217,247,.2)!important;background:#070b0f!importa
    const rewardUpdate=await withTimeout(applyPglMajorTop10Budget(),'TOP 10 reward update');
    $('rewardStatus').textContent=rewardUpdate;
    await withTimeout(refresh(),'Dashboard refresh after reward update');
+   rewardsLoadedEvent=null;
+   await withTimeout(loadRewards(),'Reward editor refresh');
    if(!majorLogoRepairStarted){majorLogoRepairStarted=true;await autoRepairMajorLogos();}
    if(!refreshTimer)refreshTimer=setInterval(()=>refresh().catch(e=>{$('message').textContent='Dashboard refresh error: '+e.message}),30000);
    $('message').textContent='Admin access verified · dashboard ready.';
