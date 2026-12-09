@@ -192,12 +192,22 @@ body{padding-left:248px!important;background:#07090c!important}
 
 <script>
 window.__adhemPickemAuthReady=(async()=>{
- const loadScript=src=>new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=src;script.async=true;script.onload=resolve;script.onerror=()=>reject(new Error('Could not load '+src));document.head.appendChild(script);});
- if(!window.supabase){try{await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');}catch(firstError){try{await loadScript('https://unpkg.com/@supabase/supabase-js@2');}catch(secondError){throw new Error('Supabase library unavailable from both CDNs. Check your connection or content blocker.');}}}
- if(!window.supabase?.createClient)throw new Error('Supabase library did not initialize.');
- // Same Supabase project and persisted auth storage as Main Admin, without loading public site chrome.
- const client=window.supabase.createClient('https://lpmocfdfpebcaseffugg.supabase.co','sb_publishable_vNkDqYd81b2krZAisUhb2g_c_uwyvRp',{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'adhemswag-auth'}});
- if(!client?.auth?.getSession)throw new Error('Pick’em Admin authentication client could not be initialized.');
+ const loadScript=(src,timeoutMs=12000)=>new Promise((resolve,reject)=>{
+  const script=document.createElement('script');script.src=src;script.async=true;
+  const timer=setTimeout(()=>{script.remove();reject(new Error('Loading '+src+' timed out. Check CDN/network blocking and reload.'));},timeoutMs);
+  script.onload=()=>{clearTimeout(timer);resolve();};
+  script.onerror=()=>{clearTimeout(timer);reject(new Error('Could not load '+src));};
+  document.head.appendChild(script);
+ });
+ if(!window.supabase?.createClient){
+  try{await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');}
+  catch(firstError){try{await loadScript('https://unpkg.com/@supabase/supabase-js@2');}catch(secondError){throw new Error('Supabase library unavailable: '+secondError.message);}}
+ }
+ if(!window.AdhemAuth?.auth){
+  await loadScript('/auth.js');
+ }
+ const client=window.AdhemAuth;
+ if(!client?.auth?.getSession)throw new Error('The shared AdhemSwag authentication client did not initialize.');
  return client;
 })();
 </script>
@@ -205,11 +215,11 @@ window.__adhemPickemAuthReady=(async()=>{
 (async()=>{
  const db=await window.__adhemPickemAuthReady;
  const $=id=>document.getElementById(id);
- // The shared /auth.js module binds [data-adhem-login] and hides it when the existing Twitch session is restored.
+ // The shared /auth.js client is reused; Pick'em Admin owns its own sign-in UI.
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const fmt=v=>Number(v||0).toLocaleString('en-US');
  const statusLabel=s=>s==='completed'?'COMPLETED':String(s||'').toUpperCase();
- $('login').addEventListener('click',async event=>{event.preventDefault();const button=$('login');button.style.pointerEvents='none';$('message').textContent='Connecting to Twitch…';try{const result=await db.auth.signInWithOAuth({provider:'twitch',options:{redirectTo:window.location.origin+window.location.pathname}});if(result.error)throw result.error;}catch(error){$('message').textContent='Twitch sign-in failed: '+(error.message||String(error));button.style.pointerEvents='';}});
+ $('login').addEventListener('click',async event=>{event.preventDefault();const button=$('login');button.style.pointerEvents='none';$('message').textContent='Connecting to Twitch…';try{const result=await db.auth.signInWithOAuth({provider:'twitch',options:{redirectTo:'https://adhemswag.com/admin/'}});if(result.error)throw result.error;}catch(error){$('message').textContent='Twitch sign-in failed: '+(error.message||String(error));button.style.pointerEvents='';}});
  const menuButton=$('pickemMenuToggle'),menu=$('pickemAdminNav'),scrim=$('pickemNavScrim');
  const closeAdminMenu=()=>{menu.classList.remove('mobile-open');scrim.classList.remove('open');menuButton.setAttribute('aria-expanded','false');};
  menuButton.addEventListener('click',()=>{const open=!menu.classList.contains('mobile-open');menu.classList.toggle('mobile-open',open);scrim.classList.toggle('open',open);menuButton.setAttribute('aria-expanded',String(open));});
