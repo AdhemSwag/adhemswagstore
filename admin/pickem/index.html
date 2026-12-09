@@ -272,9 +272,12 @@ window.__adhemPickemAuthReady=(async()=>{
   }
  }
  if(!window.supabase)throw new Error('Supabase library did not initialize.');
- if(!window.AdhemAuth&&!window.AdhemSwagAuth?.client)await loadScript('/auth.js');
- const client=window.AdhemAuth||window.AdhemSwagAuth?.client;
- if(!client)throw new Error('AdhemSwag authentication did not initialize.');
+ const client=window.AdhemAuth||window.AdhemSwagAuth?.client||window.supabase.createClient(
+  'https://lpmocfdfpebcaseffugg.supabase.co',
+  'sb_publishable_vNkDqYd81b2krZAisUhb2g_c_uwyvRp',
+  {auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'adhemswag-auth'}}
+ );
+ if(!client)throw new Error('Supabase authentication client could not be created.');
  return client;
 })();
 </script>
@@ -282,6 +285,26 @@ window.__adhemPickemAuthReady=(async()=>{
 (async()=>{
  const db=await window.__adhemPickemAuthReady;
  const $=id=>document.getElementById(id);
+ // Keep Pick'em Admin sign-in independent from the global auth.js loader.
+ // It shares the exact production storage key and uses the site's established callback.
+ $('login').addEventListener('click',async event=>{
+  event.preventDefault();
+  const button=$('login');
+  button.style.pointerEvents='none';
+  $('message').textContent='Connecting to Twitch…';
+  try{
+   const {data,error}=await db.auth.signInWithOAuth({
+    provider:'twitch',
+    options:{redirectTo:'https://adhemswag.com/dashboard/',skipBrowserRedirect:true,queryParams:{force_verify:'true'}}
+   });
+   if(error)throw error;
+   if(!data?.url)throw new Error('Twitch did not return a login URL.');
+   window.location.assign(data.url);
+  }catch(error){
+   $('message').textContent='Twitch sign-in failed: '+(error.message||String(error));
+   button.style.pointerEvents='';
+  }
+ });
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const fmt=v=>Number(v||0).toLocaleString('en-US');
  const statusLabel=s=>s==='completed'?'COMPLETED':String(s||'').toUpperCase();
