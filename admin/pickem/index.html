@@ -488,19 +488,31 @@ footer{border-top-color:rgba(17,217,247,.2)!important;background:#070b0f!importa
   }catch(e){status.textContent='Logo audit not completed: '+(e.message||String(e))+'. No unsafe database write was attempted.';}
  }
 
- async function boot(){
-  const s=await db.auth.getSession();
-  if(!s.data?.session?.user){$('message').textContent='Please sign in with your Twitch account.';return;}
-  const a=await db.rpc('is_pickem_admin');
-  if(a.error||a.data!==true){$('message').textContent='Admin access denied. This page is restricted to Pick’em administrators.';return;}
-  $('login').hidden=true;$('workspace').hidden=false;
-  $('message').textContent='Admin access verified · read-only automatic dashboard.';
-  await refresh();
-  if(!majorLogoRepairStarted){majorLogoRepairStarted=true;await autoRepairMajorLogos();}
-  setInterval(()=>refresh().catch(e=>{$('message').textContent='Dashboard refresh error: '+e.message}),30000);
+ let bootInFlight=false,refreshTimer=null;
+ function withTimeout(promise,label,ms=12000){
+  return Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label+' timed out. Please reload and sign in again.')),ms))]);
  }
- db.auth.onAuthStateChange(()=>setTimeout(()=>boot().catch(e=>{$('message').textContent='Admin panel error: '+e.message}),0));
- boot().catch(e=>{$('message').textContent='Admin panel error: '+e.message});
+ async function boot(){
+  if(bootInFlight)return;
+  bootInFlight=true;
+  try{
+   $('message').textContent='Checking admin access…';
+   const s=await withTimeout(db.auth.getSession(),'Session check');
+   if(!s.data?.session?.user){$('message').textContent='Session not found. Please sign in with Twitch, then reopen this page.';return;}
+   const a=await withTimeout(db.rpc('is_pickem_admin'),'Admin permission check');
+   if(a.error)throw a.error;
+   if(a.data!==true){$('message').textContent='Admin access denied. This page is restricted to Pick’em administrators.';return;}
+   $('login').hidden=true;$('workspace').hidden=false;
+   $('message').textContent='Admin access verified · read-only automatic dashboard.';
+   await withTimeout(refresh(),'Dashboard loading');
+   if(!majorLogoRepairStarted){majorLogoRepairStarted=true;await autoRepairMajorLogos();}
+   if(!refreshTimer)refreshTimer=setInterval(()=>refresh().catch(e=>{$('message').textContent='Dashboard refresh error: '+e.message}),30000);
+  }catch(e){
+   $('message').textContent='Admin panel error: '+(e.message||String(e));
+  }finally{bootInFlight=false;}
+ }
+ db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_IN'||event==='TOKEN_REFRESHED'||event==='INITIAL_SESSION')setTimeout(()=>boot(),0);});
+ boot();
 })();
 </script>
 <script src="/assets/language-switcher.js?v=19" defer></script><script src="/assets/sidebar-categories.js?v=13" defer></script><link rel="stylesheet" href="/assets/mobile-sidebar.css?v=10"><style id="pickem-admin-mobile-polish">
