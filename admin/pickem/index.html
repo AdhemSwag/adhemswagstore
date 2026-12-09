@@ -533,9 +533,17 @@ footer{border-top-color:rgba(17,217,247,.2)!important;background:#070b0f!importa
    $('message').textContent='Signed out. Sign in with Twitch to access Pick’em Admin.';
   }
  });
+ // Explicit session restore fallback: some mobile browsers do not deliver INITIAL_SESSION promptly.
+ withTimeout(db.auth.getSession(),'Session restore',12000).then(({data,error})=>{
+  if(error)throw error;
+  authEventReceived=true;
+  boot(data?.session||null);
+ }).catch(error=>{
+  $('message').textContent='Session restore failed: '+(error.message||String(error))+'. Reload the page and sign in again.';
+ });
  setTimeout(()=>{
   if(!authEventReceived&&$('message').textContent==='Checking admin access…'){
-   $('message').textContent='Authentication did not initialize. Please reload; if this repeats, the sign-in session needs repair.';
+   $('message').textContent='Authentication did not initialize. Session restore was attempted; please sign in again if needed.';
   }
  },13000);
 })();
