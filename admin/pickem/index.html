@@ -213,13 +213,35 @@ window.__adhemPickemAuthReady=(async()=>{
 </script>
 <script>
 (async()=>{
- const db=await window.__adhemPickemAuthReady;
  const $=id=>document.getElementById(id);
+ // Bind sign-in before waiting for external auth scripts, so the button never silently does nothing.
+ $('login').addEventListener('click',async event=>{
+  event.preventDefault();
+  const button=$('login');
+  if(button.dataset.signingIn==='1')return;
+  button.dataset.signingIn='1';
+  button.style.pointerEvents='none';
+  $('message').textContent='Connecting to Twitch…';
+  try{
+   const db=await window.__adhemPickemAuthReady;
+   const result=await db.auth.signInWithOAuth({provider:'twitch',options:{redirectTo:'https://adhemswag.com/dashboard/?return=admin',skipBrowserRedirect:true,queryParams:{force_verify:'true'}}});
+   if(result.error)throw result.error;
+   if(!result.data?.url)throw new Error('Supabase did not return a Twitch authorization URL.');
+   window.location.assign(result.data.url);
+  }catch(error){
+   console.error('[Pickem Admin] Twitch sign-in failed:',error);
+   $('message').textContent='Twitch sign-in failed: '+(error.message||String(error));
+   button.dataset.signingIn='';
+   button.style.pointerEvents='';
+  }
+ });
+ let db;
+ try{db=await window.__adhemPickemAuthReady;}
+ catch(error){console.error('[Pickem Admin] Authentication initialization failed:',error);$('message').textContent='Authentication could not load: '+(error.message||String(error))+' Please reload and try again.';return;}
  // The shared /auth.js client is reused; Pick'em Admin owns its own sign-in UI.
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const fmt=v=>Number(v||0).toLocaleString('en-US');
  const statusLabel=s=>s==='completed'?'COMPLETED':String(s||'').toUpperCase();
- $('login').addEventListener('click',async event=>{event.preventDefault();const button=$('login');if(button.dataset.signingIn==='1')return;button.dataset.signingIn='1';button.style.pointerEvents='none';$('message').textContent='Connecting to Twitch…';try{const result=await db.auth.signInWithOAuth({provider:'twitch',options:{redirectTo:'https://adhemswag.com/dashboard/?return=admin',skipBrowserRedirect:true,queryParams:{force_verify:'true'}}});if(result.error)throw result.error;if(!result.data?.url)throw new Error('Supabase did not return a Twitch authorization URL.');window.location.assign(result.data.url);}catch(error){console.error('[Pickem Admin] Twitch sign-in failed:',error);$('message').textContent='Twitch sign-in failed: '+(error.message||String(error));button.dataset.signingIn='';button.style.pointerEvents='';}});
  const menuButton=$('pickemMenuToggle'),menu=$('pickemAdminNav'),scrim=$('pickemNavScrim');
  const closeAdminMenu=()=>{menu.classList.remove('mobile-open');scrim.classList.remove('open');menuButton.setAttribute('aria-expanded','false');};
  menuButton.addEventListener('click',()=>{const open=!menu.classList.contains('mobile-open');menu.classList.toggle('mobile-open',open);scrim.classList.toggle('open',open);menuButton.setAttribute('aria-expanded',String(open));});
