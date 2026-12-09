@@ -853,10 +853,11 @@ async function resolveTeamLogos(){
  for(let i=0;i<missing.length;i+=3){
   await Promise.all(missing.slice(i,i+3).map(async name=>{
    try{
-    const result=await db.functions.invoke('pandascore-cs2-discovery',{body:{action:'team_lookup',team_name:name}});
+    const lookupName=norm(name)==='theone'?'1win':name;
+    const result=await db.functions.invoke('pandascore-cs2-discovery',{body:{action:'team_lookup',team_name:lookupName}});
     if(result.error)throw result.error;
-    const key=norm(name),teams=result.data?.teams||[];
-    const exact=teams.find(t=>norm(t.name)===key&&typeof t.image_url==='string'&&/^https:\/\//i.test(t.image_url));
+    const key=norm(name),expected=norm(lookupName),teams=result.data?.teams||[];
+    const exact=teams.find(t=>norm(t.name)===expected&&typeof t.image_url==='string'&&/^https:\/\//i.test(t.image_url));
     const url=exact?.image_url||null;
     if(url){resolvedTeamLogos[name.toLowerCase()]=url;changed=true;}
     try{sessionStorage.setItem('adhem_pickem_logo_'+key,JSON.stringify({url,ts:Date.now()}));}catch{}
