@@ -863,11 +863,11 @@ function resolveTeamLogos(){
    if(existing&&await verifyTeamLogo(existing))return {name,ok:true};
    const key=norm(name);
    try{
-    const cached=localStorage.getItem('adhem_pickem_logo_v2_'+key);
+    const cached=localStorage.getItem('adhem_pickem_logo_v3_'+key);
     if(cached){
      const item=JSON.parse(cached),age=Date.now()-Number(item.ts||0);
      if(item.url&&age<30*24*60*60*1000&&await verifyTeamLogo(item.url)){resolvedTeamLogos[name.toLowerCase()]=item.url;return {name,ok:true};}
-     if(!item.url&&age<12*60*60*1000)return {name,ok:true};
+     if(!item.url&&age<2*60*1000)return {name,ok:true};
     }
    }catch{}
    return {name,ok:false};
@@ -886,9 +886,9 @@ function resolveTeamLogos(){
     let url=null;
     for(const candidate of candidates){if(await verifyTeamLogo(candidate.image_url)){url=candidate.image_url;break;}}
     if(url){resolvedTeamLogos[name.toLowerCase()]=url;changed=true;}
-    try{localStorage.setItem('adhem_pickem_logo_v2_'+key,JSON.stringify({url,ts:Date.now()}));}catch{}
+    try{localStorage.setItem('adhem_pickem_logo_v3_'+key,JSON.stringify({url,ts:Date.now()}));}catch{}
    }catch(error){
-    try{localStorage.setItem('adhem_pickem_logo_v2_'+key,JSON.stringify({url:null,ts:Date.now()}));}catch{}
+    try{localStorage.setItem('adhem_pickem_logo_v3_'+key,JSON.stringify({url:null,ts:Date.now()}));}catch{}
     console.warn('[Pickem team logo lookup]',name,error?.message||error);
    }
   }
