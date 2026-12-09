@@ -464,26 +464,33 @@ footer{border-top-color:rgba(17,217,247,.2)!important;background:#070b0f!importa
    ];
    const results=[];
    for(const task of tasks){
-    const match=matches.find(m=>m.match_code===task.code);
-    if(!match){results.push(task.code+': match missing');continue;}
-    if(match.winner_team||new Date(match.starts_at).getTime()<=Date.now()){results.push(task.code+': protected/locked, skipped');continue;}
-    const lookup=await db.functions.invoke('pandascore-cs2-discovery',{body:{action:'team_lookup',team_name:task.query}});
-    if(lookup.error)throw lookup.error;
-    const teams=lookup.data?.teams||[];
-    const candidate=teams.find(t=>String(t.name||'').toLowerCase().replace(/[^a-z0-9]/g,'')===task.expected&&typeof t.image_url==='string'&&t.image_url.startsWith('https://'));
-    if(!candidate){results.push(task.code+': exact '+task.query+' logo not returned');continue;}
-    if(!(await waitForLogo(candidate.image_url))){results.push(task.code+': image failed to load, not saved');continue;}
-    const logoA=task.side==='a'?candidate.image_url:match.team_a_logo_url;
-    const logoB=task.side==='b'?candidate.image_url:match.team_b_logo_url;
-    if((task.side==='a'?match.team_a_logo_url:match.team_b_logo_url)===candidate.image_url){results.push(task.code+': already current');continue;}
-    const saved=await db.rpc('admin_pickem_update_match',{
-     p_match_id:match.id,p_team_a:match.team_a,p_team_b:match.team_b,
-     p_team_a_logo_url:logoA,p_team_b_logo_url:logoB,
-     p_starts_at:match.starts_at,p_lock_at:match.lock_at,p_points:match.points||1
-    });
-    if(saved.error)throw saved.error;
-    results.push(task.code+': '+candidate.name+' logo verified and saved');
+    try{
+     const match=matches.find(m=>m.match_code===task.code);
+     if(!match){results.push(task.code+': match missing');continue;}
+     if(match.winner_team||new Date(match.starts_at).getTime()<=Date.now()){results.push(task.code+': protected/locked, skipped');continue;}
+     const lookup=await db.functions.invoke('pandascore-cs2-discovery',{body:{action:'team_lookup',team_name:task.query}});
+     if(lookup.error)throw lookup.error;
+     const teams=lookup.data?.teams||[];
+     const candidate=teams.find(t=>String(t.name||'').toLowerCase().replace(/[^a-z0-9]/g,'')===task.expected&&typeof t.image_url==='string'&&t.image_url.startsWith('https://'));
+     if(!candidate){results.push(task.code+': exact '+task.query+' logo not returned');continue;}
+     if(!(await waitForLogo(candidate.image_url))){results.push(task.code+': image failed to load, not saved');continue;}
+     const logoA=task.side==='a'?candidate.image_url:match.team_a_logo_url;
+     const logoB=task.side==='b'?candidate.image_url:match.team_b_logo_url;
+     if((task.side==='a'?match.team_a_logo_url:match.team_b_logo_url)===candidate.image_url){results.push(task.code+': already current');continue;}
+     const saved=await db.rpc('admin_pickem_update_match',{
+      p_match_id:match.id,p_team_a:match.team_a,p_team_b:match.team_b,
+      p_team_a_logo_url:logoA,p_team_b_logo_url:logoB,
+      p_starts_at:match.starts_at,p_lock_at:match.lock_at,p_points:match.points||1
+     });
+     if(saved.error)throw saved.error;
+     results.push(task.code+': '+candidate.name+' logo verified and saved');
+    }catch(taskError){
+     console.warn('[Pickem logo repair]',task.code,taskError);
+     results.push(task.code+': repair failed · '+(taskError.message||String(taskError)));
+    }
    }
+   const savedCount=results.filter(x=>x.includes('logo verified and saved')).length;
+   if(savedCount)await refresh();
    status.textContent='Logo audit complete · '+results.join(' · ');
   }catch(e){status.textContent='Logo audit not completed: '+(e.message||String(e))+'. No unsafe database write was attempted.';}
  }
