@@ -447,7 +447,7 @@ window.__adhemPickemAuthReady=(async()=>{
  async function autoRepairMajorLogos(){
   const status=$('majorLogoRepairStatus');
   if(!status)return;
-  status.textContent='Checking official PandaScore logos for 1WIN, Ninjas in Pyjamas and FURIA…';
+  status.textContent='Checking official PandaScore logos for Ninjas in Pyjamas, The One and FURIA…';
   try{
    const eventResult=await db.from('pickem_events').select('id').eq('slug','pgl-major-singapore-2026').maybeSingle();
    if(eventResult.error)throw eventResult.error;
@@ -457,7 +457,7 @@ window.__adhemPickemAuthReady=(async()=>{
    const matches=matchesResult.data||[];
    const tasks=[
     {code:'QF1',side:'b',query:'Ninjas in Pyjamas',expected:'ninjasinpyjamas'},
-    {code:'QF3',side:'b',query:'1win',expected:'1win'},
+    {code:'QF3',side:'b',query:'The One',expected:'theone'},
     {code:'QF4',side:'a',query:'FURIA',expected:'furia'}
    ];
    const results=[];
