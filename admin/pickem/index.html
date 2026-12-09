@@ -261,7 +261,7 @@ footer{border-top-color:rgba(17,217,247,.2)!important;background:#070b0f!importa
 <script src="/auth.js"></script>
 <script>
 (()=>{
- const db=window.AdhemSwagAuth?.client||window.supabase.createClient('https://lpmocfdfpebcaseffugg.supabase.co','sb_publishable_vNkDqYd81b2krZAisUhb2g_c_uwyvRp',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'adhemswag-auth'}});
+ const db=window.AdhemAuth||window.AdhemSwagAuth?.client||window.supabase.createClient('https://lpmocfdfpebcaseffugg.supabase.co','sb_publishable_vNkDqYd81b2krZAisUhb2g_c_uwyvRp',{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'adhemswag-auth'}});
  const $=id=>document.getElementById(id);
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const fmt=v=>Number(v||0).toLocaleString('en-US');
