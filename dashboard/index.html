@@ -2674,7 +2674,14 @@ footer .footer-copy .row{margin:0;}
  .home-cs2-column>.as-skins-promo{grid-column:1!important;grid-row:2!important}
  .home-cs2-column>.as-pickem-promo{grid-column:2!important;grid-row:2!important}
 }
-@media(max-width:900px){.home-cs2-column>.as-pickem-section-title{display:none!important}}
+@media(max-width:900px){
+ .home-cs2-column>.as-pickem-section-title{display:block!important;grid-column:2!important;grid-row:1!important;align-self:start!important;margin:0 0 2px!important}
+}
+@media(max-width:560px){
+ .home-cs2-column{grid-template-rows:auto auto auto auto!important}
+ .home-cs2-column>.as-pickem-section-title{grid-column:1!important;grid-row:3!important}
+ .home-cs2-column>.as-pickem-promo{grid-column:1!important;grid-row:4!important}
+}
 </style>
 <script id="adhemswag-dashboard-dynamic-pickem-v1">
 (()=> {
