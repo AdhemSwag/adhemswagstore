@@ -1587,6 +1587,24 @@ footer .footer-copy .row{margin:0;}
       .home-cs2-column .as-skins-promo h2{font-size:clamp(22px,2.2vw,32px)}
       @media(max-width:760px){.home-goal-skins-grid{grid-template-columns:1fr;gap:22px;margin:22px 0}.home-cs2-column .as-skins-promo{margin:0!important;padding:24px 20px}.home-cs2-column .as-skins-promo-art{min-height:180px}}
     </style>
+<style id="adhemswag-skin-goal-alignment-v2">
+/* Keep Skin Goal compact and aligned with the CS2 promos beside it. */
+.home-goal-skins-grid{align-items:start!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:20px!important}
+.home-goal-skins-column{align-self:start!important;min-width:0!important}
+.home-goal-column #adhemSkinGoal{flex:0 0 auto!important;min-height:0!important;height:auto!important;box-sizing:border-box!important;padding:16px 18px 18px!important}
+#adhemSkinGoal h2{font-size:clamp(19px,1.55vw,22px)!important;line-height:1.12!important;letter-spacing:-.02em!important;margin:5px 0 8px!important}
+#adhemSkinGoal>p{max-width:100%!important;font-size:11px!important;line-height:1.5!important;margin:5px 0 12px!important}
+#asgChoose{gap:11px!important;padding:10px!important;min-height:68px!important;box-sizing:border-box!important}
+#asgEmptyImage{flex-basis:64px!important;width:64px!important;height:64px!important;font-size:23px!important}
+#asgChooseText strong{font-size:14px!important;line-height:1.2!important}
+#asgChooseText small{font-size:10px!important;line-height:1.4!important}
+.home-cs2-column .as-skins-promo{flex:0 0 auto!important}
+@media(max-width:760px){
+ .home-goal-skins-grid{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
+ .home-goal-column #adhemSkinGoal{padding:15px!important}
+ #adhemSkinGoal h2{font-size:21px!important}
+}
+</style>
 <style id="adhemswag-pickem-promo-v1">
 .as-pickem-promo{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,.72fr);align-items:center;gap:14px;margin:18px 0 0;padding:clamp(20px,2.2vw,30px);overflow:hidden;border:1px solid rgba(255,145,52,.3);border-radius:16px;background:radial-gradient(ellipse at 82% 48%,rgba(255,145,52,.14),transparent 48%),linear-gradient(125deg,#111318 0%,#0a0d11 70%,#17120f 100%);box-shadow:0 14px 38px rgba(0,0,0,.22)}
 .as-pickem-copy{position:relative;z-index:2;min-width:0}.as-pickem-eyebrow{display:inline-flex;align-items:center;gap:8px;color:#b7a18d;font:700 9px/1.4 'JetBrains Mono',monospace;letter-spacing:.13em}.as-pickem-dot{width:7px;height:7px;border-radius:50%;background:#ff9134;box-shadow:0 0 12px rgba(255,145,52,.8)}
