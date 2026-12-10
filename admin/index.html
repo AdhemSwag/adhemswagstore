@@ -1437,7 +1437,7 @@ async function loadRewards() {
     const stockLabel = isFlexy
       ? (flexyStockError ? 'GLOBAL STOCK — SEE FLEXY MANAGER' : String(globalFlexyStock.get(r.id) ?? 0) + ' GLOBAL')
       : String(r.stock ?? '∞');
-    return '<tr><td><button class="btn" data-reward-up="'+r.id+'" '+(i===0?'disabled':'')+'>↑</button> <button class="btn" data-reward-down="'+r.id+'" '+(i===data.length-1?'disabled':'')+'>↓</button></td><td>'+escapeHtml(r.name)+'</td><td>'+Number(r.fnc_cost||0).toLocaleString()+'</td><td>'+Number(r.level_required||1)+'</td><td>'+stockLabel+'</td><td>'+ (r.subscriber_only ? 'TWITCH SUB ONLY' : 'ALL VIEWERS') +'</td><td>'+ (r.active ? 'ACTIVE' : 'OFF') +'</td><td>'+ (r.image_url ? '<a href="'+escapeAttr(r.image_url)+'" target="_blank" rel="noopener" style="color:var(--cyan)">VIEW</a>' : '—') +'</td><td><button class="btn" data-reward-edit="'+r.id+'">EDIT</button> <button class="btn" data-reward-toggle="'+r.id+'">'+(r.active?'DISABLE':'ACTIVATE')+'</button> <button class="btn danger" data-reward-delete="'+r.id+'">DELETE</button></td></tr>';
+    return '<tr><td><button class="btn" data-reward-up="'+r.id+'" '+(i===0?'disabled':'')+'>↑</button> <button class="btn" data-reward-down="'+r.id+'" '+(i===data.length-1?'disabled':'')+'>↓</button></td><td>'+escapeHtml(r.name)+'</td><td>'+Number(r.fnc_cost||0).toLocaleString()+'</td><td>'+Number(r.level_required||1)+'</td><td>'+stockLabel+'</td><td>'+ (r.subscriber_only ? 'TWITCH SUB ONLY' : 'ALL VIEWERS') +'</td><td>'+ (r.active ? 'ACTIVE' : 'OFF') +'</td><td>'+ (r.image_url ? '<a href="'+escapeAttr(r.image_url)+'" target="_blank" rel="noopener" style="color:var(--cyan)">VIEW</a>' : '—') +'</td><td><button class="btn" data-reward-edit="'+r.id+'">EDIT</button> <button class="btn" data-reward-toggle="'+r.id+'">'+(r.active?'DISABLE':'ACTIVATE')+'</button> <button class="btn danger" data-reward-delete="'+r.id+'">ARCHIVE</button></td></tr>';
   }).join('');
   tbody.querySelectorAll('[data-reward-edit]').forEach(b=>b.onclick=()=>{
     const row=data.find(x=>x.id===b.dataset.rewardEdit); if(!row)return;
@@ -2116,21 +2116,37 @@ async function loadFncSettings(){
 async function saveFncSettings(){
   if(!adminReady)return;
   const status=document.getElementById('fncSaveStatus');
+  const fields={
+    amount:'fncAmount',
+    chat_fnc:'fncChat',
+    chat_cooldown_seconds:'fncChatCooldown',
+    daily_fnc_limit:'fncDailyLimit',
+    xp_per_minute:'fncXpMinute',
+    subscriber_xp_bonus:'fncXpSubBonus'
+  };
+  const values={};
+  for(const [key,id] of Object.entries(fields)){
+    const raw=document.getElementById(id)?.value?.trim()??'';
+    const value=raw===''?NaN:Number(raw);
+    if(!Number.isSafeInteger(value)||value<0||value>1000000000){
+      status.style.display='block';
+      status.style.borderLeftColor='var(--danger)';
+      status.textContent='Invalid '+key.replaceAll('_',' ')+'. Enter a whole number from 0 to 1,000,000,000.';
+      document.getElementById(id)?.focus();
+      return;
+    }
+    values[key]=value;
+  }
   const payload={
     id:1,
     enabled:document.getElementById('fncEnabled').value==='true',
     interval_minutes:1,
-    amount:Math.max(0,Math.round(Number(document.getElementById('fncAmount').value||0))),
-    chat_fnc:Math.max(0,Math.round(Number(document.getElementById('fncChat').value||0))),
-    chat_cooldown_seconds:Math.max(0,Math.round(Number(document.getElementById('fncChatCooldown').value||0))),
-    daily_fnc_limit:Math.max(0,Math.round(Number(document.getElementById('fncDailyLimit').value||0))),
-    xp_per_minute:Math.max(0,Math.round(Number(document.getElementById('fncXpMinute').value||0))),
-    subscriber_xp_bonus:Math.max(0,Math.round(Number(document.getElementById('fncXpSubBonus').value||0))),
+    ...values,
     updated_at:new Date().toISOString()
   };
   if(payload.enabled && !confirm('Enable the FNC Program? This allows the rewards engine to distribute points when it is running.'))return;
   const {error}=await supabaseClient.from('fnc_settings').upsert(payload,{onConflict:'id'});
-  if(error){status.style.display='block';status.textContent='Save failed: '+error.message;return;}
+  if(error){status.style.display='block';status.style.borderLeftColor='var(--danger)';status.textContent='Save failed: '+error.message;return;}
   await writeAdminLog('fnc_settings_updated','fnc_settings',1,{enabled:payload.enabled,interval_minutes:1,amount:payload.amount,chat_fnc:payload.chat_fnc,chat_cooldown_seconds:payload.chat_cooldown_seconds,daily_fnc_limit:payload.daily_fnc_limit,xp_per_minute:payload.xp_per_minute,subscriber_xp_bonus:payload.subscriber_xp_bonus});
   status.style.display='block';status.textContent='FNC settings saved.';status.style.borderLeftColor='var(--ok)';
 }
