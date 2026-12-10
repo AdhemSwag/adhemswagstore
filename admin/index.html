@@ -592,6 +592,13 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
         <div class="actions"><button class="btn primary" id="saveReward">SAVE REWARD</button><button class="btn" id="clearReward">CLEAR</button></div>
         <div id="rewardSaveStatus" class="notice" style="display:none"></div>
         <div class="table-wrap"><table><thead><tr><th>Position</th><th>Reward</th><th>FNC</th><th>Level</th><th>Stock</th><th>Access</th><th>Status</th><th>Image</th><th>Actions</th></tr></thead><tbody id="rewardList"><tr><td colspan="9">Loading…</td></tr></tbody></table></div>
+        <div class="section" id="flexy-inventory-admin" style="margin-top:18px">
+          <h2>FLEXY <span style="color:var(--cyan)">GLOBAL STOCK</span></h2>
+          <p>Manage the shared FLEXY stock quantity for each reward. This is separate from operator-specific access codes. Saving changes only the selected global stock row.</p>
+          <div class="actions"><button class="btn primary" id="refreshFlexyInventory" type="button">REFRESH FLEXY STOCK</button></div>
+          <div id="flexyInventoryStatus" class="notice" style="display:none" aria-live="polite"></div>
+          <div class="table-wrap"><table><thead><tr><th>Operator scope</th><th>Reward</th><th>Global stock</th><th>Action</th></tr></thead><tbody id="flexyInventoryRows"><tr><td colspan="4">Open Rewards / Store to load global FLEXY stock.</td></tr></tbody></table></div>
+        </div>
         <div class="section" style="margin-top:18px">
           <h2>Access Codes</h2>
           <p>Add digital access codes to <strong style="color:var(--cyan)">ACCESS CODE</strong> rewards. For FLEXY, choose the 100 DA or 200 DA reward, select the exact operator (Djezzy, Mobilis or Ooredoo), then add each purchased code separately. The matching operator code is delivered instantly after redemption and saved in the viewer’s MY PROFILE. Never enter a code under the wrong operator.</p>
@@ -2787,6 +2794,7 @@ document.querySelectorAll('.nav-btn').forEach(btn=>{
 
 document.getElementById('refreshDashboard')?.addEventListener('click',refreshDashboard);
 document.getElementById('refreshWatchMonitor')?.addEventListener('click',loadWatchMonitor);
+document.getElementById('refreshFlexyInventory')?.addEventListener('click',loadFlexyInventory);
 document.getElementById('refreshOperations')?.addEventListener('click',loadOperations);
 setInterval(()=>{const panel=document.getElementById('watch-monitor');if(adminReady&&panel?.classList.contains('active')&&document.visibilityState==='visible')loadWatchMonitor();},30000);
 
