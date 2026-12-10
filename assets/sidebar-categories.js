@@ -4,6 +4,7 @@
   const groups = [
     {id:"general",label:"GENERAL",match:u=>["/dashboard/","/profile/"].includes(u.pathname)},
     {id:"rewards",label:"REWARDS",match:u=>["/missions/","/store/","/bonuses/","/giveaway/","/leaderboard/","/pickem/"].includes(u.pathname)},
+    {id:"minigames",label:"MINIGAMES",match:u=>u.pathname==="/minigames/"||u.pathname.startsWith("/minigames/")},
     {id:"community",label:"COMMUNITY",match:u=>["/donate/","/faq/"].includes(u.pathname)},
     {id:"cs2",label:"CS2",match:u=>["/config/","/skins/","/faceit/"].includes(u.pathname)},
     {id:"social",label:"SOCIAL",match:u=>["twitch.tv","kick.com","instagram.com","t.me","x.com","tiktok.com","discord.gg","discord.com","youtube.com"].some(h=>u.hostname===h||u.hostname.endsWith("."+h))},
@@ -12,6 +13,7 @@
   const icons = {
     "/skins/": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.3 7.6 7.7 4.5 7.7-4.5M12 21v-9"/></svg>',
     "/pickem/": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7z"/><path d="m9 12 2 2 4-4"/></svg>',
+    "/minigames/": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12a4 4 0 0 1 3.8 5.2l-.6 2a2 2 0 0 1-3.3.9L15.5 17h-7l-2.4 2.1a2 2 0 0 1-3.3-.9l-.6-2A4 4 0 0 1 6 11Z"/><path d="M8 14v4M6 16h4M16 15h.01M18 17h.01"/></svg>',
     "/faq/": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.7c-1.1 1-1.9 1.3-1.9 2.8M12 17h.01"/></svg>'
   };
   const canonical = href => {
@@ -45,6 +47,7 @@
     ensure("/skins/","CS2 SKINS");
     ensure("/faq/","FAQ");
     ensure("/pickem/","PICK'EM");
+    ensure("/minigames/","MINIGAMES");
     const buckets=new Map(groups.map(g=>[g.id,[]]));
     unique.forEach(a=>{
       const u=canonical(a.getAttribute("href"));
