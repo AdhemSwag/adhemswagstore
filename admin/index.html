@@ -1542,10 +1542,12 @@ async function loadAccessCodes(){
     return '<tr><td>'+escapeHtml(x.rewards?.name||'—')+'</td><td>'+escapeHtml(x.operator||'—')+'</td><td><code>'+escapeHtml(x.code)+'</code></td><td>'+ (used?'USED':'AVAILABLE') +'</td><td>'+escapeHtml(x.users?.twitch_username||'—')+'</td><td>'+new Date(x.assigned_at||x.created_at).toLocaleString()+'</td><td>'+(!used?'<button class="btn danger" data-access-delete="'+x.id+'">DELETE</button>':'—')+'</td></tr>';
   }).join('');
   tbody.querySelectorAll('[data-access-delete]').forEach(btn=>btn.onclick=async()=>{
-    if(!confirm('Delete this unused access code?'))return;
+    if(!adminReady||btn.disabled)return;
+    if(!confirm('Permanently delete this UNUSED access code? Assigned codes are protected.'))return;
+    btn.disabled=true;
     const {error}=await supabaseClient.from('reward_access_codes').delete().eq('id',btn.dataset.accessDelete).is('assigned_user_id',null);
-    if(error)alert(error.message);
-    await loadAccessCodes();
+    if(error){alert('Delete failed: '+error.message);btn.disabled=false;return;}
+    await loadAccessCodes();await loadAdminLogs();
   });
 }
 
@@ -2038,14 +2040,36 @@ async function loadMedia(){
  const folders=['rewards','giveaways'];let files=[];
  for(const folder of folders){const {data,error}=await supabaseClient.storage.from('reward-images').list(folder,{limit:100,sortBy:{column:'created_at',order:'desc'}});if(error){tbody.innerHTML='<tr><td colspan="4">'+escapeHtml(error.message)+'</td></tr>';return;}for(const x of (data||[])){if(x.name)files.push({...x,path:folder+'/'+x.name});}}
  tbody.innerHTML=files.map(x=>'<tr><td>'+escapeHtml(x.path)+'</td><td>'+((Number(x.metadata?.size||0)/1024).toFixed(1))+' KB</td><td>'+new Date(x.updated_at||x.created_at||Date.now()).toLocaleString()+'</td><td><button class="btn danger" data-media="'+escapeAttr(x.path)+'">DELETE</button></td></tr>').join('')||'<tr><td colspan="4">No images uploaded yet.</td></tr>';
- tbody.querySelectorAll('[data-media]').forEach(b=>b.onclick=async()=>{if(!confirm('Delete image?'))return;const {error}=await supabaseClient.storage.from('reward-images').remove([b.dataset.media]);if(error)alert(error.message);await loadMedia();});
+ tbody.querySelectorAll('[data-media]').forEach(b=>b.onclick=async()=>{
+   if(!adminReady||b.disabled||!confirm('Permanently delete this unused reward image from storage?'))return;
+   b.disabled=true;
+   const {error}=await supabaseClient.storage.from('reward-images').remove([b.dataset.media]);
+   if(error){alert('Image delete failed: '+error.message);b.disabled=false;return;}
+   await loadMedia();
+ });
 }
 async function loadAdminAccess(){
  if(!adminReady)return;const tbody=document.getElementById('adminAccessList');if(!tbody)return;
- const {data,error}=await supabaseClient.from('admin_users').select('user_id,created_at').order('created_at',{ascending:true});
+ const [{data,error},{data:authData}]=await Promise.all([
+   supabaseClient.from('admin_users').select('user_id,created_at').order('created_at',{ascending:true}),
+   supabaseClient.auth.getUser()
+ ]);
  if(error){tbody.innerHTML='<tr><td colspan="3">'+escapeHtml(error.message)+'</td></tr>';return;}
- tbody.innerHTML=(data||[]).map(x=>'<tr><td>'+escapeHtml(x.user_id)+'</td><td>'+new Date(x.created_at).toLocaleString()+'</td><td><button class="btn danger" data-revoke="'+x.user_id+'">REVOKE</button></td></tr>').join('');
- tbody.querySelectorAll('[data-revoke]').forEach(b=>b.onclick=async()=>{if(!confirm('Revoke admin access?'))return;const {error}=await supabaseClient.from('admin_users').delete().eq('user_id',b.dataset.revoke);if(error)alert(error.message);await loadAdminAccess();});
+ const admins=data||[],currentUserId=authData?.user?.id||'';
+ tbody.innerHTML=admins.map(x=>{
+   const protectedAdmin=x.user_id===currentUserId||admins.length<=1;
+   const reason=x.user_id===currentUserId?'CURRENT ADMIN':admins.length<=1?'LAST ADMIN':'REVOKE';
+   return '<tr><td>'+escapeHtml(x.user_id)+'</td><td>'+new Date(x.created_at).toLocaleString()+'</td><td><button class="btn danger" data-revoke="'+escapeAttr(x.user_id)+'" '+(protectedAdmin?'disabled title="The current or last Admin cannot be revoked here."':'')+'>'+reason+'</button></td></tr>';
+ }).join('')||'<tr><td colspan="3">No Admin accounts found.</td></tr>';
+ tbody.querySelectorAll('[data-revoke]').forEach(b=>b.onclick=async()=>{
+   if(!adminReady||b.disabled||b.dataset.revoke===currentUserId||admins.length<=1)return;
+   if(!confirm('Revoke Admin access for this account? The target will immediately lose access to the Admin Panel.'))return;
+   b.disabled=true;
+   const {error}=await supabaseClient.from('admin_users').delete().eq('user_id',b.dataset.revoke);
+   if(error){alert('Revoke failed: '+error.message);b.disabled=false;return;}
+   await writeAdminLog('admin_access_revoked','admin_users',b.dataset.revoke,{});
+   await loadAdminAccess();
+ });
 }
 
 async function updateSystemButtons(){
@@ -2859,7 +2883,13 @@ document.getElementById('findAdminUser')?.addEventListener('click',async()=>{
  const {data,error}=await supabaseClient.from('users').select('id,twitch_username,email').ilike('twitch_username',q).maybeSingle();
  out.style.display='block';if(error||!data){out.textContent=error?'Search failed: '+error.message:'User not found.';return;}
  out.innerHTML='<strong>'+escapeHtml(data.twitch_username||data.email||data.id)+'</strong> — '+escapeHtml(data.id)+' <button class="btn primary" id="grantAdmin">GRANT ADMIN</button>';
- document.getElementById('grantAdmin').onclick=async()=>{const {error}=await supabaseClient.from('admin_users').insert({user_id:data.id});out.textContent=error?'Grant failed: '+error.message:'Admin access granted.';await loadAdminAccess();};
+ document.getElementById('grantAdmin').onclick=async()=>{
+    if(!adminReady)return;
+    if(!confirm('Grant this account full Admin Panel access? Admins can manage viewers, rewards, giveaways and system settings.'))return;
+    const {error}=await supabaseClient.from('admin_users').insert({user_id:data.id});
+    out.textContent=error?'Grant failed: '+error.message:'Admin access granted.';
+    if(!error){await writeAdminLog('admin_access_granted','admin_users',data.id,{});await loadAdminAccess();}
+  };
 });
 
 
