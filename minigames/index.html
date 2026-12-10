@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05070a">
+<meta name="description" content="Discover AdhemSwag MINIGAMES. New community games will be added one at a time.">
+<title>MINIGAMES | AdhemSwag</title>
+<link rel="canonical" href="https://adhemswag.com/minigames/">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/mobile-sidebar.css?v=10">
+<style>
+:root{color-scheme:dark;--bg:#05070a;--panel:#0b1116;--panel2:#0e171d;--cyan:#11d9f7;--white:#eaf6f8;--muted:#82949b;--line:rgba(17,217,247,.17)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:Inter,sans-serif}body{padding-left:220px;background-image:linear-gradient(rgba(17,217,247,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(17,217,247,.025) 1px,transparent 1px);background-size:42px 42px;overflow-x:hidden}
+.sidebar{position:fixed;inset:0 auto 0 0;width:220px;z-index:10020;display:flex;flex-direction:column;gap:2px;padding:20px 14px;background:rgba(5,7,10,.94);border-right:1px solid var(--line);backdrop-filter:blur(12px);overflow-y:auto}
+.sidebar-brand{display:flex;align-items:center;justify-content:center;min-height:82px;padding:8px 8px 20px}.sidebar-brand img{width:auto;max-width:150px;max-height:64px;object-fit:contain}
+.sidebar-divider{height:1px;background:var(--line);margin:8px 10px 14px}.sidebar-group{display:flex;flex-direction:column;gap:3px;margin-bottom:9px}.sidebar-section-label{margin:14px 10px 7px;color:#71838a;font:700 9px 'JetBrains Mono',monospace;letter-spacing:.14em}
+.sidebar-link{display:flex;align-items:center;gap:11px;min-height:40px;padding:9px 10px;border-radius:7px;color:#9aabb1;text-decoration:none;font-size:13px;font-weight:600}.sidebar-link:hover,.sidebar-link.active{color:var(--cyan);background:rgba(17,217,247,.07)}.sidebar-link svg{width:18px;height:18px;flex:0 0 18px}
+.adhem-topbar{position:sticky;top:0;z-index:40;min-height:58px;padding:9px clamp(16px,4vw,42px);display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(5,7,10,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.topbar-brand{display:flex;align-items:center;gap:10px;color:#eaf6f8;font:700 10px 'JetBrains Mono',monospace;letter-spacing:.13em}.topbar-brand i{width:7px;height:7px;background:var(--cyan);box-shadow:0 0 9px var(--cyan)}.topbar-brand span{color:var(--cyan)}
+.mobile-menu{display:none;border:1px solid var(--line);background:#0a1217;color:var(--cyan);padding:9px 11px;border-radius:6px;font:700 10px 'JetBrains Mono',monospace}
+main{width:min(1180px,100%);margin:0 auto;padding:42px clamp(16px,4vw,44px) 76px}
+.hero{position:relative;overflow:hidden;padding:clamp(26px,5vw,52px);border:1px solid rgba(17,217,247,.23);border-radius:14px;background:radial-gradient(ellipse at 85% 10%,rgba(17,217,247,.15),transparent 38%),linear-gradient(120deg,#0b141a,#070b0e 65%)}
+.hero:after{content:'GAMES';position:absolute;right:2%;bottom:-38px;font:800 clamp(80px,17vw,210px)/1 Rajdhani,sans-serif;color:rgba(17,217,247,.035);pointer-events:none}
+.eyebrow{color:var(--cyan);font:700 10px 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase}
+h1{position:relative;z-index:1;margin:14px 0 12px;font:800 clamp(52px,8vw,88px)/.9 Rajdhani,sans-serif;letter-spacing:.01em}h1 span{color:var(--cyan)}
+.lede{position:relative;z-index:1;max-width:680px;margin:0;color:#a5b5bb;font-size:14px;line-height:1.8}
+.status-row{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.tag{padding:8px 11px;border:1px solid var(--line);border-radius:5px;background:rgba(17,217,247,.04);color:#c0d0d5;font:700 9px 'JetBrains Mono',monospace;letter-spacing:.06em}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:32px 0 14px}.section-head h2{margin:0;font:700 25px Rajdhani,sans-serif;text-transform:uppercase}.section-head h2 span{color:var(--cyan)}.section-head p{margin:0;color:var(--muted);font:9px 'JetBrains Mono',monospace;text-transform:uppercase}
+.empty-state{padding:25px;border:1px dashed rgba(17,217,247,.22);border-radius:10px;background:rgba(8,14,18,.72);color:var(--muted);font-size:13px;line-height:1.8}.empty-state strong{color:var(--white)}
+footer{padding:24px 18px;border-top:1px solid var(--line);text-align:center;color:#687b82;font:9px 'JetBrains Mono',monospace;letter-spacing:.08em}
+.mobile-nav-scrim{display:none}
+@media(max-width:900px){body{padding-left:64px}.sidebar{width:64px;padding:16px 7px}.sidebar-brand{min-height:60px;padding:8px 2px 14px}.sidebar-brand img{max-width:48px}.sidebar-link{justify-content:center;padding:12px 4px}.sidebar-link span,.sidebar-section-label{display:none}.sidebar-group{margin-bottom:4px}}
+@media(max-width:700px){body{padding:0 0 calc(78px + env(safe-area-inset-bottom,0px))!important}.sidebar{width:min(330px,88vw)!important;max-width:88vw!important;transform:translateX(-110%);transition:transform .25s ease;padding:20px 15px}.sidebar.mobile-open{transform:translateX(0)}.sidebar-brand{min-height:82px;padding:10px 8px 20px}.sidebar-brand img{max-width:150px}.sidebar-link{justify-content:flex-start;min-height:48px;padding:12px}.sidebar-link span{display:inline}.sidebar-section-label{display:block}.mobile-menu{display:inline-flex}.adhem-topbar{min-height:54px;padding:8px 12px}.topbar-brand{font-size:9px}main{padding:22px 13px 50px}.hero{padding:24px 18px}.section-head{align-items:flex-start;flex-direction:column}.mobile-nav-scrim{display:block;position:fixed;inset:0;z-index:10010;background:rgba(0,0,0,.65);opacity:0;visibility:hidden}.mobile-nav-scrim.open{opacity:1;visibility:visible}}
+</style>
+</head>
+<body>
+<nav class="sidebar" aria-label="Main navigation">
+  <div class="sidebar-brand"><a href="/dashboard/" aria-label="AdhemSwag home"><img src="/apple-touch-icon.png" alt="AdhemSwag"></a></div>
+  <div class="sidebar-divider"></div>
+  <a class="sidebar-link" href="/dashboard/"><span>DASHBOARD</span></a>
+  <a class="sidebar-link" href="/missions/"><span>MISSIONS</span></a>
+  <a class="sidebar-link" href="/store/"><span>STORE</span></a>
+  <a class="sidebar-link" href="/bonuses/"><span>BONUS</span></a>
+  <a class="sidebar-link" href="/leaderboard/"><span>LEADERBOARD</span></a>
+  <a class="sidebar-link" href="/minigames/" aria-current="page"><span>MINIGAMES</span></a>
+  <a class="sidebar-link" href="/pickem/"><span>PICK'EM</span></a>
+  <a class="sidebar-link" href="/skins/"><span>CS2 SKINS</span></a>
+  <a class="sidebar-link" href="/profile/"><span>MY PROFILE</span></a>
+  <a class="sidebar-link" href="/config/"><span>CONFIG</span></a>
+  <a class="sidebar-link" href="/donate/"><span>DONATE</span></a>
+  <a class="sidebar-link" href="/faq/"><span>FAQ</span></a>
+</nav>
+<div class="mobile-nav-scrim" data-mobile-scrim></div>
+<header class="adhem-topbar">
+  <div class="topbar-brand"><i></i> ADHEM<span>SWAG</span> / MINIGAMES</div>
+  <button class="mobile-menu" type="button" data-mobile-menu aria-expanded="false">MENU</button>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">WATCH • EARN • PLAY</div>
+    <h1>MINI<span>GAMES</span></h1>
+    <p class="lede">A new gaming space for the AdhemSwag community. We will introduce each game step by step, with its own rules, interface and administration controls.</p>
+    <div class="status-row"><span class="tag">ADHEMSWAG COMMUNITY</span><span class="tag">NEW GAMES COMING SOON</span></div>
+  </section>
+  <section>
+    <div class="section-head"><h2>GAME <span>ROOM</span></h2><p>One game at a time</p></div>
+    <div class="empty-state"><strong>First up: CS2 Betting.</strong><br>The first mini-game will be developed next. No games or FNC gameplay are active on this page yet.</div>
+  </section>
+</main>
+<footer>ADHEMSWAG · WATCH • EARN • PLAY</footer>
+<script src="/assets/sidebar-categories.js?v=14" defer></script>
+</body>
+</html>
