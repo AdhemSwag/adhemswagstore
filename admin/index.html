@@ -2460,10 +2460,13 @@ async function createLiveCode(){
   }catch(e){status.style.display='block';status.textContent='Create failed: '+(e?.message||'Unknown error');}
 }
 async function startGiveaway(id){
+  if(!adminReady)return;
+  if(!confirm('Start this giveaway now? It will become visible and viewers may enter.'))return;
   try{await giveawayAction('start',id);await loadGiveaways();await loadAdminLogs();}catch(e){alert('Start failed: '+(e?.message||'Unknown error'));}
 }
 async function cancelGiveaway(id){
-  if(!confirm('Cancel this active giveaway?'))return;
+  if(!adminReady)return;
+  if(!confirm('Cancel this active giveaway? Viewers will no longer be able to enter.'))return;
   try{await giveawayAction('cancel',id);await loadGiveaways();await loadAdminLogs();}catch(e){alert('Cancel failed: '+(e?.message||'Unknown error'));}
 }
 async function drawGiveaway(id){
