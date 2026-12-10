@@ -1559,15 +1559,15 @@ footer .footer-copy .row{margin:0;}
 <!-- AdhemSwag PGL Major Pick'em promotion -->
 <section class="as-pickem-promo" aria-labelledby="as-pickem-title">
   <div class="as-pickem-copy">
-    <span class="as-pickem-eyebrow"><span class="as-pickem-dot"></span> PGL MAJOR SINGAPORE 2026</span>
+    <span class="as-pickem-eyebrow"><span class="as-pickem-dot"></span> <span id="as-pickem-event-name">LOADING CS2 EVENT…</span></span>
     <h2 id="as-pickem-title">PREDICT. COMPETE. WIN FNC.</h2>
-    <p>Make your CS2 Major predictions, follow the playoff bracket and climb the community leaderboard.</p>
+    <p id="as-pickem-description">Make your CS2 predictions, climb the community leaderboard and compete for FNC rewards.</p>
     <div class="as-pickem-highlights">
-      <span><b>10K</b> FNC prize pool</span>
-      <span><b>8</b> playoff matches</span>
-      <span><b>🏆</b> Leaderboard rewards</span>
+      <span><b id="as-pickem-prize">PRIZE TBA</b> prize pool</span>
+      <span><b id="as-pickem-match-count">—</b> matches</span>
+      <span><b id="as-pickem-event-status">UPCOMING</b> event status</span>
     </div>
-    <a class="as-pickem-cta" href="/pickem/">JOIN THE PICK'EM <span aria-hidden="true">→</span></a>
+    <a class="as-pickem-cta" id="as-pickem-link" href="/pickem/">JOIN THE PICK'EM <span aria-hidden="true">→</span></a>
   </div>
   <div class="as-pickem-art" aria-hidden="true">
     <div class="as-pickem-ring"></div>
@@ -2676,6 +2676,49 @@ footer .footer-copy .row{margin:0;}
 }
 @media(max-width:900px){.home-cs2-column>.as-pickem-section-title{display:none!important}}
 </style>
+<script id="adhemswag-dashboard-dynamic-pickem-v1">
+(()=> {
+ const root=document.querySelector('.as-pickem-promo');
+ if(!root||!window.supabase?.createClient)return;
+ const url='https://lpmocfdfpebcaseffugg.supabase.co';
+ const key='sb_publishable_vNkDqYd81b2krZAisUhb2g_c_uwyvRp';
+ const db=window.supabase.createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+ const $=id=>document.getElementById(id);
+ const safeDate=value=>{if(!value)return '';const d=new Date(value);return Number.isNaN(d.getTime())?'':new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Algiers',day:'2-digit',month:'short',year:'numeric'}).format(d);};
+ const label=value=>String(value||'').replace(/[_-]+/g,' ').toUpperCase();
+ async function refresh(){
+  try{
+   const result=await db.from('pickem_events').select('id,slug,name,organizer,status,event_tier,starts_at,ends_at,description').neq('status','archived').order('starts_at',{ascending:false});
+   if(result.error)throw result.error;
+   const events=result.data||[];
+   const event=events.find(x=>x.status==='open')||events.find(x=>x.status==='live')||events.find(x=>x.status==='upcoming')||events.find(x=>x.status!=='archived')||null;
+   if(!event){root.hidden=true;return;}
+   root.hidden=false;
+   const [matches,rewards]=await Promise.all([
+    db.from('pickem_matches').select('id',{count:'exact',head:true}).eq('event_id',event.id),
+    db.from('pickem_event_rewards').select('rank,amount_fnc').eq('event_id',event.id)
+   ]);
+   if(matches.error)throw matches.error;
+   if(rewards.error)throw rewards.error;
+   const total=(rewards.data||[]).reduce((sum,row)=>sum+Number(row.amount_fnc||0),0);
+   const matchCount=Number(matches.count||0);
+   const organizer=String(event.organizer||'CS2').trim();
+   const eventName=String(event.name||'CS2 PICK’EM').trim();
+   const range=[safeDate(event.starts_at),safeDate(event.ends_at)].filter(Boolean).join(' – ');
+   $('as-pickem-event-name').textContent=(organizer?organizer+' · ':'')+eventName+(range?' · '+range:'');
+   $('as-pickem-description').textContent=event.description||'Make your CS2 predictions, follow the bracket and climb the community leaderboard.';
+   $('as-pickem-prize').textContent=total>0?total.toLocaleString('en-US')+' FNC':'PRIZE TBA';
+   $('as-pickem-match-count').textContent=matchCount.toLocaleString('en-US');
+   $('as-pickem-event-status').textContent=label(event.status);
+   $('as-pickem-link').href='/pickem/';
+   $('as-pickem-link').textContent=event.status==='completed'?'VIEW RESULTS →':"JOIN THE PICK’EM →";
+   $('as-pickem-link').setAttribute('aria-label',(event.status==='completed'?'View results for ':'Join Pick’em for ')+eventName);
+  }catch(error){console.warn('[Dashboard Pick’em event sync]',error);}
+ }
+ refresh();
+ window.setInterval(refresh,60000);
+})();
+</script>
 </body>
 </html>
 
