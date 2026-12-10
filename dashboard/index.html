@@ -2615,6 +2615,56 @@ footer .footer-copy .row{margin:0;}
 }
 </style>
 
+
+<style id="adhemswag-dashboard-pickem-skins-layout-v3">
+/* Fix grid auto-placement: the CS2 label must span both feature-card columns. */
+.home-goal-skins-grid{
+  display:grid!important;
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;
+  gap:18px!important;
+  align-items:start!important;
+}
+.home-goal-column,.home-cs2-column{min-width:0!important}
+.home-cs2-column{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-rows:auto minmax(0,1fr)!important;
+  align-items:stretch!important;
+  align-content:start!important;
+  gap:10px 14px!important;
+}
+.home-cs2-column>.eyebrow{
+  grid-column:1/-1!important;
+  grid-row:1!important;
+  margin:0 0 2px!important;
+  align-self:start!important;
+}
+.home-cs2-column>.as-skins-promo,
+.home-cs2-column>.as-pickem-promo{
+  grid-row:2!important;
+  min-width:0!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:420px!important;
+  align-self:stretch!important;
+  justify-self:stretch!important;
+}
+.home-cs2-column>.as-skins-promo{grid-column:1!important}
+.home-cs2-column>.as-pickem-promo{grid-column:2!important}
+@media(max-width:900px){
+  .home-goal-skins-grid{grid-template-columns:minmax(0,1fr)!important}
+  .home-cs2-column{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:560px){
+  .home-cs2-column{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important}
+  .home-cs2-column>.eyebrow{grid-column:1!important;grid-row:1!important}
+  .home-cs2-column>.as-skins-promo{grid-column:1!important;grid-row:2!important}
+  .home-cs2-column>.as-pickem-promo{grid-column:1!important;grid-row:3!important}
+  .home-cs2-column>.as-skins-promo,
+  .home-cs2-column>.as-pickem-promo{height:auto!important;min-height:0!important}
+}
+</style>
+
 </body>
 </html>
 
