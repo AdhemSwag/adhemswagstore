@@ -2957,6 +2957,7 @@ const adminIcons={"dashboard":"<path d='M4 13h6V4H4v9Zm10 7h6V4h-6v16ZM4 20h6v-3
     if(statusEl){statusEl.style.display='block';statusEl.textContent=error?'Save failed: '+error.message:'Store promotion settings saved. Refresh /store/ to see the changes.';statusEl.style.borderLeftColor=error?'var(--danger)':'var(--cyan)';}
   }
   async function loadSponsors(){
+    if(!adminReady)return;
     const body=el('sponsorList');if(!body)return;body.innerHTML='<tr><td colspan="8">Loading…</td></tr>';
     await loadStorePromoFlags();
     const {data,error}=await supabaseClient.from('sponsors').select('*').order('created_at',{ascending:false});
@@ -2965,8 +2966,9 @@ const adminIcons={"dashboard":"<path d='M4 13h6V4H4v9Zm10 7h6V4h-6v16ZM4 20h6v-3
     body.innerHTML=data.map(x=>{const ctr=Number(x.impressions||0)?((Number(x.clicks||0)/Number(x.impressions||0))*100).toFixed(2)+'%':'0.00%';return '<tr><td>'+esc(x.name)+'</td><td>'+esc(x.promo_code||'—')+'</td><td>'+esc(x.position)+'</td><td>'+(x.enabled?'<span style="color:var(--ok)">ON</span>':'OFF')+'</td><td>'+Number(x.impressions||0).toLocaleString()+'</td><td>'+Number(x.clicks||0).toLocaleString()+'</td><td>'+ctr+'</td><td><button class="btn" data-sponsor-edit="'+x.id+'">EDIT</button> <button class="btn danger" data-sponsor-delete="'+x.id+'">DELETE</button></td></tr>'}).join('');
   }
   function clearSponsor(){['sponsorEditId','sponsorName','sponsorCode','sponsorImageUrl','sponsorTargetUrl','sponsorStart','sponsorEnd'].forEach(id=>{const x=el(id);if(x)x.value=''});el('sponsorPosition').value='left';el('sponsorEnabled').value='false';el('sponsorAllPages').value='true';el('sponsorCloseable').value='true';}
-  async function editSponsor(id){const {data,error}=await supabaseClient.from('sponsors').select('*').eq('id',id).maybeSingle();if(error||!data){status(error?.message||'Sponsor not found.',true);return}el('sponsorEditId').value=data.id;el('sponsorName').value=data.name||'';el('sponsorCode').value=data.promo_code||'';el('sponsorImageUrl').value=data.image_url||'';el('sponsorTargetUrl').value=data.target_url||'';el('sponsorPosition').value=data.position||'left';el('sponsorEnabled').value=String(!!data.enabled);el('sponsorAllPages').value=String(!!data.show_all_pages);el('sponsorCloseable').value=String(!!data.closeable);el('sponsorStart').value=toLocal(data.start_at);el('sponsorEnd').value=toLocal(data.end_at);el('sponsors').scrollIntoView({behavior:'smooth'});status('Editing '+data.name+'. Save to apply changes.')}
+  async function editSponsor(id){if(!adminReady)return;const {data,error}=await supabaseClient.from('sponsors').select('*').eq('id',id).maybeSingle();if(error||!data){status(error?.message||'Sponsor not found.',true);return}el('sponsorEditId').value=data.id;el('sponsorName').value=data.name||'';el('sponsorCode').value=data.promo_code||'';el('sponsorImageUrl').value=data.image_url||'';el('sponsorTargetUrl').value=data.target_url||'';el('sponsorPosition').value=data.position||'left';el('sponsorEnabled').value=String(!!data.enabled);el('sponsorAllPages').value=String(!!data.show_all_pages);el('sponsorCloseable').value=String(!!data.closeable);el('sponsorStart').value=toLocal(data.start_at);el('sponsorEnd').value=toLocal(data.end_at);el('sponsors').scrollIntoView({behavior:'smooth'});status('Editing '+data.name+'. Save to apply changes.')}
   async function saveSponsor(){
+    if(!adminReady)return;
     const id=el('sponsorEditId').value||null,name=el('sponsorName').value.trim(),image=el('sponsorImageUrl').value.trim(),target=el('sponsorTargetUrl').value.trim();
     if(!name){status('Sponsor name is required.',true);return}
     if(image){try{new URL(image)}catch(_){status('Image URL is invalid.',true);return}}
@@ -2975,7 +2977,7 @@ const adminIcons={"dashboard":"<path d='M4 13h6V4H4v9Zm10 7h6V4h-6v16ZM4 20h6v-3
     let r;if(id)r=await supabaseClient.from('sponsors').update(payload).eq('id',id);else r=await supabaseClient.from('sponsors').insert({...payload,slug:(name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'sponsor')+'-'+Date.now().toString(36)});
     if(r.error){status(r.error.message,true);return}status(id?'Sponsor updated successfully.':'Sponsor created successfully.');clearSponsor();await loadSponsors();
   }
-  async function deleteSponsor(id){if(!confirm('Delete this sponsor configuration?'))return;const {error}=await supabaseClient.from('sponsors').delete().eq('id',id);if(error){status(error.message,true);return}status('Sponsor deleted.');await loadSponsors()}
+  async function deleteSponsor(id){if(!adminReady||!confirm('Delete this sponsor configuration?'))return;const {error}=await supabaseClient.from('sponsors').delete().eq('id',id);if(error){status(error.message,true);return}status('Sponsor deleted.');await loadSponsors()}
   document.addEventListener('click',e=>{const a=e.target.closest('[data-sponsor-edit]');if(a)editSponsor(a.dataset.sponsorEdit);const d=e.target.closest('[data-sponsor-delete]');if(d)deleteSponsor(d.dataset.sponsorDelete)});
   el('saveSponsor')?.addEventListener('click',saveSponsor);el('clearSponsor')?.addEventListener('click',clearSponsor);
   el('saveStorePromoFlags')?.addEventListener('click',saveStorePromoFlags);
