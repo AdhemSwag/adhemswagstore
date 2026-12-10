@@ -1552,14 +1552,14 @@ async function loadAccessCodes(){
 }
 
 async function fetchAllAdminRows(table, columns){
- const pageSize=1000, all=[];
- for(let from=0;from<50000;from+=pageSize){
-   const {data,error}=await supabaseClient.from(table).select(columns).range(from,from+pageSize-1);
+ const pageSize=1000, maxRows=50000, all=[];
+ for(let from=0;from<maxRows;from+=pageSize){
+   const {data,error}=await supabaseClient.from(table).select(columns).order('id',{ascending:true}).range(from,from+pageSize-1);
    if(error)throw error;
    const batch=data||[];all.push(...batch);
-   if(batch.length<pageSize)break;
+   if(batch.length<pageSize)return all;
  }
- return all;
+ throw new Error('Analytics safety limit reached for '+table+' ('+maxRows+' rows). Results were not presented as complete; narrow the reporting period or use server-side aggregation.');
 }
 async function loadRewardAnalytics(){
  if(!adminReady)return;
@@ -1782,10 +1782,12 @@ async function loadOperations(){
 }
 async function loadSecurityAudit(){if(!adminReady)return;const tbody=document.getElementById('securityAuditList');if(!tbody)return;tbody.innerHTML='<tr><td colspan="4">Loading…</td></tr>';const {data,error}=await supabaseClient.from('admin_logs').select('admin_user_id,action,target_type,target_id,created_at').order('created_at',{ascending:false}).limit(100);if(error){tbody.innerHTML='<tr><td colspan="4">Unable to load audit data.</td></tr>';return;}const rows=data||[],now=Date.now(),day=86400000;const recent=rows.filter(x=>now-new Date(x.created_at).getTime()<=day).length;const review=rows.filter(x=>['redemption_rejected_refunded','redemption_approved'].includes(x.action)).length;const admins=new Set(rows.filter(x=>now-new Date(x.created_at).getTime()<=30*day).map(x=>x.admin_user_id).filter(Boolean));const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=Number(v).toLocaleString();};set('sa24h',recent);set('sa30d',rows.length);set('saAdmins',admins.size);set('saReview',review);tbody.innerHTML=rows.slice(0,50).map(x=>'<tr><td>'+new Date(x.created_at).toLocaleString()+'</td><td>'+escapeHtml(x.action||'—')+'</td><td>'+escapeHtml((x.target_type||'—')+(x.target_id?' · '+x.target_id.slice(0,8):''))+'</td><td>'+escapeHtml(x.admin_user_id||'—')+'</td></tr>').join('')||'<tr><td colspan="4">No activity.</td></tr>';const u=document.getElementById('saUpdated');if(u)u.textContent='Updated '+new Date().toLocaleTimeString();}async function refreshDashboard(){
  if(!adminReady)return;
- const u=await supabaseClient.from('users').select('id,fnc_points,xp,total_watch_minutes,total_fnc_earned,profile_complete,twitch_user_id,kick_connected,created_at');
- const r=await supabaseClient.from('rewards').select('id',{count:'exact',head:true}).eq('active',true);
- const d=await supabaseClient.from('redemptions').select('id',{count:'exact',head:true}).eq('status','pending');
- const rows=u.data||[];
+ const rows=await fetchAllAdminRows('users','id,fnc_points,xp,total_watch_minutes,total_fnc_earned,profile_complete,twitch_user_id,kick_connected,created_at');
+ const [r,d]=await Promise.all([
+   supabaseClient.from('rewards').select('id',{count:'exact',head:true}).eq('active',true),
+   supabaseClient.from('redemptions').select('id',{count:'exact',head:true}).eq('status','pending')
+ ]);
+ if(r.error)throw r.error;if(d.error)throw d.error;
  const totalFnc=rows.reduce((s,x)=>s+Number(x.fnc_points||0),0);
  document.getElementById('metricUsers').textContent=rows.length.toLocaleString();
  document.getElementById('metricRewards').textContent=(r.count||0).toLocaleString();
@@ -1803,8 +1805,7 @@ async function loadSecurityAudit(){if(!adminReady)return;const tbody=document.ge
  set('analyticsXp',rows.reduce((s,x)=>s+Number(x.xp||0),0).toLocaleString());
  set('analyticsFnc',totalFnc.toLocaleString());
  set('analyticsEarned',rows.reduce((s,x)=>s+Number(x.total_fnc_earned||0),0).toLocaleString());
- const red=await supabaseClient.from('redemptions').select('id,status');
- const redRows=red.data||[];
+ const redRows=await fetchAllAdminRows('redemptions','id,status');
  set('analyticsRedeems',redRows.length.toLocaleString());
  set('analyticsPending',redRows.filter(x=>x.status==='pending').length.toLocaleString());
  const au=document.getElementById('analyticsUpdated');if(au){au.style.display='block';au.textContent='Updated '+new Date().toLocaleTimeString();}
