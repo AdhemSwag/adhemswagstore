@@ -1102,15 +1102,28 @@ if(accessRoot){
   function render(missions){
     list.innerHTML=(Array.isArray(missions)?missions:[]).map(m=>{
       const metric=m.metric_type||'watch_minutes';
+      const isCombined=metric==='watch_and_chat';
       const isMinutes=metric==='watch_minutes';
-      const goal=Math.max(1,isMinutes?Number(m.goal_minutes)||1:Number(m.goal_count)||1);
-      const progress=Math.max(0,isMinutes?Number(m.progress_minutes)||0:Number(m.progress_count)||0);
-      const unit=isMinutes?'MIN':metric==='watch_days'?'DAYS':'MSG';
-      const pct=Math.min(100,Math.round(progress/goal*100));
       const done=Boolean(m.completed);
       const xp=done?(Number(m.xp_awarded)||0):(Number(m.xp_reward)||0);
       const fnc=done?(Number(m.fnc_awarded)||0):(Number(m.fnc_reward)||0);
-      return '<article class="profile-mission-item"><div class="profile-mission-top"><strong>'+esc(m.title)+'</strong><span>'+(done?'COMPLETED':esc(m.period_type).toUpperCase())+'</span></div><p class="profile-mission-desc">'+esc(m.description)+'</p><div class="profile-mission-progress"><span style="width:'+pct+'%"></span></div><div class="profile-mission-foot"><span>'+Math.min(progress,goal)+' / '+goal+' '+unit+'</span><span>+'+xp+' XP · +'+fnc+' FNC</span></div></article>';
+      const progressBlock=(label,rawProgress,rawGoal,unit)=>{
+        const goal=Math.max(1,Number(rawGoal)||1);
+        const progress=Math.max(0,Number(rawProgress)||0);
+        const pct=Math.min(100,Math.round(progress/goal*100));
+        return '<div class="profile-mission-progress-group"><div class="profile-mission-foot"><span>'+label+'</span><span>'+Math.min(progress,goal)+' / '+goal+' '+unit+'</span></div><div class="profile-mission-progress"><span style="width:'+pct+'%"></span></div></div>';
+      };
+      let progressHtml='';
+      if(isCombined){
+        progressHtml=progressBlock('WATCH TIME',m.progress_minutes,m.goal_minutes,'MIN')
+          +progressBlock('TWITCH CHAT',m.progress_count,m.goal_count,'MSG');
+      }else{
+        const goal=Math.max(1,isMinutes?Number(m.goal_minutes)||1:Number(m.goal_count)||1);
+        const progress=Math.max(0,isMinutes?Number(m.progress_minutes)||0:Number(m.progress_count)||0);
+        const unit=isMinutes?'MIN':metric==='watch_days'?'DAYS':'MSG';
+        progressHtml=progressBlock(isMinutes?'WATCH TIME':unit==='DAYS'?'WATCH STREAK':'TWITCH CHAT',progress,goal,unit);
+      }
+      return '<article class="profile-mission-item"><div class="profile-mission-top"><strong>'+esc(m.title)+'</strong><span>'+(done?'COMPLETED':esc(m.period_type).toUpperCase())+'</span></div><p class="profile-mission-desc">'+esc(m.description)+'</p>'+progressHtml+'<div class="profile-mission-foot"><span>'+(done?'REWARD EARNED':'REWARD')+'</span><span>+'+xp+' XP · +'+fnc+' FNC</span></div></article>';
     }).join('')||'<p class="profile-mission-desc">No active missions right now.</p>';
   }
   async function load(){
