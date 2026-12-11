@@ -311,6 +311,18 @@ body.mobile-menu-open{overflow:hidden!important}
 @media(min-width:701px){#missions-mobile-icon-rail-reference-v1{display:none!important}}
 </style>
 <link rel="stylesheet" href="/assets/mobile-sidebar.css?v=14" id="adhemswag-shared-mobile-sidebar">
+<style id="adhemswag-mission-categories-v1">
+#missionGrid{display:block!important}
+.mission-section{margin:0 0 34px;min-width:0}
+.mission-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 15px;padding:0 0 10px;border-bottom:1px solid rgba(17,217,247,.22);font:700 16px 'Rajdhani',sans-serif;letter-spacing:.12em;color:#eaf6f8}
+.mission-section-heading:before{content:'';width:4px;height:18px;background:#11d9f7;box-shadow:0 0 12px rgba(17,217,247,.35);margin-right:2px}
+.mission-section-heading span{flex:1}
+.mission-section-heading small{font:9px 'JetBrains Mono',monospace;color:#839399;letter-spacing:.08em}
+.mission-section-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.mission-progress+.mission-progress{margin-top:13px}
+.mission-progress .progress-label{margin:14px 0 7px}
+@media(max-width:700px){.mission-section-grid{grid-template-columns:minmax(0,1fr);gap:13px}.mission-section-heading{font-size:15px}.mission-section{margin-bottom:28px}}
+</style>
 </head>
 <body>
 <div class="adhem-topbar" role="banner">
@@ -465,19 +477,31 @@ body.mobile-menu-open{overflow:hidden!important}
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmtDate=s=>{try{return new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Algiers',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(s));}catch{return '';}};
   function render(missions){
-    grid.innerHTML=missions.map(m=>{
+    const categoryOrder=['watch','watch_chat','chat','community','special'];
+    const categoryLabels={watch:'WATCH MISSIONS',watch_chat:'WATCH + CHAT MISSIONS',chat:'CHAT CHALLENGES',community:'COMMUNITY CHALLENGES',special:'SPECIAL MISSIONS'};
+    const groups=categoryOrder.map(category=>({category,items:missions.filter(m=>(m.category||((m.metric_type||'watch_minutes')==='chat_messages'?'chat':'watch'))===category)})).filter(group=>group.items.length);
+    const renderBar=(label,progress,goal,unit)=>{
+      const safeGoal=Math.max(1,Number(goal)||1),safeProgress=Math.max(0,Number(progress)||0);
+      const shown=Math.min(safeProgress,safeGoal),pct=Math.min(100,Math.round(shown/safeGoal*100));
+      return '<div class="mission-progress"><div class="progress-label"><span>'+label+' · '+shown.toLocaleString('en-US')+' / '+safeGoal.toLocaleString('en-US')+' '+unit+'</span><span>'+pct+'%</span></div><div class="bar" role="progressbar" aria-label="'+label+'" aria-valuemin="0" aria-valuemax="'+safeGoal+'" aria-valuenow="'+shown+'"><span style="width:'+pct+'%"></span></div></div>';
+    };
+    const renderCard=m=>{
       const metric=m.metric_type||'watch_minutes';
-      const isMinutes=metric==='watch_minutes';
-      const goal=Math.max(1,isMinutes?Number(m.goal_minutes)||1:Number(m.goal_count)||1);
-      const progress=Math.max(0,isMinutes?Number(m.progress_minutes)||0:Number(m.progress_count)||0);
-      const unit=isMinutes?'MINUTES':metric==='watch_days'?'DAYS':'MESSAGES';
-      const pct=Math.min(100,Math.round(progress/goal*100));
-      const joined=Boolean(m.joined),done=Boolean(m.completed),period=m.period_type==='daily'?'DAILY MISSION':'WEEKLY MISSION';
+      const combined=metric==='watch_and_chat';
+      const chatOnly=metric==='chat_messages';
+      const goal=chatOnly?Number(m.goal_count)||1:metric==='watch_days'?Number(m.goal_count)||1:Number(m.goal_minutes)||1;
+      const progress=chatOnly||metric==='watch_days'?Number(m.progress_count)||0:Number(m.progress_minutes)||0;
+      const joined=Boolean(m.joined),done=Boolean(m.completed),period=m.period_type==='daily'?'DAILY':'WEEKLY';
       const rewardXp=done?(Number(m.xp_awarded)||0):(Number(m.xp_reward)||0),rewardFnc=done?(Number(m.fnc_awarded)||0):(Number(m.fnc_reward)||0);
       const badge=done?'✓ COMPLETED':(!joined?'JOIN REQUIRED':'IN PROGRESS');
       const note=done?'Rewards delivered automatically.':(!joined?'Join this period to start tracking.':'Resets '+esc(fmtDate(m.period_end)||'at the end of the period')+'.');
-      return '<article class="mission '+(done?'done':'')+'"><div class="mission-head"><span class="tag">'+period+'</span><span class="status">'+badge+'</span></div><h2>'+esc(m.title)+'</h2><p class="desc">'+esc(m.description)+'</p><div class="rewards"><span class="reward xp">+'+rewardXp+' XP</span><span class="reward fnc">+'+rewardFnc+' FNC</span></div><div class="progress-label"><span>'+Math.min(progress,goal)+' / '+goal+' '+unit+'</span><span>'+pct+'%</span></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+goal+'" aria-valuenow="'+Math.min(progress,goal)+'"><span style="width:'+pct+'%"></span></div><p class="note">'+note+'</p></article>';
-    }).join('');
+      const progressHtml=combined
+        ? renderBar('WATCH TIME',m.progress_minutes,m.goal_minutes,'MIN')
+          +renderBar('TWITCH CHAT',m.progress_count,m.goal_count,'MESSAGES')
+        : renderBar(chatOnly?'TWITCH CHAT':'PROGRESS',progress,goal,chatOnly?'MESSAGES':metric==='watch_days'?'DAYS':'MIN');
+      return '<article class="mission '+(done?'done':'')+'"><div class="mission-head"><span class="tag">'+period+' MISSION</span><span class="status">'+badge+'</span></div><h2>'+esc(m.title)+'</h2><p class="desc">'+esc(m.description)+'</p><div class="rewards"><span class="reward xp">+'+rewardXp+' XP</span><span class="reward fnc">+'+rewardFnc+' FNC</span></div>'+progressHtml+'<p class="note">'+note+'</p></article>';
+    };
+    grid.innerHTML=groups.map(group=>'<section class="mission-section"><div class="mission-section-heading"><span>'+categoryLabels[group.category]+'</span><small>'+group.items.length+' MISSIONS</small></div><div class="mission-section-grid">'+group.items.map(renderCard).join('')+'</div></section>').join('');
     grid.hidden=false;
   }
   function renderEnrollment(data){
