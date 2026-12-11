@@ -30,6 +30,28 @@ h2{font:700 27px Rajdhani,sans-serif;text-transform:uppercase;margin:13px 0 7px}
 .progress-label{display:flex;justify-content:space-between;gap:10px;font:10px 'JetBrains Mono',monospace;color:var(--muted);margin:22px 0 8px}.bar{height:8px;background:#151e22;border:1px solid rgba(17,217,247,.1);overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#0b91a7,var(--cyan));width:0;transition:width .25s ease}.done .bar span{background:var(--ok)}
 .note{font-size:10px;line-height:1.8;color:#73858b;margin-top:18px}.rules-strip{margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.rule{border:1px solid rgba(17,217,247,.12);padding:14px;background:rgba(9,13,16,.8)}.rule b{display:block;color:#dce9ec;font:10px 'JetBrains Mono',monospace;letter-spacing:.06em;margin-bottom:6px}.rule span{color:var(--muted);font-size:11px;line-height:1.6}
 button,.cta{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:11px 16px;background:var(--cyan);border:0;color:#031216;text-decoration:none;font:700 11px 'JetBrains Mono',monospace;text-transform:uppercase;cursor:pointer}button:disabled{opacity:.55;cursor:wait}
+
+/* Premium daily / weekly mission enrollment */
+#status.enrollment-panel{padding:0;border:1px solid rgba(17,217,247,.2);border-radius:14px;overflow:hidden;background:linear-gradient(145deg,rgba(11,18,23,.98),rgba(5,9,12,.98));box-shadow:0 18px 48px rgba(0,0,0,.28)}
+.enrollment-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 20px;border-bottom:1px solid rgba(17,217,247,.13)}
+.enrollment-title{display:flex;align-items:center;gap:11px;color:#eaf6f8;font:700 14px 'JetBrains Mono',monospace;letter-spacing:.1em}
+.enrollment-title:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px rgba(17,217,247,.8)}
+.enrollment-caption{color:#71858c;font:9px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.enrollment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px}
+.enrollment-card{min-width:0;padding:17px;border:1px solid rgba(17,217,247,.14);border-radius:10px;background:linear-gradient(145deg,rgba(17,217,247,.045),rgba(255,255,255,.012))}
+.enrollment-card.is-joined{border-color:rgba(57,229,140,.27);background:linear-gradient(145deg,rgba(57,229,140,.065),rgba(255,255,255,.012))}
+.enrollment-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.enrollment-period{color:#eaf6f8;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.1em}
+.enrollment-status{display:inline-flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid rgba(255,202,105,.25);border-radius:999px;background:rgba(255,202,105,.06);color:#ffcf7d;font:700 8px 'JetBrains Mono',monospace;letter-spacing:.06em;white-space:nowrap}
+.enrollment-status:before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor}
+.is-joined .enrollment-status{border-color:rgba(57,229,140,.25);background:rgba(57,229,140,.07);color:#68e9a7}
+.enrollment-description{min-height:34px;margin:0 0 14px;color:#87999f;font-size:11px;line-height:1.6}
+.enrollment-card [data-join-period]{display:flex;width:100%;min-height:42px;margin:0;padding:10px 12px;border:1px solid rgba(17,217,247,.4);border-radius:7px;background:rgba(17,217,247,.12);color:#6cecff;font:700 10px 'JetBrains Mono',monospace;letter-spacing:.07em;transition:background .18s,border-color .18s,transform .18s}
+.enrollment-card [data-join-period]:not(:disabled):hover{background:rgba(17,217,247,.22);border-color:var(--cyan);transform:translateY(-1px)}
+.enrollment-card.is-joined [data-join-period]:disabled{border-color:rgba(57,229,140,.25);background:rgba(57,229,140,.1);color:#72efae;opacity:1;cursor:default}
+.enrollment-foot{padding:0 20px 16px;color:#71858c;font-size:10px;line-height:1.65}
+@media(max-width:640px){.enrollment-top{align-items:flex-start;flex-direction:column;gap:5px;padding:15px}.enrollment-grid{grid-template-columns:1fr;padding:10px}.enrollment-card{padding:15px}.enrollment-description{min-height:0}.enrollment-foot{padding:0 15px 14px}}
+
 /* Mission join buttons: fit their labels without clipping or overflowing. */
 .mission [data-join-period]{
   display:flex;
@@ -507,12 +529,33 @@ body.mobile-menu-open{overflow:hidden!important}
   }
   function renderEnrollment(data){
     const daily=Boolean(data.daily_joined), weekly=Boolean(data.weekly_joined);
-    status.innerHTML='<div style="color:#eaf6f8;font-weight:700;margin-bottom:8px">MISSION ENROLLMENT</div>'+
-      '<div style="margin-bottom:10px">Daily missions: '+(daily?'<strong style="color:#39e58c">JOINED FOR TODAY</strong>':'<strong style="color:#ffca69">JOIN REQUIRED TODAY</strong>')+
-      ' <button type="button" data-join-period="daily" '+(daily?'disabled':'')+'>'+(daily?'DAILY JOINED':'JOIN DAILY MISSIONS')+'</button></div>'+
-      '<div style="margin-bottom:10px">Weekly missions: '+(weekly?'<strong style="color:#39e58c">JOINED THIS WEEK</strong>':'<strong style="color:#ffca69">JOIN REQUIRED THIS WEEK</strong>')+
-      ' <button type="button" data-join-period="weekly" '+(weekly?'disabled':'')+'>'+(weekly?'WEEKLY JOINED':'JOIN WEEKLY MISSIONS')+'</button></div>'+
-      '<div style="font-size:12px;line-height:1.6;color:#91a4aa">Daily enrollment resets at midnight and weekly enrollment resets every Monday (Algeria time). Verified watch minutes and eligible live days from before joining never count.</div>';
+    status.classList.add('enrollment-panel');
+    status.setAttribute('aria-live','polite');
+    status.innerHTML=`
+      <div class="enrollment-top">
+        <div class="enrollment-title">MISSION ENROLLMENT</div>
+        <div class="enrollment-caption">Activate your missions for this period</div>
+      </div>
+      <div class="enrollment-grid">
+        <section class="enrollment-card ${daily?'is-joined':''}">
+          <div class="enrollment-card-head">
+            <span class="enrollment-period">DAILY MISSIONS</span>
+            <span class="enrollment-status">${daily?'JOINED TODAY':'NOT JOINED'}</span>
+          </div>
+          <p class="enrollment-description">${daily?'Your daily mission progress is being tracked.':'Join once today to start tracking your daily progress.'}</p>
+          <button type="button" data-join-period="daily" ${daily?'disabled':''}>${daily?'✓ DAILY JOINED':'JOIN DAILY MISSIONS'}</button>
+        </section>
+        <section class="enrollment-card ${weekly?'is-joined':''}">
+          <div class="enrollment-card-head">
+            <span class="enrollment-period">WEEKLY MISSIONS</span>
+            <span class="enrollment-status">${weekly?'JOINED THIS WEEK':'NOT JOINED'}</span>
+          </div>
+          <p class="enrollment-description">${weekly?'Your weekly mission progress is being tracked.':'Join once this week to start tracking your weekly progress.'}</p>
+          <button type="button" data-join-period="weekly" ${weekly?'disabled':''}>${weekly?'✓ WEEKLY JOINED':'JOIN WEEKLY MISSIONS'}</button>
+        </section>
+      </div>
+      <div class="enrollment-foot">Daily enrollment resets at midnight. Weekly enrollment resets every Monday (Algeria time). Progress from before joining does not count.</div>`;
+
     status.querySelectorAll('[data-join-period]').forEach(button=>button.addEventListener('click',async event=>{
       const btn=event.currentTarget, periodType=btn.dataset.joinPeriod;
       btn.disabled=true;btn.textContent='JOINING…';
