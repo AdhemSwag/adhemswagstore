@@ -131,6 +131,24 @@ main{width:min(1180px,100%);margin:auto;padding:34px clamp(14px,4vw,42px) 76px}
 <div class="statusbar"><h2>UPCOMING <span>MATCHES</span></h2><select id="eventSelect" aria-label="Choose event"><option value="">Loading events…</option></select></div>
 <div id="status" role="status" aria-live="polite">Loading CS2 matches…</div>
 <div id="matches" class="matches"></div>
+
+<div class="faq-section" id="betting-faq">
+  <div class="faq-heading"><div class="eyebrow">KNOW BEFORE YOU PLAY</div><h2>BETTING <span>FAQ</span></h2><p>Clear rules. FNC points only. No real-money betting.</p></div>
+  <div class="faq-list">
+    <details class="faq-item"><summary>How does CS2 Betting work?</summary><p>Choose the team you think will win and place an FNC stake before the match locks. If your team wins, you share the losing side's pool with the other winners.</p></details>
+    <details class="faq-item"><summary>What is the minimum and maximum bet?</summary><p>The proposed limits are 10 FNC minimum and 100 FNC maximum per match. You can place only one bet per match.</p></details>
+    <details class="faq-item"><summary>How are winnings calculated?</summary><p>Your original stake is returned, and the losing side's total stakes are shared proportionally between all winning bets. The more FNC are staked on the losing side, the larger the winners' additional reward can be. There is no fixed or guaranteed profit.</p></details>
+    <details class="faq-item"><summary>What if everyone picks the winning team?</summary><p>If there are no losing bets in the pool, everyone gets their original stake back. There is no extra profit because there are no losing stakes to distribute.</p></details>
+    <details class="faq-item"><summary>What happens if my prediction is wrong?</summary><p>You lose the FNC stake you placed on that match. Only stake an amount you are comfortable risking.</p></details>
+    <details class="faq-item"><summary>When do bets close?</summary><p>Bets lock automatically at the scheduled match start. Once locked, a bet cannot be changed or cancelled.</p></details>
+    <details class="faq-item"><summary>Who can participate?</summary><p>Participation is intended for viewers with a complete and active AdhemSwag profile and enough available FNC. Eligibility checks will apply when Betting is officially enabled.</p></details>
+    <details class="faq-item"><summary>What is the daily loss limit?</summary><p>The proposed maximum daily loss is 300 FNC per viewer. The system will block further bets when the limit is reached.</p></details>
+    <details class="faq-item"><summary>What if a match is cancelled or has no valid result?</summary><p>Accepted stakes will be refunded in full if a match is cancelled or cannot be settled under the published rules.</p></details>
+    <details class="faq-item"><summary>Does Betting use real money?</summary><p>No. The planned system uses FNC points only. There are no cash deposits, cash withdrawals, or real-money wagers.</p></details>
+    <details class="faq-item"><summary>Is a profit guaranteed?</summary><p>No. A correct prediction does not guarantee extra FNC. Additional winnings come only from the losing side's pool. If there are no losing stakes, your original stake is returned.</p></details>
+  </div>
+  <p class="faq-disclaimer">Betting is currently closed. These are the proposed rules and limits; participation will remain disabled until the system is fully tested and officially enabled.</p>
+</div>
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
@@ -163,5 +181,15 @@ main{width:min(1180px,100%);margin:auto;padding:34px clamp(14px,4vw,42px) 76px}
   eventSelect.disabled=true;
 })();
 </script>
+<style id="betting-faq-styles">
+.faq-section{margin:48px 0 8px;padding:clamp(20px,3vw,30px);border:1px solid rgba(17,217,247,.2);border-radius:12px;background:linear-gradient(145deg,rgba(14,23,28,.96),rgba(7,12,16,.96))}
+.faq-heading{margin-bottom:18px}.faq-heading h2{margin:8px 0 5px;font:700 32px Rajdhani,sans-serif;letter-spacing:.04em}.faq-heading h2 span{color:var(--cyan)}.faq-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+.faq-list{display:grid;gap:9px}.faq-item{border:1px solid rgba(255,255,255,.09);border-radius:8px;background:rgba(4,9,12,.62);overflow:hidden}
+.faq-item summary{position:relative;cursor:pointer;list-style:none;padding:15px 42px 15px 15px;color:var(--white);font:700 15px Rajdhani,sans-serif;letter-spacing:.025em}
+.faq-item summary::-webkit-details-marker{display:none}.faq-item summary:after{content:'+';position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--cyan);font:700 20px Inter,sans-serif}.faq-item[open] summary:after{content:'−'}
+.faq-item p{margin:0;padding:0 15px 15px;color:#aab8bd;font-size:12px;line-height:1.8}
+.faq-disclaimer{margin:16px 0 0;padding:12px 14px;border-left:2px solid var(--cyan);background:rgba(17,217,247,.045);color:var(--muted);font-size:11px;line-height:1.75}
+@media(max-width:700px){.faq-section{margin-top:32px;padding:17px 13px}.faq-heading h2{font-size:28px}.faq-item summary{font-size:14px;padding:14px 38px 14px 12px}.faq-item p{padding:0 12px 13px;font-size:11px}}
+</style>
 <style id="adhemswag-betting-shared-theme-v2">:root{--orange:#11d9f7;--cyan:#11d9f7;--line:rgba(17,217,247,.17)}html,body{font-family:Inter,sans-serif}h1,h2,.statusbar h2,.team{font-family:Rajdhani,sans-serif}.eyebrow,.tag,.brand,.match-top,.match-foot,.site-footer,.sidebar-section-label{font-family:"JetBrains Mono",monospace}.site-footer{padding:34px 20px 40px;border-top:1px solid rgba(17,217,247,.17);background:#070b0f;color:var(--muted);font:11px "JetBrains Mono",monospace;letter-spacing:.05em}.site-footer .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1180px;margin:0 auto;text-align:left}.site-footer .footer-socials{display:flex;gap:8px;flex-wrap:wrap}.site-footer .footer-socials a{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);color:#11d9f7;text-decoration:none}.site-footer .footer-socials svg{width:14px;height:14px;fill:#11d9f7}@media(max-width:700px){.site-footer .footer-inner{align-items:flex-start;flex-direction:column;gap:12px}.site-footer{padding:26px 14px 34px}} .adhem-topbar{position:sticky;top:0;z-index:40;min-height:58px;padding:9px clamp(16px,4vw,42px);display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(5,7,10,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.adhem-topbar-left{display:flex;align-items:center;gap:9px;font:600 10px "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--muted)}.adhem-topbar-mark{width:7px;height:7px;background:var(--cyan);box-shadow:0 0 9px var(--cyan)}.adhem-topbar-brand{color:var(--white)}.adhem-topbar-brand span{color:var(--cyan)}.mobile-bottom-nav{display:none}@media(max-width:700px){body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}.adhem-topbar{min-height:54px;padding:8px 12px}.adhem-topbar-left{display:none}.adhem-mobile-header-logo{display:block!important;position:absolute!important;left:12px!important;top:50%!important;transform:translateY(-50%)!important;width:auto!important;max-width:120px!important;max-height:40px!important;object-fit:contain!important}.mobile-bottom-nav{position:fixed;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;left:9px;right:9px;bottom:calc(9px + env(safe-area-inset-bottom,0px));z-index:2147482999;padding:7px;border:1px solid rgba(17,217,247,.23);border-radius:15px;background:rgba(7,12,16,.96)}.mobile-bottom-nav a,.mobile-bottom-nav button{display:flex;min-height:49px;align-items:center;justify-content:center;flex-direction:column;gap:4px;border:0;border-radius:9px;background:transparent;color:#83949a;text-decoration:none;font:700 8px "JetBrains Mono",monospace}.mobile-bottom-nav a.active{color:var(--cyan);background:rgba(17,217,247,.08)}.mobile-bottom-nav svg{width:18px;height:18px}} </style>
 </body></html>
