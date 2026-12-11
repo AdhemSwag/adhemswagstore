@@ -2730,7 +2730,7 @@ document.getElementById('connectTwitchWatch')?.addEventListener('click', async (
       options:{
         redirectTo:window.location.origin + '/admin/',
         skipBrowserRedirect:true,
-        scopes:'moderator:read:chatters channel:read:subscriptions user:read:chat',
+        scopes:'moderator:read:chatters channel:read:subscriptions user:read:chat chat:read',
         queryParams:{force_verify:'true'}
       }
     });
