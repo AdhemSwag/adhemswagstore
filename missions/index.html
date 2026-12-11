@@ -550,6 +550,8 @@ body.mobile-menu-open{overflow:hidden!important}
     }
   }
   init();
+  // Refresh mission progress while the viewer keeps this page open.
+  window.setInterval(()=>{if(document.visibilityState==='visible')init();},45000);
 
 })();
 </script>
