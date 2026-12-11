@@ -618,3 +618,9 @@ This section supersedes older status notes above where they conflict.
 - The user must save the correct Client Secret from the EXISTING Twitch Developer app `AdhemSwag Watch Tracking` in Admin → TWITCH AUTOMATIC WATCH TRACKING → Advanced Recovery → SAVE APP SECRET SECURELY, then run VERIFY SAVED TOKENS. Never ask the user to paste the secret into chat. Do not create or modify another Twitch Developer app.
 - Last 24-hour database check at 2026-12-11 17:32 UTC showed 0 Twitch `chat_activity` rows and 0 stored `channel.chat.message` EventSub events; verify fresh chat events after the app secret is corrected.
 - Do not claim automatic reconnect/refresh or Chat Missions are fully verified until a successful Twitch token refresh and real EventSub chat insertion are observed.
+
+
+### Deployment limit note — 2026-12-11
+- The latest GitHub main commit is `7d77d84a7550f3bc337979a6915ed53d49ed6109`.
+- Vercel production deployment for the mission page core commit `ee1814081188d6b8b9e1c299d1f3d46ad333983c` is READY.
+- A later small CSS correction (commit `9a75ffe1ef4138020a4b5efe8414bec080582896`) and the handoff note are in GitHub main, but the new production deployment attempt was rejected by Vercel with HTTP 402 `api-deployments-free-per-day` (over 100 deployments; retry after 24 hours). The Vercel CLI fallback is not installed in the working environment. Do not retry repeated deployments before the quota window resets or the user resolves the Vercel plan/resource limit.
