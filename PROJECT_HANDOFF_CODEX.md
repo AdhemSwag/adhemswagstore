@@ -590,3 +590,31 @@ When changing the website, execute the change directly when possible rather than
 - The admin page uses the same shared script with admin-specific groups: OVERVIEW, REWARDS, COMMUNITY, TOOLS, SYSTEM.
 - Keep new navigation links as normal `.sidebar-link` anchors; known routes are categorized automatically. Unknown routes appear in MORE until assigned.
 - Do not duplicate category markup or create a separate sidebar design on new pages. Preserve the logo, mobile drawer behavior, bottom navigation, and existing page functionality.
+
+
+## 24. VERIFIED PROJECT STATE — 2026-12-11 (LATEST)
+This section supersedes older status notes above where they conflict.
+
+### Missions — combined Watch + Chat rollout
+- Applied Supabase migration: `add_combined_watch_chat_missions_20261211`.
+- Migration file: `supabase/migrations/20261211190000_add_combined_watch_chat_missions.sql`.
+- `public.missions.category` now supports `watch`, `watch_chat`, `chat`, `community`, and `special`.
+- `metric_type='watch_and_chat'` requires BOTH verified Twitch watch minutes from `fnc_reward_ticks` AND qualifying messages from `chat_activity`.
+- Existing watch missions were preserved; active database configuration now contains 6 Watch, 10 Watch + Chat, and 6 Chat Challenge missions.
+- Combined daily goals/rewards: 30m+5 messages (15 FNC/30 XP), 45m+10 (20/40), 60m+15 (25/50), 90m+20 (35/70), 120m+30 (50/100).
+- Combined weekly goals/rewards: 120m+30 (40/80), 240m+60 (60/120), 360m+100 (80/160), 480m+150 (100/200), 600m+200 (150/300).
+- Chat-only challenges: daily 10/20/35 qualifying messages; weekly 50/100/180 qualifying messages.
+- Mission page groups Watch, Watch + Chat, and Chat Challenges, shows two progress bars for combined missions, and refreshes progress every 45 seconds while visible and signed in.
+- Database RPC preview was verified and returned the new categories and mission goals. The mission page deployment for commit `ee1814081188d6b8b9e1c299d1f3d46ad333983c` reached Vercel READY. A subsequent small hidden-state CSS correction is committed as `9a75ffe1ef4138020a4b5efe8414bec080582896`; verify that commit's deployment before claiming the correction is live.
+- Qualifying chat messages are inserted by `private.award_chat_xp` only when the viewer has an active Twitch session, recent heartbeat/activity, complete linked profile, is not blocked/admin, message ID is unique, and chat cooldown has elapsed. Current cooldown comes from `fnc_settings.chat_cooldown_seconds` (observed configured default 60 seconds). The chat EventSub subscription itself is currently blocked by the Twitch app-secret problem below, so do NOT claim Chat Missions are end-to-end operational until real `chat_activity` rows are observed.
+
+### Twitch watch tracking — anti-AFK and token blocker
+- The resumable AFK database function `public.record_watch_activity(uuid,boolean)` is APPLIED in Supabase. AFK pauses reward ticks but does not permanently close a viewer's Twitch session; a real interaction can resume it.
+- Dashboard anti-AFK browser proof is deployed in Vercel production commit `478c62e7457cae84361a38f66397b0f3e47c1b08` (READY). It requires Twitch player PLAYING + visible + real human interaction within the previous 5 minutes. Chat is not required for silent viewers.
+- `watch-heartbeat` v16, `twitch-live-status` v27, `twitch-chatters-sync` v60, and `twitch-chat-eventsub` v23 were active at last check.
+- The `twitch-chatters-sync` cron is invoking the function every minute and HTTP requests are returning 200. That HTTP 200 does NOT prove the Twitch app credential is valid.
+- Repeated function logs at 2026-12-11 17:17–17:30 UTC show Twitch app-token creation failing with HTTP 403 and message `invalid client secret`. This is still the primary blocker for automatic token rotation and EventSub subscription registration.
+- Last recorded access-token expiry: `2026-12-11 20:38:15 UTC` (21:38 Algeria). Refresh is scheduled 10 minutes before expiry. Do not treat this expiry as current after the date passes.
+- The user must save the correct Client Secret from the EXISTING Twitch Developer app `AdhemSwag Watch Tracking` in Admin → TWITCH AUTOMATIC WATCH TRACKING → Advanced Recovery → SAVE APP SECRET SECURELY, then run VERIFY SAVED TOKENS. Never ask the user to paste the secret into chat. Do not create or modify another Twitch Developer app.
+- Last 24-hour database check at 2026-12-11 17:32 UTC showed 0 Twitch `chat_activity` rows and 0 stored `channel.chat.message` EventSub events; verify fresh chat events after the app secret is corrected.
+- Do not claim automatic reconnect/refresh or Chat Missions are fully verified until a successful Twitch token refresh and real EventSub chat insertion are observed.
