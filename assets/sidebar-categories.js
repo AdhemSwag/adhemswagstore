@@ -4,9 +4,9 @@
   const groups = [
     {id:"general",label:"GENERAL",match:u=>["/dashboard/","/profile/"].includes(u.pathname)},
     {id:"rewards",label:"REWARDS",match:u=>["/missions/","/store/","/bonuses/","/giveaway/","/leaderboard/"].includes(u.pathname)},
-    {id:"community",label:"COMMUNITY",match:u=>["/donate/","/faq/"].includes(u.pathname)},
-    {id:"cs2",label:"CS2",match:u=>["/config/","/skins/","/faceit/","/pickem/"].includes(u.pathname)},
     {id:"minigames",label:"MINIGAMES",match:u=>u.pathname==="/betting/"},
+    {id:"cs2",label:"CS2",match:u=>["/config/","/skins/","/faceit/","/pickem/"].includes(u.pathname)},
+    {id:"community",label:"COMMUNITY",match:u=>["/donate/","/faq/"].includes(u.pathname)},
     {id:"social",label:"SOCIAL",match:u=>["twitch.tv","kick.com","instagram.com","t.me","x.com","tiktok.com","discord.gg","discord.com","youtube.com"].some(h=>u.hostname===h||u.hostname.endsWith("."+h))},
     {id:"more",label:"MORE",match:()=>true}
   ];
