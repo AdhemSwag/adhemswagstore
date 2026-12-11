@@ -105,6 +105,18 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
 }
 @media(min-width:701px){.mobile-admin-icon{display:none!important}}
 
+
+/* Mission enrollment dashboard — two balanced live counters */
+#missionStatsSection .mission-enrollment-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#missionStatsSection .mission-enrollment-card{min-width:0;min-height:132px;display:flex;flex-direction:column;justify-content:center;border-color:rgba(17,217,247,.2);background:linear-gradient(145deg,rgba(17,217,247,.055),rgba(11,15,18,.98))}
+#missionStatsSection .mission-enrollment-card small{font-size:10px;letter-spacing:.09em;color:#91a4aa}
+#missionStatsSection .mission-enrollment-card .metric{font-size:42px;line-height:1.05;color:var(--cyan);font-variant-numeric:tabular-nums}
+#missionStatsSection .mission-period-hint{margin-top:7px;color:var(--muted);font:9px 'JetBrains Mono',monospace}
+#missionStatsSection .mission-enrollment-actions{align-items:center}
+#missionStatsSection .mission-auto-refresh{color:var(--muted);font:9px 'JetBrains Mono',monospace;letter-spacing:.07em}
+#missionStatsSection .mission-enrollment-status{overflow-wrap:anywhere}
+@media(max-width:560px){#missionStatsSection .mission-enrollment-cards{grid-template-columns:1fr}#missionStatsSection .mission-enrollment-card{min-height:112px}#missionStatsSection .mission-enrollment-card .metric{font-size:38px}#missionStatsSection .mission-enrollment-actions{align-items:flex-start;flex-direction:column}}
+
 </style>
 
 <style id="mobile-content-no-left-gap">
@@ -409,13 +421,13 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
       <div class="actions" style="margin-top:14px"><button class="btn" id="refreshDashboard" type="button">REFRESH DASHBOARD</button></div>
       <div class="section" id="missionStatsSection">
         <h2>Mission <span style="color:var(--cyan)">ENROLLMENT</span></h2>
-        <p>Live count of accounts enrolled in the current daily and weekly missions. Counts reset using Algeria time.</p>
-        <div class="cards" style="margin-top:18px">
-          <div class="card"><small>Joined Daily Missions · Today</small><div class="metric" id="missionDailyJoinedCount">—</div></div>
-          <div class="card"><small>Joined Weekly Missions · This Week</small><div class="metric" id="missionWeeklyJoinedCount">—</div></div>
+        <p>Live count of unique accounts that joined at least one active mission in the current period. Daily resets at midnight; weekly resets every Monday (Algeria time).</p>
+        <div class="cards mission-enrollment-cards" style="margin-top:18px">
+          <div class="card mission-enrollment-card"><small>DAILY · JOINED TODAY</small><div class="metric" id="missionDailyJoinedCount">—</div><span class="mission-period-hint">Unique accounts · Algeria time</span></div>
+          <div class="card mission-enrollment-card"><small>WEEKLY · JOINED THIS WEEK</small><div class="metric" id="missionWeeklyJoinedCount">—</div><span class="mission-period-hint">Unique accounts · Algeria time</span></div>
         </div>
-        <div class="actions" style="margin-top:14px"><button class="btn primary" id="refreshMissionStats" type="button">REFRESH MISSION STATS</button></div>
-        <div class="notice" id="missionStatsStatus" aria-live="polite">Stats load after secure Admin access is verified.</div>
+        <div class="actions mission-enrollment-actions"><button class="btn primary" id="refreshMissionStats" type="button">REFRESH COUNTS</button><span class="mission-auto-refresh">AUTO-REFRESH · EVERY 60 SECONDS</span></div>
+        <div class="notice mission-enrollment-status" id="missionStatsStatus" aria-live="polite">Counts load after secure Admin access is verified.</div>
       </div>
       <div class="section">
         <h2>Admin workflow</h2>
