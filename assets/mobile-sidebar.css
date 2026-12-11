@@ -216,3 +216,57 @@
   html.adhem-lang-dz .sidebar .sidebar-link,html.adhem-lang-dz .admin-nav .nav-btn{direction:rtl!important;text-align:right!important}
   html.adhem-lang-dz .mobile-bottom-nav{direction:rtl!important}
 }
+
+
+/* ADHEMSWAG MOBILE DRAWER COMPACT STANDARD v1 */
+@media (max-width:700px){
+  .sidebar,.admin-nav,.mobile-fallback-drawer{
+    width:min(300px,84vw)!important;
+    max-width:84vw!important;
+    padding:12px 13px calc(14px + env(safe-area-inset-bottom,0px))!important;
+    gap:0!important;
+  }
+  .sidebar-brand,.sidebar-brand a{
+    min-height:66px!important;
+    padding:4px 8px 10px!important;
+    margin:0!important;
+  }
+  .sidebar-brand img,.sidebar-logo-img{
+    width:auto!important;
+    max-width:155px!important;
+    max-height:64px!important;
+  }
+  .sidebar-divider{
+    margin:4px 8px 6px!important;
+  }
+  .sidebar-group,.admin-nav .sidebar-group{
+    gap:1px!important;
+    margin:0 0 4px!important;
+  }
+  .sidebar-section-label,.admin-nav .sidebar-section-label{
+    margin:7px 10px 3px!important;
+    line-height:1.2!important;
+  }
+  .sidebar-group:first-of-type .sidebar-section-label{
+    margin-top:3px!important;
+  }
+  .sidebar-group-social{
+    margin-top:3px!important;
+    padding-top:4px!important;
+  }
+  .sidebar-link,.admin-nav .nav-btn,.mobile-fallback-drawer a{
+    min-height:41px!important;
+    margin:1px 0!important;
+    padding:8px 11px!important;
+    gap:10px!important;
+    border-radius:7px!important;
+    line-height:1.2!important;
+  }
+  .sidebar-link svg,.sidebar-link img,.admin-nav .nav-btn svg,.admin-nav .nav-btn img{
+    width:18px!important;
+    height:18px!important;
+    max-width:18px!important;
+    max-height:18px!important;
+    flex-basis:18px!important;
+  }
+}
