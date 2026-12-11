@@ -312,7 +312,7 @@ body.mobile-menu-open{overflow:hidden!important}
 </style>
 <link rel="stylesheet" href="/assets/mobile-sidebar.css?v=14" id="adhemswag-shared-mobile-sidebar">
 <style id="adhemswag-mission-categories-v1">
-#missionGrid{display:block!important}
+#missionGrid:not([hidden]){display:block!important}#missionGrid[hidden]{display:none!important}
 .mission-section{margin:0 0 34px;min-width:0}
 .mission-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 15px;padding:0 0 10px;border-bottom:1px solid rgba(17,217,247,.22);font:700 16px 'Rajdhani',sans-serif;letter-spacing:.12em;color:#eaf6f8}
 .mission-section-heading:before{content:'';width:4px;height:18px;background:#11d9f7;box-shadow:0 0 12px rgba(17,217,247,.35);margin-right:2px}
@@ -474,6 +474,7 @@ body.mobile-menu-open{overflow:hidden!important}
   const client=window.AdhemAuth || window.supabase.createClient(URL,KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'adhemswag-auth'}});
   const status=document.getElementById('status');
   const grid=document.getElementById('missionGrid');
+  let hasSession=false;
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmtDate=s=>{try{return new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Algiers',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(s));}catch{return '';}};
   function render(missions){
@@ -531,6 +532,7 @@ body.mobile-menu-open{overflow:hidden!important}
       const {data:{session},error:sessionError}=await client.auth.getSession();
       if(sessionError) throw sessionError;
       if(!session?.user){
+        hasSession=false;
         grid.hidden=true;
         status.innerHTML='Connect your Twitch account first to join the missions.<br><br><button type="button" data-adhem-login>CONNECT WITH TWITCH</button>';
         status.querySelector('[data-adhem-login]').addEventListener('click',async()=>{
@@ -539,6 +541,7 @@ body.mobile-menu-open{overflow:hidden!important}
         });
         return;
       }
+      hasSession=true;
       const {data,error}=await client.rpc('get_my_missions');
       if(error) throw error;
       if(!data?.ok) throw new Error('mission_service_unavailable');
@@ -551,7 +554,7 @@ body.mobile-menu-open{overflow:hidden!important}
   }
   init();
   // Refresh mission progress while the viewer keeps this page open.
-  window.setInterval(()=>{if(document.visibilityState==='visible')init();},45000);
+  window.setInterval(()=>{if(hasSession&&document.visibilityState==='visible')init();},45000);
 
 })();
 </script>
