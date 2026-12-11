@@ -8,7 +8,7 @@
   const INTERVAL = 15000;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const now = Date.now();
-  let campaigns = [], index = 0, timer = null, dismissed = false, host = null;
+  let campaigns = [], index = 0, timer = null, dismissed = false, host = null, initialized = false;
   const headers = {'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY};
   async function rpc(name,id){
     try { await fetch(SUPABASE_URL+'/rest/v1/rpc/'+name,{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({p_sponsor_id:id}),keepalive:true}); } catch(_) {}
@@ -66,6 +66,9 @@
     rpc('record_sponsor_impression',s.id);
   }
   async function init(){
+    if(window.matchMedia && window.matchMedia('(max-width:700px)').matches) return;
+    if(initialized) return;
+    initialized=true;
     try{
       const res=await fetch(SUPABASE_URL+'/rest/v1/sponsors?select=id,name,image_url,target_url,promo_code,position,enabled,show_all_pages,closeable,start_at,end_at&enabled=eq.true&position=eq.right&order=created_at.asc',{headers,cache:'no-store'});
       if(!res.ok) return;
@@ -77,6 +80,11 @@
   }
   const languageObserver=new MutationObserver(syncSponsorPosition);
   languageObserver.observe(document.documentElement,{attributes:true,attributeFilter:['dir','class']});
-  window.addEventListener('resize',syncSponsorPosition,{passive:true});
+  window.addEventListener('resize',()=>{
+    const mobile=window.matchMedia && window.matchMedia('(max-width:700px)').matches;
+    if(mobile){if(timer){clearInterval(timer);timer=null;}if(host){host.remove();host=null;}return;}
+    if(host===null && campaigns.length){dismissed=false;render();if(campaigns.length>1 && !timer)timer=setInterval(()=>{index=(index+1)%campaigns.length;render()},INTERVAL);}
+    else if(!initialized)init();
+  },{passive:true});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
