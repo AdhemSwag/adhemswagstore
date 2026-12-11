@@ -1917,6 +1917,21 @@ footer .footer-copy .row{margin:0;}
 
   let player=null, container=null, playing=false, inView=false, started=false, timer=null;
   let observer=null, lastErrorAt=0;
+  // A visible, playing iframe alone is not proof that a person is still present.
+  // Refresh this timestamp only on real user input; Twitch chat messages are not required.
+  let lastHumanActivityAt=Date.now();
+  let lastPointerX=null,lastPointerY=null,lastPointerMoveAt=0;
+  const markHumanActivity=()=>{lastHumanActivityAt=Date.now();};
+  ['pointerdown','keydown','touchstart','wheel','scroll','click'].forEach(type=>{
+    document.addEventListener(type,markHumanActivity,{passive:true,capture:true});
+  });
+  document.addEventListener('pointermove',event=>{
+    const x=Number(event.clientX)||0,y=Number(event.clientY)||0;
+    const moved=lastPointerX===null||Math.hypot(x-lastPointerX,y-lastPointerY)>=12;
+    const spaced=Date.now()-lastPointerMoveAt>=1500;
+    lastPointerX=x;lastPointerY=y;
+    if(moved&&spaced){lastPointerMoveAt=Date.now();markHumanActivity();}
+  },{passive:true,capture:true});
 
   function loadSdk(){
     if(window.Twitch&&window.Twitch.Player)return Promise.resolve();
@@ -1958,7 +1973,8 @@ footer .footer-copy .row{margin:0;}
     // PLAYING/PAUSE events are the authoritative player state. Avoid a
     // redundant isPaused() call that can fail and silently turn every
     // heartbeat into activity:false.
-    const active=playing&&visible();
+    const humanPresent=Date.now()-lastHumanActivityAt<5*60*1000;
+    const active=playing&&visible()&&humanPresent;
     try{
       const {error}=await client.functions.invoke('watch-heartbeat',{body:{activity:active}});
       if(error&&Date.now()-lastErrorAt>60000){
