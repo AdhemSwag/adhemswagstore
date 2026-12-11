@@ -2090,16 +2090,24 @@ async function updateSystemButtons(){
      const {data,error}=await supabaseClient.functions.invoke('admin-twitch-watch-status',{body:{}});
      if(error) throw error;
      const refreshPending=data?.reason==='token_refresh_pending';
+     const invalidAppSecret=data?.reason==='invalid_client_secret';
+     const secretCheckUnavailable=data?.reason==='app_secret_check_unavailable';
      const missingScopes=Array.isArray(data?.missing_scopes)?data.missing_scopes:[];
      const missingSubscriptionScope=missingScopes.includes('channel:read:subscriptions');
-     const connected=data?.connected===true&&!refreshPending;
-     watchState.textContent=missingSubscriptionScope?'SUBSCRIBER PERMISSION MISSING':refreshPending?'TOKEN REFRESH PENDING · NOT VERIFIED':connected?'CONNECTED · TOKEN VERIFIED':'AUTHORIZATION NOT VERIFIED';
-     watchState.style.color=connected?'var(--ok)':refreshPending?'#f0bd58':'var(--danger)';
-     if(card)card.style.borderLeftColor=connected?'var(--ok)':refreshPending?'#f0bd58':'var(--danger)';
+     const connected=data?.connected===true&&!refreshPending&&!invalidAppSecret&&!secretCheckUnavailable;
+     watchState.textContent=invalidAppSecret?'APP SECRET INVALID · AUTO-REFRESH AT RISK':secretCheckUnavailable?'APP SECRET CHECK UNAVAILABLE':missingSubscriptionScope?'SUBSCRIBER PERMISSION MISSING':refreshPending?'TOKEN REFRESH PENDING · NOT VERIFIED':connected?'CONNECTED · TOKEN VERIFIED':'AUTHORIZATION NOT VERIFIED';
+     watchState.style.color=connected?'var(--ok)':refreshPending||invalidAppSecret?'#f0bd58':'var(--danger)';
+     if(card)card.style.borderLeftColor=connected?'var(--ok)':refreshPending||invalidAppSecret?'#f0bd58':'var(--danger)';
      if(advanced)advanced.hidden=connected;
      if(connected){
        localStorage.setItem('adhem_twitch_watch_connected','1');
-       if(status){status.style.display='block';status.style.borderLeftColor='var(--ok)';status.textContent='Twitch access token validated and required scopes confirmed. Viewer tracking still needs live-session verification.';}
+       if(status){status.style.display='block';status.style.borderLeftColor='var(--ok)';status.textContent='Twitch access token, required scopes and Watch Tracking app secret validated. Viewer tracking still needs live-session verification.';}
+     }else if(invalidAppSecret){
+       localStorage.removeItem('adhem_twitch_watch_connected');
+       if(status){status.style.display='block';status.style.borderLeftColor='#f0bd58';status.textContent='Twitch rejected the saved Watch Tracking Client Secret (HTTP '+(data?.twitch_status||'401/403')+'). The current access token is still valid, but automatic refresh can fail when it expires. In Advanced Recovery, enter the Client Secret from the SAME AdhemSwag Watch Tracking app and click SAVE APP SECRET SECURELY. Do not create or modify another Twitch app.';}
+     }else if(secretCheckUnavailable){
+       localStorage.removeItem('adhem_twitch_watch_connected');
+       if(status){status.style.display='block';status.style.borderLeftColor='#f0bd58';status.textContent='The Watch Tracking app secret could not be verified because Twitch is temporarily unavailable. Do not reauthorize yet; run the check again shortly.';}
      }else if(missingSubscriptionScope){
        localStorage.removeItem('adhem_twitch_watch_connected');
        if(status){status.style.display='block';status.style.borderLeftColor='var(--danger)';status.textContent='Twitch viewer tracking may continue, but subscriber bonuses cannot be verified until the missing permission is granted. Click REAUTHORIZE TWITCH below and approve channel:read:subscriptions. This does not change viewer balances.';}
