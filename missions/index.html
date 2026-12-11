@@ -93,6 +93,19 @@ button,.cta{display:inline-flex;align-items:center;justify-content:center;min-he
 footer{position:relative;z-index:1;background:#070a0d;border-top:1px solid rgba(17,217,247,.18);padding:24px clamp(16px,4vw,48px);color:#819197}footer .footer-inner{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}footer .footer-copy{font:10px/1.8 'JetBrains Mono',monospace}footer .footer-copy a{color:#11d9f7;text-decoration:none}footer .footer-socials{display:flex;gap:12px;align-items:center;flex-wrap:wrap}footer .footer-socials a{display:flex;width:28px;height:28px;align-items:center;justify-content:center;color:#82969c}footer .footer-socials svg{width:18px;height:18px;fill:currentColor}footer .footer-socials a:hover{color:#11d9f7}
 @media(max-width:900px){.missions-header-links{gap:10px}.missions-header-links a{font-size:9px}.missions-header-account{display:none}}
 @media(max-width:700px){.missions-site-header{min-height:58px;padding:8px 12px;gap:12px}.missions-header-brand{font-size:14px}.missions-header-links{display:none}main{padding-top:28px!important}body{padding-bottom:90px!important}footer .footer-inner{align-items:flex-start;flex-direction:column}footer .footer-socials{gap:14px}}
+
+/* Daily and Weekly mission groups */
+#missionGrid{display:block}
+.mission-section{margin:0 0 30px}
+.mission-section-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid rgba(17,217,247,.18)}
+.mission-section-heading h3{margin:0;color:#eaf6f8;font:700 19px Rajdhani,sans-serif;letter-spacing:.1em}
+.mission-section-heading p{margin:4px 0 0;color:#81949a;font:9px 'JetBrains Mono',monospace;letter-spacing:.08em}
+.mission-count{flex:0 0 auto;padding:7px 10px;border:1px solid rgba(17,217,247,.2);background:rgba(17,217,247,.045);color:#8cecff;font:9px 'JetBrains Mono',monospace;letter-spacing:.08em}
+.mission-section-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.section-subtitle{margin:5px 0 0;color:var(--cyan)!important;font:10px 'JetBrains Mono',monospace!important;letter-spacing:.13em}
+.section-cadence{margin:0;color:#82959b;font:9px 'JetBrains Mono',monospace;letter-spacing:.06em;line-height:1.7;text-align:right}
+@media(max-width:700px){.mission-section-grid{grid-template-columns:1fr}.mission-section-heading h3{font-size:17px}.section-cadence{white-space:normal;text-align:left}.section-head{gap:8px}}
+
 </style>
 <style id="adhem-shared-sidebar">.sidebar{
     position:fixed; top:0; left:0; height:100vh; width:200px; z-index:50;
@@ -459,13 +472,13 @@ body.mobile-menu-open{overflow:hidden!important}
 <main>
   <section class="hero"><div class="eyebrow">ADHEMSWAG REWARDS / MISSION CONTROL</div>
   <h1>PLAY YOUR PART.<br><span>CLAIM YOUR PROGRESS.</span></h1>
-  <p class="lede">Complete daily and weekly missions by watching AdhemSwag’s live Twitch stream. Join each period first. Only verified watch time and eligible live days count toward mission objectives.</p>
-  <div class="hero-meta"><span class="hero-chip"><i></i> TWITCH VERIFIED</span><span class="hero-chip">WATCH + DAYS</span><span class="hero-chip">AUTO XP + FNC</span><span class="hero-chip">DAILY &amp; WEEKLY</span></div></section>
+  <p class="lede">Complete Daily and Weekly WATCH + CHAT challenges during AdhemSwag’s live Twitch streams. Verified watch time and qualifying Twitch messages work together to unlock XP and FNC.</p>
+  <div class="hero-meta"><span class="hero-chip"><i></i> TWITCH VERIFIED</span><span class="hero-chip">WATCH + CHAT</span><span class="hero-chip">AUTO XP + FNC</span><span class="hero-chip">DAILY &amp; WEEKLY</span></div></section>
   <div id="status" role="status" aria-live="polite">Checking your Twitch-linked profile…</div>
-  <div class="section-head"><h2>YOUR ACTIVE MISSIONS</h2><p>Daily: join every day • Weekly: join once each week</p></div>
+  <div class="section-head"><div><h2>YOUR ACTIVE MISSIONS</h2><p class="section-subtitle">WATCH + CHAT CHALLENGES</p></div><p class="section-cadence">DAILY · JOIN EVERY DAY &nbsp; / &nbsp; WEEKLY · JOIN ONCE A WEEK</p></div>
   <div id="missionGrid" class="grid" hidden></div>
-  <div class="rules-strip"><div class="rule"><b>01 / DAILY JOIN</b><span>Join daily missions after the midnight reset. Only activity after joining counts.</span></div><div class="rule"><b>02 / WEEKLY JOIN</b><span>Join weekly missions once per week. Progress resets every Monday, using Algeria time.</span></div><div class="rule"><b>03 / VERIFIED PROGRESS</b><span>Watch minutes and eligible live days are verified by the server. Chat messages are not mission objectives.</span></div></div>
-  <p class="note">Mission bonuses are separate from normal watch rewards and normal chat XP. They never change standard earning rates, and the existing global XP/FNC switches and daily FNC cap still apply. These missions count verified watch minutes and eligible live days only. Daily missions reset at midnight; weekly missions reset every Monday, using Algeria time. <a href="/faq/" style="color:var(--cyan);text-decoration:none;font-weight:600">Read the Missions FAQ →</a></p>
+  <div class="rules-strip mission-howto"><div class="rule"><b>01 / WATCH</b><span>Only verified Twitch watch time counts toward your mission progress.</span></div><div class="rule"><b>02 / CHAT</b><span>Send qualifying messages in the live Twitch chat to complete each challenge.</span></div><div class="rule"><b>03 / EARN</b><span>Complete both objectives to receive the displayed XP and FNC rewards automatically.</span></div></div>
+  <p class="note">Mission bonuses are separate from normal watch rewards and normal chat XP. They do not change standard earning rates; existing global XP/FNC switches and the daily FNC cap still apply. Daily missions reset at midnight and weekly missions reset every Monday, using Algeria time. <a href="/faq/" style="color:var(--cyan);text-decoration:none;font-weight:600">Read the Missions FAQ →</a></p>
 
 
 </main>
@@ -500,9 +513,11 @@ body.mobile-menu-open{overflow:hidden!important}
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmtDate=s=>{try{return new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Algiers',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(s));}catch{return '';}};
   function render(missions){
-    const categoryOrder=['watch','watch_chat','chat','community','special'];
-    const categoryLabels={watch:'WATCH MISSIONS',watch_chat:'WATCH + CHAT MISSIONS',chat:'CHAT CHALLENGES',community:'COMMUNITY CHALLENGES',special:'SPECIAL MISSIONS'};
-    const groups=categoryOrder.map(category=>({category,items:missions.filter(m=>(m.category||((m.metric_type||'watch_minutes')==='chat_messages'?'chat':'watch'))===category)})).filter(group=>group.items.length);
+    const periodOrder=['daily','weekly'];
+    const periodMeta={
+      daily:{title:'DAILY WATCH + CHAT',subtitle:'JOIN EVERY DAY · RESETS AT MIDNIGHT'},
+      weekly:{title:'WEEKLY WATCH + CHAT',subtitle:'JOIN ONCE A WEEK · RESETS EVERY MONDAY'}
+    };
     const renderBar=(label,progress,goal,unit)=>{
       const safeGoal=Math.max(1,Number(goal)||1),safeProgress=Math.max(0,Number(progress)||0);
       const shown=Math.min(safeProgress,safeGoal),pct=Math.min(100,Math.round(shown/safeGoal*100));
@@ -524,7 +539,13 @@ body.mobile-menu-open{overflow:hidden!important}
         : renderBar(chatOnly?'TWITCH CHAT':'PROGRESS',progress,goal,chatOnly?'MESSAGES':metric==='watch_days'?'DAYS':'MIN');
       return '<article class="mission '+(done?'done':'')+'"><div class="mission-head"><span class="tag">'+period+' MISSION</span><span class="status">'+badge+'</span></div><h2>'+esc(m.title)+'</h2><p class="desc">'+esc(m.description)+'</p><div class="rewards"><span class="reward xp">+'+rewardXp+' XP</span><span class="reward fnc">+'+rewardFnc+' FNC</span></div>'+progressHtml+'<p class="note">'+note+'</p></article>';
     };
-    grid.innerHTML=groups.map(group=>'<section class="mission-section"><div class="mission-section-heading"><span>'+categoryLabels[group.category]+'</span><small>'+group.items.length+' MISSIONS</small></div><div class="mission-section-grid">'+group.items.map(renderCard).join('')+'</div></section>').join('');
+    const sections=periodOrder.map(period=>{
+      const items=missions.filter(m=>(m.period_type||'daily')===period);
+      if(!items.length)return '';
+      const meta=periodMeta[period];
+      return '<section class="mission-section"><div class="mission-section-heading"><div><h3>'+meta.title+'</h3><p>'+meta.subtitle+'</p></div><span class="mission-count">'+items.length+' MISSIONS</span></div><div class="mission-section-grid">'+items.map(renderCard).join('')+'</div></section>';
+    }).join('');
+    grid.innerHTML=sections||'<p class="note">No active missions are available right now.</p>';
     grid.hidden=false;
   }
   function renderEnrollment(data){
