@@ -823,13 +823,16 @@ footer{border-top-color:rgba(17,217,247,.2)!important;background:#070b0f!importa
 </div>
 
 <main id="home"><section class="hero"><div class="eyebrow">AdhemSwag original feature · Counter-Strike 2</div><h1>PICK. COMPETE.<br><span>EARN.</span></h1><p class="lede">Make your calls, follow every round and climb the AdhemSwag Pick'em rankings. Every CS2 tournament appears here with its full schedule, match picks, official results, rankings and FNC prizes.</p><div class="hero-row"><div class="hero-tags"><span class="tag live" id="eventStatusTag">● EVENT OPEN</span><span class="tag" id="eventTag">CS2 EVENT</span><span class="tag" id="eventTierTag">EVENT TIER</span><span class="tag">ALL CS2 EVENTS</span></div><div class="hero-score"><div class="score-box"><strong id="pickedCount">0 / 4</strong><small>YOUR PICKS</small></div><div class="score-box"><strong>100% · 50% · 0%</strong><small>MATCH SCORING</small></div></div></div></section>
-<div class="notice"><span class="notice-icon">✦</span><div><b>How it works</b><br>Set each team’s score with the − / + controls, then save all your predictions together. You can update a score until that match’s exact start time; it locks automatically after kickoff. No late picks. Each match has its own maximum value (100–300 points). Exact score = 100% of that value; correct winner but wrong score = 50%; wrong winner = 0. The points shown on each match are possible points, not guaranteed points. The event Top 10 receive automatic FNC rewards after all official event results are confirmed. FNC payouts require a complete profile and are credited directly to your existing FNC balance.</div></div>
 <div class="section-head"><div><h2><span id="eventTitle">CS2 Tournament</span></h2><p>Set the exact score · save all predictions together</p></div><p id="eventDates">EVENT SCHEDULE</p></div><div class="event-switcher"><label for="eventSelect">SELECT EVENT</label><select id="eventSelect" aria-label="Select CS2 event"></select></div><div id="pickemStatus" class="notice" role="status"><span class="notice-icon">◌</span><div>Loading event and your saved picks…</div></div><div id="pickemEligibility" class="notice pickem-eligibility" role="status" hidden></div><section class="matches" id="matchList" aria-live="polite"></section>
 <div class="pickem-savebar"><div><b id="saveSummary">0 predictions ready</b><small>Change your scores until each match starts. All changes are saved together.</small></div><button id="savePicks" type="button" disabled>SAVE MY PICKS</button></div>
 <div class="section-head"><div><h2>Playoff <span>Bracket</span></h2><p>Road to the trophy</p></div></div><section class="bracket" id="bracketList"></section>
 <div class="section-head"><div><h2>Event <span>Leaderboard</span></h2><p>Scores from verified match results</p></div></div><div id="pickemLeaderboard" class="notice">Leaderboard loads after event results are settled.</div>
 <div class="section-head"><div><h2>FNC <span>Rewards</span></h2><p>Automatic event payout · Top 10</p></div></div><div id="pickemRewardPlan" class="leaderboard-wrap">Loading FNC prize plan…</div>
-<div class="notice"><span class="notice-icon">ⓘ</span><div><b>Fair-play rules</b><br>One account per participant. No pick can be changed after its match lock time. Scores are calculated from verified match results. No FNC is deducted to enter. Existing FNC balances and store rewards are not affected.</div></div></main>
+<section class="pickem-faq" aria-labelledby="pickemFaqTitle">
+  <div class="section-head"><div><h2 id="pickemFaqTitle">Pick’em <span>FAQ</span></h2><p>Rules, scoring and rewards</p></div></div>
+  <details class="pickem-faq-item"><summary>How it works</summary><div class="pickem-faq-answer">Set each team’s score with the − / + controls, then save all your predictions together. You can update a score until that match’s exact start time; it locks automatically after kickoff. No late picks. Each match has its own maximum value (100–300 points). Exact score = 100% of that value; correct winner but wrong score = 50%; wrong winner = 0. The points shown on each match are possible points, not guaranteed points. The event Top 10 receive automatic FNC rewards after all official event results are confirmed. FNC payouts require a complete profile and are credited directly to your existing FNC balance.</div></details>
+  <details class="pickem-faq-item"><summary>Fair-play rules</summary><div class="pickem-faq-answer">One account per participant. No pick can be changed after its match lock time. Scores are calculated from verified match results. No FNC is deducted to enter. Existing FNC balances and store rewards are not affected.</div></details>
+</section></main>
 <footer>
   <div class="footer-inner">
     <div class="footer-copy">
@@ -1131,5 +1134,15 @@ h1{font-size:clamp(54px,7.4vw,88px);line-height:.9;letter-spacing:.025em}
     padding:6px 3px!important;gap:4px!important;touch-action:manipulation!important;
   }
 }
+
+.pickem-faq{margin:34px 0 10px}
+.pickem-faq .section-head{margin-bottom:14px}
+.pickem-faq-item{border:1px solid var(--line,rgba(255,255,255,.12));border-radius:12px;background:var(--panel,rgba(255,255,255,.025));margin:10px 0;overflow:hidden}
+.pickem-faq-item summary{cursor:pointer;list-style:none;padding:17px 20px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.pickem-faq-item summary::-webkit-details-marker{display:none}
+.pickem-faq-item summary:after{content:"+";font-size:22px;line-height:1;color:var(--accent,#f97316);flex:0 0 auto}
+.pickem-faq-item[open] summary:after{content:"−"}
+.pickem-faq-answer{padding:0 20px 18px;color:var(--muted,#a1a1aa);line-height:1.75;font-size:14px}
+@media(max-width:700px){.pickem-faq-item summary{padding:15px 14px}.pickem-faq-answer{padding:0 14px 15px;font-size:13px}}
 </style>
 </body></html>
