@@ -893,6 +893,14 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
             <input id="twitchWatchClientSecret" type="password" autocomplete="new-password" placeholder="Paste Twitch Client Secret here" style="display:block;visibility:visible;pointer-events:auto;position:relative;width:100%;min-height:46px;padding:12px;color:var(--text);background:var(--panel);border:1px solid var(--cyan);border-radius:7px;opacity:1" />
             <p style="margin:6px 0 0;color:var(--muted);font-size:12px">The secret is sent only to the secure server function. Never paste it into chat.</p>
           </div>
+          <div class="field" style="display:block;position:relative;margin-top:14px">
+            <label for="twitchWatchRecoveredSecret" style="display:block;margin-bottom:7px">EXISTING VAULT CLIENT SECRET — READ ONLY</label>
+            <input id="twitchWatchRecoveredSecret" type="password" readonly autocomplete="off" spellcheck="false" placeholder="Use the button to retrieve the saved secret" style="display:block;width:100%;min-height:46px;padding:12px;color:var(--text);background:var(--panel);border:1px solid var(--cyan);border-radius:7px" />
+            <p style="margin:6px 0 0;color:var(--muted);font-size:12px">Admin-only retrieval from the existing Vault entry. It does not replace or validate the secret. Do not share it in chat.</p>
+          </div>
+          <div class="actions" style="margin-top:10px">
+            <button class="btn" id="revealSavedTwitchWatchSecret" type="button">REVEAL EXISTING VAULT SECRET</button>
+          </div>
           <div class="actions" style="margin-top:14px">
             <button class="btn" id="saveTwitchWatchSecret" type="button">SAVE APP SECRET SECURELY</button>
             <button class="btn" id="verifyExistingTwitchRefresh" type="button">VERIFY SAVED TOKENS</button>
@@ -2679,6 +2687,36 @@ document.getElementById('saveTwitchWatchSecret')?.addEventListener('click', asyn
     await updateSystemButtons();
   } catch (error) {
     if (status) { status.style.display='block'; status.textContent='Could not save Client Secret: '+(error?.message || 'Unknown error'); }
+  }
+});
+
+document.getElementById('revealSavedTwitchWatchSecret')?.addEventListener('click', async () => {
+  if (!adminReady) return;
+  const status = document.getElementById('twitchWatchStatus');
+  const input = document.getElementById('twitchWatchRecoveredSecret');
+  const button = document.getElementById('revealSavedTwitchWatchSecret');
+  if (input?.value && input.type === 'text') {
+    input.type = 'password';
+    button.textContent = 'REVEAL EXISTING VAULT SECRET';
+    if (status) status.textContent = 'Saved Vault secret hidden again. No credentials were changed.';
+    return;
+  }
+  try {
+    if (status) { status.style.display='block'; status.textContent='Retrieving the existing Vault secret securely…'; }
+    const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+    if (sessionError || !sessionData?.session?.access_token) throw new Error('Admin session expired. Sign in again.');
+    const { data, error } = await supabaseClient.functions.invoke('admin-store-twitch-watch-credentials', {
+      body: { action: 'reveal_saved_secret' },
+      headers: { Authorization: 'Bearer ' + sessionData.session.access_token }
+    });
+    if (error) throw error;
+    if (!data?.ok || typeof data.client_secret !== 'string' || !data.client_secret) throw new Error(data?.error || 'saved_client_secret_unavailable');
+    input.value = data.client_secret;
+    input.type = 'text';
+    button.textContent = 'HIDE SAVED CLIENT SECRET';
+    if (status) status.textContent = 'Existing Client Secret retrieved from Vault. It has not been changed. Copy it securely, then hide it.';
+  } catch (error) {
+    if (status) { status.style.display='block'; status.textContent='Could not retrieve saved Client Secret: '+(error?.message || 'Unknown error'); }
   }
 });
 
