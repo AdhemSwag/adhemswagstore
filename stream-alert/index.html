@@ -2272,7 +2272,8 @@
             }
         }
 
-        setInterval(poll, 2000);
+        // Poll every 10 seconds: reduce OBS Edge Function traffic while keeping alerts near-real-time.
+        setInterval(poll, 10000);
         poll();
     </script>
 </body>
