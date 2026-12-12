@@ -10,6 +10,7 @@
     <link id="gfonts-link"
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Rajdhani:wght@600;700&display=swap"
         rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         :root {
             color-scheme: dark;
@@ -2250,6 +2251,16 @@
             setTimeout(triggerTestAlert, 500);
         }
 
+        function processAlert(item) {
+            if (!item || !item.id) return;
+            const key = alertKey(item);
+            if (!seen.has(key)) {
+                rememberAlert(key);
+                show(item);
+            }
+            if (item.created_at && item.created_at > since) since = item.created_at;
+        }
+
         async function poll() {
             if (busy) return;
             busy = true;
@@ -2257,14 +2268,8 @@
                 const response = await fetch(endpoint + '?since=' + encodeURIComponent(since), { cache: 'no-store' });
                 if (!response.ok) throw new Error('alert_endpoint_' + response.status);
                 const data = await response.json();
-                for (const item of (data.alerts || [])) {
-                    const key = alertKey(item);
-                    if (!seen.has(key)) {
-                        rememberAlert(key);
-                        show(item);
-                    }
-                    if (item.created_at && item.created_at > since) since = item.created_at;
-                }
+                for (const item of (data.alerts || [])) processAlert(item);
+                lastFallbackPoll = Date.now();
             } catch (error) {
                 // Keep the last successful cursor so a temporary network error does not lose alerts.
             } finally {
@@ -2272,9 +2277,32 @@
             }
         }
 
-        // Poll every 10 seconds: reduce OBS Edge Function traffic while keeping alerts near-real-time.
-        setInterval(poll, 10000);
-        poll();
+        // Realtime delivers new redemptions immediately. The Edge Function remains a low-frequency
+        // recovery path, and automatically returns to 10-second polling if Realtime is unavailable.
+        let realtimeReady = false;
+        let lastFallbackPoll = 0;
+        try {
+            if (window.supabase && typeof window.supabase.createClient === 'function') {
+                const realtimeClient = window.supabase.createClient(
+                    'https://lpmocfdfpebcaseffugg.supabase.co',
+                    'sb_publishable_vNkDqYd81b2krZAisUhb2g_c_uwyvRp',
+                    { realtime: { params: { eventsPerSecond: 5 } } }
+                );
+                realtimeClient
+                    .channel('adhemswag-stream-alert')
+                    .on('broadcast', { event: 'new_redemption' }, ({ payload }) => processAlert(payload))
+                    .subscribe((status) => {
+                        realtimeReady = status === 'SUBSCRIBED';
+                        if (realtimeReady) poll(); // Catch up on anything created during connection/reconnection.
+                    });
+            }
+        } catch (error) {
+            realtimeReady = false;
+        }
+
+        setInterval(() => {
+            if (!realtimeReady || Date.now() - lastFallbackPoll >= 300000) poll();
+        }, 10000);
     </script>
 </body>
 
