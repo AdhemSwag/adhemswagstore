@@ -1730,8 +1730,27 @@ footer .footer-copy .row{margin:0;}
     const platformStatus = document.getElementById('platformStatus');
 
     async function getTwitch(){
-      // Use the site's Twitch Helix-backed status endpoint first so the homepage
-      // player follows the same authoritative LIVE/OFFLINE result as the site.
+      // Reuse a very short per-tab status cache to avoid repeated Supabase
+      // invocations on rapid reloads, without hiding a stream transition for long.
+      const statusCacheKey = 'adhemswag_twitch_status_cache_v1';
+      const statusCacheTtl = 45000;
+      try{
+        const cached = JSON.parse(sessionStorage.getItem(statusCacheKey) || 'null');
+        if(cached && typeof cached.live === 'boolean' &&
+           Date.now() - Number(cached.checkedAt) >= 0 &&
+           Date.now() - Number(cached.checkedAt) < statusCacheTtl){
+          return {live:cached.live, viewers:cached.viewers ?? null};
+        }
+      }catch(_){}
+      const remember = result => {
+        try{
+          sessionStorage.setItem(statusCacheKey, JSON.stringify({
+            live:!!result.live, viewers:result.viewers ?? null, checkedAt:Date.now()
+          }));
+        }catch(_){}
+        return result;
+      };
+      // Use the site's Twitch Helix-backed status endpoint first.
       try{
         const response = await fetch('https://lpmocfdfpebcaseffugg.supabase.co/functions/v1/twitch-live-status', {
           method:'GET',
@@ -1747,26 +1766,28 @@ footer .footer-copy .row{margin:0;}
               const n = parseInt(raw,10);
               if(!Number.isNaN(n)) viewers=n;
             }catch(_){}
-            return {live:true, viewers};
+            return remember({live:true, viewers});
           }
-          // A false Supabase result is checked against Twitch directly before OFFLINE.
-
+          // Confirm OFFLINE through the independent Twitch uptime fallback below.
         }
       }catch(_){}
-      // Fallback only if the site's official status endpoint is unavailable.
       try{
         const response = await fetch('https://decapi.me/twitch/uptime/' + TWITCH_CHANNEL, {cache:'no-store'});
         if(!response.ok) throw new Error('Twitch uptime unavailable');
         const uptime = (await response.text()).trim();
-        if(!uptime || /offline|error|not found|invalid|unknown/i.test(uptime)) return {live:false, viewers:null};
+        if(!uptime || /offline|error|not found|invalid|unknown/i.test(uptime))
+          return remember({live:false, viewers:null});
         let viewers = null;
         try{
           const raw = await fetch('https://decapi.me/twitch/viewercount/' + TWITCH_CHANNEL, {cache:'no-store'}).then(r=>r.text());
           const n = parseInt(raw,10);
           if(!Number.isNaN(n)) viewers=n;
         }catch(_){}
-        return {live:true, viewers};
-      }catch(e){ return {live:false, viewers:null, error:true}; }
+        return remember({live:true, viewers});
+      }catch(e){
+        // Do not cache UNKNOWN/network failures as OFFLINE.
+        return {live:false, viewers:null, error:true};
+      }
     }
 
     async function getKick(){
