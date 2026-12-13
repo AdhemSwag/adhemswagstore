@@ -704,25 +704,9 @@ body.mobile-menu-open{overflow:hidden!important}
       <div class="badge-icon">♛</div>
       <div><div class="badge-name">FNC VIP</div><div class="badge-state" id="badgeVipState">ADMIN ASSIGNMENT REQUIRED</div></div>
     </div>
-    <div class="badge-item locked" id="badgeTwitchStreak3Card">
-      <div class="badge-icon">🔥</div>
-      <div><div class="badge-name">STREAK STARTER</div><div class="badge-state" id="badgeTwitchStreak3State">3 STREAMS · +25 XP</div></div>
-    </div>
-    <div class="badge-item locked" id="badgeTwitchStreak5Card">
-      <div class="badge-icon">🥉</div>
-      <div><div class="badge-name">STREAK BRONZE</div><div class="badge-state" id="badgeTwitchStreak5State">5 STREAMS · +50 XP</div></div>
-    </div>
-    <div class="badge-item locked" id="badgeTwitchStreak10Card">
-      <div class="badge-icon">🥈</div>
-      <div><div class="badge-name">STREAK SILVER</div><div class="badge-state" id="badgeTwitchStreak10State">10 STREAMS · +100 XP</div></div>
-    </div>
-    <div class="badge-item locked" id="badgeTwitchStreak20Card">
-      <div class="badge-icon">🥇</div>
-      <div><div class="badge-name">STREAK GOLD</div><div class="badge-state" id="badgeTwitchStreak20State">20 STREAMS · +250 XP</div></div>
-    </div>
-    <div class="badge-item locked" id="badgeTwitchStreak30Card">
-      <div class="badge-icon">👑</div>
-      <div><div class="badge-name">30 LIVE MAX</div><div class="badge-state" id="badgeTwitchStreak30State">30 STREAMS · +500 XP</div></div>
+    <div class="badge-item locked" id="badgeTwitchStreakCard" style="--badge-glow:rgba(17,217,247,.16);--badge-edge:rgba(17,217,247,.38);--badge-card:rgba(17,217,247,.09);--badge-text:#65e8f8">
+      <div class="badge-icon" id="badgeTwitchStreakIcon">🔥</div>
+      <div><div class="badge-name" id="badgeTwitchStreakName">WATCH STREAK</div><div class="badge-state" id="badgeTwitchStreakState">PROGRESS 0/3 STREAMS · +25 XP</div></div>
     </div>
   </div>
 </section>
@@ -792,31 +776,39 @@ function renderProfileBadges(level,profile,streakBadgeIds,currentStreak){
  setProfileBadgeState('badgeVipCard','badgeVipState',vip,vip?'VIP ASSIGNED BY ADMIN':'ADMIN ASSIGNMENT REQUIRED');
  const earned=new Set(Array.isArray(streakBadgeIds)?streakBadgeIds:[]);
  const streakLevels=[
-  {id:'streak_3',streams:3,xp:25},
-  {id:'streak_5',streams:5,xp:50},
-  {id:'streak_10',streams:10,xp:100},
-  {id:'streak_20',streams:20,xp:250},
-  {id:'streak_30',streams:30,xp:500}
+  {id:'streak_3',streams:3,xp:25,name:'STREAK STARTER',icon:'🔥',glow:'rgba(17,217,247,.16)',edge:'rgba(17,217,247,.38)',card:'rgba(17,217,247,.09)',text:'#65e8f8'},
+  {id:'streak_5',streams:5,xp:50,name:'STREAK BRONZE',icon:'🥉',glow:'rgba(190,151,116,.17)',edge:'rgba(190,151,116,.42)',card:'rgba(190,151,116,.09)',text:'#d7b18e'},
+  {id:'streak_10',streams:10,xp:100,name:'STREAK SILVER',icon:'🥈',glow:'rgba(193,211,226,.18)',edge:'rgba(193,211,226,.46)',card:'rgba(193,211,226,.09)',text:'#dce8f2'},
+  {id:'streak_20',streams:20,xp:250,name:'STREAK GOLD',icon:'🥇',glow:'rgba(255,190,72,.18)',edge:'rgba(255,190,72,.5)',card:'rgba(255,190,72,.1)',text:'#ffd078'},
+  {id:'streak_30',streams:30,xp:500,name:'30 LIVE MAX',icon:'👑',glow:'rgba(190,143,255,.2)',edge:'rgba(190,143,255,.52)',card:'rgba(190,143,255,.11)',text:'#d5b4ff'}
  ];
  const liveStreak=Math.max(0,Number(currentStreak)||0);
- streakLevels.forEach(item=>{
-  const card=document.getElementById('badgeTwitchStreak'+item.streams+'Card');
-  const state=document.getElementById('badgeTwitchStreak'+item.streams+'State');
-  const isEarned=earned.has(item.id);
-  const reached=liveStreak>=item.streams;
-  if(card){
-   card.classList.toggle('unlocked',isEarned);
-   card.classList.toggle('locked',!isEarned);
-   card.classList.toggle('in-progress',!isEarned&&reached);
-  }
-  if(state){
-   state.textContent=isEarned
-    ? 'UNLOCKED · +'+item.xp+' XP EARNED'
-    : reached
-      ? 'MILESTONE REACHED · XP PENDING'
-      : 'PROGRESS '+Math.min(liveStreak,item.streams)+'/'+item.streams+' STREAMS · +'+item.xp+' XP';
-  }
- });
+ const tier=[...streakLevels].reverse().find(item=>liveStreak>=item.streams)||streakLevels[0];
+ const next=streakLevels.find(item=>item.streams>liveStreak);
+ const card=document.getElementById('badgeTwitchStreakCard');
+ const badgeIcon=document.getElementById('badgeTwitchStreakIcon');
+ const badgeName=document.getElementById('badgeTwitchStreakName');
+ const state=document.getElementById('badgeTwitchStreakState');
+ const isEarned=earned.has(tier.id);
+ const reached=liveStreak>=tier.streams;
+ if(card){
+  card.classList.toggle('unlocked',isEarned);
+  card.classList.toggle('locked',!isEarned&&!reached);
+  card.classList.toggle('in-progress',!isEarned&&reached);
+  card.style.setProperty('--badge-glow',tier.glow);
+  card.style.setProperty('--badge-edge',tier.edge);
+  card.style.setProperty('--badge-card',tier.card);
+  card.style.setProperty('--badge-text',tier.text);
+ }
+ if(badgeIcon)badgeIcon.textContent=tier.icon;
+ if(badgeName)badgeName.textContent=liveStreak>0||isEarned?tier.name:'WATCH STREAK';
+ if(state){
+  state.textContent=isEarned
+   ? 'UNLOCKED · +'+tier.xp+' XP EARNED'+(next?' · NEXT '+next.streams+' LIVE':' · MAX LEVEL')
+   : reached
+     ? 'MILESTONE REACHED · XP PENDING'
+     : 'PROGRESS '+liveStreak+'/'+tier.streams+' STREAMS · +'+tier.xp+' XP';
+ }
 }
 
 let twitchStreakBadgeRefreshTimer=null;
@@ -1815,11 +1807,7 @@ body.public-viewer-profile .requirements-card .requirement b.complete{color:var(
 .badge-item.in-progress{border-color:rgba(255,190,70,.55)!important;background:linear-gradient(145deg,rgba(255,190,70,.12),rgba(8,13,17,.98) 70%)!important}
 .badge-item.in-progress .badge-icon{border-color:rgba(255,190,70,.55)!important;box-shadow:0 0 22px rgba(255,190,70,.13)!important}
 .badge-item.in-progress .badge-state{color:#ffd27a!important}
-#badgeTwitchStreak3Card{--badge-glow:rgba(17,217,247,.16);--badge-edge:rgba(17,217,247,.38);--badge-card:rgba(17,217,247,.09);--badge-text:#65e8f8}
-#badgeTwitchStreak5Card{--badge-glow:rgba(190,151,116,.17);--badge-edge:rgba(190,151,116,.42);--badge-card:rgba(190,151,116,.09);--badge-text:#d7b18e}
-#badgeTwitchStreak10Card{--badge-glow:rgba(193,211,226,.18);--badge-edge:rgba(193,211,226,.46);--badge-card:rgba(193,211,226,.09);--badge-text:#dce8f2}
-#badgeTwitchStreak20Card{--badge-glow:rgba(255,190,72,.18);--badge-edge:rgba(255,190,72,.5);--badge-card:rgba(255,190,72,.1);--badge-text:#ffd078}
-#badgeTwitchStreak30Card{--badge-glow:rgba(190,143,255,.2);--badge-edge:rgba(190,143,255,.52);--badge-card:rgba(190,143,255,.11);--badge-text:#d5b4ff}
+#badgeTwitchStreakCard{--badge-glow:rgba(17,217,247,.16);--badge-edge:rgba(17,217,247,.38);--badge-card:rgba(17,217,247,.09);--badge-text:#65e8f8}
 @media(max-width:900px){.badge-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:520px){.badge-collection{padding:16px!important;border-radius:14px!important}.badge-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.badge-item{min-height:145px!important;padding:12px!important}.badge-icon{width:46px!important;height:46px!important;font-size:24px!important}.badge-name{font-size:11px!important}.badge-state{font-size:8px!important}}
 @media(max-width:360px){.badge-grid{grid-template-columns:1fr!important}}
