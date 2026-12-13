@@ -783,8 +783,8 @@ function renderProfileBadges(level,profile,streakBadgeIds,currentStreak){
   {id:'streak_30',streams:30,xp:500,name:'30 LIVE MAX',icon:'👑',glow:'rgba(190,143,255,.2)',edge:'rgba(190,143,255,.52)',card:'rgba(190,143,255,.11)',text:'#d5b4ff'}
  ];
  const liveStreak=Math.max(0,Number(currentStreak)||0);
- const tier=[...streakLevels].reverse().find(item=>liveStreak>=item.streams)||streakLevels[0];
- const next=streakLevels.find(item=>item.streams>liveStreak);
+ const tier=[...streakLevels].reverse().find(item=>liveStreak>=item.streams||earned.has(item.id))||streakLevels[0];
+ const next=streakLevels.find(item=>item.streams>tier.streams);
  const card=document.getElementById('badgeTwitchStreakCard');
  const badgeIcon=document.getElementById('badgeTwitchStreakIcon');
  const badgeName=document.getElementById('badgeTwitchStreakName');
