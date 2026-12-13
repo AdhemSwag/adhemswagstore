@@ -2300,9 +2300,11 @@
             realtimeReady = false;
         }
 
+        // Keep Realtime immediate; use a 20s safety poll only while disconnected.
+        // When Realtime is healthy, the 5-minute catch-up check remains unchanged.
         setInterval(() => {
             if (!realtimeReady || Date.now() - lastFallbackPoll >= 300000) poll();
-        }, 10000);
+        }, 20000);
     </script>
 </body>
 
