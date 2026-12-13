@@ -24,6 +24,35 @@
     if(a.querySelector("svg,img")) return;
     if(icons[path]) a.insertAdjacentHTML("afterbegin",icons[path]);
   }
+
+  // Shared, restrained page-title scale across every page loading this asset.
+  // Keep card headings and dashboard data labels untouched.
+  if (!document.getElementById("adhemswag-site-title-scale-v1")) {
+    const style = document.createElement("style");
+    style.id = "adhemswag-site-title-scale-v1";
+    style.textContent = `
+      :where(main, .main, .page, .page-content, .content, .dashboard-content, .faq-page, .store-page, .admin-main) > h1,
+      :where(main, .main, .page, .page-content, .content, .dashboard-content, .faq-page, .store-page, .admin-main) > .heading h1,
+      :where(main, .main, .page, .page-content, .content, .dashboard-content, .faq-page, .store-page, .admin-main) > .faq-header h1,
+      :where(main, .main, .page, .page-content, .content, .dashboard-content, .faq-page, .store-page, .admin-main) > .hero h1,
+      .profile-hero-copy h1 {
+        font-size: clamp(30px, 3.8vw, 48px) !important;
+        line-height: 1.06 !important;
+        letter-spacing: -.025em;
+      }
+      @media (max-width: 700px) {
+        :where(main, .main, .page, .page-content, .content, .dashboard-content, .faq-page, .store-page, .admin-main) > h1,
+        :where(main, .main, .page, .page-content, .content, .dashboard-content, .faq-page, .store-page, .admin-main) > .heading h1,
+        :where(main, .main, .page, .page-content, .content, .dashboard-content, .faq-page, .store-page, .admin-main) > .hero h1,
+        .profile-hero-copy h1 {
+          font-size: clamp(27px, 7vw, 36px) !important;
+          line-height: 1.08 !important;
+        }
+      }
+    `;
+    (document.head || document.documentElement).appendChild(style);
+  }
+
   function organize(sidebar){
     if(!sidebar || sidebar.dataset.categoriesReady==="true") return;
     const brand=sidebar.querySelector(".sidebar-brand");
