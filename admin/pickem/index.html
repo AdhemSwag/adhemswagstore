@@ -416,8 +416,30 @@ window.__adhemPickemAuthReady=(async()=>{
    const r=await db.rpc('admin_pickem_list_drafts');if(r.error)throw r.error;
    const rows=Array.isArray(r.data)?r.data:[];
    if(!rows.length){target.innerHTML='<div class="empty">No saved drafts yet. Find a CS2 tournament, inspect it, then save it here.</div>';return;}
-   target.innerHTML=rows.map(d=>'<article class="history-item" style="padding:13px;margin:8px 0"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><b>'+esc(d.name||'Unnamed tournament')+'</b><div class="history-meta">'+esc(d.organizer||'Organizer pending')+' · '+(d.starts_at?new Date(d.starts_at).toLocaleDateString():'Date TBA')+' · '+esc(d.provider_tier||'Tier unknown')+'</div><small class="muted">PandaScore ID '+esc(d.external_event_id)+' · '+(Array.isArray(d.matches_payload)?d.matches_payload.length:0)+' matches · saved '+new Date(d.updated_at||d.created_at).toLocaleString()+'</small></div><span class="status">'+esc(String(d.draft_status||'draft').toUpperCase())+'</span></div><small class="muted" style="display:block;margin-top:8px">PRIVATE DRAFT · NOT PUBLIC · NO PICKS · NO FNC PAYOUT</small></article>').join('');
+   target.innerHTML=rows.map(d=>{
+    const rewards=Array.isArray(d.rewards_payload)?d.rewards_payload:[];
+    const inputs=Array.from({length:10},(_,i)=>{
+     const rank=i+1,found=rewards.find(x=>Number(x.rank)===rank),amount=found?Number(found.amount_fnc):0;
+     return '<label class="muted" style="font-size:11px">#'+rank+' · FNC<input type="number" min="0" max="10000000" step="1" data-draft-reward data-rank="'+rank+'" value="'+(Number.isFinite(amount)?amount:0)+'" style="display:block;width:100%;margin-top:4px;padding:9px;background:#111;color:#fff;border:1px solid #444;border-radius:7px"></label>';
+    }).join('');
+    return '<article class="history-item" data-draft-card="'+esc(d.id)+'" style="padding:13px;margin:8px 0"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><b>'+esc(d.name||'Unnamed tournament')+'</b><div class="history-meta">'+esc(d.organizer||'Organizer pending')+' · '+(d.starts_at?new Date(d.starts_at).toLocaleDateString():'Date TBA')+' · PandaScore '+esc(d.provider_tier||'tier unknown')+'</div><small class="muted">ID '+esc(d.external_event_id)+' · '+(Array.isArray(d.matches_payload)?d.matches_payload.length:0)+' matches · saved '+new Date(d.updated_at||d.created_at).toLocaleString()+'</small></div><span class="status">'+esc(String(d.draft_status||'draft').toUpperCase())+'</span></div><small class="muted" style="display:block;margin:10px 0">PRIVATE DRAFT · NOT PUBLIC · NO PICKS · NO FNC PAYOUT</small><div class="admin-form-grid"><label class="muted">AdhemSwag tier<select data-draft-tier style="display:block;width:100%;margin-top:5px;padding:10px;background:#111;color:#fff;border:1px solid #444;border-radius:7px"><option value="major" '+(d.event_tier==='major'?'selected':'')+'>Major</option><option value="premier" '+(d.event_tier==='premier'?'selected':'')+'>Premier</option><option value="mid" '+(d.event_tier==='mid'?'selected':'')+'>Mid</option><option value="small" '+(d.event_tier==='small'?'selected':'')+'>Small</option></select></label><label class="muted">Organizer<input data-draft-organizer maxlength="120" value="'+esc(d.organizer||'')+'" style="display:block;width:100%;margin-top:5px;padding:10px;background:#111;color:#fff;border:1px solid #444;border-radius:7px"></label></div><b style="display:block;margin:12px 0 8px;color:#11d9f7">YOUR TOP 10 FNC REWARD PLAN</b><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px">'+inputs+'</div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px"><button type="button" class="admin-action" data-save-draft-settings>SAVE TIER + REWARDS</button><span class="muted" data-draft-settings-status>Not saved · no payout</span></div></article>';
+   }).join('');
   }catch(e){target.innerHTML='<div class="notice">Draft queue unavailable: '+esc(e.message||String(e))+'</div>';}
+ }
+ async function saveDraftSettings(id,button){
+  const card=button.closest('[data-draft-card]'),status=card?.querySelector('[data-draft-settings-status]');
+  if(!card||!status)return;
+  const rewards=[...card.querySelectorAll('[data-draft-reward]')].map(input=>({rank:Number(input.dataset.rank),amount_fnc:Number(input.value)}));
+  if(rewards.length!==10||rewards.some(x=>!Number.isSafeInteger(x.amount_fnc)||x.amount_fnc<0||x.amount_fnc>10000000)){status.textContent='Enter 10 valid whole-number FNC amounts.';return;}
+  const tier=card.querySelector('[data-draft-tier]').value,organizer=card.querySelector('[data-draft-organizer]').value.trim();
+  if(organizer.length<2){status.textContent='Enter a valid organizer.';return;}
+  button.disabled=true;status.textContent='Saving reward plan…';
+  try{
+   const r=await db.rpc('admin_pickem_update_draft_settings',{p_draft_id:id,p_event_tier:tier,p_organizer:organizer,p_rewards:rewards});
+   if(r.error)throw r.error;
+   status.textContent='Saved · '+Number(r.data?.reward_pool_fnc||0).toLocaleString('en-US')+' FNC pool · not published.';
+  }catch(e){status.textContent='Not saved: '+(e.message||String(e));}
+  finally{button.disabled=false;}
  }
  async function inspectPanda(id,button){
   const status=$('pandaStatus'),out=$('pandaInspection');
@@ -459,6 +481,10 @@ window.__adhemPickemAuthReady=(async()=>{
  $('pandaCandidates').addEventListener('click',e=>{
   const button=e.target.closest('[data-inspect-panda]');
   if(button)inspectPanda(button.getAttribute('data-inspect-panda'),button);
+ });
+ $('pandaDrafts').addEventListener('click',e=>{
+  const button=e.target.closest('[data-save-draft-settings]');
+  if(button){const card=button.closest('[data-draft-card]');if(card)saveDraftSettings(card.getAttribute('data-draft-card'),button);}
  });
 
  let majorLogoRepairStarted=false;
