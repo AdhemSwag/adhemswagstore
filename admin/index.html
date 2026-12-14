@@ -495,7 +495,9 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
       <div class="card"><small>LIFETIME · CURRENT BALANCE</small><div class="metric" id="faBalance">—</div></div>
       <div class="card"><small>LIFETIME · SPENT</small><div class="metric" id="faSpent">—</div></div>
       <div class="card"><small>LIFETIME · REFUNDED</small><div class="metric" id="faRefunded">—</div></div>
-      <div class="card"><small>LIFETIME · NET FLOW</small><div class="metric" id="faNet">—</div></div>
+      <div class="card"><small>LIFETIME · NET LEDGER FLOW</small><div class="metric" id="faNet">—</div></div>
+      <div class="card"><small>BALANCE GAP VS LEDGER</small><div class="metric" id="faBalanceGap">—</div></div>
+      <div class="card"><small>PROFILE COUNTERS TO CHECK</small><div class="metric" id="faCounterMismatch">—</div></div>
     </div>
     <h3 style="margin-top:22px">TODAY <small style="color:var(--muted)">· ALGERIA TIME</small></h3>
     <div class="cards">
@@ -538,8 +540,8 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
       </select></div>
     </div>
     <div class="table-wrap"><table><thead><tr>
-      <th>#</th><th>Twitch viewer</th><th>Lifetime earned</th><th>Today</th><th>This week</th><th>This month</th><th>Watch min · Today</th><th>Watch min · Week</th><th>Watch min · Month</th><th>Current balance</th>
-    </tr></thead><tbody id="faTopEarners"><tr><td colspan="10">Open FNC Economy to load viewer statistics.</td></tr></tbody></table></div>
+      <th>#</th><th>Twitch viewer</th><th>Lifetime ledger earned</th><th>Profile counter</th><th>Ledger Δ</th><th>Today</th><th>This week</th><th>This month</th><th>Watch min · Today</th><th>Watch min · Week</th><th>Watch min · Month</th><th>Current balance</th>
+    </tr></thead><tbody id="faTopEarners"><tr><td colspan="12">Open FNC Economy to load viewer statistics.</td></tr></tbody></table></div>
     <div class="notice" id="faViewerCount" style="margin-top:10px">— viewers</div>
   </div>
   <div class="section">
@@ -1256,6 +1258,7 @@ async function verifyAdmin() {
     setControls(true);
     setSecurity('Twitch admin verified. Sections load when opened to keep the Admin fast.', true);
     finishLoader();
+    startRedemptionNotifications();
     // Only the visible Dashboard is loaded at startup. Other panels are lazy-loaded on demand.
     Promise.allSettled([refreshDashboard(), loadMissionJoinStats()]);
     return true;
@@ -1642,7 +1645,7 @@ function renderFncAnalyticsUsers(){
  const sortKey=document.getElementById('faUserSort')?.value||'month_earned';
  const rows=all.filter(u=>String(u.username||'').toLowerCase().includes(term));
  rows.sort((a,b)=>Number(b[sortKey]||0)-Number(a[sortKey]||0)||Number(b.lifetime_earned||0)-Number(a.lifetime_earned||0));
- body.innerHTML=rows.map((u,i)=>'<tr><td>'+(i+1)+'</td><td><strong>'+escapeHtml(u.username||'Unknown viewer')+'</strong>'+(u.is_blocked?' <small style="color:var(--danger)">BLOCKED</small>':'')+'</td><td>'+Number(u.lifetime_earned||0).toLocaleString()+'</td><td>'+Number(u.today_earned||0).toLocaleString()+'</td><td>'+Number(u.week_earned||0).toLocaleString()+'</td><td>'+Number(u.month_earned||0).toLocaleString()+'</td><td>'+Number(u.today_watch_minutes||0).toLocaleString()+'</td><td>'+Number(u.week_watch_minutes||0).toLocaleString()+'</td><td>'+Number(u.month_watch_minutes||0).toLocaleString()+'</td><td><strong>'+Number(u.current_balance||0).toLocaleString()+'</strong></td></tr>').join('')||'<tr><td colspan="10">No viewers match this search.</td></tr>';
+ body.innerHTML=rows.map((u,i)=>'<tr><td>'+(i+1)+'</td><td><strong>'+escapeHtml(u.username||'Unknown viewer')+'</strong>'+(u.is_blocked?' <small style="color:var(--danger)">BLOCKED</small>':'')+'</td><td>'+Number(u.lifetime_earned||0).toLocaleString()+'</td><td>'+Number(u.profile_total_earned||0).toLocaleString()+'</td><td style="color:'+(Number(u.ledger_difference||0)===0?'var(--ok)':'var(--danger)')+';font-weight:700">'+(Number(u.ledger_difference||0)>0?'+':'')+Number(u.ledger_difference||0).toLocaleString()+'</td><td>'+Number(u.today_earned||0).toLocaleString()+'</td><td>'+Number(u.week_earned||0).toLocaleString()+'</td><td>'+Number(u.month_earned||0).toLocaleString()+'</td><td>'+Number(u.today_watch_minutes||0).toLocaleString()+'</td><td>'+Number(u.week_watch_minutes||0).toLocaleString()+'</td><td>'+Number(u.month_watch_minutes||0).toLocaleString()+'</td><td><strong>'+Number(u.current_balance||0).toLocaleString()+'</strong></td></tr>').join('')||'<tr><td colspan="12">No viewers match this search.</td></tr>';
  const count=document.getElementById('faViewerCount');
  if(count)count.textContent=rows.length.toLocaleString()+' / '+all.length.toLocaleString()+' viewers shown';
 }
@@ -1668,6 +1671,8 @@ async function loadFncAnalytics(){
    set('faSpent',summary.lifetime_spent);
    set('faRefunded',summary.lifetime_refunded);
    set('faNet',summary.lifetime_net);
+   set('faBalanceGap',summary.balance_gap);
+   set('faCounterMismatch',summary.profiles_with_counter_difference);
    set('faTodayEarned',summary.today_earned);set('faTodaySpent',summary.today_spent);set('faTodayNet',summary.today_net);set('faTodayMinutes',summary.today_watch_minutes);
    set('faWeekEarned',summary.week_earned);set('faWeekSpent',summary.week_spent);set('faWeekNet',summary.week_net);set('faWeekMinutes',summary.week_watch_minutes);
    set('faMonthEarned',summary.month_earned);set('faMonthSpent',summary.month_spent);set('faMonthNet',summary.month_net);set('faMonthMinutes',summary.month_watch_minutes);
@@ -1682,7 +1687,7 @@ async function loadFncAnalytics(){
    console.error('[Admin] FNC analytics failed:',error);
    tbody.innerHTML='<tr><td colspan="5">Unable to load FNC analytics: '+escapeHtml(error?.message||'Unknown error')+'</td></tr>';
    const users=document.getElementById('faTopEarners');
-   if(users)users.innerHTML='<tr><td colspan="10">Viewer analytics unavailable.</td></tr>';
+   if(users)users.innerHTML='<tr><td colspan="12">Viewer analytics unavailable.</td></tr>';
    if(status)status.textContent='Analytics unavailable. No balances or reward settings were changed.';
  }finally{
    window.__faLoading=false;
@@ -3082,7 +3087,7 @@ document.getElementById('systemXp')?.addEventListener('click',()=>toggleAdminSys
   await captureTwitchWatchCallback();
   await verifyAdmin();
 })();
-setTimeout(startRedemptionNotifications, 1500);
+
 
 </script>
 <div class="mobile-nav-scrim" data-mobile-scrim></div>
