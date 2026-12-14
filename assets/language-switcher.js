@@ -1,4 +1,4 @@
-/* AdhemSwag site language switcher: EN default, DZ and FR secondary. UI-only; no reward/auth logic. */
+/* AdhemSwag site language switcher: DZ default, EN and FR secondary. UI-only; no reward/auth logic. */
 (function () {
   'use strict';
   const KEY = 'adhemswag-language-v2';
@@ -1325,8 +1325,8 @@
   const labels = { dz: 'DZ', en: 'EN', fr: 'FR' };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function getLang() {
-    try { const v = localStorage.getItem(KEY); return ['en','dz','fr'].includes(v) ? v : 'en'; }
-    catch (_) { return 'en'; }
+    try { const v = localStorage.getItem(KEY); return ['en','dz','fr'].includes(v) ? v : 'dz'; }
+    catch (_) { return 'dz'; }
   }
   const textNodeState = new WeakMap();
   function translateTextNode(node, lang) {
@@ -1363,7 +1363,7 @@
     }
   }
   function apply(lang) {
-    if (!['en','dz','fr'].includes(lang)) lang = 'en';
+    if (!['en','dz','fr'].includes(lang)) lang = 'dz';
     document.documentElement.lang = lang === 'dz' ? 'ar-DZ' : lang;
     document.documentElement.dir = lang === 'dz' ? 'rtl' : 'ltr';
     document.documentElement.classList.toggle('adhem-lang-dz', lang === 'dz');
@@ -1498,7 +1498,7 @@
     const wrap = document.createElement('div');
     wrap.id = 'adhemswag-language-switcher';
     wrap.setAttribute('data-no-translate','');
-    wrap.innerHTML = '<label for="adhem-language-select" class="adhem-language-label">LANG</label><select id="adhem-language-select" aria-label="Choose language"><option value="en">EN</option><option value="dz">DZ</option><option value="fr">FR</option></select>';
+    wrap.innerHTML = '<label for="adhem-language-select" class="adhem-language-label">LANG</label><select id="adhem-language-select" aria-label="Choose language"><option value="dz">DZ</option><option value="en">EN</option><option value="fr">FR</option></select>';
     const style = document.createElement('style');
     style.textContent = '#adhemswag-language-switcher{position:fixed;top:12px;right:14px;z-index:2147483005;display:flex;align-items:center;gap:5px;padding:5px 7px;background:rgba(5,10,14,.94);border:1px solid rgba(17,217,247,.42);border-radius:9px;box-shadow:0 4px 18px rgba(0,0,0,.35);font:700 10px/1.2 Inter,Arial,sans-serif;color:#11d9f7;backdrop-filter:blur(12px)}#adhemswag-language-switcher .adhem-language-label{font:700 9px/1 JetBrains Mono,monospace;letter-spacing:.08em;color:#8ca4ac}#adhemswag-language-switcher select{appearance:auto;min-width:47px;padding:5px 4px;background:#0b151b;color:#e9fbff;border:1px solid rgba(17,217,247,.25);border-radius:5px;font:700 11px Inter,Arial,sans-serif;cursor:pointer;outline:none}#adhemswag-language-switcher select:focus{border-color:#11d9f7;box-shadow:0 0 0 2px rgba(17,217,247,.15)}html.adhem-lang-dz body{direction:rtl}html.adhem-lang-dz #adhemswag-language-switcher{right:auto;left:14px;direction:ltr}html.adhem-lang-dz #adhemswag-language-switcher .adhem-language-label{direction:ltr}#adhemswag-language-switcher.adhem-language-in-topbar{position:relative!important;top:auto!important;right:auto!important;left:auto!important;margin-left:auto!important;margin-right:8px!important;flex:none!important;box-shadow:none!important;backdrop-filter:none!important}#adhemswag-language-switcher.adhem-language-in-topbar .adhem-language-label{display:inline!important}#adhemswag-language-switcher.adhem-language-in-topbar + .adhem-account{margin-left:8px!important}@media(max-width:700px){#adhemswag-language-switcher{top:10px;right:10px;padding:4px 5px;gap:3px}#adhemswag-language-switcher select{min-width:42px;padding:4px 3px}#adhemswag-language-switcher.adhem-language-in-topbar{margin-right:6px!important;padding:4px!important}#adhemswag-language-switcher.adhem-language-in-topbar .adhem-language-label{display:none!important}html.adhem-lang-dz #adhemswag-language-switcher{left:10px;right:auto}}';
     style.textContent += 'html.adhem-lang-dz #adhemswag-language-switcher{left:14px;right:auto} @media(max-width:700px){html.adhem-lang-dz #adhemswag-language-switcher{left:8px;right:auto}}';
