@@ -128,6 +128,10 @@ body{padding-left:248px!important;background:#07090c!important}
    <div id="pandaCandidates" style="display:grid;gap:10px;margin-top:14px"></div>
    <div id="pandaInspection" style="margin-top:14px"></div>
    <div class="admin-divider"></div>
+   <h3 style="color:#11d9f7;margin:14px 0 8px">PICK'EM DRAFT QUEUE</h3>
+   <p class="muted">Saved drafts are private to Admin. They do not create a public event, open predictions, configure FNC prizes or trigger payouts.</p>
+   <div id="pandaDrafts"><div class="empty">Loading saved drafts…</div></div>
+   <div class="admin-divider"></div>
    <h3 style="color:#11d9f7;margin:14px 0 8px">LINK TO AN ADHEMSWAG TOURNAMENT</h3>
    <p class="muted">Manual match association after inspecting the official bracket. Only external IDs are saved; team names, schedules, predictions, results and FNC balances are not changed.</p>
    <label class="muted">Pick'em tournament<select id="pandaLinkEvent" style="display:block;width:100%;max-width:520px;margin-top:6px;padding:11px;background:#111;color:#fff;border:1px solid #444;border-radius:8px"></select></label>
@@ -393,6 +397,28 @@ window.__adhemPickemAuthReady=(async()=>{
   }catch(e){status.textContent='PandaScore error: '+(e.message||String(e));}
   finally{button.disabled=false;}
  }
+ async function savePandaDraft(){
+  const button=$('savePandaDraft'),status=$('savePandaDraftStatus'),data=pandaInspectionData;
+  if(!data?.tournament?.id||!Array.isArray(data.matches)){status.textContent='Inspect a tournament first.';return;}
+  button.disabled=true;status.textContent='Saving private draft…';
+  try{
+   const r=await db.rpc('admin_pickem_save_draft',{p_tournament:data.tournament,p_matches:data.matches});
+   if(r.error)throw r.error;
+   if(!r.data?.ok)throw new Error(r.data?.reason||'Draft was not saved.');
+   status.textContent='Private draft saved · '+Number(r.data.matches_saved||0)+' matches · not published.';
+   await loadPandaDrafts();
+  }catch(e){status.textContent='Draft not saved: '+(e.message||String(e));}
+  finally{button.disabled=false;}
+ }
+ async function loadPandaDrafts(){
+  const target=$('pandaDrafts');if(!target)return;
+  try{
+   const r=await db.rpc('admin_pickem_list_drafts');if(r.error)throw r.error;
+   const rows=Array.isArray(r.data)?r.data:[];
+   if(!rows.length){target.innerHTML='<div class="empty">No saved drafts yet. Find a CS2 tournament, inspect it, then save it here.</div>';return;}
+   target.innerHTML=rows.map(d=>'<article class="history-item" style="padding:13px;margin:8px 0"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><b>'+esc(d.name||'Unnamed tournament')+'</b><div class="history-meta">'+esc(d.organizer||'Organizer pending')+' · '+(d.starts_at?new Date(d.starts_at).toLocaleDateString():'Date TBA')+' · '+esc(d.provider_tier||'Tier unknown')+'</div><small class="muted">PandaScore ID '+esc(d.external_event_id)+' · '+(Array.isArray(d.matches_payload)?d.matches_payload.length:0)+' matches · saved '+new Date(d.updated_at||d.created_at).toLocaleString()+'</small></div><span class="status">'+esc(String(d.draft_status||'draft').toUpperCase())+'</span></div><small class="muted" style="display:block;margin-top:8px">PRIVATE DRAFT · NOT PUBLIC · NO PICKS · NO FNC PAYOUT</small></article>').join('');
+  }catch(e){target.innerHTML='<div class="notice">Draft queue unavailable: '+esc(e.message||String(e))+'</div>';}
+ }
  async function inspectPanda(id,button){
   const status=$('pandaStatus'),out=$('pandaInspection');
   if(!/^[0-9]{1,20}$/.test(String(id)))return;
@@ -408,6 +434,8 @@ window.__adhemPickemAuthReady=(async()=>{
    status.textContent='Inspection complete · no database changes made';
    out.innerHTML='<div class="notice"><b>'+esc(t.name||'Tournament')+'</b><br>'+esc(t.league||'')+' · '+esc(t.serie||'')+' · '+esc(t.tier||'Tier unknown')+'<br><b>'+Number(d.counts?.matches||matches.length)+'</b> matches · <b>'+Number(d.counts?.bracket_nodes||0)+'</b> bracket nodes · '+(d.has_bracket?'Bracket available':'No bracket reported')+'<br><small>'+esc(d.note||'Read-only inspection.')+'</small>'+(d.warning?'<br><small class="muted">'+esc(d.warning)+'</small>':'')+'</div>'+
     (matches.length?'<div class="table-wrap"><table><thead><tr><th>Match</th><th>Teams</th><th>Status</th><th>Start</th><th>Score</th><th>Winner</th></tr></thead><tbody>'+matches.map(m=>'<tr><td>'+esc(m.name||m.id||'—')+'<br><small>ID '+esc(m.id)+'</small></td><td>'+esc((m.opponents||[]).map(o=>o.name).filter(Boolean).join(' vs ')||'TBD')+'</td><td>'+esc(m.status||'—')+'</td><td>'+(m.begin_at?new Date(m.begin_at).toLocaleString():'—')+'</td><td>'+esc((m.results||[]).map(x=>x.score).join(' : ')||'—')+'</td><td>'+esc(m.winner?.name||'—')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">PandaScore returned no matches for this tournament.</div>');
+   out.insertAdjacentHTML('beforeend','<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px"><button id="savePandaDraft" type="button" class="admin-action">SAVE TO PRIVATE DRAFTS</button><span id="savePandaDraftStatus" class="muted">No event or FNC changes will be made.</span></div>');
+   $('savePandaDraft').addEventListener('click',savePandaDraft);
    renderPandaLinkPreview();
   }catch(e){
    let detail=e.message||String(e);
@@ -517,19 +545,12 @@ window.__adhemPickemAuthReady=(async()=>{
    $('login').hidden=true;$('workspace').hidden=false;
    $('message').textContent='Admin access verified · loading dashboard…';
    await withTimeout(refresh(),'Dashboard loading');
-   // Reward configuration is secondary: its failure must not disable the rest of Admin.
-   try{
-    const rewardUpdate=await withTimeout(applyPglMajorTop10Budget(),'TOP 10 reward update');
-    $('rewardStatus').textContent=rewardUpdate;
-    await withTimeout(refresh(),'Dashboard refresh after reward update');
-   }catch(rewardError){
-    $('rewardStatus').textContent='Dashboard is available. TOP 10 settings need attention: '+(rewardError.message||String(rewardError));
-   }
+   await withTimeout(loadPandaDrafts(),'Draft queue loading').catch(draftError=>{
+    $('pandaDrafts').innerHTML='<div class="notice">Draft queue unavailable: '+esc(draftError.message||String(draftError))+'</div>';
+   });
    rewardsLoadedEvent=null;
    await withTimeout(loadRewards(),'Reward editor refresh').catch(rewardError=>{$('rewardStatus').textContent='Dashboard is available. Reward editor error: '+(rewardError.message||String(rewardError));});
-   // Logo maintenance is non-critical: run it in the background so slow image
-   // hosts never block the Admin workspace or make its controls appear frozen.
-   if(!majorLogoRepairStarted){majorLogoRepairStarted=true;autoRepairMajorLogos();}
+   // Existing event matches and logos are left untouched during draft preparation.
    if(!refreshTimer)refreshTimer=setInterval(()=>refresh().catch(e=>{$('message').textContent='Dashboard refresh error: '+e.message}),30000);
    $('message').textContent='Admin access verified · dashboard ready.';
   }catch(e){
