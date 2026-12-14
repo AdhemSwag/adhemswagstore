@@ -487,31 +487,69 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
     </section>
 
     <section id="fnc-analytics" class="panel">
-      <div class="section">
-        <h2>FNC <span style="color:var(--cyan)">ECONOMY</span></h2>
-        <p>Read-only overview of FNC inflow, spending and refunds from recorded transactions.</p>
-        <div class="cards" style="margin-top:18px">
-          <div class="card"><small>Total FNC Earned</small><div class="metric" id="faEarned">—</div></div>
-          <div class="card"><small>FNC Spent</small><div class="metric" id="faSpent">—</div></div>
-          <div class="card"><small>FNC Refunded</small><div class="metric" id="faRefunded">—</div></div>
-          <div class="card"><small>Net Economy Flow</small><div class="metric" id="faNet">—</div></div>
-          <div class="card"><small>Watch FNC</small><div class="metric" id="faWatch">—</div></div>
-          <div class="card"><small>Legacy Imported</small><div class="metric" id="faLegacy">—</div></div>
-        </div>
-        <div class="actions"><button class="btn primary" id="refreshFncAnalytics">REFRESH FNC ANALYTICS</button><span id="faUpdated" style="font:10px 'JetBrains Mono',monospace;color:var(--muted);align-self:center"></span></div>
-      </div>
-      <div class="section">
-        <h2>FNC <span style="color:var(--cyan)">FLOW</span></h2>
-        <div class="table-wrap"><table><thead><tr><th>Type</th><th>Source</th><th>Platform</th><th>Transactions</th><th>Total FNC</th></tr></thead><tbody id="fncAnalyticsList"><tr><td colspan="5">Not loaded.</td></tr></tbody></table></div>
-      </div>
-      <div class="section">
-        <h2>TOP <span style="color:var(--cyan)">FNC EARNERS</span></h2>
-        <p>Lifetime FNC earned per viewer, current FNC balance, XP, level and watch time. Read-only leaderboard.</p>
-        <div class="table-wrap"><table><thead><tr><th>#</th><th>Twitch viewer</th><th>Total FNC earned</th><th>Current FNC</th><th>XP</th><th>Level</th><th>Watch hours</th></tr></thead><tbody id="faTopEarners"><tr><td colspan="7">Not loaded.</td></tr></tbody></table></div>
-      </div>
-    </section>
+  <div class="section">
+    <h2>FNC <span style="color:var(--cyan)">ECONOMY & REWARD ANALYTICS</span></h2>
+    <p>Read-only FNC ledger overview. All reporting periods use Algeria time (Africa/Algiers). Watch minutes come from verified reward ticks; the FNC total reflects the actual reward multiplier applied to each viewer.</p>
+    <div class="cards" style="margin-top:18px">
+      <div class="card"><small>LIFETIME · TOTAL EARNED</small><div class="metric" id="faEarned">—</div></div>
+      <div class="card"><small>LIFETIME · CURRENT BALANCE</small><div class="metric" id="faBalance">—</div></div>
+      <div class="card"><small>LIFETIME · SPENT</small><div class="metric" id="faSpent">—</div></div>
+      <div class="card"><small>LIFETIME · REFUNDED</small><div class="metric" id="faRefunded">—</div></div>
+      <div class="card"><small>LIFETIME · NET FLOW</small><div class="metric" id="faNet">—</div></div>
+    </div>
+    <h3 style="margin-top:22px">TODAY <small style="color:var(--muted)">· ALGERIA TIME</small></h3>
+    <div class="cards">
+      <div class="card"><small>FNC EARNED</small><div class="metric" id="faTodayEarned">—</div></div>
+      <div class="card"><small>FNC SPENT</small><div class="metric" id="faTodaySpent">—</div></div>
+      <div class="card"><small>FNC NET</small><div class="metric" id="faTodayNet">—</div></div>
+      <div class="card"><small>WATCH MINUTES</small><div class="metric" id="faTodayMinutes">—</div></div>
+    </div>
+    <h3 style="margin-top:22px">THIS WEEK <small style="color:var(--muted)">· MONDAY RESET</small></h3>
+    <div class="cards">
+      <div class="card"><small>FNC EARNED</small><div class="metric" id="faWeekEarned">—</div></div>
+      <div class="card"><small>FNC SPENT</small><div class="metric" id="faWeekSpent">—</div></div>
+      <div class="card"><small>FNC NET</small><div class="metric" id="faWeekNet">—</div></div>
+      <div class="card"><small>WATCH MINUTES</small><div class="metric" id="faWeekMinutes">—</div></div>
+    </div>
+    <h3 style="margin-top:22px">THIS MONTH</h3>
+    <div class="cards">
+      <div class="card"><small>FNC EARNED</small><div class="metric" id="faMonthEarned">—</div></div>
+      <div class="card"><small>FNC SPENT</small><div class="metric" id="faMonthSpent">—</div></div>
+      <div class="card"><small>FNC NET</small><div class="metric" id="faMonthNet">—</div></div>
+      <div class="card"><small>WATCH MINUTES</small><div class="metric" id="faMonthMinutes">—</div></div>
+    </div>
+    <div class="actions" style="margin-top:16px">
+      <button class="btn primary" id="refreshFncAnalytics" type="button">REFRESH FNC ANALYTICS</button>
+      <span id="faUpdated" style="font:10px 'JetBrains Mono',monospace;color:var(--muted);align-self:center"></span>
+    </div>
+    <div class="notice" id="faStatus" style="margin-top:12px">FNC analytics load only when you open this section.</div>
+  </div>
+  <div class="section">
+    <h2>VIEWER <span style="color:var(--cyan)">EARNINGS BREAKDOWN</span></h2>
+    <p>Every profile is listed separately: lifetime earned, today, this week, this month, verified watch minutes and current balance. Test accounts are excluded.</p>
+    <div class="form-grid">
+      <div class="field"><label>Search Twitch username</label><input id="faUserSearch" type="search" placeholder="Search a viewer…"></div>
+      <div class="field"><label>Rank viewers by</label><select id="faUserSort">
+        <option value="month_earned">Most earned this month</option>
+        <option value="today_earned">Most earned today</option>
+        <option value="week_earned">Most earned this week</option>
+        <option value="lifetime_earned">Lifetime total earned</option>
+        <option value="current_balance">Current FNC balance</option>
+      </select></div>
+    </div>
+    <div class="table-wrap"><table><thead><tr>
+      <th>#</th><th>Twitch viewer</th><th>Lifetime earned</th><th>Today</th><th>This week</th><th>This month</th><th>Watch min · Today</th><th>Watch min · Week</th><th>Watch min · Month</th><th>Current balance</th>
+    </tr></thead><tbody id="faTopEarners"><tr><td colspan="10">Open FNC Economy to load viewer statistics.</td></tr></tbody></table></div>
+    <div class="notice" id="faViewerCount" style="margin-top:10px">— viewers</div>
+  </div>
+  <div class="section">
+    <h2>FNC <span style="color:var(--cyan)">SOURCE BREAKDOWN · THIS MONTH</span></h2>
+    <p>Watch is counted from one verified reward tick per eligible minute. Other sources are grouped from the transaction ledger. XP-only records are excluded.</p>
+    <div class="table-wrap"><table><thead><tr><th>Type</th><th>Source</th><th>Platform</th><th>Entries / Ticks</th><th>Total FNC</th></tr></thead><tbody id="fncAnalyticsList"><tr><td colspan="5">Not loaded.</td></tr></tbody></table></div>
+  </div>
+</section>
 
-    <section id="watch-monitor" class="panel">
+<section id="watch-monitor" class="panel">
       <div class="section">
         <h2>FNC <span style="color:var(--cyan)">WATCH MONITORING</span></h2>
         <p>Read-only production diagnostics. Health is based on fresh database observations, actual reward ticks, verified Twitch authorization and cron results — never on deployment status alone. Auto-refreshes every 30 seconds while this panel is open.</p>
@@ -1201,13 +1239,8 @@ async function verifyAdmin() {
       finishLoader();
       return false;
     }
-
     const { data: admin, error: adminError } = await supabaseClient
-      .from('admin_users')
-      .select('user_id')
-      .eq('user_id', data.user.id)
-      .maybeSingle();
-
+      .from('admin_users').select('user_id').eq('user_id', data.user.id).maybeSingle();
     if (adminError) {
       setControls(false);
       setSecurity('Admin check failed: '+escapeHtml(adminError.message), false, true);
@@ -1220,36 +1253,11 @@ async function verifyAdmin() {
       finishLoader();
       return false;
     }
-
     setControls(true);
-    setSecurity('Twitch admin verified. Reward image upload and reward management are enabled.', true);
-    updateLoader(20,'ADMIN VERIFIED — LOADING REWARDS…');
-    await loadRewards();
-    await loadAccessCodeRewards();
-    updateLoader(32,'LOADING GIVEAWAYS…');
-    await loadGiveaways();
-    await loadLiveCodes();
-    startLiveCodesAutoRefresh();
-    updateLoader(42,'LOADING ADMIN LOGS…');
-    await loadAdminLogs();
-    updateLoader(52,'LOADING VIEWERS…');
-    await loadUsers();
-    updateLoader(64,'LOADING FNC SETTINGS…');
-    await loadFncSettings();
-    updateLoader(74,'LOADING DASHBOARD…');
-    await refreshDashboard();
-    await loadMissionJoinStats();
-    updateLoader(82,'LOADING REDEMPTIONS & TRANSACTIONS…');
-    await loadRedemptions();
-    startRedemptionNotifications();
-    await loadTransactions();
-    updateLoader(90,'LOADING LEADERBOARD & MEDIA…');
-    await loadLeaderboard();
-    await loadMedia();
-    updateLoader(96,'LOADING ADMIN ACCESS & SYSTEM…');
-    await loadAdminAccess();
-    await updateSystemButtons();
+    setSecurity('Twitch admin verified. Sections load when opened to keep the Admin fast.', true);
     finishLoader();
+    // Only the visible Dashboard is loaded at startup. Other panels are lazy-loaded on demand.
+    Promise.allSettled([refreshDashboard(), loadMissionJoinStats()]);
     return true;
   } catch (error) {
     setControls(false);
@@ -1626,34 +1634,58 @@ async function loadRewardAnalytics(){
    ['raTopItems','raTopBuyers'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<tr><td colspan="4">Analytics unavailable.</td></tr>';});
  }
 }
+function renderFncAnalyticsUsers(){
+ const body=document.getElementById('faTopEarners');
+ if(!body)return;
+ const all=Array.isArray(window.__fncAnalyticsUsers)?window.__fncAnalyticsUsers:[];
+ const term=(document.getElementById('faUserSearch')?.value||'').trim().toLowerCase();
+ const sortKey=document.getElementById('faUserSort')?.value||'month_earned';
+ const rows=all.filter(u=>String(u.username||'').toLowerCase().includes(term));
+ rows.sort((a,b)=>Number(b[sortKey]||0)-Number(a[sortKey]||0)||Number(b.lifetime_earned||0)-Number(a.lifetime_earned||0));
+ body.innerHTML=rows.map((u,i)=>'<tr><td>'+(i+1)+'</td><td><strong>'+escapeHtml(u.username||'Unknown viewer')+'</strong>'+(u.is_blocked?' <small style="color:var(--danger)">BLOCKED</small>':'')+'</td><td>'+Number(u.lifetime_earned||0).toLocaleString()+'</td><td>'+Number(u.today_earned||0).toLocaleString()+'</td><td>'+Number(u.week_earned||0).toLocaleString()+'</td><td>'+Number(u.month_earned||0).toLocaleString()+'</td><td>'+Number(u.today_watch_minutes||0).toLocaleString()+'</td><td>'+Number(u.week_watch_minutes||0).toLocaleString()+'</td><td>'+Number(u.month_watch_minutes||0).toLocaleString()+'</td><td><strong>'+Number(u.current_balance||0).toLocaleString()+'</strong></td></tr>').join('')||'<tr><td colspan="10">No viewers match this search.</td></tr>';
+ const count=document.getElementById('faViewerCount');
+ if(count)count.textContent=rows.length.toLocaleString()+' / '+all.length.toLocaleString()+' viewers shown';
+}
+document.getElementById('faUserSearch')?.addEventListener('input',renderFncAnalyticsUsers);
+document.getElementById('faUserSort')?.addEventListener('change',renderFncAnalyticsUsers);
+
 async function loadFncAnalytics(){
- if(!adminReady)return;
- const tbody=document.getElementById('fncAnalyticsList'); if(!tbody)return;
- tbody.innerHTML='<tr><td colspan="5">Loading…</td></tr>';
+ if(!adminReady||window.__faLoading)return;
+ const tbody=document.getElementById('fncAnalyticsList');
+ if(!tbody)return;
+ window.__faLoading=true;
+ const status=document.getElementById('faStatus');
+ if(status)status.textContent='Calculating verified FNC totals…';
+ tbody.innerHTML='<tr><td colspan="5">Loading monthly FNC source breakdown…</td></tr>';
  try{
-   const [rows,topUsers]=await Promise.all([
-     fetchAllAdminRows('transactions','type,source,platform,amount'),
-     supabaseClient.from('users').select('id,twitch_username,total_fnc_earned,fnc_points,xp,level,total_watch_minutes,is_test').eq('is_test',false).order('total_fnc_earned',{ascending:false}).limit(30)
-   ]);
-   if(topUsers.error)throw topUsers.error;
-   const sum=(f)=>rows.filter(f).reduce((s,x)=>s+Number(x.amount||0),0);
-   const earned=sum(x=>Number(x.amount||0)>0&&x.type!=='admin_adjustment');
-   const spent=Math.abs(sum(x=>x.type==='redemption'&&Number(x.amount||0)<0));
-   const refunded=sum(x=>x.type==='admin_adjustment'&&x.source==='redemption_refund');
-   const watch=sum(x=>x.type==='watch_fnc');
-   const legacy=sum(x=>x.type==='import'&&x.source==='streamelements_legacy');
-   const net=earned+refunded-spent;
-   const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=Number(v).toLocaleString();};
-   set('faEarned',earned);set('faSpent',spent);set('faRefunded',refunded);set('faNet',net);set('faWatch',watch);set('faLegacy',legacy);
-   const map={};rows.forEach(x=>{const k=[x.type||'—',x.source||'—',x.platform||'—'].join('|');if(!map[k])map[k]={type:x.type||'—',source:x.source||'—',platform:x.platform||'—',count:0,total:0};map[k].count++;map[k].total+=Number(x.amount||0);});
-   tbody.innerHTML=Object.values(map).sort((a,b)=>Math.abs(b.total)-Math.abs(a.total)).map(x=>'<tr><td>'+escapeHtml(x.type)+'</td><td>'+escapeHtml(x.source)+'</td><td>'+escapeHtml(x.platform)+'</td><td>'+x.count.toLocaleString()+'</td><td>'+x.total.toLocaleString()+'</td></tr>').join('')||'<tr><td colspan="5">No transactions.</td></tr>';
-   const earnBody=document.getElementById('faTopEarners');
-   if(earnBody)earnBody.innerHTML=(topUsers.data||[]).map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+escapeHtml(x.twitch_username||'—')+'</td><td>'+Number(x.total_fnc_earned||0).toLocaleString()+'</td><td>'+Number(x.fnc_points||0).toLocaleString()+'</td><td>'+Number(x.xp||0).toLocaleString()+'</td><td>'+Number(x.level||1).toLocaleString()+'</td><td>'+(Number(x.total_watch_minutes||0)/60).toFixed(1)+'</td></tr>').join('')||'<tr><td colspan="7">No viewer data.</td></tr>';
-   const u=document.getElementById('faUpdated');if(u)u.textContent='Updated '+new Date().toLocaleTimeString();
+   const {data,error}=await supabaseClient.rpc('admin_fnc_analytics_v1');
+   if(error)throw error;
+   if(!data||!data.summary)throw new Error('The analytics RPC returned an incomplete response.');
+   const summary=data.summary;
+   const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=Number(value||0).toLocaleString();};
+   set('faEarned',summary.lifetime_earned);
+   set('faBalance',summary.current_balance);
+   set('faSpent',summary.lifetime_spent);
+   set('faRefunded',summary.lifetime_refunded);
+   set('faNet',summary.lifetime_net);
+   set('faTodayEarned',summary.today_earned);set('faTodaySpent',summary.today_spent);set('faTodayNet',summary.today_net);set('faTodayMinutes',summary.today_watch_minutes);
+   set('faWeekEarned',summary.week_earned);set('faWeekSpent',summary.week_spent);set('faWeekNet',summary.week_net);set('faWeekMinutes',summary.week_watch_minutes);
+   set('faMonthEarned',summary.month_earned);set('faMonthSpent',summary.month_spent);set('faMonthNet',summary.month_net);set('faMonthMinutes',summary.month_watch_minutes);
+   window.__fncAnalyticsUsers=Array.isArray(data.users)?data.users:[];
+   renderFncAnalyticsUsers();
+   const flows=Array.isArray(data.flows)?data.flows:[];
+   tbody.innerHTML=flows.map(x=>'<tr><td>'+escapeHtml(x.type||'—')+'</td><td>'+escapeHtml(x.source||'—')+'</td><td>'+escapeHtml(x.platform||'—')+'</td><td>'+Number(x.transaction_count||0).toLocaleString()+'</td><td>'+Number(x.total_fnc||0).toLocaleString()+'</td></tr>').join('')||'<tr><td colspan="5">No FNC activity recorded this month.</td></tr>';
+   const updated=document.getElementById('faUpdated');
+   if(updated)updated.textContent='Updated '+new Date().toLocaleString('en-GB',{timeZone:'Africa/Algiers'});
+   if(status)status.textContent='Verified aggregate loaded · '+Number(summary.total_users||0).toLocaleString()+' profiles · Algeria time · Read-only';
  }catch(error){
    console.error('[Admin] FNC analytics failed:',error);
-   tbody.innerHTML='<tr><td colspan="5">Unable to load complete FNC analytics.</td></tr>';
-   const el=document.getElementById('faTopEarners');if(el)el.innerHTML='<tr><td colspan="7">Analytics unavailable.</td></tr>';
+   tbody.innerHTML='<tr><td colspan="5">Unable to load FNC analytics: '+escapeHtml(error?.message||'Unknown error')+'</td></tr>';
+   const users=document.getElementById('faTopEarners');
+   if(users)users.innerHTML='<tr><td colspan="10">Viewer analytics unavailable.</td></tr>';
+   if(status)status.textContent='Analytics unavailable. No balances or reward settings were changed.';
+ }finally{
+   window.__faLoading=false;
  }
 }
 async function loadWatchMonitor(){
@@ -2879,19 +2911,44 @@ async function loadMissionJoinStats(){
 }
 setInterval(()=>{if(adminReady&&document.visibilityState!=='hidden')loadMissionJoinStats();},60000);
 
-document.querySelectorAll('.nav-btn').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
-    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-    btn.classList.add('active');
-    const panel=document.getElementById(btn.dataset.panel);
-    if(!panel)return;
-    panel.classList.add('active');
-    if(btn.dataset.panel==='rewards')loadFlexyInventory();
-    if(btn.dataset.panel==='watch-monitor')loadWatchMonitor();
-    if(btn.dataset.panel==='operations')loadOperations();
-    requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'smooth'}));
-  });
+async function loadAdminPanelData(panelName){
+ if(!adminReady)return;
+ try{
+  switch(panelName){
+   case 'dashboard': await Promise.all([refreshDashboard(),loadMissionJoinStats()]); break;
+   case 'reward-analytics': await loadRewardAnalytics(); break;
+   case 'fnc-analytics': await loadFncAnalytics(); break;
+   case 'watch-monitor': await loadWatchMonitor(); break;
+   case 'operations': await loadOperations(); break;
+   case 'security-audit': await loadSecurityAudit(); break;
+   case 'rewards': await Promise.all([loadRewards(),loadAccessCodeRewards()]); await loadFlexyInventory(); break;
+   case 'redemptions': await loadRedemptions(); break;
+   case 'viewers': await loadUsers(); break;
+   case 'transactions': await loadTransactions(); break;
+   case 'fnc-settings': await Promise.all([loadFncSettings(),loadBonusSettings()]); break;
+   case 'giveaways': await loadGiveaways(); break;
+   case 'live-codes': await loadLiveCodes(); startLiveCodesAutoRefresh(); break;
+   case 'logs': await loadAdminLogs(); break;
+   case 'leaderboard': await loadLeaderboard(); break;
+   case 'google-analytics': await loadGoogleAnalytics(); break;
+   case 'media': await loadMedia(); break;
+   case 'admin-access': await loadAdminAccess(); break;
+   case 'sponsors': await loadSponsors(); break;
+   case 'system': await updateSystemButtons(); break;
+  }
+ }catch(error){console.error('[Admin] Panel load failed ('+panelName+'):',error);}
+}
+document.querySelectorAll('.nav-btn[data-panel]').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  const panel=document.getElementById(btn.dataset.panel);
+  if(!panel)return;
+  panel.classList.add('active');
+  loadAdminPanelData(btn.dataset.panel);
+  requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'smooth'}));
+ });
 });
 
 
@@ -3020,14 +3077,10 @@ document.getElementById('systemRewards')?.addEventListener('click',()=>toggleAdm
 document.getElementById('systemPoints')?.addEventListener('click',()=>toggleAdminSystemSetting('systemPoints','system_config','points_enabled',true,'global points distribution'));
 document.getElementById('systemXp')?.addEventListener('click',()=>toggleAdminSystemSetting('systemXp','system_config','xp_enabled',true,'XP distribution'));
 
-// Admin boot: finish Twitch Watch OAuth on /admin/ before checking admin data.
+// Admin boot: finish Twitch Watch OAuth, verify admin access, then load only the visible Dashboard.
 (async () => {
   await captureTwitchWatchCallback();
   await verifyAdmin();
-  await loadBonusSettings();
-  await loadRewardAnalytics();
-  await loadFncAnalytics();
-  await loadSecurityAudit();
 })();
 setTimeout(startRedemptionNotifications, 1500);
 
