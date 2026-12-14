@@ -2947,11 +2947,11 @@ async function loadAdminPanelData(panelName){
    case 'watch-monitor': await loadWatchMonitor(); break;
    case 'operations': await loadOperations(); break;
    case 'security-audit': await loadSecurityAudit(); break;
-   case 'rewards': await Promise.all([loadRewards(),loadAccessCodeRewards()]); await loadFlexyInventory(); break;
+   case 'rewards': await loadRewards(); await loadAccessCodeRewards(); await loadFlexyInventory(); break;
    case 'redemptions': await loadRedemptions(); break;
    case 'viewers': await loadUsers(); break;
    case 'transactions': await loadTransactions(); break;
-   case 'fnc-settings': await Promise.all([loadFncSettings(),loadBonusSettings()]); break;
+   case 'fnc-settings': await loadFncSettings(); await loadBonusSettings(); break;
    case 'giveaways': await loadGiveaways(); break;
    case 'live-codes': await loadLiveCodes(); startLiveCodesAutoRefresh(); break;
    case 'logs': await loadAdminLogs(); break;
