@@ -1703,8 +1703,9 @@ async function loadFncAnalytics(){
    if(status){
      const mismatch=Number(summary.profiles_with_counter_difference||0);
      const gap=Number(summary.balance_gap||0);
-     status.textContent='Verified aggregate loaded · '+Number(summary.total_users||0).toLocaleString()+' profiles · Algeria time · Read-only'+(mismatch||gap||refundGapCount?' · RECONCILIATION WARNING: '+mismatch+' profile counter(s) differ from the transaction ledger; balance gap '+gap.toLocaleString()+' FNC; '+refundGapCount+' refund log gap(s) totalling '+refundGapAmount.toLocaleString()+' FNC. These are data discrepancies, not proof of lost FNC. No balances were changed.':' · Ledger, profile counters and refund records match.');
-     status.style.borderLeftColor=(mismatch||gap)?'var(--danger)':'var(--ok)';
+     const balanceMismatch=Number(summary.profiles_with_balance_difference||0);
+     status.textContent='Verified aggregate loaded · '+Number(summary.total_users||0).toLocaleString()+' profiles · Algeria time · Read-only'+(mismatch||gap||balanceMismatch||refundGapCount?' · RECONCILIATION WARNING: '+mismatch+' profile counter(s) differ from the transaction ledger; '+balanceMismatch+' balance(s) differ from transaction net; aggregate balance gap '+gap.toLocaleString()+' FNC; '+refundGapCount+' refund log gap(s) totalling '+refundGapAmount.toLocaleString()+' FNC. These are data discrepancies, not proof of lost FNC. No balances were changed.':' · Ledger, profile counters, balances and refund records match.');
+     status.style.borderLeftColor=(mismatch||gap||balanceMismatch||refundGapCount)?'var(--danger)':'var(--ok)';
    }
  }catch(error){
    console.error('[Admin] FNC analytics failed:',error);
