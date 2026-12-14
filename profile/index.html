@@ -1065,17 +1065,7 @@ window.addEventListener('adhem:viewer', async function(e){
  if(statusCta){statusCta.textContent=profileIsComplete?'EDIT PROFILE':'COMPLETE PROFILE';statusCta.href='/settings/';}
  const activeTitle=document.getElementById('profileActiveTitle');
  if(activeTitle){activeTitle.textContent='FNC PROGRESSION';activeTitle.classList.remove('profile-active-offline');}
- if(p&&p.profile_complete&&client){
-   try{
-     const claim=await client.functions.invoke('claim-legacy-fnc',{body:{}});
-     const imported=claim.data&&claim.data.imported?Number(claim.data.amount||0):0;
-     if(imported>0){
-       set('fncEligibilityStatus','StreamElements legacy points imported: +'+imported.toLocaleString()+' FNC');
-       await window.AdhemSwagAuth.refreshAccountUI();
-       return;
-     }
-   }catch(err){ console.warn('Legacy FNC import unavailable',err); }
- }
+ // Legacy StreamElements recovery is retired; existing FNC balances and history remain unchanged.
  profileIsComplete=!!(p&&p.profile_complete===true);
  set('profileCompleteStatus',profileIsComplete?'🟢 PROFILE ACTIVE':'🟠 PROFILE INCOMPLETE');
  set('profileHeroStatus',profileIsComplete?'PROFILE ACTIVE':'PROFILE INCOMPLETE');
