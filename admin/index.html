@@ -489,12 +489,14 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
     <section id="fnc-analytics" class="panel">
   <div class="section">
     <h2>FNC <span style="color:var(--cyan)">ECONOMY & REWARD ANALYTICS</span></h2>
-    <p>Read-only FNC ledger overview. All reporting periods use Algeria time (Africa/Algiers). Watch minutes come from verified reward ticks; the FNC total reflects the actual reward multiplier applied to each viewer.</p>
+    <p>Read-only FNC ledger overview. All reporting periods use Algeria time (Africa/Algiers). Base watch reward: 1 FNC per verified active minute for a normal viewer; subscriber multipliers are reflected in the actual FNC total. Watch minutes count verified reward ticks.</p>
     <div class="cards" style="margin-top:18px">
       <div class="card"><small>LIFETIME · TOTAL EARNED</small><div class="metric" id="faEarned">—</div></div>
       <div class="card"><small>LIFETIME · CURRENT BALANCE</small><div class="metric" id="faBalance">—</div></div>
       <div class="card"><small>LIFETIME · SPENT</small><div class="metric" id="faSpent">—</div></div>
-      <div class="card"><small>LIFETIME · REFUNDED</small><div class="metric" id="faRefunded">—</div></div>
+      <div class="card"><small>LIFETIME · REFUNDED IN REDEMPTIONS</small><div class="metric" id="faRefunded">—</div></div>
+      <div class="card"><small>REFUNDS LOGGED IN TRANSACTIONS</small><div class="metric" id="faRefundLedger">—</div></div>
+      <div class="card"><small>REFUND LOG GAPS</small><div class="metric" id="faRefundGap">—</div></div>
       <div class="card"><small>LIFETIME · NET LEDGER FLOW</small><div class="metric" id="faNet">—</div></div>
       <div class="card"><small>BALANCE GAP VS LEDGER</small><div class="metric" id="faBalanceGap">—</div></div>
       <div class="card"><small>PROFILE COUNTERS TO CHECK</small><div class="metric" id="faCounterMismatch">—</div></div>
@@ -544,6 +546,11 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
       <th>#</th><th>Twitch viewer</th><th>Lifetime ledger earned</th><th>Profile counter</th><th>Ledger Δ</th><th>Today</th><th>This week</th><th>This month</th><th>Watch min · Today</th><th>Watch min · Week</th><th>Watch min · Month</th><th>Current balance</th>
     </tr></thead><tbody id="faTopEarners"><tr><td colspan="12">Open FNC Economy to load viewer statistics.</td></tr></tbody></table></div>
     <div class="notice" id="faViewerCount" style="margin-top:10px">— viewers</div>
+  </div>
+  <div class="section">
+    <h2>REFUND <span style="color:var(--cyan)">RECONCILIATION</span></h2>
+    <p>Refunds marked as completed in redemption history are compared with their matching FNC ledger transactions. Any row below needs manual review; no automatic balance changes are made.</p>
+    <div class="table-wrap"><table><thead><tr><th>Viewer</th><th>FNC marked refunded</th><th>Redemption status</th><th>Refund date · Algeria time</th><th>Ledger check</th></tr></thead><tbody id="faRefundGaps"><tr><td colspan="5">Not loaded.</td></tr></tbody></table></div>
   </div>
   <div class="section">
     <h2>FNC <span style="color:var(--cyan)">SOURCE BREAKDOWN · THIS MONTH</span></h2>
@@ -1671,6 +1678,10 @@ async function loadFncAnalytics(){
    set('faBalance',summary.current_balance);
    set('faSpent',summary.lifetime_spent);
    set('faRefunded',summary.lifetime_refunded);
+   set('faRefundLedger',summary.lifetime_refund_ledger_total);
+   const refundGapCount=Number(summary.refunds_missing_ledger||0), refundGapAmount=Number(summary.refund_missing_amount||0);
+   const refundGapMetric=document.getElementById('faRefundGap');
+   if(refundGapMetric)refundGapMetric.textContent=refundGapCount.toLocaleString()+' · '+refundGapAmount.toLocaleString()+' FNC';
    set('faNet',summary.lifetime_net);
    set('faBalanceGap',summary.balance_gap);
    set('faCounterMismatch',summary.profiles_with_counter_difference);
@@ -1682,12 +1693,15 @@ async function loadFncAnalytics(){
    renderFncAnalyticsUsers();
    const flows=Array.isArray(data.flows)?data.flows:[];
    tbody.innerHTML=flows.map(x=>'<tr><td>'+escapeHtml(x.type||'—')+'</td><td>'+escapeHtml(x.source||'—')+'</td><td>'+escapeHtml(x.platform||'—')+'</td><td>'+Number(x.transaction_count||0).toLocaleString()+'</td><td>'+Number(x.total_fnc||0).toLocaleString()+'</td></tr>').join('')||'<tr><td colspan="5">No FNC activity recorded this month.</td></tr>';
+   const refundGaps=Array.isArray(data.refund_gaps)?data.refund_gaps:[];
+   const refundBody=document.getElementById('faRefundGaps');
+   if(refundBody)refundBody.innerHTML=refundGaps.map(x=>'<tr><td><strong>'+escapeHtml(x.username||'Unknown viewer')+'</strong></td><td>'+Number(x.fnc||0).toLocaleString()+'</td><td>'+escapeHtml(x.status||'—')+'</td><td>'+ (x.refunded_at?new Date(x.refunded_at).toLocaleString('en-GB',{timeZone:'Africa/Algiers'}):'—') +'</td><td style="color:var(--danger);font-weight:700">MISSING TRANSACTION</td></tr>').join('')||'<tr><td colspan="5">All recorded refunds have a matching FNC transaction.</td></tr>';
    const updated=document.getElementById('faUpdated');
    if(updated)updated.textContent='Updated '+new Date().toLocaleString('en-GB',{timeZone:'Africa/Algiers'});
    if(status){
      const mismatch=Number(summary.profiles_with_counter_difference||0);
      const gap=Number(summary.balance_gap||0);
-     status.textContent='Verified aggregate loaded · '+Number(summary.total_users||0).toLocaleString()+' profiles · Algeria time · Read-only'+(mismatch||gap?' · RECONCILIATION WARNING: '+mismatch+' profile counter(s) differ from the transaction ledger; balance gap '+gap.toLocaleString()+' FNC. This is a data discrepancy, not proof of lost FNC. No balances were changed.':' · Ledger and profile counters match.');
+     status.textContent='Verified aggregate loaded · '+Number(summary.total_users||0).toLocaleString()+' profiles · Algeria time · Read-only'+(mismatch||gap||refundGapCount?' · RECONCILIATION WARNING: '+mismatch+' profile counter(s) differ from the transaction ledger; balance gap '+gap.toLocaleString()+' FNC; '+refundGapCount+' refund log gap(s) totalling '+refundGapAmount.toLocaleString()+' FNC. These are data discrepancies, not proof of lost FNC. No balances were changed.':' · Ledger, profile counters and refund records match.');
      status.style.borderLeftColor=(mismatch||gap)?'var(--danger)':'var(--ok)';
    }
  }catch(error){
