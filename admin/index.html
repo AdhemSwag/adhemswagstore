@@ -498,6 +498,7 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
       <div class="card"><small>LIFETIME · NET LEDGER FLOW</small><div class="metric" id="faNet">—</div></div>
       <div class="card"><small>BALANCE GAP VS LEDGER</small><div class="metric" id="faBalanceGap">—</div></div>
       <div class="card"><small>PROFILE COUNTERS TO CHECK</small><div class="metric" id="faCounterMismatch">—</div></div>
+      <div class="card"><small>PROFILE COUNTER DELTA</small><div class="metric" id="faCounterDelta">—</div></div>
     </div>
     <h3 style="margin-top:22px">TODAY <small style="color:var(--muted)">· ALGERIA TIME</small></h3>
     <div class="cards">
@@ -1673,6 +1674,7 @@ async function loadFncAnalytics(){
    set('faNet',summary.lifetime_net);
    set('faBalanceGap',summary.balance_gap);
    set('faCounterMismatch',summary.profiles_with_counter_difference);
+   set('faCounterDelta',summary.ledger_counter_delta);
    set('faTodayEarned',summary.today_earned);set('faTodaySpent',summary.today_spent);set('faTodayNet',summary.today_net);set('faTodayMinutes',summary.today_watch_minutes);
    set('faWeekEarned',summary.week_earned);set('faWeekSpent',summary.week_spent);set('faWeekNet',summary.week_net);set('faWeekMinutes',summary.week_watch_minutes);
    set('faMonthEarned',summary.month_earned);set('faMonthSpent',summary.month_spent);set('faMonthNet',summary.month_net);set('faMonthMinutes',summary.month_watch_minutes);
@@ -1682,7 +1684,12 @@ async function loadFncAnalytics(){
    tbody.innerHTML=flows.map(x=>'<tr><td>'+escapeHtml(x.type||'—')+'</td><td>'+escapeHtml(x.source||'—')+'</td><td>'+escapeHtml(x.platform||'—')+'</td><td>'+Number(x.transaction_count||0).toLocaleString()+'</td><td>'+Number(x.total_fnc||0).toLocaleString()+'</td></tr>').join('')||'<tr><td colspan="5">No FNC activity recorded this month.</td></tr>';
    const updated=document.getElementById('faUpdated');
    if(updated)updated.textContent='Updated '+new Date().toLocaleString('en-GB',{timeZone:'Africa/Algiers'});
-   if(status)status.textContent='Verified aggregate loaded · '+Number(summary.total_users||0).toLocaleString()+' profiles · Algeria time · Read-only';
+   if(status){
+     const mismatch=Number(summary.profiles_with_counter_difference||0);
+     const gap=Number(summary.balance_gap||0);
+     status.textContent='Verified aggregate loaded · '+Number(summary.total_users||0).toLocaleString()+' profiles · Algeria time · Read-only'+(mismatch||gap?' · RECONCILIATION WARNING: '+mismatch+' profile counter(s) differ from the transaction ledger; balance gap '+gap.toLocaleString()+' FNC. This is a data discrepancy, not proof of lost FNC. No balances were changed.':' · Ledger and profile counters match.');
+     status.style.borderLeftColor=(mismatch||gap)?'var(--danger)':'var(--ok)';
+   }
  }catch(error){
    console.error('[Admin] FNC analytics failed:',error);
    tbody.innerHTML='<tr><td colspan="5">Unable to load FNC analytics: '+escapeHtml(error?.message||'Unknown error')+'</td></tr>';
