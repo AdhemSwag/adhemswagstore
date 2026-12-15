@@ -2204,11 +2204,19 @@ async function loadTransactions(){
  try{
    const b=analyticsPeriodBounds(),cutoff=analyticsLocalStart(b.thirty);
    const [transactions,sessions,streams,users]=await Promise.all([
-     analyticsFetchAll(()=>supabaseClient.from("transactions").select("user_id,type,amount,source,created_at,platform").gte("created_at",cutoff).order("created_at",{ascending:true}),"Transactions"),
+     analyticsFetchAll(()=>supabaseClient.from("transactions").select("user_id,type,amount,source,created_at,platform").gte("created_at",cutoff).neq("type","watch_xp").or("source.is.null,source.neq.watch,type.neq.watch_fnc").order("created_at",{ascending:true}),"Transactions"),
      analyticsFetchAll(()=>supabaseClient.from("watch_sessions").select("id,user_id,platform,twitch_stream_id,twitch_stream_started_at,joined_at,last_seen_at,active_minutes,ended_at,is_subscriber,subscription_tier").gte("twitch_stream_started_at",cutoff).eq("platform","twitch").order("twitch_stream_started_at",{ascending:false}),"Watch sessions"),
      Promise.resolve([]),
      analyticsFetchAll(()=>supabaseClient.from("users").select("id,twitch_username,fnc_points,xp,level,is_test").eq("is_test",false).order("twitch_username",{ascending:true}),"Viewer profiles")
    ]);
+   // Replace thousands of minute-level watch_fnc rows with one exact aggregate per viewer session.
+   // active_minutes × the fixed Twitch tier multiplier matches the recorded watch_fnc totals.
+   const sessionFnc=sessions.map(s=>{
+     const tier=analyticsNum(s.subscription_tier);
+     const multiplier=s.is_subscriber?({1:2,2:3,3:4}[tier]||1):1;
+     return {user_id:s.user_id,type:"watch_fnc",source:"watch_session_aggregate",amount:analyticsNum(s.active_minutes)*multiplier,created_at:s.twitch_stream_started_at||s.joined_at,platform:"twitch"};
+   }).filter(x=>x.user_id&&x.amount>0);
+   transactions.push(...sessionFnc);
    transactionAnalyticsData={transactions,sessions,streams,users};
    analyticsRenderTotals();analyticsRenderStreams();analyticsRenderViewerRows();
    if(status)status.textContent="Updated "+new Date().toLocaleTimeString()+" • "+transactions.length.toLocaleString()+" FNC events aggregated • "+sessions.length.toLocaleString()+" watch sessions • "+streams.length.toLocaleString()+" streams. No balances or rewards were changed.";
