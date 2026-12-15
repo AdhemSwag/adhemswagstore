@@ -750,7 +750,7 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
           <div class="field"><label>FNC Program</label><select id="fncEnabled"><option value="false">OFF</option><option value="true">ON</option></select></div>
           <div class="field"><label>FNC per 1 minute</label><input id="fncAmount" type="number" min="0" value="1"><small style="color:var(--muted)">FNC awarded to active viewers every minute. Change this number to increase or decrease the reward.</small></div>
           <div class="field"><label>Twitch Sub multipliers</label><div style="border:1px solid var(--line);background:#070b0e;color:var(--white);padding:12px;font:700 12px JetBrains Mono,monospace">TIER 1 ×2 &nbsp; • &nbsp; TIER 2 ×3 &nbsp; • &nbsp; TIER 3 ×4</div><small style="color:var(--muted)">Fixed by the watch reward engine. This setting is not editable here.</small></div>
-          <div class="field"><label>Chat FNC</label><input id="fncChat" type="number" min="0" value="0"><small style="color:var(--muted)">FNC per eligible chat message.</small></div>
+          <div class="field"><label>Chat XP</label><input id="fncChatXp" type="number" min="0" value="0"><small style="color:var(--muted)">XP per eligible Twitch chat message. Chat messages never credit FNC.</small></div>
           <div class="field"><label>Chat cooldown (seconds)</label><input id="fncChatCooldown" type="number" min="0" value="60"></div>
           <div class="field"><label>Daily FNC limit</label><input id="fncDailyLimit" type="number" min="0" value="0"><small style="color:var(--muted)">0 = unlimited.</small></div>
           <div class="field"><label>XP per minute</label><input id="fncXpMinute" type="number" min="0" value="1"></div>
@@ -2099,7 +2099,7 @@ function analyticsBuildStreamGroups(){
    const start=new Date(g.start||0).getTime(),end=g.end?new Date(g.end).getTime():Date.now();
    txs.forEach(t=>{
      const ts=new Date(t.created_at).getTime();
-     if(!t.user_id||ts<start||ts>end||t.type==="watch_xp")return;
+     if(!t.user_id||ts<start||ts>end||t.type==="watch_xp"||t.type==="chat")return;
      const amount=analyticsNum(t.amount);if(!amount)return;
      let v=g.viewers.get(t.user_id);
      if(!v){v={userId:t.user_id,watchMinutes:0,earned:0,watchEarned:0,bonusEarned:0,spent:0};g.viewers.set(t.user_id,v);}
@@ -2117,7 +2117,7 @@ function analyticsRenderViewerRows(){
  const sort=document.getElementById("transactionSort")?.value||"earned";
  const users=analyticsUserMap(),agg=new Map();
  (data.transactions||[]).forEach(t=>{
-   const ts=new Date(t.created_at);if(ts<from||t.type==="watch_xp"||!t.user_id)return;
+   const ts=new Date(t.created_at);if(ts<from||t.type==="watch_xp"||t.type==="chat"||!t.user_id)return;
    const amount=analyticsNum(t.amount);if(!amount)return;
    let a=agg.get(t.user_id);if(!a){a={earned:0,spent:0};agg.set(t.user_id,a);}
    if(amount>0)a.earned+=amount;else a.spent+=Math.abs(amount);
@@ -2179,7 +2179,7 @@ function analyticsRenderTotals(){
  const b=analyticsPeriodBounds(),todayUsers=new Set(),weekUsers=new Set();
  const totals={todayEarned:0,todaySpent:0,weekEarned:0,weekSpent:0};
  (data.transactions||[]).forEach(t=>{
-   if(t.type==="watch_xp"||!t.user_id)return;
+   if(t.type==="watch_xp"||t.type==="chat"||!t.user_id)return;
    const amount=analyticsNum(t.amount),ts=new Date(t.created_at);
    if(!amount)return;
    if(ts>=b.today){todayUsers.add(t.user_id);if(amount>0)totals.todayEarned+=amount;else totals.todaySpent+=Math.abs(amount);}
@@ -2202,7 +2202,7 @@ async function loadTransactions(){
  try{
    const b=analyticsPeriodBounds(),cutoff=analyticsLocalStart(b.thirty);
    const [transactions,sessions,streams,users]=await Promise.all([
-     analyticsFetchAll(()=>supabaseClient.from("transactions").select("user_id,type,amount,source,created_at,platform").gte("created_at",cutoff).neq("type","watch_xp").or("source.is.null,source.neq.watch,type.neq.watch_fnc").order("created_at",{ascending:true}),"Transactions"),
+     analyticsFetchAll(()=>supabaseClient.from("transactions").select("user_id,type,amount,source,created_at,platform").gte("created_at",cutoff).neq("type","watch_xp").neq("type","chat").or("source.is.null,source.neq.watch,type.neq.watch_fnc").order("created_at",{ascending:true}),"Transactions"),
      analyticsFetchAll(()=>supabaseClient.from("watch_sessions").select("id,user_id,platform,twitch_stream_id,twitch_stream_started_at,joined_at,last_seen_at,active_minutes,ended_at,is_subscriber,subscription_tier").gte("twitch_stream_started_at",cutoff).eq("platform","twitch").order("twitch_stream_started_at",{ascending:false}),"Watch sessions"),
      Promise.resolve([]),
      analyticsFetchAll(()=>supabaseClient.from("users").select("id,twitch_username,fnc_points,xp,level,is_test").eq("is_test",false).order("twitch_username",{ascending:true}),"Viewer profiles")
@@ -2428,12 +2428,12 @@ function escapeAttr(value){return escapeHtml(value);}
 async function loadFncSettings(){
   if(!adminReady)return;
   const status=document.getElementById('fncSaveStatus');
-  const {data,error}=await supabaseClient.from('fnc_settings').select('id,enabled,interval_minutes,amount,subscriber_multiplier,chat_fnc,chat_cooldown_seconds,daily_fnc_limit,xp_per_minute,subscriber_xp_bonus').eq('id',1).maybeSingle();
+  const {data,error}=await supabaseClient.from('fnc_settings').select('id,enabled,interval_minutes,amount,subscriber_multiplier,chat_xp,chat_cooldown_seconds,daily_fnc_limit,xp_per_minute,subscriber_xp_bonus').eq('id',1).maybeSingle();
   if(error){status.style.display='block';status.textContent='Unable to load FNC settings: '+error.message;return;}
   if(!data)return;
   document.getElementById('fncEnabled').value=String(!!data.enabled);
   document.getElementById('fncAmount').value=Number(data.amount||0);
-  document.getElementById('fncChat').value=Number(data.chat_fnc||0);
+  document.getElementById('fncChatXp').value=Number(data.chat_xp||0);
   document.getElementById('fncChatCooldown').value=Number(data.chat_cooldown_seconds||0);
   document.getElementById('fncDailyLimit').value=Number(data.daily_fnc_limit||0);
   document.getElementById('fncXpMinute').value=Number(data.xp_per_minute||0);
@@ -2444,7 +2444,7 @@ async function saveFncSettings(){
   const status=document.getElementById('fncSaveStatus');
   const fields={
     amount:'fncAmount',
-    chat_fnc:'fncChat',
+    chat_xp:'fncChatXp',
     chat_cooldown_seconds:'fncChatCooldown',
     daily_fnc_limit:'fncDailyLimit',
     xp_per_minute:'fncXpMinute',
@@ -2473,7 +2473,7 @@ async function saveFncSettings(){
   if(payload.enabled && !confirm('Enable the FNC Program? This allows the rewards engine to distribute points when it is running.'))return;
   const {error}=await supabaseClient.from('fnc_settings').upsert(payload,{onConflict:'id'});
   if(error){status.style.display='block';status.style.borderLeftColor='var(--danger)';status.textContent='Save failed: '+error.message;return;}
-  await writeAdminLog('fnc_settings_updated','fnc_settings',1,{enabled:payload.enabled,interval_minutes:1,amount:payload.amount,chat_fnc:payload.chat_fnc,chat_cooldown_seconds:payload.chat_cooldown_seconds,daily_fnc_limit:payload.daily_fnc_limit,xp_per_minute:payload.xp_per_minute,subscriber_xp_bonus:payload.subscriber_xp_bonus});
+  await writeAdminLog('fnc_settings_updated','fnc_settings',1,{enabled:payload.enabled,interval_minutes:1,amount:payload.amount,chat_xp:payload.chat_xp,chat_cooldown_seconds:payload.chat_cooldown_seconds,daily_fnc_limit:payload.daily_fnc_limit,xp_per_minute:payload.xp_per_minute,subscriber_xp_bonus:payload.subscriber_xp_bonus});
   status.style.display='block';status.textContent='FNC settings saved.';status.style.borderLeftColor='var(--ok)';
 }
 document.getElementById('saveFncSettings')?.addEventListener('click',saveFncSettings);
