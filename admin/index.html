@@ -2092,7 +2092,7 @@ async function loadViewerTransactionHistory(userId,username){
  body.innerHTML='<tr><td colspan="6">Loading recent activity…</td></tr>';
  const {data,error}=await supabaseClient.from('transactions')
    .select('type,amount,source,external_event_id,created_at,platform')
-   .eq('user_id',userId).neq('type','watch_fnc').neq('type','watch_xp')
+   .eq('user_id',userId).neq('type','watch_fnc').neq('type','watch_xp').neq('type','watch')
    .order('created_at',{ascending:false}).limit(50);
  if(error){body.innerHTML='<tr><td colspan="6">'+escapeHtml(error.message)+'</td></tr>';return;}
  body.innerHTML=(data||[]).map(x=>'<tr><td>'+new Date(x.created_at).toLocaleString('en-GB',{timeZone:'Africa/Algiers'})+'</td><td>'+escapeHtml(x.type||'—')+'</td><td>'+Number(x.amount||0).toLocaleString()+'</td><td>'+escapeHtml(x.platform||'—')+'</td><td>'+escapeHtml(x.source||'—')+'</td><td>'+escapeHtml(x.external_event_id||'—')+'</td></tr>').join('')||'<tr><td colspan="6">No non-minute activity found for this viewer.</td></tr>';
