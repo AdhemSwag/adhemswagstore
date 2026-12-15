@@ -666,32 +666,81 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
 
     <section id="transactions" class="panel">
   <div class="section">
-    <h2>Transactions</h2>
-    <p>Viewer-level FNC and activity overview. Minute-by-minute watch records stay in the detailed log and are not loaded for this summary.</p>
-    <div class="cards" style="margin-top:18px">
-      <div class="card"><small>VIEWERS</small><div class="metric" id="transactionMetricViewers">—</div></div>
-      <div class="card"><small>LIFETIME FNC EARNED</small><div class="metric" id="transactionMetricEarned">—</div></div>
-      <div class="card"><small>CURRENT FNC BALANCE</small><div class="metric" id="transactionMetricBalance">—</div></div>
-      <div class="card"><small>TOTAL WATCH HOURS</small><div class="metric" id="transactionMetricWatchHours">—</div></div>
+    <div class="top" style="align-items:center">
+      <div><div class="eyebrow">FNC PERFORMANCE CENTER</div><h2>Transactions <span style="color:var(--cyan)">ANALYTICS</span></h2><p>Real totals by viewer and by stream. Minute-level watch records are aggregated and never shown in the main dashboard.</p></div>
+      <button class="btn primary" id="loadTransactions">REFRESH ANALYTICS</button>
     </div>
-    <div class="form-grid">
-      <div class="field"><label>Search viewer</label><input id="transactionSearch" placeholder="Twitch username"></div>
-      <div class="field"><label>Sort viewers by</label><select id="transactionSort"><option value="earned">Lifetime FNC earned</option><option value="balance">Current FNC balance</option><option value="watch">Watch time</option><option value="xp">XP</option><option value="name">Username</option></select></div>
+    <div class="cards" style="margin-top:20px">
+      <div class="card"><small>FNC EARNED TODAY</small><div class="metric" id="transactionMetricTodayEarned">—</div><div class="mission-period-hint">All positive FNC transactions</div></div>
+      <div class="card"><small>FNC SPENT TODAY</small><div class="metric" id="transactionMetricTodaySpent">—</div><div class="mission-period-hint">Redemptions and other deductions</div></div>
+      <div class="card"><small>FNC EARNED THIS WEEK</small><div class="metric" id="transactionMetricWeekEarned">—</div><div class="mission-period-hint">Monday → today</div></div>
+      <div class="card"><small>FNC SPENT THIS WEEK</small><div class="metric" id="transactionMetricWeekSpent">—</div><div class="mission-period-hint">Monday → today</div></div>
     </div>
-    <div class="actions"><button class="btn primary" id="loadTransactions">REFRESH VIEWER SUMMARY</button></div>
-    <div class="table-wrap"><table><thead><tr><th>Viewer</th><th>Lifetime FNC earned</th><th>Current FNC</th><th>XP</th><th>Level</th><th>Watch time</th></tr></thead><tbody id="transactionSummaryList"><tr><td colspan="6">Loading viewer summary…</td></tr></tbody></table></div>
-    <details class="section" style="margin-top:18px">
-      <summary style="cursor:pointer;font-weight:800">DETAILED TRANSACTION LOG — LATEST 200 RECORDS</summary>
-      <p>Open only when you need to inspect individual events. Watch FNC/XP minute records are not the default view.</p>
+    <div class="cards" style="margin-top:14px">
+      <div class="card"><small>VIEWERS ACTIVE TODAY</small><div class="metric" id="transactionMetricTodayViewers">—</div></div>
+      <div class="card"><small>VIEWERS ACTIVE THIS WEEK</small><div class="metric" id="transactionMetricWeekViewers">—</div></div>
+      <div class="card"><small>FNC NET TODAY</small><div class="metric" id="transactionMetricTodayNet">—</div></div>
+      <div class="card"><small>FNC NET THIS WEEK</small><div class="metric" id="transactionMetricWeekNet">—</div></div>
+    </div>
+    <div class="section" id="currentStreamAnalytics" style="margin-top:20px">
+      <div class="top" style="align-items:center"><div><div class="eyebrow">LIVE TRACKING</div><h2>Current stream</h2><p id="currentStreamStatus">Checking stream activity…</p></div><span class="badge" id="currentStreamBadge" style="border:1px solid var(--line);padding:7px 10px;color:var(--muted)">CHECKING</span></div>
+      <div class="cards" style="margin-top:16px">
+        <div class="card"><small>VIEWERS TRACKED</small><div class="metric" id="currentStreamViewers">—</div></div>
+        <div class="card"><small>FNC EARNED DURING LIVE</small><div class="metric" id="currentStreamEarned">—</div></div>
+        <div class="card"><small>FNC SPENT DURING LIVE</small><div class="metric" id="currentStreamSpent">—</div></div>
+        <div class="card"><small>STREAM DURATION</small><div class="metric" id="currentStreamDuration">—</div></div>
+      </div>
+      <div class="table-wrap"><table style="min-width:700px"><thead><tr><th>Viewer</th><th>Watch time</th><th>FNC earned</th><th>FNC spent</th><th>Net FNC</th><th>Current balance</th></tr></thead><tbody id="currentStreamViewerList"><tr><td colspan="6">Waiting for stream data…</td></tr></tbody></table></div>
+    </div>
+    <div class="section" style="margin-top:20px">
+      <div class="top" style="align-items:center"><div><div class="eyebrow">STREAM ARCHIVE</div><h2>Per-stream results</h2><p>Each completed live is grouped once. Select a stream to see exactly what each viewer earned during that broadcast.</p></div></div>
+      <div class="table-wrap"><table style="min-width:760px"><thead><tr><th>Stream date</th><th>Status</th><th>Duration</th><th>Viewers</th><th>FNC earned</th><th>FNC spent</th><th>Details</th></tr></thead><tbody id="streamHistoryList"><tr><td colspan="7">Loading stream history…</td></tr></tbody></table></div>
+      <div id="selectedStreamPanel" style="margin-top:18px">
+        <h2 id="selectedStreamTitle">Select a stream</h2>
+        <p id="selectedStreamMeta">Viewer totals will appear here.</p>
+        <div class="table-wrap"><table style="min-width:700px"><thead><tr><th>Viewer</th><th>Watch time</th><th>FNC earned during stream</th><th>FNC spent during stream</th><th>Net FNC</th><th>Current balance</th></tr></thead><tbody id="selectedStreamViewerList"><tr><td colspan="6">Choose a stream above.</td></tr></tbody></table></div>
+      </div>
+    </div>
+    <div class="section" style="margin-top:20px">
+      <div class="eyebrow">VIEWER PERFORMANCE</div><h2>Viewer FNC statistics</h2>
+      <p>Aggregated by viewer for the selected period. No minute-by-minute rows.</p>
+      <div class="form-grid">
+        <div class="field"><label>Period</label><select id="transactionPeriod"><option value="today">Today</option><option value="week" selected>This week</option><option value="30d">Last 30 days</option></select></div>
+        <div class="field"><label>Search viewer</label><input id="transactionSearch" placeholder="Twitch username"></div>
+        <div class="field"><label>Sort by</label><select id="transactionSort"><option value="earned">FNC earned</option><option value="spent">FNC spent</option><option value="net">Net FNC</option><option value="balance">Current balance</option><option value="watch">Watch time</option><option value="name">Username</option></select></div>
+      </div>
+      <div class="table-wrap"><table style="min-width:850px"><thead><tr><th>Viewer</th><th>FNC earned</th><th>FNC spent</th><th>Net FNC</th><th>Current balance</th><th>XP</th><th>Watch time (period)</th></tr></thead><tbody id="transactionSummaryList"><tr><td colspan="7">Loading viewer statistics…</td></tr></tbody></table></div>
+      <div id="transactionAnalyticsStatus" class="notice" style="display:none"></div>
+    </div>
+    <details class="section" style="margin-top:20px">
+      <summary style="cursor:pointer;font-weight:800">TECHNICAL TRANSACTION LOG — LATEST 200 EVENTS</summary>
+      <p>For troubleshooting only. Watch FNC/XP minute records are kept here, outside the main statistics.</p>
       <div class="form-grid">
         <div class="field"><label>Type</label><select id="transactionType"><option value="">All types</option><option>watch</option><option>watch_xp</option><option>watch_fnc</option><option>chat</option><option>subscription</option><option>bits</option><option>kicks</option><option>donation</option><option>raid</option><option>redemption</option><option>admin_adjustment</option><option>import</option></select></div>
         <div class="field"><label>Platform</label><select id="transactionPlatform"><option value="">All</option><option value="twitch">Twitch</option><option value="kick">Kick</option></select></div>
       </div>
-      <div class="actions"><button class="btn primary" id="loadTransactionDetails">LOAD LATEST TRANSACTIONS</button><button class="btn" id="clearTransactions">CLEAR FILTERS</button></div>
-      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Viewer</th><th>Type</th><th>Amount</th><th>Platform</th><th>Source</th><th>Event ID</th></tr></thead><tbody id="transactionList"><tr><td colspan="7">Open this section and load the detailed log when needed.</td></tr></tbody></table></div>
+      <div class="actions"><button class="btn primary" id="loadTransactionDetails">LOAD TECHNICAL LOG</button><button class="btn" id="clearTransactions">CLEAR LOG FILTERS</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Viewer</th><th>Type</th><th>Amount</th><th>Platform</th><th>Source</th><th>Event ID</th></tr></thead><tbody id="transactionList"><tr><td colspan="7">Open this section and load the technical log only when needed.</td></tr></tbody></table></div>
     </details>
   </div>
 </section>
+
+<style id="fnc-analytics-v2">
+#transactions .cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+#transactions .card{min-width:0}
+#transactions .metric{font-size:clamp(25px,3vw,36px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#transactions .section{scroll-margin-top:20px}
+#transactions .table-wrap{max-height:520px;overflow:auto}
+#transactions tbody tr[data-stream-id]{cursor:pointer}
+#transactions tbody tr[data-stream-id]:hover{background:rgba(17,217,247,.07)}
+#transactions .stream-selected{background:rgba(17,217,247,.1)}
+#transactions .stream-status-live{color:var(--ok);font-weight:800}
+#transactions .stream-status-ended{color:var(--muted)}
+#transactions .analytics-net-positive{color:var(--ok)}
+#transactions .analytics-net-negative{color:var(--danger)}
+@media(max-width:900px){#transactions .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#transactions .cards{grid-template-columns:1fr 1fr}#transactions .section{padding:15px}#transactions .top{align-items:flex-start!important;flex-direction:column}}
+</style>
 
 <section id="fnc-settings" class="panel">
       <div class="section">
@@ -1990,43 +2039,180 @@ async function processRedemption(id,action){
  const s=document.getElementById('redemptionStatus');s.style.display='block';s.style.borderLeftColor=error?'var(--danger)':'var(--ok)';s.textContent=error?'Action failed: '+error.message:(action==='approve'?'Redemption approved.':'Redemption rejected, FNC refunded and stock restored.');
  if(!error){await loadRedemptions();await refreshDashboard();await loadAdminLogs();}
 }
+let transactionAnalyticsData = null;
+let selectedAnalyticsStreamId = null;
+let transactionAnalyticsRefreshTimer = null;
+
+function analyticsLocalStart(date){
+ const d=new Date(date.getFullYear(),date.getMonth(),date.getDate());
+ return d.toISOString();
+}
+function analyticsPeriodBounds(){
+ const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ const week=new Date(today);week.setDate(week.getDate()-((week.getDay()+6)%7));
+ const thirty=new Date(today);thirty.setDate(thirty.getDate()-29);
+ return {now,today,week,thirty};
+}
+function analyticsNum(v){const n=Number(v);return Number.isFinite(n)?n:0;}
+function analyticsFmt(v){return analyticsNum(v).toLocaleString();}
+function analyticsDuration(minutes){
+ const n=Math.max(0,Math.round(analyticsNum(minutes)));
+ const h=Math.floor(n/60),m=n%60;
+ return h? h+"h "+m+"m":m+"m";
+}
+async function analyticsFetchAll(makeQuery,label){
+ const rows=[],pageSize=1000,maxPages=40;
+ for(let page=0;page<maxPages;page++){
+   const {data,error}=await makeQuery().range(page*pageSize,(page+1)*pageSize-1);
+   if(error)throw new Error((label||"Data")+" — "+error.message);
+   const batch=data||[];rows.push(...batch);
+   if(batch.length<pageSize)break;
+ }
+ return rows;
+}
+function analyticsSetMetric(id,value){
+ const el=document.getElementById(id);if(el)el.textContent=analyticsFmt(value);
+}
+function analyticsUserMap(){
+ return new Map((transactionAnalyticsData?.users||[]).map(u=>[u.id,u]));
+}
+function analyticsBuildStreamGroups(){
+ const data=transactionAnalyticsData;if(!data)return [];
+ const streams=new Map();
+ (data.streams||[]).forEach(s=>{
+   if(!s.stream_id)return;
+   streams.set(s.stream_id,{id:s.stream_id,start:s.started_at,end:s.ended_at,viewers:new Map(),earned:0,spent:0});
+ });
+ (data.sessions||[]).forEach(s=>{
+   if(!s.twitch_stream_id)return;
+   let g=streams.get(s.twitch_stream_id);
+   if(!g){g={id:s.twitch_stream_id,start:s.twitch_stream_started_at||s.joined_at,end:null,viewers:new Map(),earned:0,spent:0};streams.set(s.twitch_stream_id,g);}
+   const uid=s.user_id;if(!uid)return;
+   let v=g.viewers.get(uid);
+   if(!v){v={userId:uid,watchMinutes:0,earned:0,spent:0};g.viewers.set(uid,v);}
+   v.watchMinutes+=analyticsNum(s.active_minutes);
+ });
+ const txs=data.transactions||[];
+ streams.forEach(g=>{
+   const start=new Date(g.start||0).getTime(),end=g.end?new Date(g.end).getTime():Date.now();
+   txs.forEach(t=>{
+     const ts=new Date(t.created_at).getTime();
+     if(!t.user_id||ts<start||ts>end||t.type==="watch_xp")return;
+     const amount=analyticsNum(t.amount);
+     if(!amount)return;
+     let v=g.viewers.get(t.user_id);
+     if(!v){v={userId:t.user_id,watchMinutes:0,earned:0,spent:0};g.viewers.set(t.user_id,v);}
+     if(amount>0){v.earned+=amount;g.earned+=amount;}
+     else{v.spent+=Math.abs(amount);g.spent+=Math.abs(amount);}
+   });
+ });
+ return [...streams.values()].sort((a,b)=>new Date(b.start||0)-new Date(a.start||0));
+}
+function analyticsRenderViewerRows(){
+ const data=transactionAnalyticsData,tbody=document.getElementById("transactionSummaryList");if(!data||!tbody)return;
+ const bounds=analyticsPeriodBounds(),period=document.getElementById("transactionPeriod")?.value||"week";
+ const from=period==="today"?bounds.today:period==="30d"?bounds.thirty:bounds.week;
+ const term=(document.getElementById("transactionSearch")?.value||"").trim().toLowerCase();
+ const sort=document.getElementById("transactionSort")?.value||"earned";
+ const users=analyticsUserMap(),agg=new Map();
+ (data.transactions||[]).forEach(t=>{
+   const ts=new Date(t.created_at);if(ts<from||t.type==="watch_xp"||!t.user_id)return;
+   const amount=analyticsNum(t.amount);if(!amount)return;
+   let a=agg.get(t.user_id);if(!a){a={earned:0,spent:0};agg.set(t.user_id,a);}
+   if(amount>0)a.earned+=amount;else a.spent+=Math.abs(amount);
+ });
+ const watch=new Map();
+ (data.sessions||[]).forEach(s=>{
+   const t=new Date(s.twitch_stream_started_at||s.joined_at);if(t<from)return;
+   watch.set(s.user_id,(watch.get(s.user_id)||0)+analyticsNum(s.active_minutes));
+ });
+ let rows=[...agg.entries()].map(([id,a])=>{
+   const u=users.get(id)||{};
+   return {id,name:u.twitch_username||"Unknown viewer",earned:a.earned,spent:a.spent,net:a.earned-a.spent,balance:analyticsNum(u.fnc_points),xp:analyticsNum(u.xp),watch:watch.get(id)||0};
+ }).filter(x=>!term||x.name.toLowerCase().includes(term));
+ const sorters={earned:(a,b)=>b.earned-a.earned,spent:(a,b)=>b.spent-a.spent,net:(a,b)=>b.net-a.net,balance:(a,b)=>b.balance-a.balance,watch:(a,b)=>b.watch-a.watch,name:(a,b)=>a.name.localeCompare(b.name)};
+ rows.sort(sorters[sort]||sorters.earned);
+ tbody.innerHTML=rows.map(x=>'<tr><td><strong>'+escapeHtml(x.name)+'</strong></td><td>'+analyticsFmt(x.earned)+'</td><td>'+analyticsFmt(x.spent)+'</td><td class="'+(x.net>=0?'analytics-net-positive':'analytics-net-negative')+'">'+(x.net>0?'+':'')+analyticsFmt(x.net)+'</td><td>'+analyticsFmt(x.balance)+'</td><td>'+analyticsFmt(x.xp)+'</td><td>'+analyticsDuration(x.watch)+'</td></tr>').join("")||'<tr><td colspan="7">No FNC activity in this period.</td></tr>';
+}
+function analyticsRenderStreamDetail(streamId){
+ const streams=analyticsBuildStreamGroups(),g=streams.find(x=>x.id===streamId),tbody=document.getElementById("selectedStreamViewerList"),users=analyticsUserMap();
+ if(!tbody)return;
+ if(!g){tbody.innerHTML='<tr><td colspan="6">Select a stream above.</td></tr>';return;}
+ const duration=Math.max(0,Math.round(((g.end?new Date(g.end).getTime():Date.now())-new Date(g.start||Date.now()).getTime())/60000));
+ const title=document.getElementById("selectedStreamTitle"),meta=document.getElementById("selectedStreamMeta");
+ if(title)title.textContent="STREAM "+g.id;
+ if(meta)meta.textContent=(g.start?new Date(g.start).toLocaleString():"Date unavailable")+" • "+(g.end?"Completed":"LIVE")+" • "+analyticsDuration(duration)+" • "+g.viewers.size+" tracked viewers • "+analyticsFmt(g.earned)+" FNC earned • "+analyticsFmt(g.spent)+" FNC spent";
+ const rows=[...g.viewers.values()].map(v=>{const u=users.get(v.userId)||{};return {...v,name:u.twitch_username||"Unknown viewer",balance:analyticsNum(u.fnc_points),net:v.earned-v.spent};}).sort((a,b)=>b.earned-a.earned);
+ tbody.innerHTML=rows.map(v=>'<tr><td><strong>'+escapeHtml(v.name)+'</strong></td><td>'+analyticsDuration(v.watchMinutes)+'</td><td>'+analyticsFmt(v.earned)+'</td><td>'+analyticsFmt(v.spent)+'</td><td class="'+(v.net>=0?'analytics-net-positive':'analytics-net-negative')+'">'+(v.net>0?'+':'')+analyticsFmt(v.net)+'</td><td>'+analyticsFmt(v.balance)+'</td></tr>').join("")||'<tr><td colspan="6">No viewer activity recorded for this stream.</td></tr>';
+ document.querySelectorAll("#streamHistoryList tr[data-stream-id]").forEach(tr=>tr.classList.toggle("stream-selected",tr.dataset.streamId===streamId));
+}
+function analyticsRenderStreams(){
+ const streams=analyticsBuildStreamGroups(),tbody=document.getElementById("streamHistoryList"),users=analyticsUserMap();
+ if(!tbody)return;
+ tbody.innerHTML=streams.slice(0,30).map(g=>{
+   const mins=Math.max(0,Math.round(((g.end?new Date(g.end).getTime():Date.now())-new Date(g.start||Date.now()).getTime())/60000));
+   const live=!g.end;
+   return '<tr data-stream-id="'+escapeHtml(g.id)+'"><td>'+ (g.start?new Date(g.start).toLocaleString():"—")+'</td><td class="'+(live?'stream-status-live':'stream-status-ended')+'">'+(live?"LIVE":"COMPLETED")+'</td><td>'+analyticsDuration(mins)+'</td><td>'+g.viewers.size+'</td><td>'+analyticsFmt(g.earned)+'</td><td>'+analyticsFmt(g.spent)+'</td><td><button class="btn" type="button" data-open-stream="'+escapeHtml(g.id)+'">VIEW</button></td></tr>';
+ }).join("")||'<tr><td colspan="7">No stream history found for the last 30 days.</td></tr>';
+ const live=streams.find(g=>!g.end),status=document.getElementById("currentStreamStatus"),badge=document.getElementById("currentStreamBadge");
+ if(status)status.textContent=live?"Live started "+new Date(live.start).toLocaleString()+" • auto-refresh every minute":"No active Twitch stream detected.";
+ if(badge){badge.textContent=live?"LIVE":"OFFLINE";badge.style.color=live?"var(--ok)":"var(--muted)";badge.style.borderColor=live?"rgba(60,231,165,.35)":"var(--line)";}
+ analyticsSetMetric("currentStreamViewers",live?live.viewers.size:0);
+ analyticsSetMetric("currentStreamEarned",live?live.earned:0);
+ analyticsSetMetric("currentStreamSpent",live?live.spent:0);
+ const dur=document.getElementById("currentStreamDuration");
+ if(dur)dur.textContent=live?analyticsDuration((Date.now()-new Date(live.start).getTime())/60000):"—";
+ const liveBody=document.getElementById("currentStreamViewerList");
+ if(liveBody){
+   if(!live)liveBody.innerHTML='<tr><td colspan="6">No live stream at the moment. Completed streams remain in the archive below.</td></tr>';
+   else{
+     const rows=[...live.viewers.values()].map(v=>{const u=users.get(v.userId)||{};return {...v,name:u.twitch_username||"Unknown viewer",balance:analyticsNum(u.fnc_points),net:v.earned-v.spent};}).sort((a,b)=>b.earned-a.earned);
+     liveBody.innerHTML=rows.map(v=>'<tr><td><strong>'+escapeHtml(v.name)+'</strong></td><td>'+analyticsDuration(v.watchMinutes)+'</td><td>'+analyticsFmt(v.earned)+'</td><td>'+analyticsFmt(v.spent)+'</td><td class="'+(v.net>=0?'analytics-net-positive':'analytics-net-negative')+'">'+(v.net>0?'+':'')+analyticsFmt(v.net)+'</td><td>'+analyticsFmt(v.balance)+'</td></tr>').join("")||'<tr><td colspan="6">No viewers tracked yet.</td></tr>';
+   }
+ }
+ if(live){selectedAnalyticsStreamId=live.id;analyticsRenderStreamDetail(live.id);}
+ else if(!selectedAnalyticsStreamId&&streams.length){selectedAnalyticsStreamId=streams[0].id;analyticsRenderStreamDetail(selectedAnalyticsStreamId);}
+}
+function analyticsRenderTotals(){
+ const data=transactionAnalyticsData;if(!data)return;
+ const b=analyticsPeriodBounds(),todayUsers=new Set(),weekUsers=new Set();
+ const totals={todayEarned:0,todaySpent:0,weekEarned:0,weekSpent:0};
+ (data.transactions||[]).forEach(t=>{
+   if(t.type==="watch_xp"||!t.user_id)return;
+   const amount=analyticsNum(t.amount),ts=new Date(t.created_at);
+   if(!amount)return;
+   if(ts>=b.today){todayUsers.add(t.user_id);if(amount>0)totals.todayEarned+=amount;else totals.todaySpent+=Math.abs(amount);}
+   if(ts>=b.week){weekUsers.add(t.user_id);if(amount>0)totals.weekEarned+=amount;else totals.weekSpent+=Math.abs(amount);}
+ });
+ analyticsSetMetric("transactionMetricTodayEarned",totals.todayEarned);
+ analyticsSetMetric("transactionMetricTodaySpent",totals.todaySpent);
+ analyticsSetMetric("transactionMetricWeekEarned",totals.weekEarned);
+ analyticsSetMetric("transactionMetricWeekSpent",totals.weekSpent);
+ analyticsSetMetric("transactionMetricTodayViewers",todayUsers.size);
+ analyticsSetMetric("transactionMetricWeekViewers",weekUsers.size);
+ analyticsSetMetric("transactionMetricTodayNet",totals.todayEarned-totals.todaySpent);
+ analyticsSetMetric("transactionMetricWeekNet",totals.weekEarned-totals.weekSpent);
+}
 async function loadTransactions(){
  if(!adminReady)return;
- const tbody=document.getElementById('transactionSummaryList');if(!tbody)return;
- tbody.innerHTML='<tr><td colspan="6">Loading viewer summary…</td></tr>';
+ const status=document.getElementById("transactionAnalyticsStatus"),tbody=document.getElementById("transactionSummaryList");
+ if(tbody)tbody.innerHTML='<tr><td colspan="7">Building FNC analytics…</td></tr>';
+ if(status){status.style.display="block";status.textContent="Loading aggregated activity for the last 30 days…";}
  try{
-   const {data,error}=await supabaseClient.from('users')
-     .select('id,twitch_username,total_fnc_earned,fnc_points,xp,level,total_watch_minutes,is_test')
-     .eq('is_test',false)
-     .order('total_fnc_earned',{ascending:false})
-     .limit(500);
-   if(error)throw error;
-   const term=(document.getElementById('transactionSearch')?.value||'').trim().toLowerCase();
-   const sort=document.getElementById('transactionSort')?.value||'earned';
-   const rows=(data||[]).filter(x=>!term||(x.twitch_username||'').toLowerCase().includes(term));
-   const numeric=(v)=>Number.isFinite(Number(v))?Number(v):0;
-   const totals=rows.reduce((a,x)=>({
-     earned:a.earned+numeric(x.total_fnc_earned),
-     balance:a.balance+numeric(x.fnc_points),
-     minutes:a.minutes+numeric(x.total_watch_minutes)
-   }),{earned:0,balance:0,minutes:0});
-   const metric=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=Number(value).toLocaleString();};
-   metric('transactionMetricViewers',rows.length);
-   metric('transactionMetricEarned',totals.earned);
-   metric('transactionMetricBalance',totals.balance);
-   const hours=document.getElementById('transactionMetricWatchHours');
-   if(hours)hours.textContent=(totals.minutes/60).toLocaleString(undefined,{maximumFractionDigits:1});
-   const sorters={
-     earned:(a,b)=>numeric(b.total_fnc_earned)-numeric(a.total_fnc_earned),
-     balance:(a,b)=>numeric(b.fnc_points)-numeric(a.fnc_points),
-     watch:(a,b)=>numeric(b.total_watch_minutes)-numeric(a.total_watch_minutes),
-     xp:(a,b)=>numeric(b.xp)-numeric(a.xp),
-     name:(a,b)=>(a.twitch_username||'').localeCompare(b.twitch_username||'')
-   };
-   rows.sort(sorters[sort]||sorters.earned);
-   tbody.innerHTML=rows.map(x=>'<tr><td>'+escapeHtml(x.twitch_username||'—')+'</td><td>'+numeric(x.total_fnc_earned).toLocaleString()+'</td><td>'+numeric(x.fnc_points).toLocaleString()+'</td><td>'+numeric(x.xp).toLocaleString()+'</td><td>'+numeric(x.level||1).toLocaleString()+'</td><td>'+(numeric(x.total_watch_minutes)/60).toLocaleString(undefined,{maximumFractionDigits:1})+' h</td></tr>').join('')||'<tr><td colspan="6">No viewers found.</td></tr>';
+   const b=analyticsPeriodBounds(),cutoff=analyticsLocalStart(b.thirty);
+   const [transactions,sessions,streams,users]=await Promise.all([
+     analyticsFetchAll(()=>supabaseClient.from("transactions").select("user_id,type,amount,source,created_at,platform").gte("created_at",cutoff).order("created_at",{ascending:true}),"Transactions"),
+     analyticsFetchAll(()=>supabaseClient.from("watch_sessions").select("id,user_id,platform,twitch_stream_id,twitch_stream_started_at,joined_at,last_seen_at,active_minutes,ended_at,is_subscriber,subscription_tier").gte("twitch_stream_started_at",cutoff).eq("platform","twitch").order("twitch_stream_started_at",{ascending:false}),"Watch sessions"),
+     analyticsFetchAll(()=>supabaseClient.from("twitch_streams").select("stream_id,started_at,ended_at").gte("started_at",cutoff).order("started_at",{ascending:false}),"Stream archive"),
+     analyticsFetchAll(()=>supabaseClient.from("users").select("id,twitch_username,fnc_points,xp,level,is_test").eq("is_test",false).order("twitch_username",{ascending:true}),"Viewer profiles")
+   ]);
+   transactionAnalyticsData={transactions,sessions,streams,users};
+   analyticsRenderTotals();analyticsRenderStreams();analyticsRenderViewerRows();
+   if(status)status.textContent="Updated "+new Date().toLocaleTimeString()+" • "+transactions.length.toLocaleString()+" FNC events aggregated • "+sessions.length.toLocaleString()+" watch sessions • "+streams.length.toLocaleString()+" streams. No balances or rewards were changed.";
+   if(!transactionAnalyticsRefreshTimer)transactionAnalyticsRefreshTimer=setInterval(()=>{if(adminReady&&document.visibilityState!=="hidden")loadTransactions();},60000);
  }catch(error){
-   tbody.innerHTML='<tr><td colspan="6">'+escapeHtml(error.message||'Could not load viewer summary.')+'</td></tr>';
+   if(tbody)tbody.innerHTML='<tr><td colspan="7">'+escapeHtml(error.message||"Could not load FNC analytics.")+'</td></tr>';
+   if(status){status.style.display="block";status.textContent="Analytics error: "+(error.message||"Unknown error");status.style.borderLeftColor="var(--danger)";}
  }
 }
 async function loadTransactionDetails(){
@@ -3002,10 +3188,12 @@ document.getElementById('refreshMissionStats')?.addEventListener('click',loadMis
 document.getElementById('refreshGoogleAnalytics')?.addEventListener('click',loadGoogleAnalytics);
 document.getElementById('loadRedemptions')?.addEventListener('click',loadRedemptions);
 document.getElementById('loadTransactions')?.addEventListener('click',loadTransactions);
-document.getElementById('transactionSort')?.addEventListener('change',loadTransactions);
+document.getElementById('transactionSort')?.addEventListener('change',analyticsRenderViewerRows);
+document.getElementById('transactionPeriod')?.addEventListener('change',analyticsRenderViewerRows);
+document.getElementById('transactionSearch')?.addEventListener('input',analyticsRenderViewerRows);
+document.getElementById('streamHistoryList')?.addEventListener('click',e=>{const b=e.target.closest('[data-open-stream]');const row=e.target.closest('tr[data-stream-id]');const id=b?.dataset.openStream||row?.dataset.streamId;if(id){selectedAnalyticsStreamId=id;analyticsRenderStreamDetail(id);}});
 document.getElementById('loadTransactionDetails')?.addEventListener('click',loadTransactionDetails);
-document.getElementById('clearTransactions')?.addEventListener('click',()=>{document.getElementById('transactionSearch').value='';document.getElementById('transactionType').value='';document.getElementById('transactionPlatform').value='';loadTransactions();const log=document.getElementById('transactionList');if(log)log.innerHTML='<tr><td colspan="7">Filters cleared. Load the detailed log when needed.</td></tr>';});
-document.getElementById('transactionSearch')?.addEventListener('keydown',e=>{if(e.key==='Enter')loadTransactions();});
+document.getElementById('clearTransactions')?.addEventListener('click',()=>{document.getElementById('transactionType').value='';document.getElementById('transactionPlatform').value='';loadTransactionDetails();});
 document.getElementById('loadGiveawayWinners')?.addEventListener('click',loadGiveawayWinners);
 document.getElementById('loadLeaderboard')?.addEventListener('click',loadLeaderboard);
 document.getElementById('refreshRewardAnalytics')?.addEventListener('click',loadRewardAnalytics);
