@@ -2082,7 +2082,7 @@ function analyticsBuildStreamGroups(){
  (data.sessions||[]).forEach(s=>{
    if(!s.twitch_stream_id)return;
    let g=streams.get(s.twitch_stream_id);
-   if(!g){g={id:s.twitch_stream_id,start:s.twitch_stream_started_at||s.joined_at,end:null,maxEnded:null,hasActiveSession:false,viewers:new Map(),earned:0,spent:0};streams.set(s.twitch_stream_id,g);}
+   if(!g){g={id:s.twitch_stream_id,start:s.twitch_stream_started_at||s.joined_at,end:null,maxEnded:null,maxSeen:null,hasActiveSession:false,viewers:new Map(),earned:0,spent:0};streams.set(s.twitch_stream_id,g);}
    const uid=s.user_id;
    if(uid){
      let v=g.viewers.get(uid);
@@ -2090,11 +2090,12 @@ function analyticsBuildStreamGroups(){
      v.watchMinutes+=analyticsNum(s.active_minutes);
    }
    const lastSeen=s.last_seen_at?new Date(s.last_seen_at).getTime():0;
+   if(lastSeen&&(!g.maxSeen||lastSeen>new Date(g.maxSeen).getTime()))g.maxSeen=s.last_seen_at;
    if(!s.ended_at&&lastSeen&&now-lastSeen<4*60*1000)g.hasActiveSession=true;
    if(s.ended_at&&(!g.maxEnded||new Date(s.ended_at)>new Date(g.maxEnded)))g.maxEnded=s.ended_at;
    if(!g.start||new Date(s.twitch_stream_started_at||s.joined_at)<new Date(g.start))g.start=s.twitch_stream_started_at||s.joined_at;
  });
- streams.forEach(g=>{g.end=g.hasActiveSession?null:(g.maxEnded||g.start);});
+ streams.forEach(g=>{g.end=g.hasActiveSession?null:(g.maxEnded||g.maxSeen||g.start);});
  const txs=data.transactions||[];
  streams.forEach(g=>{
    const start=new Date(g.start||0).getTime(),end=g.end?new Date(g.end).getTime():Date.now();
