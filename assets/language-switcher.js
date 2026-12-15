@@ -1,4 +1,4 @@
-/* AdhemSwag site language switcher: EN default, DZ and FR secondary. UI-only; no reward/auth logic. */
+/* AdhemSwag site language switcher: Algerian Darija default, EN and FR secondary. UI-only; no reward/auth logic. */
 (function () {
   'use strict';
   const KEY = 'adhemswag-language-v2';
