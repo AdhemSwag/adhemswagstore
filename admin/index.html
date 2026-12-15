@@ -690,7 +690,7 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
         <div class="card"><small>FNC SPENT DURING LIVE</small><div class="metric" id="currentStreamSpent">—</div></div>
         <div class="card"><small>STREAM DURATION</small><div class="metric" id="currentStreamDuration">—</div></div>
       </div>
-      <div class="table-wrap"><table style="min-width:700px"><thead><tr><th>Viewer</th><th>Watch time</th><th>FNC earned</th><th>FNC spent</th><th>Net FNC</th><th>Current balance</th></tr></thead><tbody id="currentStreamViewerList"><tr><td colspan="6">Waiting for stream data…</td></tr></tbody></table></div>
+      <div class="table-wrap"><table style="min-width:700px"><thead><tr><th>Viewer</th><th>Watch time</th><th>Watch FNC</th><th>Bonus FNC</th><th>Total earned</th><th>FNC spent</th><th>Net FNC</th><th>Current balance</th></tr></thead><tbody id="currentStreamViewerList"><tr><td colspan="6">Waiting for stream data…</td></tr></tbody></table></div>
     </div>
     <div class="section" style="margin-top:20px">
       <div class="top" style="align-items:center"><div><div class="eyebrow">STREAM ARCHIVE</div><h2>Per-stream results</h2><p>Each completed live is grouped once. Select a stream to see exactly what each viewer earned during that broadcast.</p></div></div>
@@ -698,7 +698,7 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
       <div id="selectedStreamPanel" style="margin-top:18px">
         <h2 id="selectedStreamTitle">Select a stream</h2>
         <p id="selectedStreamMeta">Viewer totals will appear here.</p>
-        <div class="table-wrap"><table style="min-width:700px"><thead><tr><th>Viewer</th><th>Watch time</th><th>FNC earned during stream</th><th>FNC spent during stream</th><th>Net FNC</th><th>Current balance</th></tr></thead><tbody id="selectedStreamViewerList"><tr><td colspan="6">Choose a stream above.</td></tr></tbody></table></div>
+        <div class="table-wrap"><table style="min-width:700px"><thead><tr><th>Viewer</th><th>Watch time</th><th>Watch FNC</th><th>Bonus FNC</th><th>Total earned</th><th>FNC spent</th><th>Net FNC</th><th>Current balance</th></tr></thead><tbody id="selectedStreamViewerList"><tr><td colspan="6">Choose a stream above.</td></tr></tbody></table></div>
       </div>
     </div>
     <div class="section" style="margin-top:20px">
@@ -2080,11 +2080,11 @@ function analyticsBuildStreamGroups(){
  (data.sessions||[]).forEach(s=>{
    if(!s.twitch_stream_id)return;
    let g=streams.get(s.twitch_stream_id);
-   if(!g){g={id:s.twitch_stream_id,start:s.twitch_stream_started_at||s.joined_at,end:null,maxEnded:null,maxSeen:null,hasActiveSession:false,viewers:new Map(),earned:0,spent:0};streams.set(s.twitch_stream_id,g);}
+   if(!g){g={id:s.twitch_stream_id,start:s.twitch_stream_started_at||s.joined_at,end:null,maxEnded:null,maxSeen:null,hasActiveSession:false,viewers:new Map(),earned:0,watchEarned:0,bonusEarned:0,spent:0};streams.set(s.twitch_stream_id,g);}
    const uid=s.user_id;
    if(uid){
      let v=g.viewers.get(uid);
-     if(!v){v={userId:uid,watchMinutes:0,earned:0,spent:0};g.viewers.set(uid,v);}
+     if(!v){v={userId:uid,watchMinutes:0,earned:0,watchEarned:0,bonusEarned:0,spent:0};g.viewers.set(uid,v);}
      v.watchMinutes+=analyticsNum(s.active_minutes);
    }
    const lastSeen=s.last_seen_at?new Date(s.last_seen_at).getTime():0;
@@ -2102,8 +2102,8 @@ function analyticsBuildStreamGroups(){
      if(!t.user_id||ts<start||ts>end||t.type==="watch_xp")return;
      const amount=analyticsNum(t.amount);if(!amount)return;
      let v=g.viewers.get(t.user_id);
-     if(!v){v={userId:t.user_id,watchMinutes:0,earned:0,spent:0};g.viewers.set(t.user_id,v);}
-     if(amount>0){v.earned+=amount;g.earned+=amount;}
+     if(!v){v={userId:t.user_id,watchMinutes:0,earned:0,watchEarned:0,bonusEarned:0,spent:0};g.viewers.set(t.user_id,v);}
+     if(amount>0){v.earned+=amount;g.earned+=amount;if(t.type==="watch_fnc"&&(t.source==="watch"||t.source==="watch_session_aggregate")){v.watchEarned+=amount;g.watchEarned+=amount;}else{v.bonusEarned+=amount;g.bonusEarned+=amount;}}
      else{v.spent+=Math.abs(amount);g.spent+=Math.abs(amount);}
    });
  });
@@ -2138,13 +2138,13 @@ function analyticsRenderViewerRows(){
 function analyticsRenderStreamDetail(streamId){
  const streams=analyticsBuildStreamGroups(),g=streams.find(x=>x.id===streamId),tbody=document.getElementById("selectedStreamViewerList"),users=analyticsUserMap();
  if(!tbody)return;
- if(!g){tbody.innerHTML='<tr><td colspan="6">Select a stream above.</td></tr>';return;}
+ if(!g){tbody.innerHTML='<tr><td colspan="8">Select a stream above.</td></tr>';return;}
  const duration=Math.max(0,Math.round(((g.end?new Date(g.end).getTime():Date.now())-new Date(g.start||Date.now()).getTime())/60000));
  const title=document.getElementById("selectedStreamTitle"),meta=document.getElementById("selectedStreamMeta");
  if(title)title.textContent="STREAM "+g.id;
  if(meta)meta.textContent=(g.start?new Date(g.start).toLocaleString():"Date unavailable")+" • "+(g.end?"Completed":"LIVE")+" • "+analyticsDuration(duration)+" • "+g.viewers.size+" tracked viewers • "+analyticsFmt(g.earned)+" FNC earned • "+analyticsFmt(g.spent)+" FNC spent";
  const rows=[...g.viewers.values()].map(v=>{const u=users.get(v.userId)||{};return {...v,name:u.twitch_username||"Unknown viewer",balance:analyticsNum(u.fnc_points),net:v.earned-v.spent};}).sort((a,b)=>b.earned-a.earned);
- tbody.innerHTML=rows.map(v=>'<tr><td><strong>'+escapeHtml(v.name)+'</strong></td><td>'+analyticsDuration(v.watchMinutes)+'</td><td>'+analyticsFmt(v.earned)+'</td><td>'+analyticsFmt(v.spent)+'</td><td class="'+(v.net>=0?'analytics-net-positive':'analytics-net-negative')+'">'+(v.net>0?'+':'')+analyticsFmt(v.net)+'</td><td>'+analyticsFmt(v.balance)+'</td></tr>').join("")||'<tr><td colspan="6">No viewer activity recorded for this stream.</td></tr>';
+ tbody.innerHTML=rows.map(v=>'<tr><td><strong>'+escapeHtml(v.name)+'</strong></td><td>'+analyticsDuration(v.watchMinutes)+'</td><td>'+analyticsFmt(v.watchEarned)+'</td><td>'+analyticsFmt(v.bonusEarned)+'</td><td>'+analyticsFmt(v.earned)+'</td><td>'+analyticsFmt(v.spent)+'</td><td class="'+(v.net>=0?'analytics-net-positive':'analytics-net-negative')+'">'+(v.net>0?'+':'')+analyticsFmt(v.net)+'</td><td>'+analyticsFmt(v.balance)+'</td></tr>').join("")||'<tr><td colspan="8">No viewer activity recorded for this stream.</td></tr>';
  document.querySelectorAll("#streamHistoryList tr[data-stream-id]").forEach(tr=>tr.classList.toggle("stream-selected",tr.dataset.streamId===streamId));
 }
 function analyticsRenderStreams(){
@@ -2168,7 +2168,7 @@ function analyticsRenderStreams(){
    if(!live)liveBody.innerHTML='<tr><td colspan="6">No live stream at the moment. Completed streams remain in the archive below.</td></tr>';
    else{
      const rows=[...live.viewers.values()].map(v=>{const u=users.get(v.userId)||{};return {...v,name:u.twitch_username||"Unknown viewer",balance:analyticsNum(u.fnc_points),net:v.earned-v.spent};}).sort((a,b)=>b.earned-a.earned);
-     liveBody.innerHTML=rows.map(v=>'<tr><td><strong>'+escapeHtml(v.name)+'</strong></td><td>'+analyticsDuration(v.watchMinutes)+'</td><td>'+analyticsFmt(v.earned)+'</td><td>'+analyticsFmt(v.spent)+'</td><td class="'+(v.net>=0?'analytics-net-positive':'analytics-net-negative')+'">'+(v.net>0?'+':'')+analyticsFmt(v.net)+'</td><td>'+analyticsFmt(v.balance)+'</td></tr>').join("")||'<tr><td colspan="6">No viewers tracked yet.</td></tr>';
+     liveBody.innerHTML=rows.map(v=>'<tr><td><strong>'+escapeHtml(v.name)+'</strong></td><td>'+analyticsDuration(v.watchMinutes)+'</td><td>'+analyticsFmt(v.watchEarned)+'</td><td>'+analyticsFmt(v.bonusEarned)+'</td><td>'+analyticsFmt(v.earned)+'</td><td>'+analyticsFmt(v.spent)+'</td><td class="'+(v.net>=0?'analytics-net-positive':'analytics-net-negative')+'">'+(v.net>0?'+':'')+analyticsFmt(v.net)+'</td><td>'+analyticsFmt(v.balance)+'</td></tr>').join("")||'<tr><td colspan="8">No viewers tracked yet.</td></tr>';
    }
  }
  if(live){selectedAnalyticsStreamId=live.id;analyticsRenderStreamDetail(live.id);}
