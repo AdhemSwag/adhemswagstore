@@ -667,7 +667,7 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
     <section id="transactions" class="panel">
   <div class="section">
     <div class="top" style="align-items:center">
-      <div><div class="eyebrow">FNC PERFORMANCE CENTER</div><h2>Transactions <span style="color:var(--cyan)">ANALYTICS</span></h2><p>Real totals by viewer and by stream. Minute-level watch records are aggregated and never shown in the main dashboard.</p></div>
+      <div><div class="eyebrow">FNC PERFORMANCE CENTER</div><h2>Transactions <span style="color:var(--cyan)">ANALYTICS</span></h2><p>Real totals by viewer and by stream. Minute-level watch records are aggregated. Chat XP is tracked separately and never counted as FNC.</p></div>
       <button class="btn primary" id="loadTransactions">REFRESH ANALYTICS</button>
     </div>
     <div class="cards" style="margin-top:20px">
@@ -716,7 +716,7 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
       <summary style="cursor:pointer;font-weight:800">TECHNICAL TRANSACTION LOG — LATEST 200 EVENTS</summary>
       <p>For troubleshooting only. Watch FNC/XP minute records are kept here, outside the main statistics.</p>
       <div class="form-grid">
-        <div class="field"><label>Type</label><select id="transactionType"><option value="">All types</option><option>watch</option><option>watch_xp</option><option>watch_fnc</option><option>chat</option><option>subscription</option><option>bits</option><option>kicks</option><option>donation</option><option>raid</option><option>redemption</option><option>admin_adjustment</option><option>import</option></select></div>
+        <div class="field"><label>Type</label><select id="transactionType"><option value="">All types</option><option>watch</option><option>watch_xp</option><option>watch_fnc</option><option value="chat">Chat XP (not FNC)</option><option>subscription</option><option>bits</option><option>kicks</option><option>donation</option><option>raid</option><option>redemption</option><option>admin_adjustment</option><option>import</option></select></div>
         <div class="field"><label>Platform</label><select id="transactionPlatform"><option value="">All</option><option value="twitch">Twitch</option><option value="kick">Kick</option></select></div>
       </div>
       <div class="actions"><button class="btn primary" id="loadTransactionDetails">LOAD TECHNICAL LOG</button><button class="btn" id="clearTransactions">CLEAR LOG FILTERS</button></div>
@@ -2247,7 +2247,7 @@ async function loadTransactionDetails(){
      um=new Map((us.data||[]).map(x=>[x.id,x]));
    }
    const rows=(data||[]).filter(x=>!term||(um.get(x.user_id)?.twitch_username||'').toLowerCase().includes(term));
-   tbody.innerHTML=rows.map(x=>'<tr><td>'+new Date(x.created_at).toLocaleString()+'</td><td>'+escapeHtml(um.get(x.user_id)?.twitch_username||'—')+'</td><td>'+escapeHtml(x.type||'—')+'</td><td>'+Number(x.amount||0).toLocaleString()+'</td><td>'+escapeHtml(x.platform||'—')+'</td><td>'+escapeHtml(x.source||'—')+'</td><td>'+escapeHtml(x.external_event_id||'—')+'</td></tr>').join('')||'<tr><td colspan="7">No transactions found in the latest 200 records.</td></tr>';
+   tbody.innerHTML=rows.map(x=>'<tr><td>'+new Date(x.created_at).toLocaleString()+'</td><td>'+escapeHtml(um.get(x.user_id)?.twitch_username||'—')+'</td><td>'+escapeHtml(x.type==='chat'?'Chat XP (not FNC)':(x.type||'—'))+'</td><td>'+Number(x.amount||0).toLocaleString()+'</td><td>'+escapeHtml(x.platform||'—')+'</td><td>'+escapeHtml(x.source||'—')+'</td><td>'+escapeHtml(x.external_event_id||'—')+'</td></tr>').join('')||'<tr><td colspan="7">No transactions found in the latest 200 records.</td></tr>';
  }catch(error){
    tbody.innerHTML='<tr><td colspan="7">'+escapeHtml(error.message||'Could not load transaction details.')+'</td></tr>';
  }
