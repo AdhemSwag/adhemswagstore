@@ -40,7 +40,7 @@
   retryPriceButton.addEventListener('click',()=>loadVariantPrices());
 
   const rangeButtons=[...document.querySelectorAll('#skinHistoryRanges button')],wears=['Factory New','Minimal Wear','Field-Tested','Well-Worn','Battle-Scarred'];
-  const labels={steam:'Steam',skinport:'Skinport',buff:'BUFF163',youpin:'YouPin',csfloat:'CSFloat'};
+  const labels={steam:'Steam',skinport:'Skinport',buff:'BUFF163',youpin:'YouPin',csfloat:'CSFloat',waxpeer:'Waxpeer'};
   const OPEN_SKIN_API='https://lpmocfdfpebcaseffugg.supabase.co/functions/v1/cs2-open-skin-market';
   let activeSkinName='',activeMarketHashName='',activeItemType='weapon',activeWear='Field-Tested',priceRequest=0,historyRequest=0,historyRange=30,variantPrices={},variantSources={},variantErrors={},displayCurrency='USD',eurUsdRate=null;
   try{const v=localStorage.getItem('adhem_skins_currency');if(v==='USD'||v==='EUR')displayCurrency=v;}catch(_){}
