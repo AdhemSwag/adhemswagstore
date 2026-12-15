@@ -1,4 +1,4 @@
-/* AdhemSwag site language switcher: EN default, DZ and FR secondary. UI-only; no reward/auth logic. */
+/* AdhemSwag site language switcher: Algerian Darija default, EN and FR secondary. UI-only; no reward/auth logic. */
 (function () {
   'use strict';
   const KEY = 'adhemswag-language-v2';
@@ -1322,11 +1322,34 @@
 
   };
 
+  // Shared navigation, site shell and sponsor labels (brand names remain unchanged).
+  Object.assign(translations.dz, {
+    'GENERAL':'الرئيسية',
+    'REWARDS':'الجوائز',
+    'MINIGAMES':'الميني ڨيمز',
+    'CS2':'CS2',
+    'COMMUNITY':'الكوميونيتي',
+    'SOCIAL':'السوشيال',
+    'MORE':'المزيد',
+    'SPONSORED':'إعلان ممول',
+    'Close sponsor':'غلق الإعلان',
+    'Home':'الرئيسية',
+    'Dashboard':'لوحة التحكم',
+    'Profile':'البروفايل',
+    'My Profile':'البروفايل تاعي',
+    'Settings':'الإعدادات',
+    'Transactions':'المعاملات',
+    'FNC ECONOMY':'اقتصاد FNC',
+    'Contact':'اتصل بينا',
+    'All rights reserved.':'جميع الحقوق محفوظة.'
+  });
+
+
   const labels = { dz: 'DZ', en: 'EN', fr: 'FR' };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function getLang() {
-    try { const v = localStorage.getItem(KEY); return ['en','dz','fr'].includes(v) ? v : 'en'; }
-    catch (_) { return 'en'; }
+    try { const v = localStorage.getItem(KEY); return ['en','dz','fr'].includes(v) ? v : 'dz'; }
+    catch (_) { return 'dz'; }
   }
   const textNodeState = new WeakMap();
   function translateTextNode(node, lang) {
