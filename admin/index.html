@@ -2126,7 +2126,7 @@ function analyticsRenderViewerRows(){
  });
  const watch=new Map();
  (data.sessions||[]).forEach(s=>{
-   const t=new Date(s.twitch_stream_started_at||s.joined_at);if(t<from)return;
+   const t=new Date(s.joined_at||s.twitch_stream_started_at);if(t<from)return;
    watch.set(s.user_id,(watch.get(s.user_id)||0)+analyticsNum(s.active_minutes));
  });
  let rows=[...agg.entries()].map(([id,a])=>{
@@ -2158,8 +2158,8 @@ function analyticsRenderStreams(){
    return '<tr data-stream-id="'+escapeHtml(g.id)+'"><td>'+ (g.start?new Date(g.start).toLocaleString():"—")+'</td><td class="'+(live?'stream-status-live':'stream-status-ended')+'">'+(live?"LIVE":"COMPLETED")+'</td><td>'+analyticsDuration(mins)+'</td><td>'+g.viewers.size+'</td><td>'+analyticsFmt(g.earned)+'</td><td>'+analyticsFmt(g.spent)+'</td><td><button class="btn" type="button" data-open-stream="'+escapeHtml(g.id)+'">VIEW</button></td></tr>';
  }).join("")||'<tr><td colspan="7">No stream history found for the last 30 days.</td></tr>';
  const live=streams.find(g=>!g.end),status=document.getElementById("currentStreamStatus"),badge=document.getElementById("currentStreamBadge");
- if(status)status.textContent=live?"Live started "+new Date(live.start).toLocaleString()+" • auto-refresh every minute":"No active Twitch stream detected.";
- if(badge){badge.textContent=live?"LIVE":"OFFLINE";badge.style.color=live?"var(--ok)":"var(--muted)";badge.style.borderColor=live?"rgba(60,231,165,.35)":"var(--line)";}
+ if(status)status.textContent=live?"Active viewer session on stream started "+new Date(live.start).toLocaleString()+" • auto-refresh every minute":"No active viewer session at this moment. Stream status is not inferred from an empty viewer list.";
+ if(badge){badge.textContent=live?"LIVE SESSION":"NO ACTIVE SESSION";badge.style.color=live?"var(--ok)":"var(--muted)";badge.style.borderColor=live?"rgba(60,231,165,.35)":"var(--line)";}
  analyticsSetMetric("currentStreamViewers",live?live.viewers.size:0);
  analyticsSetMetric("currentStreamEarned",live?live.earned:0);
  analyticsSetMetric("currentStreamSpent",live?live.spent:0);
@@ -2219,7 +2219,7 @@ async function loadTransactions(){
    }
    const sessionFnc=sessions.filter(s=>!s.is_subscriber).map(s=>({
      user_id:s.user_id,type:"watch_fnc",source:"watch_session_aggregate",amount:analyticsNum(s.active_minutes),
-     created_at:s.twitch_stream_started_at||s.joined_at,platform:"twitch"
+     created_at:s.joined_at||s.twitch_stream_started_at,platform:"twitch"
    })).filter(x=>x.user_id&&x.amount>0);
    transactions.push(...sessionFnc);
    transactionAnalyticsData={transactions,sessions,streams,users};
