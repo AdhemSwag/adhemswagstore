@@ -2209,13 +2209,18 @@ async function loadTransactions(){
      Promise.resolve([]),
      analyticsFetchAll(()=>supabaseClient.from("users").select("id,twitch_username,fnc_points,xp,level,is_test").eq("is_test",false).order("twitch_username",{ascending:true}),"Viewer profiles")
    ]);
-   // Replace thousands of minute-level watch_fnc rows with one exact aggregate per viewer session.
-   // active_minutes × the fixed Twitch tier multiplier matches the recorded watch_fnc totals.
-   const sessionFnc=sessions.map(s=>{
-     const tier=analyticsNum(s.subscription_tier);
-     const multiplier=s.is_subscriber?({1:2,2:3,3:4}[tier]||1):1;
-     return {user_id:s.user_id,type:"watch_fnc",source:"watch_session_aggregate",amount:analyticsNum(s.active_minutes)*multiplier,created_at:s.twitch_stream_started_at||s.joined_at,platform:"twitch"};
-   }).filter(x=>x.user_id&&x.amount>0);
+   // Keep exact tick transactions only for subscriber sessions, where the tier can change mid-stream.
+   // All regular viewer sessions are represented by one aggregated row (active_minutes × 1 FNC).
+   const subscriberSessionIds=sessions.filter(s=>s.is_subscriber).map(s=>s.id);
+   let subscriberWatchRows=[];
+   if(subscriberSessionIds.length){
+     subscriberWatchRows=await analyticsFetchAll(()=>supabaseClient.from("transactions").select("user_id,type,amount,source,created_at,platform,metadata").eq("type","watch_fnc").eq("source","watch").in("metadata->>session_id",subscriberSessionIds),"Subscriber watch rewards");
+     transactions.push(...subscriberWatchRows);
+   }
+   const sessionFnc=sessions.filter(s=>!s.is_subscriber).map(s=>({
+     user_id:s.user_id,type:"watch_fnc",source:"watch_session_aggregate",amount:analyticsNum(s.active_minutes),
+     created_at:s.twitch_stream_started_at||s.joined_at,platform:"twitch"
+   })).filter(x=>x.user_id&&x.amount>0);
    transactions.push(...sessionFnc);
    transactionAnalyticsData={transactions,sessions,streams,users};
    analyticsRenderTotals();analyticsRenderStreams();analyticsRenderViewerRows();
