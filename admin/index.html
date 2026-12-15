@@ -1318,7 +1318,6 @@ async function verifyAdmin() {
     updateLoader(82,'LOADING REDEMPTIONS & TRANSACTIONS…');
     await loadRedemptions();
     startRedemptionNotifications();
-    await loadTransactions();
     updateLoader(90,'LOADING LEADERBOARD & MEDIA…');
     await loadLeaderboard();
     await loadMedia();
@@ -2041,7 +2040,6 @@ async function processRedemption(id,action){
 }
 let transactionAnalyticsData = null;
 let selectedAnalyticsStreamId = null;
-let transactionAnalyticsRefreshTimer = null;
 
 function analyticsLocalStart(date){
  const d=new Date(date.getFullYear(),date.getMonth(),date.getDate());
@@ -2224,8 +2222,7 @@ async function loadTransactions(){
    transactions.push(...sessionFnc);
    transactionAnalyticsData={transactions,sessions,streams,users};
    analyticsRenderTotals();analyticsRenderStreams();analyticsRenderViewerRows();
-   if(status)status.textContent="Updated "+new Date().toLocaleTimeString()+" • "+transactions.length.toLocaleString()+" FNC events aggregated • "+sessions.length.toLocaleString()+" watch sessions • "+streams.length.toLocaleString()+" streams. No balances or rewards were changed.";
-   if(!transactionAnalyticsRefreshTimer)transactionAnalyticsRefreshTimer=setInterval(()=>{if(adminReady&&document.visibilityState!=="hidden")loadTransactions();},60000);
+   if(status)status.textContent="Updated "+new Date().toLocaleTimeString()+" • "+transactions.length.toLocaleString()+" aggregated FNC records • "+sessions.length.toLocaleString()+" watch sessions. Manual refresh only to protect the Free database quota.";
  }catch(error){
    if(tbody)tbody.innerHTML='<tr><td colspan="7">'+escapeHtml(error.message||"Could not load FNC analytics.")+'</td></tr>';
    if(status){status.style.display="block";status.textContent="Analytics error: "+(error.message||"Unknown error");status.style.borderLeftColor="var(--danger)";}
@@ -3204,6 +3201,7 @@ document.getElementById('refreshMissionStats')?.addEventListener('click',loadMis
 document.getElementById('refreshGoogleAnalytics')?.addEventListener('click',loadGoogleAnalytics);
 document.getElementById('loadRedemptions')?.addEventListener('click',loadRedemptions);
 document.getElementById('loadTransactions')?.addEventListener('click',loadTransactions);
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.panel==='transactions'&&!transactionAnalyticsData)loadTransactions();}));
 document.getElementById('transactionSort')?.addEventListener('change',analyticsRenderViewerRows);
 document.getElementById('transactionPeriod')?.addEventListener('change',analyticsRenderViewerRows);
 document.getElementById('transactionSearch')?.addEventListener('input',analyticsRenderViewerRows);
