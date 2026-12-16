@@ -2229,7 +2229,7 @@ footer .footer-copy .row{margin:0;}
    }
    renderProducts();renderGoal();$('asgLogin').hidden=!!user;
    setStatus(!items.length?'No illustrated rewards available.':user?(goalId?'Saved goal. Progress updates automatically.':'Choose a reward to set your goal.'):'Choose a reward. Sign in to save your goal.');
-   if(user){window.setInterval(refreshBalance,60000);window.addEventListener('focus',refreshBalance);}
+   if(user){window.setInterval(refreshBalance,180000);window.addEventListener('focus',refreshBalance);}
   }catch(err){console.error('[AdhemSwag] skin goal load',err);setStatus('Could not load Store rewards. Please try again later.');}
  }
  init();
