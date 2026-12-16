@@ -395,7 +395,7 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
     <button class="nav-btn" data-panel="system">System</button>
     <button class="nav-btn" data-panel="stream-control-center">STREAM CONTROL</button>
     <button class="nav-btn" data-panel="watch-monitor">FNC Watch Monitoring</button>
-    <button class="nav-btn" data-panel="fnc-settings">FNC Points</button><button class="nav-btn" data-panel="leaderboard">Users / Member Management</button><button class="nav-btn" data-panel="media">Media</button><button class="nav-btn" data-panel="admin-access">Admin Access</button><button class="nav-btn" data-panel="reward-analytics">Reward Analytics</button><button class="nav-btn" data-panel="fnc-analytics">FNC Economy</button><button class="nav-btn" data-panel="security-audit">Security & Audit</button><button class="nav-btn" data-panel="operations">Operations</button>
+    <button class="nav-btn" data-panel="fnc-settings">FNC Points</button><button class="nav-btn" data-panel="live-codes">Live Codes</button><button class="nav-btn" data-panel="leaderboard">Users / Member Management</button><button class="nav-btn" data-panel="media">Media</button><button class="nav-btn" data-panel="admin-access">Admin Access</button><button class="nav-btn" data-panel="reward-analytics">Reward Analytics</button><button class="nav-btn" data-panel="fnc-analytics">FNC Economy</button><button class="nav-btn" data-panel="security-audit">Security & Audit</button><button class="nav-btn" data-panel="operations">Operations</button>
   </aside>
 
   <main class="main">
@@ -664,13 +664,36 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
 
     <section id="transactions" class="panel"><div class="section"><h2>Transactions</h2><p>Audit every points and activity transaction with quick totals and filters.</p><div class="cards" style="margin-top:18px"><div class="card"><small>RESULTS</small><div class="metric" id="transactionMetricCount">—</div></div><div class="card"><small>TOTAL AMOUNT</small><div class="metric" id="transactionMetricAmount">—</div></div><div class="card"><small>TWITCH</small><div class="metric" id="transactionMetricTwitch">—</div></div><div class="card"><small>KICK</small><div class="metric" id="transactionMetricKick">—</div></div></div><div class="form-grid"><div class="field"><label>Type</label><select id="transactionType"><option value="">All types</option><option>watch</option><option>watch_xp</option><option>watch_fnc</option><option>chat</option><option>subscription</option><option>bits</option><option>kicks</option><option>donation</option><option>raid</option><option>redemption</option><option>admin_adjustment</option><option>import</option></select></div><div class="field"><label>Platform</label><select id="transactionPlatform"><option value="">All</option><option value="twitch">Twitch</option><option value="kick">Kick</option></select></div><div class="field"><label>Search viewer</label><input id="transactionSearch" placeholder="Twitch username"></div></div><div class="actions"><button class="btn primary" id="loadTransactions">LOAD TRANSACTIONS</button><button class="btn" id="clearTransactions">CLEAR</button></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Viewer</th><th>Type</th><th>Amount</th><th>Platform</th><th>Source</th><th>Event ID</th></tr></thead><tbody id="transactionList"><tr><td colspan="7">Load to view transactions.</td></tr></tbody></table></div></div></section>
 
-<section id="fnc-settings" class="panel">
+
+<section id="live-codes" class="panel">
+  <div class="section">
+    <h2>LIVE <span style="color:var(--cyan)">CODES</span></h2>
+    <p>Create a code, share it in Twitch chat, and let a viewer redeem it once on their profile. No polling or automatic refresh: database requests happen only when you create, refresh, or disable a code.</p>
+    <div class="form-grid">
+      <div class="field"><label>FNC reward</label><input id="liveCodeReward" type="number" min="1" max="10000000" value="3000"></div>
+      <div class="field"><label>Maximum redemptions</label><input id="liveCodeMaxUses" type="number" min="1" max="100000" value="1"></div>
+      <div class="field"><label>Expiration (optional)</label><input id="liveCodeExpires" type="datetime-local"></div>
+      <div class="field"><label>Code</label><input id="liveCodeValue" maxlength="64" placeholder="GENERATE OR ENTER CODE"></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="generateLiveCode">GENERATE CODE</button>
+      <button class="btn primary" id="createLiveCode">CREATE LIVE CODE</button>
+      <button class="btn" id="refreshLiveCodes">REFRESH LIST</button>
+    </div>
+    <div id="liveCodeAdminStatus" class="notice" style="display:none"></div>
+  </div>
+  <div class="section">
+    <h2>CODE INVENTORY</h2>
+    <div class="table-wrap"><table><thead><tr><th>Code</th><th>FNC</th><th>Uses</th><th>Expires</th><th>Status</th><th>Action</th></tr></thead><tbody id="liveCodeAdminList"><tr><td colspan="6">Press REFRESH LIST to load codes.</td></tr></tbody></table></div>
+  </div>
+</section>
+\n<section id="fnc-settings" class="panel">
       <div class="section">
         <h2>FNC Points <span style="color:var(--cyan)">SETTINGS</span></h2>
         <p>FNC amount and XP rate are configurable. Twitch subscriber multipliers are fixed by the reward engine: Tier 1 ×2, Tier 2 ×3, Tier 3 ×4.</p>
         <div class="form-grid">
           <div class="field"><label>FNC Program</label><select id="fncEnabled"><option value="false">OFF</option><option value="true">ON</option></select></div>
-          <div class="field"><label>FNC per 1 minute</label><input id="fncAmount" type="number" min="0" value="1"><small style="color:var(--muted)">FNC awarded to active viewers every minute. Change this number to increase or decrease the reward.</small></div>
+          <div class="field"><label>FNC per 10-minute cycle</label><input id="fncAmount" type="number" min="0" value="10"><small style="color:var(--muted)">The reward engine runs every 10 minutes. Example: 10 here = 10 FNC for 10 verified watch minutes. Twitch subscriber multipliers apply.</small></div>
           <div class="field"><label>Twitch Sub multipliers</label><div style="border:1px solid var(--line);background:#070b0e;color:var(--white);padding:12px;font:700 12px JetBrains Mono,monospace">TIER 1 ×2 &nbsp; • &nbsp; TIER 2 ×3 &nbsp; • &nbsp; TIER 3 ×4</div><small style="color:var(--muted)">Fixed by the watch reward engine. This setting is not editable here.</small></div>
           <div class="field"><label>Chat FNC</label><input id="fncChat" type="number" min="0" value="0"><small style="color:var(--muted)">FNC per eligible chat message.</small></div>
           <div class="field"><label>Chat cooldown (seconds)</label><input id="fncChatCooldown" type="number" min="0" value="60"></div>
@@ -2089,7 +2112,58 @@ async function updateSystemButtons(){
 function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
 function escapeAttr(value){return escapeHtml(value);}
 
-async function loadFncSettings(){
+
+async function loadLightweightLiveCodes(){
+  if(!adminReady)return;
+  const tbody=document.getElementById('liveCodeAdminList');
+  if(!tbody)return;
+  tbody.innerHTML='<tr><td colspan="6">Loading…</td></tr>';
+  const {data,error}=await supabaseClient.from('live_codes').select('id,code,reward_fnc,max_uses,uses_count,active,expires_at,created_at').order('created_at',{ascending:false}).limit(50);
+  if(error){tbody.innerHTML='<tr><td colspan="6">'+escapeHtml(error.message)+'</td></tr>';return;}
+  if(!data?.length){tbody.innerHTML='<tr><td colspan="6">No codes created yet.</td></tr>';return;}
+  tbody.innerHTML=data.map(row=>{
+    const expired=!!row.expires_at&&new Date(row.expires_at)<=new Date();
+    const exhausted=Number(row.uses_count)>=Number(row.max_uses);
+    const status=!row.active?'DISABLED':expired?'EXPIRED':exhausted?'USED':'ACTIVE';
+    const canDisable=row.active&&!expired&&!exhausted;
+    return '<tr><td><code>'+escapeHtml(row.code)+'</code> <button class="btn" data-live-code-copy="'+escapeHtml(row.code)+'">COPY</button></td><td>'+Number(row.reward_fnc).toLocaleString()+'</td><td>'+Number(row.uses_count)+' / '+Number(row.max_uses)+'</td><td>'+(row.expires_at?new Date(row.expires_at).toLocaleString():'—')+'</td><td>'+status+'</td><td>'+(canDisable?'<button class="btn danger" data-live-code-disable="'+row.id+'">DISABLE</button>':'—')+'</td></tr>';
+  }).join('');
+}
+document.getElementById('generateLiveCode')?.addEventListener('click',()=>{
+  const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const bytes=new Uint8Array(10);crypto.getRandomValues(bytes);
+  document.getElementById('liveCodeValue').value='ADHEM-'+Array.from(bytes,b=>alphabet[b%alphabet.length]).join('');
+});
+document.getElementById('createLiveCode')?.addEventListener('click',async()=>{
+  if(!adminReady)return;
+  const status=document.getElementById('liveCodeAdminStatus');
+  const code=document.getElementById('liveCodeValue')?.value?.trim().toUpperCase();
+  const reward=Number(document.getElementById('liveCodeReward')?.value);
+  const maxUses=Number(document.getElementById('liveCodeMaxUses')?.value);
+  const expiresRaw=document.getElementById('liveCodeExpires')?.value;
+  const expires=expiresRaw?new Date(expiresRaw).toISOString():null;
+  if(!code||!Number.isSafeInteger(reward)||reward<1||!Number.isSafeInteger(maxUses)||maxUses<1){status.style.display='block';status.textContent='Enter a valid code, FNC reward and redemption limit.';return;}
+  const btn=document.getElementById('createLiveCode');btn.disabled=true;
+  try{
+    const {data,error}=await supabaseClient.rpc('admin_create_live_code',{p_code:code,p_reward_fnc:reward,p_max_uses:maxUses,p_expires_at:expires});
+    if(error)throw error;
+    status.style.display='block';status.textContent='Created '+code+' · '+reward.toLocaleString()+' FNC · share it in Twitch chat.';
+    await loadLightweightLiveCodes();
+  }catch(e){status.style.display='block';status.textContent='Create failed: '+(e.message||'Unknown error');}
+  finally{btn.disabled=false;}
+});
+document.getElementById('refreshLiveCodes')?.addEventListener('click',loadLightweightLiveCodes);
+document.getElementById('liveCodeAdminList')?.addEventListener('click',async e=>{
+  const copy=e.target.closest('[data-live-code-copy]');
+  if(copy){try{await navigator.clipboard.writeText(copy.dataset.liveCodeCopy);copy.textContent='COPIED';}catch{copy.textContent='SELECT CODE';}return;}
+  const disable=e.target.closest('[data-live-code-disable]');
+  if(!disable||!adminReady||!confirm('Disable this live code?'))return;
+  disable.disabled=true;
+  const {error}=await supabaseClient.rpc('admin_disable_live_code',{p_code_id:disable.dataset.liveCodeDisable});
+  if(error){alert('Disable failed: '+error.message);disable.disabled=false;return;}
+  await loadLightweightLiveCodes();
+});
+\nasync function loadFncSettings(){
   if(!adminReady)return;
   const status=document.getElementById('fncSaveStatus');
   const {data,error}=await supabaseClient.from('fnc_settings').select('id,enabled,interval_minutes,amount,subscriber_multiplier,chat_fnc,chat_cooldown_seconds,daily_fnc_limit,xp_per_minute,subscriber_xp_bonus').eq('id',1).maybeSingle();
@@ -2137,7 +2211,7 @@ async function saveFncSettings(){
   if(payload.enabled && !confirm('Enable the FNC Program? This allows the rewards engine to distribute points when it is running.'))return;
   const {error}=await supabaseClient.from('fnc_settings').upsert(payload,{onConflict:'id'});
   if(error){status.style.display='block';status.style.borderLeftColor='var(--danger)';status.textContent='Save failed: '+error.message;return;}
-  await writeAdminLog('fnc_settings_updated','fnc_settings',1,{enabled:payload.enabled,interval_minutes:1,amount:payload.amount,chat_fnc:payload.chat_fnc,chat_cooldown_seconds:payload.chat_cooldown_seconds,daily_fnc_limit:payload.daily_fnc_limit,xp_per_minute:payload.xp_per_minute,subscriber_xp_bonus:payload.subscriber_xp_bonus});
+  await writeAdminLog('fnc_settings_updated','fnc_settings',1,{enabled:payload.enabled,interval_minutes:10,amount:payload.amount,chat_fnc:payload.chat_fnc,chat_cooldown_seconds:payload.chat_cooldown_seconds,daily_fnc_limit:payload.daily_fnc_limit,xp_per_minute:payload.xp_per_minute,subscriber_xp_bonus:payload.subscriber_xp_bonus});
   status.style.display='block';status.textContent='FNC settings saved.';status.style.borderLeftColor='var(--ok)';
 }
 document.getElementById('saveFncSettings')?.addEventListener('click',saveFncSettings);
