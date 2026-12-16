@@ -60,8 +60,7 @@
     [...sidebar.querySelectorAll("a.sidebar-link")].forEach(a=>{
       const u=canonical(a.getAttribute("href"));
       if(!u)return;
-      if(u.pathname==="/giveaway/"){a.remove();return;}
-      const key=u.origin+u.pathname;
+const key=u.origin+u.pathname;
       if(!unique.has(key)) unique.set(key,a); else a.remove();
     });
     const ensure=(path,label)=>{
