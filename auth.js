@@ -93,8 +93,15 @@
         return;
       }
 
-      const { data, error } = await client.functions.invoke('twitch-live-status');
-      if (error) throw error;
+      // Cloudflare caches the public live-status response globally for 60 seconds,
+      // so many visitors do not each invoke the Supabase Edge Function.
+      const response = await fetch('https://adhemswag-live-status-cache.adhemzino.workers.dev/', {
+        method: 'GET',
+        headers: { Accept: 'application/json' },
+        cache: 'no-store'
+      });
+      if (!response.ok) throw new Error('Twitch live status unavailable: ' + response.status);
+      const data = await response.json();
 
       const result = {
         live: data?.live === true,
