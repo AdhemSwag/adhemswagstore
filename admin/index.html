@@ -2204,7 +2204,7 @@ async function saveFncSettings(){
   const payload={
     id:1,
     enabled:document.getElementById('fncEnabled').value==='true',
-    interval_minutes:1,
+    interval_minutes:10,
     ...values,
     updated_at:new Date().toISOString()
   };
