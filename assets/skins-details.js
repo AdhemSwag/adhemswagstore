@@ -40,7 +40,7 @@
   retryPriceButton.addEventListener('click',()=>loadVariantPrices());
 
   const rangeButtons=[...document.querySelectorAll('#skinHistoryRanges button')],wears=['Factory New','Minimal Wear','Field-Tested','Well-Worn','Battle-Scarred'];
-  const labels={steam:'Steam',skinport:'Skinport',buff:'BUFF163',youpin:'YouPin',csfloat:'CSFloat',waxpeer:'Waxpeer'};
+  const labels={steam:'Steam',skinport:'Skinport',buff:'BUFF163',youpin:'YouPin',csfloat:'CSFloat',waxpeer:'Waxpeer',skincash:'SkinCash'};
   const OPEN_SKIN_API='https://lpmocfdfpebcaseffugg.supabase.co/functions/v1/cs2-open-skin-market';
   let activeSkinName='',activeMarketHashName='',activeItemType='weapon',activeWear='Field-Tested',priceRequest=0,historyRequest=0,historyRange=30,variantPrices={},variantSources={},variantErrors={},displayCurrency='USD',eurUsdRate=null;
   try{const v=localStorage.getItem('adhem_skins_currency');if(v==='USD'||v==='EUR')displayCurrency=v;}catch(_){}
@@ -56,7 +56,7 @@
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
     try{
       let response;
-      try{response=await fetch(url,{...options,cache:'no-store',signal:controller.signal,headers:{Accept:'application/json',...(options.headers||{})}});}
+      try{response=await fetch(url,{...options,cache:options.cache||'default',signal:controller.signal,headers:{Accept:'application/json',...(options.headers||{})}});}
       catch(error){throw new PriceRequestError(error?.name==='AbortError'?'Request timed out':'Network request failed',0,error?.name==='AbortError'?'timeout':'network_error');}
       const raw=await response.text();
       let data=null;
@@ -75,6 +75,22 @@
     }finally{clearTimeout(timer);}
   };
   const steamFallbackCache=new Map();
+  // SkinCash publishes a free, CORS-enabled USD catalogue. Fetch it directly from the visitor's
+  // browser (never through Supabase), once per page session, and reuse it for all wear variants.
+  let skinCashFeedPromise=null,skinCashFeedAt=0;
+  const fetchSkinCashQuote=async name=>{
+    if(!skinCashFeedPromise||Date.now()-skinCashFeedAt>300000){
+      skinCashFeedAt=Date.now();
+      skinCashFeedPromise=fetch('https://api.skincash.gg/v1/prices',{headers:{Accept:'application/json'},cache:'force-cache'})
+        .then(async response=>{if(!response.ok)throw Error('SkinCash HTTP '+response.status);const data=await response.json();if(!Array.isArray(data?.items))throw Error('SkinCash feed schema changed');return data.items;})
+        .catch(error=>{skinCashFeedPromise=null;throw error;});
+    }
+    const items=await skinCashFeedPromise;
+    const row=items.find(item=>String(item?.market_hash_name||'').toLowerCase()===String(name).toLowerCase());
+    const price=Number(row?.price);
+    if(!Number.isFinite(price)||price<=0)return null;
+    return {ask:price,bid:null};
+  };
   const fetchSteamFallback=async(name,req)=>{
     const cached=steamFallbackCache.get(name);
     if(cached&&Date.now()-cached.at<300000)return cached.data;
@@ -115,6 +131,9 @@
     if(req!==priceRequest)return null;
     const markets=selectedMarkets();
     const prices={...(openSkinData?.prices||{})};
+    if(markets.includes('skincash')){
+      try{const quote=await fetchSkinCashQuote(name);if(req!==priceRequest)return null;if(quote)prices.skincash=quote;}catch(_){}
+    }
     const openSkinHasQuote=markets.some(m=>hasPositiveQuote(prices[m]));
     let fallbackUsed=false;
     if(markets.includes('steam')&&!hasPositiveQuote(prices.steam)){
