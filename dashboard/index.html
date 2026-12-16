@@ -1733,7 +1733,7 @@ footer .footer-copy .row{margin:0;}
       // Reuse a very short per-tab status cache to avoid repeated Supabase
       // invocations on rapid reloads, without hiding a stream transition for long.
       const statusCacheKey = 'adhemswag_twitch_status_cache_v1';
-      const statusCacheTtl = 180000;
+      const statusCacheTtl = 300000;
       try{
         const cached = JSON.parse(sessionStorage.getItem(statusCacheKey) || 'null');
         if(cached && typeof cached.live === 'boolean' &&
