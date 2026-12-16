@@ -748,9 +748,10 @@
       const isRecentlyActive = (Date.now() - lastWatchActivityAt) < WATCH_AFK_GRACE_MS;
       const activity = isVisible && isRecentlyActive;
 
-      const { data, error } = await client.functions.invoke('watch-heartbeat', {
-        body: { activity },
-        headers: { Authorization: `Bearer ${accessToken}` }
+      // Direct authenticated RPC avoids one Edge Function invocation per heartbeat.
+      // The database function derives auth.uid() from this client's session.
+      const { data, error } = await client.rpc('record_watch_heartbeat', {
+        p_activity: activity
       });
 
       if (error) {
