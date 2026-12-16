@@ -388,7 +388,6 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
     <button class="nav-btn active" data-panel="dashboard">Dashboard</button>
     <button class="nav-btn" data-panel="google-analytics">Google Analytics</button>
     <button class="nav-btn" data-panel="rewards">Rewards / Store</button><button class="nav-btn" data-panel="sponsors">Sponsors</button>
-    <button class="nav-btn" data-panel="giveaways">Giveaways</button>
     <button class="nav-btn" data-panel="live-codes">LIVE Codes</button>
     <button class="nav-btn" data-panel="logs">Admin Logs</button>
     <button class="nav-btn" data-panel="redemptions">Redemptions</button>
@@ -431,7 +430,7 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
       </div>
       <div class="section">
         <h2>Admin workflow</h2>
-        <p>Control your FNC store, giveaways, viewers, redemptions, transactions, leaderboard, media and system settings from one secure admin panel.</p>
+        <p>Control your FNC store, viewers, redemptions, transactions, leaderboard, media and system settings from one secure admin panel.</p>
         <div class="notice">Current database structure already contains rewards, redemptions, users and transactions. FNC/XP remain disabled until the complete system is tested.</div>
       </div>
       <div class="section">
@@ -569,7 +568,7 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
     <section id="operations" class="panel">
       <div class="section">
         <h2>System <span style="color:var(--cyan)">OPERATIONS</span></h2>
-        <p>Live monitoring of the automated jobs that keep FNC, watch tracking and giveaways running. Read-only.</p>
+        <p>Live monitoring of the automated jobs that keep FNC and watch tracking running. Read-only.</p>
         <div class="cards" style="margin-top:18px">
           <div class="card"><small>CRON JOBS</small><div class="metric" id="opsCronCount">—</div></div>
           <div class="card"><small>LAST RUN</small><div class="metric" id="opsLastRun">—</div></div>
@@ -701,30 +700,6 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
 
 </section>
 
-<section id="giveaways" class="panel">
-<div class="section"><h2>Giveaway Control</h2><p>Create and manage Twitch giveaways.</p>
-<div class="form-grid">
-<div class="field"><label>Giveaway title</label><input id="gwTitle" placeholder="Sport Gloves Giveaway"></div>
-<div class="field"><label>Reward</label><input id="gwReward" placeholder="Sport Gloves | Red Racer"></div>
-<div class="field full"><label>Description</label><textarea id="gwDescription" placeholder="Giveaway details..."></textarea></div>
-<div class="field full"><label>Reward image</label><input id="gwImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><div id="gwImageStatus" class="upload">Choose an image — JPG, PNG, WEBP or GIF, max 5 MB.</div><img id="gwImagePreview" alt="Giveaway reward preview" style="display:none;max-width:260px;max-height:180px;margin-top:12px;border:1px solid var(--line);object-fit:contain"></div>
-<div class="field"><label>Winners</label><input id="gwWinners" type="number" min="1" value="1"></div>
-<div class="field"><label>Minimum level</label><input id="gwMinLevel" type="number" min="1" value="1"></div>
-<div class="field"><label>Minimum FNC</label><input id="gwMinFnc" type="number" min="0" value="0"></div>
-<div class="field"><label>Twitch Subscriber Goal</label><input id="gwGoalSubs" type="number" min="0" value="100"></div>
-<div class="field"><label>Subscriber Required</label><select id="gwSubscriber"><option value="true" selected>YES</option><option value="false">NO</option></select></div>
-<div class="field"><label>Entries per viewer</label><input id="gwEntries" type="number" min="1" value="1"></div>
-<div class="field"><label>Start time</label><input id="gwStart" type="datetime-local"></div>
-<div class="field"><label>End time</label><input id="gwEnd" type="datetime-local"></div>
-<div class="field"><label>Profile complete</label><select id="gwProfile"><option value="false">No</option><option value="true">Yes</option></select></div>
-<div class="field"><label>Subscriber only <span style="opacity:.65">(Twitch verification pending)</span></label><select id="gwSub" disabled><option value="false">No</option></select></div>
-<div class="field"><label>Follower required <span style="opacity:.65">(Twitch verification pending)</span></label><select id="gwFollow" disabled><option value="false">No</option></select></div>
-</div>
-<div class="actions"><button class="btn primary" id="createGiveaway">CREATE GIVEAWAY</button><button class="btn" id="clearGiveaway">CLEAR</button></div>
-<div id="gwStatus" class="notice" style="display:none"></div></div>
-<div class="section"><h2>Giveaway History</h2><div class="table-wrap"><table><thead><tr><th>Giveaway</th><th>Reward</th><th>Status</th><th>Entries</th><th>Winners</th><th>Actions</th></tr></thead><tbody id="giveawayList"><tr><td colspan="6">Loading…</td></tr></tbody></table></div></div>
-<div class="section"><h2>Winner Follow-up</h2><p>Track each winner from selected to contacted, delivered or declined. Notes stay in the admin audit trail.</p><div class="actions"><button class="btn primary" id="loadGiveawayWinners">LOAD WINNERS</button></div><div id="winnerStatus" class="notice" style="display:none"></div><div class="table-wrap"><table><thead><tr><th>Giveaway</th><th>Winner</th><th>#</th><th>Status</th><th>Selected</th><th>Contact note</th><th>Action</th></tr></thead><tbody id="giveawayWinnerList"><tr><td colspan="7">Load to view winners.</td></tr></tbody></table></div></div>
-</section>
 <section id="live-codes" class="panel">
 <div class="section">
 <h2>LIVE CODES</h2>
@@ -798,7 +773,7 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
     <div class="table-wrap"><table><thead><tr><th>Country</th><th>Active Users</th></tr></thead><tbody id="gaRealtimeList"><tr><td colspan="2">Not loaded.</td></tr></tbody></table></div>
   </div>
 </section>
-<section id="media" class="panel"><div class="section"><h2>Media Library</h2><p>Images stored in the reward-images bucket. Upload images to the rewards or giveaways folder.</p><div class="form-grid"><div class="field"><label>Folder</label><select id="mediaUploadFolder"><option value="rewards">Rewards</option><option value="giveaways">Giveaways</option></select></div><div class="field"><label>Image file (max 5 MB)</label><input id="mediaUploadFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></div></div><div class="actions"><button class="btn primary" id="uploadMedia">UPLOAD IMAGE</button><button class="btn" id="loadMedia">REFRESH MEDIA</button></div><div id="mediaStatus" class="notice" style="display:none"></div><div class="table-wrap"><table><thead><tr><th>File</th><th>Size</th><th>Updated</th><th>Action</th></tr></thead><tbody id="mediaList"><tr><td colspan="4">Not loaded.</td></tr></tbody></table></div></div></section>
+<section id="media" class="panel"><div class="section"><h2>Media Library</h2><p>Images stored in the reward-images bucket. Upload images to the rewards folder.</p><div class="form-grid"><div class="field"><label>Folder</label><select id="mediaUploadFolder"><option value="rewards">Rewards</option></select></div><div class="field"><label>Image file (max 5 MB)</label><input id="mediaUploadFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></div></div><div class="actions"><button class="btn primary" id="uploadMedia">UPLOAD IMAGE</button><button class="btn" id="loadMedia">REFRESH MEDIA</button></div><div id="mediaStatus" class="notice" style="display:none"></div><div class="table-wrap"><table><thead><tr><th>File</th><th>Size</th><th>Updated</th><th>Action</th></tr></thead><tbody id="mediaList"><tr><td colspan="4">Not loaded.</td></tr></tbody></table></div></div></section>
 <section id="admin-access" class="panel"><div class="section"><h2>Admin Access</h2><p>Find an existing user and grant Admin Panel access.</p><div class="form-grid"><div class="field full"><label>Twitch username</label><input id="adminUserSearch" placeholder="adhemswag"></div></div><div class="actions"><button class="btn primary" id="findAdminUser">FIND USER</button></div><div id="adminUserResult" class="notice" style="display:none"></div></div><div class="section"><h2>Current Admins</h2><div class="table-wrap"><table><thead><tr><th>User ID</th><th>Created</th><th>Action</th></tr></thead><tbody id="adminAccessList"><tr><td colspan="3">Loading…</td></tr></tbody></table></div></div></section>
 <section id="sponsors" class="panel">
   <div class="section">
@@ -1000,7 +975,6 @@ const twitchWatchClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KE
 });
 let adminReady = false;
 let selectedImage = null;
-let selectedGiveawayImage = null;
 
 let twitchWatchCallbackPromise = null;
 let twitchWatchCallbackCaptured = false;
@@ -1179,8 +1153,8 @@ function finishLoader() {
 }
 function setControls(enabled) {
   adminReady = enabled;
-  document.querySelectorAll('#rewards input,#rewards textarea,#giveaways input,#giveaways textarea,#giveaways select').forEach(el=>el.disabled=!enabled);
-  ['rewardImage','saveReward','clearReward','createGiveaway','clearGiveaway','saveTwitchWatchSecret','connectTwitchWatch','testTwitchWatch','saveFncSettings','reloadFncSettings','saveBonusSettings','searchUsers','clearUsers','addUserFnc','removeUserFnc','addUserXp','removeUserXp','changeUserLevel','viewPublicProfile','toggleUserBlock','loadRedemptions','loadTransactions','loadLeaderboard','loadMedia','findAdminUser','refreshDashboard','systemFnc','systemPoints','systemXp','systemRewards'].forEach(id=>{
+  document.querySelectorAll('#rewards input,#rewards textarea').forEach(el=>el.disabled=!enabled);
+  ['rewardImage','saveReward','clearReward','saveTwitchWatchSecret','connectTwitchWatch','testTwitchWatch','saveFncSettings','reloadFncSettings','saveBonusSettings','searchUsers','clearUsers','addUserFnc','removeUserFnc','addUserXp','removeUserXp','changeUserLevel','viewPublicProfile','toggleUserBlock','loadRedemptions','loadTransactions','loadLeaderboard','loadMedia','findAdminUser','refreshDashboard','systemFnc','systemPoints','systemXp','systemRewards'].forEach(id=>{
     const el=document.getElementById(id);
     if(el) el.disabled=!enabled;
   });
@@ -1226,8 +1200,6 @@ async function verifyAdmin() {
     updateLoader(20,'ADMIN VERIFIED — LOADING REWARDS…');
     await loadRewards();
     await loadAccessCodeRewards();
-    updateLoader(32,'LOADING GIVEAWAYS…');
-    await loadGiveaways();
     await loadLiveCodes();
     startLiveCodesAutoRefresh();
     updateLoader(42,'LOADING ADMIN LOGS…');
@@ -2058,7 +2030,7 @@ document.getElementById('uploadMedia')?.addEventListener('click',async()=>{
 });
 async function loadMedia(){
  if(!adminReady)return;const tbody=document.getElementById('mediaList');if(!tbody)return;
- const folders=['rewards','giveaways'];let files=[];
+ const folders=['rewards'];let files=[];
  for(const folder of folders){const {data,error}=await supabaseClient.storage.from('reward-images').list(folder,{limit:100,sortBy:{column:'created_at',order:'desc'}});if(error){tbody.innerHTML='<tr><td colspan="4">'+escapeHtml(error.message)+'</td></tr>';return;}for(const x of (data||[])){if(x.name)files.push({...x,path:folder+'/'+x.name});}}
  tbody.innerHTML=files.map(x=>'<tr><td>'+escapeHtml(x.path)+'</td><td>'+((Number(x.metadata?.size||0)/1024).toFixed(1))+' KB</td><td>'+new Date(x.updated_at||x.created_at||Date.now()).toLocaleString()+'</td><td><button class="btn danger" data-media="'+escapeAttr(x.path)+'">DELETE</button></td></tr>').join('')||'<tr><td colspan="4">No images uploaded yet.</td></tr>';
  tbody.querySelectorAll('[data-media]').forEach(b=>b.onclick=async()=>{
@@ -2356,32 +2328,6 @@ async function writeAdminLog(action,targetType,targetId,details={}){
   const {data:{user}}=await supabaseClient.auth.getUser();
   await supabaseClient.from('admin_logs').insert({admin_user_id:user?.id||null,action,target_type:targetType||null,target_id:targetId?String(targetId):null,details});
 }
-async function loadGiveaways(){
-  const tbody=document.getElementById('giveawayList'); if(!tbody||!adminReady)return;
-  const {data,error}=await supabaseClient.from('giveaways').select('id,title,reward_name,status,winners_count,created_at').order('created_at',{ascending:false});
-  if(error){tbody.innerHTML='<tr><td colspan="6">Unable to load giveaways.</td></tr>';return;}
-  if(!data?.length){tbody.innerHTML='<tr><td colspan="6">No giveaways yet.</td></tr>';return;}
-  const rows=[];
-  for(const g of data){
-    const e=await supabaseClient.from('giveaway_entries').select('id',{count:'exact',head:true}).eq('giveaway_id',g.id);
-    const w=await supabaseClient.from('giveaway_winners').select('id',{count:'exact',head:true}).eq('giveaway_id',g.id);
-    rows.push('<tr><td>'+escapeHtml(g.title)+'</td><td>'+escapeHtml(g.reward_name)+'</td><td>'+escapeHtml(g.status.toUpperCase())+'</td><td>'+(e.count||0)+'</td><td>'+(w.count||0)+' / '+g.winners_count+'</td><td>'+
-      (g.status==='draft'?'<button class="btn" data-gw-start="'+g.id+'">START</button> ':'')+
-      (g.status==='active'?'<button class="btn primary" data-gw-draw="'+g.id+'">DRAW WINNER</button> <button class="btn danger" data-gw-cancel="'+g.id+'">CANCEL</button> ':'')+
-      '</td></tr>');
-  }
-  tbody.innerHTML=rows.join('');
-  tbody.querySelectorAll('[data-gw-start]').forEach(x=>x.onclick=()=>startGiveaway(x.dataset.gwStart));
-  tbody.querySelectorAll('[data-gw-draw]').forEach(x=>x.onclick=()=>drawGiveaway(x.dataset.gwDraw));
-  tbody.querySelectorAll('[data-gw-cancel]').forEach(x=>x.onclick=()=>cancelGiveaway(x.dataset.gwCancel));
-}
-async function giveawayAction(action,id,payload={}){
-  if(!adminReady)return null;
-  const {data,error}=await supabaseClient.functions.invoke('admin-giveaway-action',{body:{action,giveaway_id:id,payload}});
-  if(error) throw error;
-  if(data?.error) throw new Error(data.error);
-  return data;
-}
 function generateLiveCodeValue(){
   const raw=crypto.randomUUID().replace(/-/g,'').slice(0,12).toUpperCase();
   return 'ADHEM-WIN-'+raw;
@@ -2488,42 +2434,6 @@ async function createLiveCode(){
     await loadLiveCodes();await loadAdminLogs();
   }catch(e){status.style.display='block';status.textContent='Create failed: '+(e?.message||'Unknown error');}
 }
-async function startGiveaway(id){
-  if(!adminReady)return;
-  if(!confirm('Start this giveaway now? It will become visible and viewers may enter.'))return;
-  try{await giveawayAction('start',id);await loadGiveaways();await loadAdminLogs();}catch(e){alert('Start failed: '+(e?.message||'Unknown error'));}
-}
-async function cancelGiveaway(id){
-  if(!adminReady)return;
-  if(!confirm('Cancel this active giveaway? Viewers will no longer be able to enter.'))return;
-  try{await giveawayAction('cancel',id);await loadGiveaways();await loadAdminLogs();}catch(e){alert('Cancel failed: '+(e?.message||'Unknown error'));}
-}
-async function drawGiveaway(id){
-  if(!adminReady)return;
-  if(!confirm('Finalize giveaway now? Twitch will verify the current subscriber goal before any winner is drawn. If the goal is not reached, the giveaway will be cancelled.'))return;
-  try{
-    const {data:result,error}=await supabaseClient.functions.invoke('finalize-giveaway',{body:{giveaway_id:id}});
-    if(error)throw error;
-    if(result?.action==='cancelled'){
-      alert('Giveaway cancelled: Twitch subscriber goal not reached ('+(result?.subscriber_count||0)+'/'+(result?.goal_subscribers||0)+').');
-    }else{
-      alert('Winner draw completed: '+(result?.winner_count||0)+' winner(s). Twitch subscribers: '+(result?.subscriber_count||0)+'/'+(result?.goal_subscribers||0)+'.');
-    }
-    await loadGiveaways();await loadGiveawayWinners();await loadAdminLogs();
-  }catch(e){alert('Finalization failed: '+(e?.message||'Unknown error'));}
-}
-async function loadGiveawayWinners(){
-  const tbody=document.getElementById('giveawayWinnerList'),status=document.getElementById('winnerStatus');if(!tbody||!adminReady)return;
-  tbody.innerHTML='<tr><td colspan="7">Loading…</td></tr>';
-  const {data,error}=await supabaseClient.from('giveaway_winners').select('id,giveaway_id,user_id,position,status,selected_at,contact_note,giveaways(title),users(twitch_username)').order('selected_at',{ascending:false}).limit(200);
-  if(error){tbody.innerHTML='<tr><td colspan="7">Unable to load winners: '+escapeHtml(error.message)+'</td></tr>';return;}
-  status.style.display='block';status.textContent='Loaded '+(data||[]).length+' winner records.';
-  tbody.innerHTML=(data||[]).map(w=>'<tr><td>'+escapeHtml(w.giveaways?.title||'—')+'</td><td>'+escapeHtml(w.users?.twitch_username||'—')+'</td><td>'+w.position+'</td><td>'+escapeHtml((w.status||'pending').toUpperCase())+'</td><td>'+new Date(w.selected_at).toLocaleString()+'</td><td>'+escapeHtml(w.contact_note||'—')+'</td><td><select data-winner-status="'+w.id+'" style="background:#070b0e;color:var(--white);border:1px solid var(--line);padding:7px"><option value="pending" '+(w.status==='pending'?'selected':'')+'>PENDING</option><option value="contacted" '+(w.status==='contacted'?'selected':'')+'>CONTACTED</option><option value="delivered" '+(w.status==='delivered'?'selected':'')+'>DELIVERED</option><option value="declined" '+(w.status==='declined'?'selected':'')+'>DECLINED</option></select></td></tr>').join('')||'<tr><td colspan="7">No winners yet.</td></tr>';
-  tbody.querySelectorAll('[data-winner-status]').forEach(sel=>sel.onchange=async()=>{
-    const note=prompt('Optional contact note:', '');
-    try{await giveawayAction('winner_status',sel.dataset.winnerStatus,{status:sel.value,contact_note:note||''});await loadGiveawayWinners();await loadAdminLogs();}catch(e){alert('Winner update failed: '+(e?.message||'Unknown error'));await loadGiveawayWinners();}
-  });
-}
 async function loadAdminLogs(){
   const tbody=document.getElementById('adminLogList');if(!tbody||!adminReady)return;
   tbody.innerHTML='<tr><td colspan="4">Loading logs…</td></tr>';
@@ -2533,60 +2443,6 @@ async function loadAdminLogs(){
   if(status){status.style.display='block';status.textContent='Loaded '+(data||[]).length+' admin log entries.';}
   tbody.innerHTML=(data||[]).map(l=>'<tr><td>'+new Date(l.created_at).toLocaleString()+'</td><td>'+escapeHtml(l.action||'—')+'</td><td>'+escapeHtml((l.target_type||'')+' '+(l.target_id||''))+'</td><td>'+escapeHtml(JSON.stringify(l.details||{}))+'</td></tr>').join('')||'<tr><td colspan="4">No logs yet.</td></tr>';
 }
-document.getElementById('createGiveaway')?.addEventListener('click',async()=>{
-  if(!adminReady)return;
-  const title=document.getElementById('gwTitle').value.trim(),reward=document.getElementById('gwReward').value.trim(),status=document.getElementById('gwStatus');
-  if(!title||!reward){status.style.display='block';status.textContent='Title and reward are required.';return;}
-  const winners=Math.max(1,Math.min(100,Number(document.getElementById('gwWinners').value||1)));
-  const minLevel=Math.max(1,Math.min(100,Number(document.getElementById('gwMinLevel').value||1)));
-  const minFnc=Math.max(0,Math.min(1000000000,Number(document.getElementById('gwMinFnc').value||0)));
-  const entries=Math.max(1,Math.min(100,Number(document.getElementById('gwEntries').value||1)));
-  if(!Number.isInteger(winners)||!Number.isInteger(minLevel)||!Number.isInteger(minFnc)||!Number.isInteger(entries)){status.style.display='block';status.textContent='Check giveaway numeric values.';return;}
-  let rewardImageUrl=null;
-  try{
-    if(selectedGiveawayImage){
-      const ext=(selectedGiveawayImage.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');
-      const imagePath='giveaways/'+crypto.randomUUID()+'.'+ext;
-      const {error:uploadError}=await supabaseClient.storage.from('reward-images').upload(imagePath,selectedGiveawayImage,{contentType:selectedGiveawayImage.type,cacheControl:'3600',upsert:false});
-      if(uploadError)throw uploadError;
-      rewardImageUrl=supabaseClient.storage.from('reward-images').getPublicUrl(imagePath).data.publicUrl;
-    }
-    const payload={
-      title,reward_name:reward,reward_image_url:rewardImageUrl,
-      description:document.getElementById('gwDescription').value.trim()||null,
-      winners_count:winners,min_level:minLevel,min_fnc:minFnc,entries_per_user:entries,
-      starts_at:document.getElementById('gwStart').value?new Date(document.getElementById('gwStart').value).toISOString():null,
-      ends_at:document.getElementById('gwEnd').value?new Date(document.getElementById('gwEnd').value).toISOString():null,
-      require_profile_complete:document.getElementById('gwProfile').value==='true',
-      require_subscriber:document.getElementById('gwSubscriber').value==='true',
-      require_follower:false,
-      goal_subscribers:Math.max(0,Math.min(1000000000,Number(document.getElementById('gwGoalSubs').value||0)))
-    };
-    const result=await giveawayAction('create',null,payload);
-    status.style.display='block';status.textContent='Giveaway created as DRAFT. Admin identity was set server-side.';
-    document.getElementById('clearGiveaway').click();
-    await loadGiveaways();await loadAdminLogs();
-  }catch(error){status.style.display='block';status.textContent='Create failed: '+(error?.message||'Unknown error');}
-});
-document.getElementById('gwImage')?.addEventListener('change', event => {
-  selectedGiveawayImage = event.target.files?.[0] || null;
-  const status = document.getElementById('gwImageStatus');
-  const preview = document.getElementById('gwImagePreview');
-  if (!selectedGiveawayImage) { status.textContent='Choose an image — JPG, PNG, WEBP or GIF, max 5 MB.'; preview.style.display='none'; return; }
-  if (selectedGiveawayImage.size > 5*1024*1024) { status.textContent='Image is too large. Maximum is 5 MB.'; event.target.value=''; selectedGiveawayImage=null; preview.style.display='none'; return; }
-  status.textContent=selectedGiveawayImage.name;
-  preview.src=URL.createObjectURL(selectedGiveawayImage);
-  preview.style.display='block';
-});
-
-document.getElementById('clearGiveaway')?.addEventListener('click',()=>{
-  document.querySelectorAll('#giveaways input,#giveaways textarea').forEach(el=>el.value='');
-  document.getElementById('gwImageStatus').textContent='Choose an image — JPG, PNG, WEBP or GIF, max 5 MB.';
-  document.getElementById('gwImagePreview').style.display='none';
-  selectedGiveawayImage=null;
-});
-
-
 document.getElementById('createLiveCode')?.addEventListener('click',createLiveCode);
 document.getElementById('generateLiveCode')?.addEventListener('click',generatedLiveCodeIntoForm);
 document.getElementById('refreshLiveCodes')?.addEventListener('click',loadLiveCodes);
@@ -2930,7 +2786,6 @@ document.getElementById('loadRedemptions')?.addEventListener('click',loadRedempt
 document.getElementById('loadTransactions')?.addEventListener('click',loadTransactions);
 document.getElementById('clearTransactions')?.addEventListener('click',()=>{document.getElementById('transactionSearch').value='';document.getElementById('transactionType').value='';document.getElementById('transactionPlatform').value='';loadTransactions();});
 document.getElementById('transactionSearch')?.addEventListener('keydown',e=>{if(e.key==='Enter')loadTransactions();});
-document.getElementById('loadGiveawayWinners')?.addEventListener('click',loadGiveawayWinners);
 document.getElementById('loadLeaderboard')?.addEventListener('click',loadLeaderboard);
 document.getElementById('refreshRewardAnalytics')?.addEventListener('click',loadRewardAnalytics);
 document.getElementById('refreshFncAnalytics')?.addEventListener('click',loadFncAnalytics);
@@ -2947,7 +2802,7 @@ document.getElementById('findAdminUser')?.addEventListener('click',async()=>{
  out.innerHTML='<strong>'+escapeHtml(data.twitch_username||data.email||data.id)+'</strong> — '+escapeHtml(data.id)+' <button class="btn primary" id="grantAdmin">GRANT ADMIN</button>';
  document.getElementById('grantAdmin').onclick=async()=>{
     if(!adminReady)return;
-    if(!confirm('Grant this account full Admin Panel access? Admins can manage viewers, rewards, giveaways and system settings.'))return;
+    if(!confirm('Grant this account full Admin Panel access? Admins can manage viewers, rewards and system settings.'))return;
     const {error}=await supabaseClient.from('admin_users').insert({user_id:data.id});
     out.textContent=error?'Grant failed: '+error.message:'Admin access granted.';
     if(!error){await writeAdminLog('admin_access_granted','admin_users',data.id,{});await loadAdminAccess();}
@@ -3042,7 +2897,7 @@ setTimeout(startRedemptionNotifications, 1500);
 <script>
 (()=>{const scrim=document.querySelector('[data-mobile-scrim]'),menu=document.querySelector('[data-mobile-menu]');if(!scrim||!menu)return;const side=document.querySelector('.sidebar')||document.querySelector('.admin-nav')||document.querySelector('.mobile-fallback-drawer');if(!side)return;let close=side.querySelector('.mobile-drawer-close');if(!close){close=document.createElement('button');close.className='mobile-drawer-close';close.type='button';close.setAttribute('aria-label','Close menu');close.innerHTML='×';side.appendChild(close)}const open=()=>{side.classList.add('mobile-open');scrim.classList.add('open');menu.setAttribute('aria-expanded','true');document.body.style.overflow='hidden'};const shut=()=>{side.classList.remove('mobile-open');scrim.classList.remove('open');menu.setAttribute('aria-expanded','false');document.body.style.overflow=''};menu.addEventListener('click',open);scrim.addEventListener('click',shut);close.addEventListener('click',shut);document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});const p=location.pathname.replace(/\/?$/,'/');document.querySelectorAll('[data-mbn-path]').forEach(a=>{if((p==='/'&&a.dataset.mbnPath==='/dashboard/')||p===a.dataset.mbnPath)a.classList.add('active')});side.querySelectorAll('a').forEach(a=>a.addEventListener('click',shut));})();
 
-const adminIcons={"dashboard":"<path d='M4 13h6V4H4v9Zm10 7h6V4h-6v16ZM4 20h6v-3H4v3Z'/>","rewards":"<path d='m12 3 8 4-8 4-8-4 8-4Z'/><path d='m4 12 8 4 8-4'/><path d='m4 17 8 4 8-4'/>","giveaways":"<path d='M4 10h16v10H4z'/><path d='M12 10v10'/><path d='M3 7h18v3H3z'/><path d='M12 7H8.5a2.5 2.5 0 1 1 2.5-2.5V7Zm0 0h3.5a2.5 2.5 0 1 0-2.5-2.5V7Z'/>","logs":"<path d='M4 5h16v14H4z'/><path d='M7 9h10M7 13h7M7 16h5'/>","redemptions":"<circle cx='12' cy='12' r='9'/><path d='m8 12 3 3 5-6'/>","viewers":"<circle cx='9' cy='9' r='3'/><path d='M3 20a6 6 0 0 1 12 0'/><path d='M16 7a3 3 0 0 1 0 6M18 20a5 5 0 0 0-2-4'/>","transactions":"<path d='M4 7h13l-3-3M20 17H7l3 3'/><path d='M17 7v5M7 17v-5'/>","system":"<path d='M12 3v3M12 18v3M3 12h3M18 12h3'/><circle cx='12' cy='12' r='5'/>","fnc-settings":"<circle cx='12' cy='12' r='8'/><path d='M12 8v8M9 10h4a2 2 0 1 1 0 4H9'/>","leaderboard":"<path d='M5 20V10M12 20V4M19 20v-7'/>","media":"<rect x='3' y='5' width='18' height='14' rx='2'/><circle cx='8' cy='10' r='1.5'/><path d='m21 15-5-5-6 6-2-2-5 5'/>","admin-access":"<rect x='4' y='8' width='16' height='12' rx='2'/><path d='M8 8V6a4 4 0 0 1 8 0v2M12 13v3'/>"};document.querySelectorAll('.admin-nav .nav-btn').forEach(b=>{if(b.querySelector('.mobile-admin-icon'))return;const k=b.dataset.panel;const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','mobile-admin-icon');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.8');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.innerHTML=adminIcons[k]||adminIcons.dashboard;b.prepend(svg)});
+const adminIcons={"dashboard":"<path d='M4 13h6V4H4v9Zm10 7h6V4h-6v16ZM4 20h6v-3H4v3Z'/>","rewards":"<path d='m12 3 8 4-8 4-8-4 8-4Z'/><path d='m4 12 8 4 8-4'/><path d='m4 17 8 4 8-4'/>","logs":"<path d='M4 5h16v14H4z'/><path d='M7 9h10M7 13h7M7 16h5'/>","redemptions":"<circle cx='12' cy='12' r='9'/><path d='m8 12 3 3 5-6'/>","viewers":"<circle cx='9' cy='9' r='3'/><path d='M3 20a6 6 0 0 1 12 0'/><path d='M16 7a3 3 0 0 1 0 6M18 20a5 5 0 0 0-2-4'/>","transactions":"<path d='M4 7h13l-3-3M20 17H7l3 3'/><path d='M17 7v5M7 17v-5'/>","system":"<path d='M12 3v3M12 18v3M3 12h3M18 12h3'/><circle cx='12' cy='12' r='5'/>","fnc-settings":"<circle cx='12' cy='12' r='8'/><path d='M12 8v8M9 10h4a2 2 0 1 1 0 4H9'/>","leaderboard":"<path d='M5 20V10M12 20V4M19 20v-7'/>","media":"<rect x='3' y='5' width='18' height='14' rx='2'/><circle cx='8' cy='10' r='1.5'/><path d='m21 15-5-5-6 6-2-2-5 5'/>","admin-access":"<rect x='4' y='8' width='16' height='12' rx='2'/><path d='M8 8V6a4 4 0 0 1 8 0v2M12 13v3'/>"};document.querySelectorAll('.admin-nav .nav-btn').forEach(b=>{if(b.querySelector('.mobile-admin-icon'))return;const k=b.dataset.panel;const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','mobile-admin-icon');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.8');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.innerHTML=adminIcons[k]||adminIcons.dashboard;b.prepend(svg)});
 </script>
 <script id="adhemswag-mobile-menu-final">(()=>{const $=s=>document.querySelector(s);const side=()=>$('.sidebar')||$('.admin-nav')||$('.mobile-fallback-drawer');const scr=()=>$('[data-mobile-scrim]');const btn=()=>$('[data-mobile-menu]');function open(){if(!window.matchMedia('(max-width:700px)').matches)return;const s=side(),x=scr(),b=btn();if(!s)return;s.classList.add('mobile-open');s.style.setProperty('transform','translate3d(0,0,0)','important');s.style.setProperty('visibility','visible','important');s.style.setProperty('pointer-events','auto','important');s.style.setProperty('z-index','2147483001','important');document.body.classList.add('mobile-menu-open');if(x){x.classList.add('open');x.style.setProperty('visibility','visible','important');x.style.setProperty('opacity','1','important');x.style.setProperty('pointer-events','auto','important');x.style.setProperty('z-index','2147483000','important')}if(b)b.setAttribute('aria-expanded','true')}function close(){const s=side(),x=scr(),b=btn();if(s){s.classList.remove('mobile-open');s.style.removeProperty('transform');s.style.removeProperty('visibility');s.style.removeProperty('pointer-events');s.style.removeProperty('z-index')}document.body.classList.remove('mobile-menu-open');if(x){x.classList.remove('open');x.style.removeProperty('visibility');x.style.removeProperty('opacity');x.style.removeProperty('pointer-events');x.style.removeProperty('z-index')}if(b)b.setAttribute('aria-expanded','false')}document.addEventListener('click',e=>{const m=e.target.closest('[data-mobile-menu]');if(m){e.preventDefault();e.stopPropagation();open();return}if(e.target.closest('[data-mobile-scrim],.mobile-drawer-close')){e.preventDefault();close();return}if(e.target.closest('.sidebar a,.admin-nav a,.mobile-fallback-drawer a'))close()},{capture:true});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});window.addEventListener('resize',()=>{if(window.innerWidth>700)close()});})();</script>
 
