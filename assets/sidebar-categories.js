@@ -3,7 +3,7 @@
   "use strict";
   const groups = [
     {id:"general",label:"GENERAL",match:u=>["/dashboard/","/profile/"].includes(u.pathname)},
-    {id:"rewards",label:"REWARDS",match:u=>["/missions/","/store/","/bonuses/","/giveaway/","/leaderboard/"].includes(u.pathname)},
+    {id:"rewards",label:"REWARDS",match:u=>["/missions/","/store/","/bonuses/","/leaderboard/"].includes(u.pathname)},
     {id:"minigames",label:"MINIGAMES",match:u=>u.pathname==="/betting/"},
     {id:"cs2",label:"CS2",match:u=>["/config/","/skins/","/faceit/","/pickem/"].includes(u.pathname)},
     {id:"community",label:"COMMUNITY",match:u=>["/donate/","/faq/"].includes(u.pathname)},
@@ -60,6 +60,7 @@
     [...sidebar.querySelectorAll("a.sidebar-link")].forEach(a=>{
       const u=canonical(a.getAttribute("href"));
       if(!u)return;
+      if(u.pathname==="/giveaway/"){a.remove();return;}
       const key=u.origin+u.pathname;
       if(!unique.has(key)) unique.set(key,a); else a.remove();
     });
