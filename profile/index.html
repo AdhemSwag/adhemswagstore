@@ -610,8 +610,8 @@ body.mobile-menu-open{overflow:hidden!important}
 </div>
 
 <section class="card live-code-redeem-card" id="liveCodeRedeemCard">
-  <div class="section-head"><h2>LIVE CODE REWARD</h2><span class="section-state">TWITCH GIVEAWAY</span></div>
-  <p class="note">Enter a code shared by AdhemSwag during a Twitch live stream. Each code can be redeemed only once per viewer.</p>
+  <div class="section-head"><h2>LIVE CODE REWARD</h2><span class="section-state">LIVE REWARD</span></div>
+  <p class="note">Enter a code shared by AdhemSwag during a Twitch live stream. Each viewer can redeem a code once. A code stops working when its use limit or expiry is reached.</p>
   <div class="code-box">
     <input id="liveCodeRedeemInput" type="text" maxlength="64" autocomplete="off" placeholder="ENTER YOUR LIVE CODE" aria-label="Live reward code">
     <button type="button" id="liveCodeRedeemButton">REDEEM</button>
@@ -854,7 +854,7 @@ function startTwitchStreakBadgeAutoRefresh(client,username,mode,profile,initialB
   }
  };
  twitchStreakBadgeRefreshHandler=refresh;
- twitchStreakBadgeRefreshTimer=setInterval(refresh,60000);
+ twitchStreakBadgeRefreshTimer=setInterval(refresh,180000);
  document.addEventListener('visibilitychange',refresh);
  window.addEventListener('focus',refresh);
 }
