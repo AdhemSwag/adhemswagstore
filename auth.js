@@ -11,7 +11,7 @@
   let topbarStatusInFlight = false;
   const TOPBAR_STATUS_CACHE_KEY = 'adhemswag_twitch_live_status_cache_v1';
   const TOPBAR_STATUS_LOCK_KEY = 'adhemswag_twitch_live_status_lock_v1';
-  const TOPBAR_STATUS_CACHE_TTL_MS = 60000;
+  const TOPBAR_STATUS_CACHE_TTL_MS = 300000;
   const topbarWait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
   function readTopbarStatusCache() {
@@ -123,7 +123,7 @@
   function startTopbarStatus() {
     if (topbarStatusTimer) clearInterval(topbarStatusTimer);
     refreshTopbarStatus();
-    topbarStatusTimer = window.setInterval(refreshTopbarStatus, 30000);
+    topbarStatusTimer = window.setInterval(() => { if (!document.hidden) refreshTopbarStatus(); }, 60000);
   }
 
   function setStatus(message) {
