@@ -687,7 +687,8 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
     <div class="table-wrap"><table><thead><tr><th>Code</th><th>FNC</th><th>Uses</th><th>Expires</th><th>Status</th><th>Action</th></tr></thead><tbody id="liveCodeAdminList"><tr><td colspan="6">Press REFRESH LIST to load codes.</td></tr></tbody></table></div>
   </div>
 </section>
-\n<section id="fnc-settings" class="panel">
+
+<section id="fnc-settings" class="panel">
       <div class="section">
         <h2>FNC Points <span style="color:var(--cyan)">SETTINGS</span></h2>
         <p>FNC amount and XP rate are configurable. Twitch subscriber multipliers are fixed by the reward engine: Tier 1 ×2, Tier 2 ×3, Tier 3 ×4.</p>
@@ -2163,7 +2164,8 @@ document.getElementById('liveCodeAdminList')?.addEventListener('click',async e=>
   if(error){alert('Disable failed: '+error.message);disable.disabled=false;return;}
   await loadLightweightLiveCodes();
 });
-\nasync function loadFncSettings(){
+
+async function loadFncSettings(){
   if(!adminReady)return;
   const status=document.getElementById('fncSaveStatus');
   const {data,error}=await supabaseClient.from('fnc_settings').select('id,enabled,interval_minutes,amount,subscriber_multiplier,chat_fnc,chat_cooldown_seconds,daily_fnc_limit,xp_per_minute,subscriber_xp_bonus').eq('id',1).maybeSingle();
