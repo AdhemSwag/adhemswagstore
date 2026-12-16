@@ -93,7 +93,7 @@
   };
   const fetchSteamFallback=async(name,req)=>{
     const cached=steamFallbackCache.get(name);
-    if(cached&&Date.now()-cached.at<300000)return cached.data;
+    if(cached&&Date.now()-cached.at<900000)return cached.data;
     const client=window.AdhemAuth;
     if(!client?.functions?.invoke)throw Error('Steam price fallback is unavailable');
     const {data,error}=await client.functions.invoke('cs2-market-prices',{body:{market_hash_name:name}});
@@ -109,10 +109,11 @@
   };
   const hasPositiveQuote=value=>['ask','median','bid','highest_bid'].some(key=>typeof value?.[key]==='number'&&Number.isFinite(value[key])&&value[key]>0);
   const fetchPrices=async(name,req)=>{
+    const markets=selectedMarkets();
     setPriceDiagnostic(name,{openSkin:'Checking OpenSkin V1',result:'Pending'});
     let openSkinData=null,openSkinError=null;
     try{
-      openSkinData=await fetchJson(OPEN_SKIN_API+'?kind=prices&item='+encodeURIComponent(name));
+      openSkinData=await fetchJson(OPEN_SKIN_API+'?kind=prices&item='+encodeURIComponent(name)+'&markets='+encodeURIComponent(markets.join(',')));
       if(req!==priceRequest)return null;
       if(!openSkinData||typeof openSkinData!=='object'||!openSkinData.prices||typeof openSkinData.prices!=='object'||Array.isArray(openSkinData.prices)){
         throw new PriceRequestError('OpenSkin response has an invalid prices object',200,'invalid_schema');
@@ -129,12 +130,12 @@
       setPriceDiagnostic(name,{openSkin:message,result:error.message||message});
     }
     if(req!==priceRequest)return null;
-    const markets=selectedMarkets();
     const prices={...(openSkinData?.prices||{})};
     if(markets.includes('skincash')){
       try{const quote=await fetchSkinCashQuote(name);if(req!==priceRequest)return null;if(quote)prices.skincash=quote;}catch(_){}
     }
-    const openSkinHasQuote=markets.some(m=>hasPositiveQuote(prices[m]));
+    const openSkinHasQuote=markets.some(m=>m!=='skincash'&&hasPositiveQuote(prices[m]));
+    const skinCashHasQuote=markets.includes('skincash')&&hasPositiveQuote(prices.skincash);
     let fallbackUsed=false;
     if(markets.includes('steam')&&!hasPositiveQuote(prices.steam)){
       try{
@@ -148,8 +149,8 @@
     }
     const anyQuote=markets.some(m=>hasPositiveQuote(prices[m]));
     if(anyQuote){
-      const source=fallbackUsed?(openSkinHasQuote?'mixed':'supabase'):'openskin';
-      setPriceDiagnostic(name,{result:source==='supabase'?'Steam backup quote':source==='mixed'?'OpenSkin plus Steam backup':'OpenSkin V1 quote'});
+      const source=fallbackUsed?(openSkinHasQuote?'mixed':'supabase'):openSkinHasQuote?'openskin':skinCashHasQuote?'skincash':'openskin';
+      setPriceDiagnostic(name,{result:source==='supabase'?'Steam backup quote':source==='mixed'?'OpenSkin plus Steam backup':source==='skincash'?'SkinCash direct quote':'OpenSkin V1 quote'});
       return {item:name,prices,source};
     }
     if(openSkinData){
