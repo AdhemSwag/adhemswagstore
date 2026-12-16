@@ -1877,7 +1877,7 @@ async function pollRedemptionNotifications(){
 function startRedemptionNotifications(){
  pollRedemptionNotifications();
  clearInterval(redemptionPollTimer);
- redemptionPollTimer=setInterval(pollRedemptionNotifications,30000);
+ redemptionPollTimer=setInterval(pollRedemptionNotifications,120000);
 }
 
 async function loadRedemptions(){
@@ -2662,7 +2662,7 @@ async function loadMissionJoinStats(){
     if(refresh)refresh.disabled=false;
   }
 }
-setInterval(()=>{if(adminReady&&document.visibilityState!=='hidden')loadMissionJoinStats();},60000);
+setInterval(()=>{if(adminReady&&document.visibilityState!=='hidden')loadMissionJoinStats();},180000);
 
 document.querySelectorAll('.nav-btn').forEach(btn=>{
   btn.addEventListener('click',()=>{
@@ -2684,7 +2684,7 @@ document.getElementById('refreshDashboard')?.addEventListener('click',refreshDas
 document.getElementById('refreshWatchMonitor')?.addEventListener('click',loadWatchMonitor);
 document.getElementById('refreshFlexyInventory')?.addEventListener('click',loadFlexyInventory);
 document.getElementById('refreshOperations')?.addEventListener('click',loadOperations);
-setInterval(()=>{const panel=document.getElementById('watch-monitor');if(adminReady&&panel?.classList.contains('active')&&document.visibilityState==='visible')loadWatchMonitor();},30000);
+setInterval(()=>{const panel=document.getElementById('watch-monitor');if(adminReady&&panel?.classList.contains('active')&&document.visibilityState==='visible')loadWatchMonitor();},60000);
 
 async function loadFlexyInventory(){
  const body=document.getElementById('flexyInventoryRows');if(!body||!adminReady)return;
