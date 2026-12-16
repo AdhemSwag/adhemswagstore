@@ -623,15 +623,6 @@ body.mobile-menu-open{overflow:hidden!important}
 <div id="adminPrivateDetailsStatus" class="note" role="status">Verifying admin access…</div>
 </section>
 
-<section class="card live-codes-card">
-<h2>LIVE CODES</h2>
-<p class="note">Redeem a private winner code to receive <b>FNC Points.</b> Each winner code can be used once.</p>
-<div class="code-box">
-<input id="redeemCodeInput" type="text" maxlength="64" placeholder="ENTER YOUR CODE" autocomplete="off">
-<button id="redeemCodeBtn" type="button">REDEEM</button>
-</div>
-<div class="code-status" id="redeemCodeStatus">FNC Rewards are active for eligible viewers.</div>
-</section>
 <section class="card access-codes-card">
 <h2>MY ACCESS CODES</h2>
 <p class="note">Codes from your Store purchases appear here automatically. No email is required.</p>
@@ -1276,35 +1267,7 @@ if(accessRoot){
  window.addEventListener('resize',()=>{if(window.innerWidth>700)close();});
 })();</script>
 
-<script id="adhem-live-code-redeem-v1">
-(()=>{
-  const input=document.getElementById('redeemCodeInput'),btn=document.getElementById('redeemCodeBtn'),status=document.getElementById('redeemCodeStatus');
-  if(!input||!btn||!status)return;
-  const setStatus=(msg,ok=false)=>{status.textContent=msg;status.style.color=ok?'var(--ok)':'var(--muted)';};
-  const redeem=async()=>{
-    const code=input.value.trim();
-    if(!code){setStatus('ENTER A CODE.');return;}
-    const client=window.AdhemAuth;
-    if(!client){setStatus('CONNECT YOUR TWITCH ACCOUNT FIRST.');return;}
-    btn.disabled=true;setStatus('CHECKING CODE…');
-    try{
-      const {data:{user}}=await client.auth.getUser();
-      if(!user){setStatus('CONNECT YOUR TWITCH ACCOUNT FIRST.');return;}
-      const {data,error}=await client.functions.invoke('redeem-live-code',{body:{code}});
-      if(error)throw error;
-      if(!data?.ok)throw new Error(data?.message||'Unable to redeem code.');
-      input.value='';
-      setStatus('✓ +'+Number(data.reward_fnc||0).toLocaleString()+' FNC POINTS ADDED.',true);
-      await window.AdhemSwagAuth?.refreshAccountUI?.();
-    }catch(err){
-      const msg=err?.context?.message||err?.message||'Unable to redeem code.';
-      setStatus(msg.toUpperCase());
-    }finally{btn.disabled=false;}
-  };
-  btn.addEventListener('click',redeem);
-  input.addEventListener('keydown',e=>{if(e.key==='Enter')redeem()});
-})();
-</script><style id="adhemswag-global-sidebar-typography-v1">
+<style id="adhemswag-global-sidebar-typography-v1">
 /* One consistent sidebar label and button system across every site page. */
 .sidebar .sidebar-link,
 .sidebar-link{
@@ -1698,40 +1661,6 @@ body.admin-public-preview.admin-authorized-preview.admin-owner-tools-visible .pr
  body.admin-public-preview.admin-authorized-preview.admin-owner-tools-visible .profile-extra{grid-template-columns:minmax(0,1fr)!important}
 }
 </style>
-<style id="public-viewer-live-codes-visible-v1">
-/* Live codes are public profile content; personal access codes remain private. */
-body.public-viewer-profile .profile-extra>.live-codes-card,
-body.admin-public-preview.public-viewer-profile:not(.admin-owner-tools-visible) .profile-extra>.live-codes-card{
- display:block!important;visibility:visible!important;opacity:1!important;grid-column:1/-1!important;grid-area:auto!important;
-}
-body.public-viewer-profile .profile-extra>.access-codes-card,
-body.admin-public-preview.public-viewer-profile:not(.admin-owner-tools-visible) .profile-extra>.access-codes-card{
- display:none!important;
-}
-</style>
-<style id="viewer-profile-live-codes-and-active-requirements-fix">
-/* Public viewer profiles can use the LIVE CODES redemption form. Personal store access codes stay private. */
-body.public-viewer-profile .profile-extra>.live-codes-card,
-body.public-viewer-profile .profile-extra>.live-codes-card #redeemCodeInput,
-body.public-viewer-profile .profile-extra>.live-codes-card #redeemCodeBtn,
-body.public-viewer-profile .profile-extra>.live-codes-card #redeemCodeStatus{
- display:block!important;visibility:visible!important;opacity:1!important;
-}
-body.public-viewer-profile .profile-extra>.live-codes-card .code-box{display:flex!important}
-body.public-viewer-profile .profile-extra>.live-codes-card #redeemCodeBtn{display:inline-flex!important}
-body.public-viewer-profile .profile-extra>.live-codes-card{grid-column:1/-1!important;grid-area:auto!important}
-body.public-viewer-profile .profile-extra>.requirements-card.profile-requirements-active{
- border-color:rgba(57,229,140,.72)!important;
- background:linear-gradient(145deg,rgba(57,229,140,.08),var(--panel) 72%)!important;
- box-shadow:0 0 18px rgba(57,229,140,.07)!important;
-}
-body.public-viewer-profile .requirements-card.profile-requirements-active .section-head h2,
-body.public-viewer-profile .requirements-card.profile-requirements-active #publicProfileCompleteness{
- color:var(--ok)!important;
-}
-body.public-viewer-profile .requirements-card .requirement b.complete{color:var(--ok)!important}
-</style>
-
 <script src="/assets/language-switcher.js?v=19" defer></script>
 
 <script src="/assets/sidebar-categories.js?v=18" defer></script>
