@@ -778,7 +778,7 @@
     lastWatchActivityAt = Date.now();
     bindWatchActivity();
     sendWatchHeartbeat();
-    watchHeartbeatTimer = setInterval(sendWatchHeartbeat, 60000);
+    watchHeartbeatTimer = setInterval(sendWatchHeartbeat, 120000);
     if (!watchVisibilityBound) {
       document.addEventListener('visibilitychange', handleWatchVisibility, { passive: true });
       watchVisibilityBound = true;
