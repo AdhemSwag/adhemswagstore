@@ -8,6 +8,28 @@
   const PRODUCTION_WATCH_REDIRECT = 'https://adhemswag.com/admin/';
 
   let topbarStatusTimer = null;
+  let topbarStatusInFlight = false;
+  const TOPBAR_STATUS_CACHE_KEY = 'adhemswag_twitch_live_status_cache_v1';
+  const TOPBAR_STATUS_LOCK_KEY = 'adhemswag_twitch_live_status_lock_v1';
+  const TOPBAR_STATUS_CACHE_TTL_MS = 60000;
+  const topbarWait = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+  function readTopbarStatusCache() {
+    try {
+      const cached = JSON.parse(localStorage.getItem(TOPBAR_STATUS_CACHE_KEY) || 'null');
+      if (cached && Number.isFinite(Number(cached.savedAt)) &&
+          Date.now() - Number(cached.savedAt) < TOPBAR_STATUS_CACHE_TTL_MS) return cached;
+    } catch (_) {}
+    return null;
+  }
+
+  function applyTopbarStatus(data) {
+    if (data?.maintenance === true || data?.status === 'maintenance') {
+      setTopbarStatus('maintenance');
+    } else {
+      setTopbarStatus(data?.live === true ? 'active' : 'offline');
+    }
+  }
 
   function setTopbarStatus(state) {
     const mark = document.querySelector('.adhem-topbar-mark');
@@ -38,23 +60,63 @@
   }
 
   async function refreshTopbarStatus() {
-    setTopbarStatus('checking');
+    if (topbarStatusInFlight) return;
+    topbarStatusInFlight = true;
+    let lockToken = null;
     try {
+      const cached = readTopbarStatusCache();
+      if (cached) {
+        applyTopbarStatus(cached);
+        return;
+      }
+
+      // Share one refresh between all open AdhemSwag tabs on this browser.
+      let lock = null;
+      try { lock = JSON.parse(localStorage.getItem(TOPBAR_STATUS_LOCK_KEY) || 'null'); } catch (_) {}
+      if (lock && Date.now() - Number(lock.at || 0) < 10000) {
+        await topbarWait(1400);
+        const refreshed = readTopbarStatusCache();
+        if (refreshed) {
+          applyTopbarStatus(refreshed);
+          return;
+        }
+        try { lock = JSON.parse(localStorage.getItem(TOPBAR_STATUS_LOCK_KEY) || 'null'); } catch (_) { lock = null; }
+        if (lock && Date.now() - Number(lock.at || 0) < 10000) return;
+      }
+
+      lockToken = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+      try { localStorage.setItem(TOPBAR_STATUS_LOCK_KEY, JSON.stringify({ token: lockToken, at: Date.now() })); } catch (_) {}
+
+      const afterLockCache = readTopbarStatusCache();
+      if (afterLockCache) {
+        applyTopbarStatus(afterLockCache);
+        return;
+      }
+
       const { data, error } = await client.functions.invoke('twitch-live-status');
       if (error) throw error;
 
-      // FNC status indicator:
-      // ACTIVE = green, NOT ACTIVE = red, MAINTENANCE = orange.
-      const maintenance = data?.maintenance === true || data?.status === 'maintenance';
-      if (maintenance) {
-        setTopbarStatus('maintenance');
-      } else {
-        setTopbarStatus(data?.live ? 'active' : 'offline');
-      }
+      const result = {
+        live: data?.live === true,
+        maintenance: data?.maintenance === true || data?.status === 'maintenance',
+        savedAt: Date.now()
+      };
+      try { localStorage.setItem(TOPBAR_STATUS_CACHE_KEY, JSON.stringify(result)); } catch (_) {}
+      applyTopbarStatus(result);
     } catch (error) {
       console.warn('[AdhemSwag] Twitch live status:', error);
-      // A failed status check is not maintenance. Keep it red until a confirmed state is received.
-      setTopbarStatus('offline');
+      // A failed check is not maintenance. Preserve the last confirmed display state.
+      const fallback = readTopbarStatusCache();
+      if (fallback) applyTopbarStatus(fallback);
+      else setTopbarStatus('offline');
+    } finally {
+      if (lockToken) {
+        try {
+          const currentLock = JSON.parse(localStorage.getItem(TOPBAR_STATUS_LOCK_KEY) || 'null');
+          if (currentLock?.token === lockToken) localStorage.removeItem(TOPBAR_STATUS_LOCK_KEY);
+        } catch (_) {}
+      }
+      topbarStatusInFlight = false;
     }
   }
 
