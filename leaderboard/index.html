@@ -1103,7 +1103,7 @@ body.mobile-menu-open{overflow:hidden!important}
   deferWork(()=>loadDashboard());
   deferWork(()=>loadWatchers('today'));
   deferWork(()=>loadHallOfFame());
-  setInterval(loadBoard,60000);setInterval(loadDashboard,30000);setInterval(()=>loadWatchers(document.querySelector('[data-period].active')?.dataset.period||'today'),60000);setInterval(loadHallOfFame,300000);
+  setInterval(()=>{if(document.hidden)return;loadBoard();},300000);setInterval(()=>{if(document.hidden)return;loadDashboard();},300000);setInterval(()=>{if(document.hidden)return;loadWatchers(document.querySelector('[data-period].active')?.dataset.period||'today');},600000);setInterval(()=>{if(document.hidden)return;loadHallOfFame();},300000);
 })();
 </script>
 <script>
