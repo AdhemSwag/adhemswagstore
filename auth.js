@@ -566,22 +566,39 @@
 
     try {
       injectSponsorStyles();
-      const now = new Date().toISOString();
-      const { data, error } = await client
-        .from('sponsors')
-        .select('id,name,image_url,target_url,promo_code,position,closeable,rotation_enabled,rotation_seconds,rotation_weight,display_mode')
-        .eq('enabled', true)
-        .eq('show_all_pages', true)
-        .or('start_at.is.null,start_at.lte.' + now)
-        .or('end_at.is.null,end_at.gt.' + now)
-        .order('created_at', { ascending: true });
+      const sponsorCacheKey = 'adhemswag_active_sponsors_v1';
+      let sponsors = null;
+      try {
+        const cached = JSON.parse(localStorage.getItem(sponsorCacheKey) || 'null');
+        if (cached && Array.isArray(cached.data) &&
+            Number.isFinite(Number(cached.savedAt)) &&
+            Date.now() - Number(cached.savedAt) < 60000) {
+          sponsors = cached.data;
+        }
+      } catch (_) {}
 
-      if (error || !data?.length) {
-        console.warn('[AdhemSwag] Sponsor rotation unavailable:', error || 'no active sponsors');
-        return;
+      if (!sponsors) {
+        const now = new Date().toISOString();
+        const { data, error } = await client
+          .from('sponsors')
+          .select('id,name,image_url,target_url,promo_code,position,closeable,rotation_enabled,rotation_seconds,rotation_weight,display_mode')
+          .eq('enabled', true)
+          .eq('show_all_pages', true)
+          .or('start_at.is.null,start_at.lte.' + now)
+          .or('end_at.is.null,end_at.gt.' + now)
+          .order('created_at', { ascending: true });
+
+        if (error) {
+          console.warn('[AdhemSwag] Sponsor rotation unavailable:', error);
+          return;
+        }
+        sponsors = Array.isArray(data) ? data : [];
+        try {
+          localStorage.setItem(sponsorCacheKey, JSON.stringify({ savedAt: Date.now(), data: sponsors }));
+        } catch (_) {}
       }
 
-      const sponsors = data;
+      if (!sponsors.length) return;
       let index = 0;
       let box = null;
       let timer = null;
