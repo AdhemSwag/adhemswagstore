@@ -1463,30 +1463,6 @@ footer .footer-copy .row{margin:0;}
 
   </div>
 
-    <!-- REDEEM CODES SECTION -->
-    <div class="eyebrow redeem-live-kicker-outside">// LIVE CODES</div>
-    <section class="redeem-live-card bracket" id="redeem-codes">
-      <span class="bc-tr"></span><span class="bc-bl"></span>
-      <div class="redeem-live-grid">
-        <div>
-          <h2 class="redeem-live-title">LIVE <span>CODES</span></h2>
-          <p class="redeem-live-text">Redeem private winner codes to receive <b>FNC Points.</b> Enter the code given to you after winning an AdhemSwag giveaway.</p>
-          <div class="redeem-live-actions">
-          </div>
-          <div class="redeem-home-box">
-            <input id="homeRedeemCodeInput" type="text" maxlength="64" placeholder="ENTER YOUR CODE" autocomplete="off">
-            <button id="homeRedeemCodeBtn" type="button">REDEEM CODE</button>
-          </div>
-          <div class="redeem-home-status" id="homeRedeemCodeStatus">Enter your live code above.</div>
-        </div>
-        <div class="redeem-live-ticket" aria-hidden="true">
-          <div class="ticket-icon">⌁</div>
-          <strong>CODE DROP</strong>
-          <small>Only during live</small>
-        </div>
-      </div>
-    </section>
-
     <!-- SKIN GOAL + CS2 SKINS SIDE-BY-SIDE -->
     <div class="home-goal-skins-grid">
       <div class="home-goal-skins-column home-goal-column">
@@ -2067,31 +2043,7 @@ footer .footer-copy .row{margin:0;}
 </script>
 <script id="adhemswag-mobile-menu-final">(()=>{const $=s=>document.querySelector(s);const side=()=>$('.sidebar')||$('.admin-nav')||$('.mobile-fallback-drawer');const scr=()=>$('[data-mobile-scrim]');const btn=()=>$('[data-mobile-menu]');function open(){if(!window.matchMedia('(max-width:700px)').matches)return;const s=side(),x=scr(),b=btn();if(!s)return;s.classList.add('mobile-open');s.style.setProperty('transform','translate3d(0,0,0)','important');s.style.setProperty('visibility','visible','important');s.style.setProperty('pointer-events','auto','important');s.style.setProperty('z-index','2147483001','important');document.body.classList.add('mobile-menu-open');if(x){x.classList.add('open');x.style.setProperty('visibility','visible','important');x.style.setProperty('opacity','1','important');x.style.setProperty('pointer-events','auto','important');x.style.setProperty('z-index','2147483000','important')}if(b)b.setAttribute('aria-expanded','true')}function close(){const s=side(),x=scr(),b=btn();if(s){s.classList.remove('mobile-open');s.style.removeProperty('transform');s.style.removeProperty('visibility');s.style.removeProperty('pointer-events');s.style.removeProperty('z-index')}document.body.classList.remove('mobile-menu-open');if(x){x.classList.remove('open');x.style.removeProperty('visibility');x.style.removeProperty('opacity');x.style.removeProperty('pointer-events');x.style.removeProperty('z-index')}if(b)b.setAttribute('aria-expanded','false')}document.addEventListener('click',e=>{const m=e.target.closest('[data-mobile-menu]');if(m){e.preventDefault();e.stopPropagation();open();return}if(e.target.closest('[data-mobile-scrim],.mobile-drawer-close')){e.preventDefault();close();return}if(e.target.closest('.sidebar a,.admin-nav a,.mobile-fallback-drawer a'))close()},{capture:true});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});window.addEventListener('resize',()=>{if(window.innerWidth>700)close()});})();</script>
 
-<script id="adhem-dashboard-live-code-v1">
-(()=>{
-  const input=document.getElementById('homeRedeemCodeInput'),btn=document.getElementById('homeRedeemCodeBtn'),status=document.getElementById('homeRedeemCodeStatus');
-  if(!input||!btn||!status)return;
-  const redeem=async()=>{
-    const code=input.value.trim();
-    if(!code){status.textContent='ENTER A CODE.';return;}
-    const client=window.AdhemAuth;
-    if(!client){status.textContent='CONNECT YOUR TWITCH ACCOUNT FIRST.';return;}
-    btn.disabled=true;status.textContent='CHECKING CODE…';
-    try{
-      const {data:{user}}=await client.auth.getUser();
-      if(!user){status.textContent='CONNECT YOUR TWITCH ACCOUNT FIRST.';return;}
-      const {data,error}=await client.functions.invoke('redeem-live-code',{body:{code}});
-      if(error)throw error;
-      if(!data?.ok)throw new Error(data?.message||'Unable to redeem code.');
-      input.value='';status.textContent='✓ +'+Number(data.reward_fnc||0).toLocaleString()+' FNC POINTS ADDED.';
-      await window.AdhemSwagAuth?.refreshAccountUI?.();
-    }catch(err){status.textContent=(err?.context?.message||err?.message||'Unable to redeem code.').toUpperCase();}
-    finally{btn.disabled=false;}
-  };
-  btn.addEventListener('click',redeem);
-  input.addEventListener('keydown',e=>{if(e.key==='Enter')redeem()});
-})();
-</script><style id="adhemswag-global-sidebar-typography-v1">
+<style id="adhemswag-global-sidebar-typography-v1">
 /* One consistent sidebar label and button system across every site page. */
 .sidebar .sidebar-link,
 .sidebar-link{
