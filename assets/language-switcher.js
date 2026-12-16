@@ -6,7 +6,6 @@
     // Legacy Arabic dictionary retained internally only; DZ is the public RTL option.
     ar: {
       'Home':'الرئيسية','Dashboard':'لوحة التحكم','Profile':'الملف الشخصي','My Profile':'ملفي الشخصي','Settings':'الإعدادات',
-      'Store':'المتجر','Leaderboard':'لوحة المتصدرين','Missions':'المهام','Bonuses':'المكافآت الإضافية','Giveaway':'سحب الجوائز',
       'Donate':'تبرّع','FAQ':'الأسئلة الشائعة','Admin':'الإدارة','Login':'تسجيل الدخول','Logout':'تسجيل الخروج',
       'Sign in':'تسجيل الدخول','Sign in with Twitch':'تسجيل الدخول عبر Twitch','Connect Twitch':'ربط Twitch',
       'Connect with Twitch':'الاتصال عبر Twitch','Back':'رجوع','Back to AdhemSwag':'العودة إلى AdhemSwag',
@@ -30,7 +29,6 @@
       'FNC Spent':'نقاط FNC المستخدمة','Viewer':'المشاهد','Viewers':'المشاهدون','Transactions':'المعاملات',
       'System':'النظام','Media':'الوسائط','Operations':'العمليات','Date':'التاريخ','Type':'النوع','Source':'المصدر',
       'Platform':'المنصة','Total FNC':'إجمالي FNC','Minutes':'الدقائق','Tier':'الفئة','Message':'الرسالة',
-      'Sponsors':'الرعاة','Giveaways':'المسابقات','Redemptions':'طلبات الاستبدال','Admin Logs':'سجلات الإدارة',
       'Google Analytics':'Google Analytics','Community Voice':'صوت المجتمع','Daily Watch Check-in':'متابعة المشاهدة اليومية',
       'Daily Watch Streak':'سلسلة المشاهدة اليومية','Chat Regular':'عضو نشط في الدردشة','Weekly Regular':'متابع أسبوعي',
       'Weekly Watch Goal':'هدف المشاهدة الأسبوعي','WATCH + CHAT':'المشاهدة + الدردشة',
@@ -47,7 +45,6 @@
     },
     fr: {
       'Home':'Accueil','Dashboard':'Tableau de bord','Profile':'Profil','My Profile':'Mon profil','Settings':'Paramètres',
-      'Store':'Boutique','Leaderboard':'Classement','Missions':'Missions','Bonuses':'Bonus','Giveaway':'Concours',
       'Donate':'Faire un don','Faceit':'FACEIT','FAQ':'FAQ','Admin':'Administration','Login':'Connexion','Logout':'Déconnexion',
       'Sign in':'Se connecter','Sign in with Twitch':'Se connecter avec Twitch','Connect Twitch':'Connecter Twitch',
       'Connect with Twitch':'Se connecter avec Twitch','Back':'Retour','Back to AdhemSwag':'Retour à AdhemSwag',
@@ -69,7 +66,6 @@
       'Store unlocks at 10 min':'La boutique se débloque après 10 min','Points Earned':'Points gagnés',
       'All rights reserved.':'Tous droits réservés.','Contact':'Contact','Community':'Communauté',
       'Watch AdhemSwag live, earn points every minute, and redeem exclusive rewards directly — CS2 skins, gear, shoutouts, perks, and more, made for the community.':'Regardez AdhemSwag en direct, gagnez des points chaque minute et échangez-les contre des récompenses exclusives : skins CS2, équipements, dédicaces, avantages et plus encore, pour la communauté.',
-      'Redeem private winner codes to receive FNC Points. Enter the code given to you after winning an AdhemSwag giveaway.':'Échangez les codes gagnants privés pour recevoir des points FNC. Saisissez le code reçu après avoir gagné un concours AdhemSwag.',
       'Only during live':'Uniquement pendant le live','Choose a reward from the Store and track your FNC progress. Your existing FNC earning rules stay unchanged.':'Choisissez une récompense dans la boutique et suivez votre progression FNC. Les règles actuelles de gain FNC restent inchangées.',
       'Watch at least 10 verified active minutes during each consecutive AdhemSwag Twitch broadcast. Earn +25 XP at 3 lives, +50 XP at 5, +100 XP at 10, +250 XP at 20 and +500 XP at 30. Each milestone pays once; badges remain unlocked permanently if your streak resets. Missing a broadcast resets your current streak.':'Regardez au moins 10 minutes actives vérifiées pendant chaque live Twitch consécutif d’AdhemSwag. Gagnez +25 XP après 3 lives, +50 XP après 5, +100 XP après 10, +250 XP après 20 et +500 XP après 30. Chaque palier est récompensé une seule fois ; les badges gagnés restent acquis même si votre série est réinitialisée. Manquer un live réinitialise votre série actuelle.',
       'Visible only to the authenticated AdhemSwag owner/admin. Never shown on public viewer profiles.':'Visible uniquement pour le propriétaire/admin authentifié d’AdhemSwag. Jamais affiché sur les profils publics des spectateurs.',
@@ -77,7 +73,6 @@
       'Keep your profile complete. Skin rewards may require your Steam Trade Link so the admin can process delivery. Your FNC is only deducted after the server accepts the redemption.':'Gardez votre profil complet. Les récompenses en skins peuvent nécessiter votre lien d’échange Steam afin que l’admin puisse effectuer la livraison. Vos points FNC ne sont déduits qu’après validation de l’échange par le serveur.',
       'Enter your Steam Trade Link for this reward. It is saved with the redemption for delivery.':'Saisissez votre lien d’échange Steam pour cette récompense. Il sera enregistré avec la demande d’échange pour la livraison.',
       'Everything I use in CS2 is listed here. Video, crosshair, viewmodel, radar, mouse settings, gear and PC specs.':'Tout ce que j’utilise dans CS2 est répertorié ici : vidéo, viseur, modèle de vue, radar, réglages de souris, équipement et caractéristiques du PC.',
-      'Twitch subscriber giveaways are being prepared. The official giveaway schedule, entry conditions, prize details and winner system will be announced here at launch.':'Les concours réservés aux abonnés Twitch sont en préparation. Le calendrier officiel, les conditions de participation, les détails des prix et le système de sélection des gagnants seront annoncés ici au lancement.',
       'Everything you need to know about FNC Points, XP, missions, earning and redeeming rewards.':'Tout ce qu’il faut savoir sur les points FNC, l’XP, les missions, les gains et l’échange de récompenses.',
       '⚠ TWITCH ONLY — FNC Points are earned from eligible activity on the live Twitch stream. Kick does not earn FNC Points.':'⚠ TWITCH UNIQUEMENT — Les points FNC sont gagnés grâce aux activités éligibles sur le live Twitch. Kick ne permet pas de gagner des points FNC.',
       'Base rate: 1 FNC every 1 minute. Tier 1 ×2, Tier 2 ×3 and Tier 3 ×4 are active.':'Taux de base : 1 FNC par minute. Multiplicateurs actifs : Tier 1 ×2, Tier 2 ×3 et Tier 3 ×4.',
@@ -102,7 +97,6 @@
       'Does watching or chatting on Kick count?':'Le visionnage ou le chat sur Kick comptent-ils ?',
       'Where can I check my mission progress?':'Où puis-je consulter ma progression dans les missions ?'
 ,
-      'Google Analytics':'Google Analytics','Rewards / Store':'Récompenses / Boutique','Sponsors':'Sponsors','Giveaways':'Concours',
       'LIVE Codes':'Codes LIVE','Admin Logs':'Journaux admin','Redemptions':'Échanges','Viewers':'Spectateurs','Transactions':'Transactions',
       'System':'Système','FNC Points':'Points FNC','Users / Member Management':'Gestion des utilisateurs / membres','Media':'Médias',
       'Admin Access':'Accès admin','Reward Analytics':'Analyse des récompenses','FNC Economy':'Économie FNC','Security & Audit':'Sécurité et audit',
@@ -134,7 +128,6 @@
       'Join my Faceit Club':'Rejoignez mon club FACEIT','// play CS2 with AdhemSwag and the community':'// jouez à CS2 avec AdhemSwag et la communauté',
       'Join the Club ElNahs CLUB (N7s) on Faceit':'Rejoindre le club ElNahs CLUB (N7s) sur FACEIT',
       'AdhemSwag Organizer Page on Faceit':'Page organisateur AdhemSwag sur FACEIT','Join the Discord find teammates & matches':'Rejoignez Discord pour trouver des coéquipiers et des matchs',
-      'GIVEAWAY COMING SOON':'CONCOURS BIENTÔT DISPONIBLE','The official AdhemSwag Giveaway is coming soon.':'Le concours officiel AdhemSwag arrive bientôt.',
       'Back to Settings':'Retour aux paramètres','Viewer ⌄':'Spectateur ⌄','PROFILE':'PROFIL','SETTINGS':'PARAMÈTRES','DISCONNECT':'DÉCONNEXION',
       'SHOW OWNER DETAILS':'AFFICHER LES DÉTAILS DU PROPRIÉTAIRE','SIGN IN WITH TWITCH':'SE CONNECTER AVEC TWITCH'
 ,
@@ -310,8 +303,6 @@
       "Profile completion": "Complétion du profil",
       "Editable fields": "Champs modifiables",
       "Connect Twitch first.": "Connectez d’abord Twitch.",
-      "ADHEMSWAG GIVEAWAY": "CONCOURS ADHEMSWAG",
-      "GIVEAWAY": "CONCOURS",
       "COMING SOON": "BIENTÔT DISPONIBLE",
       "Twitch Only": "Twitch uniquement",
       "Verified Winner": "Gagnant vérifié",
@@ -362,7 +353,6 @@
     },
     dz: {
       'Home':'الرئيسية','Dashboard':'Dashboard','Profile':'البروفايل','My Profile':'البروفايل تاعي','Settings':'البارامترات',
-      'Store':'الستور','Leaderboard':'الترتيب','Missions':'التحديات','Bonuses':'بونيس','Giveaway':'ڨيف أواي',
       'Donate':'تبرّع','Faceit':'FACEIT','FAQ':'أسئلة شائعة','Admin':'الأدمن','Login':'دخول','Logout':'خروج',
       'Sign in':'دخول','Sign in with Twitch':'دخول بـ Twitch','Connect Twitch':'اربط Twitch',
       'Connect with Twitch':'اربط حسابك بـ Twitch','Back':'رجوع','Back to AdhemSwag':'ارجع لـ AdhemSwag',
@@ -384,7 +374,6 @@
       'Store unlocks at 10 min':'الستور يتحلّ بعد 10 دقايق','Points Earned':'النقاط اللي ربحتهم',
       'All rights reserved.':'جميع الحقوق محفوظة.','Contact':'تواصل معانا','Community':'الكوميونتي',
       'Watch AdhemSwag live, earn points every minute, and redeem exclusive rewards directly — CS2 skins, gear, shoutouts, perks, and more, made for the community.':'تفرّج في لايف AdhemSwag، اربح نقاط كل دقيقة وبدّلهم بجوائز حصرية: Skins تاع CS2، معدات، Shoutouts ومزايا أخرى للمجتمع.',
-      'Redeem private winner codes to receive FNC Points. Enter the code given to you after winning an AdhemSwag giveaway.':'دخل كود الفائز اللي عطاوهولك بعد ما تربح Giveaway تاع AdhemSwag، وتتحصّل على FNC Points.',
       'Only during live':'غير وقت اللايف','Choose a reward from the Store and track your FNC progress. Your existing FNC earning rules stay unchanged.':'اختار جائزة من الستور وتابع FNC Points تاعك. قوانين ربح FNC يبقاو كيف كيف.',
       'Watch at least 10 verified active minutes during each consecutive AdhemSwag Twitch broadcast. Earn +25 XP at 3 lives, +50 XP at 5, +100 XP at 10, +250 XP at 20 and +500 XP at 30. Each milestone pays once; badges remain unlocked permanently if your streak resets. Missing a broadcast resets your current streak.':'لازم تتفرّج 10 دقايق على الأقل، ويتحسبو غير الدقايق المؤكدة في كل لايف متتابع تاع AdhemSwag على Twitch. تربح +25 XP بعد 3 لايفات، +50 XP بعد 5، +100 XP بعد 10، +250 XP بعد 20 و+500 XP بعد 30. كل مكافأة تربحها مرة وحدة، والبادجات يبقاو عندك حتى لو تقطع الستريك. كي تفوت لايف، الستريك الحالي يرجع للصفر.',
       'Visible only to the authenticated AdhemSwag owner/admin. Never shown on public viewer profiles.':'يشوفوه غير مالك AdhemSwag ولا الأدمن بعد التحقق. ما يبانش في بروفايلات المشاهدين العمومية.',
@@ -392,7 +381,6 @@
       'Keep your profile complete. Skin rewards may require your Steam Trade Link so the admin can process delivery. Your FNC is only deducted after the server accepts the redemption.':'كمّل البروفايل تاعك. بعض Skins يحتاجو Steam Trade Link باش الأدمن يبعثهملك. FNC ما يتنحاوش حتى يقبل السيرفر الطلب.',
       'Enter your Steam Trade Link for this reward. It is saved with the redemption for delivery.':'دخل Steam Trade Link تاع هذي الجائزة. يتحفظ مع الطلب باش نبعثوهالك.',
       'Everything I use in CS2 is listed here. Video, crosshair, viewmodel, radar, mouse settings, gear and PC specs.':'هنا تلقى كامل الإعدادات اللي نستعملهم في CS2: الفيديو، الكروس هير، Viewmodel، الرادار، الماوس، المعدات ومواصفات PC.',
-      'Twitch subscriber giveaways are being prepared. The official giveaway schedule, entry conditions, prize details and winner system will be announced here at launch.':'Giveaways تاع مشتركي Twitch مازال نحضّرو فيهم. كي يكونو واجدين نعلنو هنا على المواعيد، الشروط، الجوائز وكيفاش نختارو الفائزين.',
       'Everything you need to know about FNC Points, XP, missions, earning and redeeming rewards.':'هنا تلقى واش لازم تعرف على FNC Points وXP والتحديات وكيفاش تربح وتبدّل الجوائز.',
       '⚠ TWITCH ONLY — FNC Points are earned from eligible activity on the live Twitch stream. Kick does not earn FNC Points.':'⚠ غير Twitch — تربح FNC Points من النشاط اللي يتحسب في لايف Twitch. Kick ما يعطيش FNC.',
       'Base rate: 1 FNC every 1 minute. Tier 1 ×2, Tier 2 ×3 and Tier 3 ×4 are active.':'الأساس 1 FNC كل دقيقة. المشتركين: Tier 1 ×2، Tier 2 ×3 وTier 3 ×4.',
@@ -406,7 +394,6 @@
       'Weekly Twitch Watch — 180 verified minutes: 50 XP + 5 FNC':'فرجة أسبوعية في Twitch — 180 دقيقة مؤكدة: 50 XP + 5 FNC',
       'Weekly Watch Streak — 300 verified minutes: 75 XP + 8 FNC':'ستريك الفرجة الأسبوعي — 300 دقيقة مؤكدة: 75 XP + 8 FNC'
 ,
-      'Google Analytics':'Google Analytics','Rewards / Store':'الجوائز / الستور','Sponsors':'الشركاء','Giveaways':'Giveaways',
       'LIVE Codes':'أكواد اللايف','Admin Logs':'Logs تاع الأدمن','Redemptions':'طلبات التبديل','Viewers':'المشاهدين','Transactions':'Transactions',
       'System':'السيستام','Users / Member Management':'تسيير المستخدمين والأعضاء','Media':'Media',
       'Admin Access':'صلاحيات الأدمن','Reward Analytics':'إحصائيات الجوائز','FNC Economy':'حركة FNC','Security & Audit':'الأمان والمراقبة',
@@ -438,7 +425,6 @@
       'Join my Faceit Club':'انضم لـ FACEIT Club تاعي','// play CS2 with AdhemSwag and the community':'// العب CS2 مع AdhemSwag والمجتمع',
       'Join the Club ElNahs CLUB (N7s) on Faceit':'انضم لـ ElNahs CLUB (N7s) في FACEIT',
       'AdhemSwag Organizer Page on Faceit':'صفحة AdhemSwag كمنظّم في FACEIT','Join the Discord find teammates & matches':'ادخل لـ Discord تلقى تيم وماتشات',
-      'GIVEAWAY COMING SOON':'Giveaway قريبًا','The official AdhemSwag Giveaway is coming soon.':'Giveaway الرسمي تاع AdhemSwag قريب يطلق.',
       'Back to Settings':'ارجع للبارامترات','Viewer ⌄':'Viewer ⌄','PROFILE':'البروفايل','SETTINGS':'البارامترات','DISCONNECT':'افصل الحساب',
       'SHOW OWNER DETAILS':'ورّي معلومات المالك','SIGN IN WITH TWITCH':'دخول بـ Twitch'
 ,
@@ -614,8 +600,6 @@
       "Profile completion": "اكتمال الملف الشخصي",
       "Editable fields": "الحقول القابلة للتعديل",
       "Connect Twitch first.": "اربط Twitch أولًا.",
-      "ADHEMSWAG GIVEAWAY": "مسابقة ADHEMSWAG",
-      "GIVEAWAY": "مسابقة",
       "COMING SOON": "قريبًا",
       "Twitch Only": "Twitch فقط",
       "Verified Winner": "فائز مؤكد",
@@ -794,7 +778,6 @@
     "Store access":"الدخول للستور",
     "Redeem private winner codes to receive":"بدّل كود الفائز باش تتحصل على",
     "FNC Points.":"FNC Points.",
-    "Enter the code given to you after winning an AdhemSwag giveaway.":"دخل الكود اللي عطاوهولك كي تربح Giveaway تاع AdhemSwag.",
     "Enter your live code above.":"دخل كود اللايف اللي فوق.",
     "Loading Store rewards…":"راه يحمّل جوائز الستور…",
     "Rewarding our community's loyalty every day.":"كل نهار نكافئو وفاء الكوميونتي تاعنا.",
@@ -933,7 +916,6 @@
     "+ 3 MONTHS FREE WITH CODE ADHEMSWAG":"+ 3 شهور هدية بكود ADHEMSWAG",
     "SAVE":"وفّر",
     "JOIN ESEA":"انضم لـ ESEA",
-    "CS2 Giveaways & FNC Rewards | AdhemSwag":"Giveaways تاع CS2 وجوائز FNC | AdhemSwag",
     "FNC Leaderboard & XP Rankings | AdhemSwag":"ترتيب FNC وXP | AdhemSwag",
     "ALL-TIME FNC EARNED":"مجموع FNC اللي ربحتهم",
     "Monthly champions archived permanently — Top 3 across all four rankings.":"أبطال كل شهر يبقاو محفوظين ديما — Top 3 في التصنيفات الأربعة.",
@@ -1132,7 +1114,6 @@
   // Algerian Darija: keep CS2/FACEIT terminology in English.
   translations.dz = {
     'Home':'الرئيسية','Dashboard':'Dashboard','Profile':'البروفايل','My Profile':'البروفايل تاعي','Settings':'الإعدادات',
-    'Store':'المتجر','Leaderboard':'الترتيب','Missions':'المهام','Bonuses':'Bonus','Giveaway':'Giveaway',
     'Donate':'دعم AdhemSwag','Faceit':'FACEIT','FAQ':'FAQ','Admin':'Admin','Login':'دخول','Logout':'خروج',
     'Sign in':'دير login','Sign in with Twitch':'دير login بـ Twitch','Connect Twitch':'اربط Twitch',
     'Connect with Twitch':'اربط حساب Twitch','Back':'رجوع','Back to AdhemSwag':'ارجع لـ AdhemSwag',
@@ -1156,7 +1137,6 @@
     'Store unlocks at 10 min':'المتجر يتحل بعد 10 دقايق','Points Earned':'النقاط لي ربحتهم',
     'All rights reserved.':'جميع الحقوق محفوظة.','Contact':'تواصل','Community':'المجتمع',
     'Only during live':'غير وقت اللايف','Rewards / Store':'الجوائز / المتجر','Sponsors':'الشركاء',
-    'Giveaways':'Giveaways','LIVE Codes':'أكواد LIVE','Admin Logs':'سجل Admin',
     'Redemptions':'طلبات التبديل','Viewers':'المشاهدين','Transactions':'العمليات',
     'System':'النظام','FNC Economy':'اقتصاد FNC','Security & Audit':'الأمان والمراقبة',
     'Operations':'العمليات','Stream Control Center':'مركز التحكم في اللايف','ADMIN PANEL':'لوحة Admin',
@@ -1200,7 +1180,6 @@
     'Enter the 10-digit Algerian number. The prefix must match the selected operator.':'دخل رقم جزائري فيه 10 أرقام، والبداية لازم توافق المتعامل لي اخترتو.'
     , // DarijaDZ quality pass: short, natural wording for the most-used UI labels.
     'Profile':'البروفايل','My Profile':'البروفايل تاعي','Store':'البوتيك',
-    'Leaderboard':'الترتيب','Missions':'التحديات','Bonuses':'البونيس','Giveaway':'القرعة',
     'Login':'دخول','Logout':'خروج','Sign in':'دخول','Sign in with Twitch':'ادخل بـ Twitch',
     'Connect with Twitch':'اربط حساب Twitch','Back':'ارجع','Save':'سجّل','Cancel':'حبس',
     'Close':'سدّ','Search':'قلّب','Search...':'قلّب...','Loading...':'راني نحمل...',
