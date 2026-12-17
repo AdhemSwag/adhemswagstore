@@ -766,16 +766,23 @@ function setProfileBadgeState(cardId,stateId,unlocked,label){
 }
 function renderProfileBadges(level,profile,streakBadgeIds,currentStreak){
  const numericLevel=Math.max(1,Number(level)||1);
+ const p=profile||{};
  const b=getLevelBadge(numericLevel);
  const levelCard=document.getElementById('badgeLevelCard');
  const icon=document.getElementById('badgeLevelIcon'),name=document.getElementById('badgeLevelName');
  if(icon)icon.innerHTML='<img src="'+b.icon+'" alt="'+b.name+' badge" width="38" height="38" loading="lazy">';
  if(name)name.textContent=b.name;
- // Fennec is the base XP badge, so every profile owns one; its tier changes with level.
- if(levelCard){levelCard.classList.add('unlocked');levelCard.classList.remove('locked','in-progress');}
+ // Show the base Fennec/XP tier only after profile completion or Twitch connection.
+ // Public profile RPC already returns complete profiles; self/admin responses expose the completion/link fields.
+ const twitchConnected=!!String(p.twitch_user_id||p.twitch_username||'').trim();
+ const profileReady=p.profile_complete===true||twitchConnected;
+ if(levelCard){
+  levelCard.classList.toggle('unlocked',profileReady);
+  levelCard.classList.toggle('locked',!profileReady);
+  levelCard.classList.remove('in-progress');
+ }
  const levelState=levelCard?.querySelector('.badge-state');
- if(levelState)levelState.textContent='LEVEL '+numericLevel+' · XP PROGRESSION';
- const p=profile||{};
+ if(levelState)levelState.textContent=profileReady?'LEVEL '+numericLevel+' · XP PROGRESSION':'COMPLETE PROFILE OR CONNECT TWITCH';
  // These statuses come only from the existing trusted profile response.
  const subscriber=p.twitch_subscription_verified===true;
  const supporter=p.fnc_supporter===true||p.has_confirmed_donation===true;
