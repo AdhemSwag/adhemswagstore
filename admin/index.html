@@ -705,6 +705,7 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
           <button class="btn" id="removeUserXp">− XP</button>
           <button class="btn" id="changeUserLevel">CHANGE LEVEL</button>
           <button class="btn" id="toggleUserVip">ASSIGN FNC VIP</button>
+          <button class="btn" id="toggleUserSupporter">GRANT FNC SUPPORTER</button>
           <button class="btn primary" id="viewPublicProfile" type="button">PREVIEW AS VIEWER</button>
           <button class="btn danger" id="toggleUserBlock">BLOCK ACCOUNT</button>
         </div>
@@ -1194,7 +1195,7 @@ function finishLoader() {
 function setControls(enabled) {
   adminReady = enabled;
   document.querySelectorAll('#rewards input,#rewards textarea').forEach(el=>el.disabled=!enabled);
-  ['rewardImage','saveReward','clearReward','saveTwitchWatchSecret','connectTwitchWatch','testTwitchWatch','saveFncSettings','reloadFncSettings','saveBonusSettings','searchUsers','clearUsers','addUserFnc','removeUserFnc','addUserXp','removeUserXp','changeUserLevel','viewPublicProfile','toggleUserBlock','loadRedemptions','loadTransactions','loadLeaderboard','loadMedia','findAdminUser','refreshDashboard','systemFnc','systemPoints','systemXp','systemRewards'].forEach(id=>{
+  ['rewardImage','saveReward','clearReward','saveTwitchWatchSecret','connectTwitchWatch','testTwitchWatch','saveFncSettings','reloadFncSettings','saveBonusSettings','searchUsers','clearUsers','addUserFnc','removeUserFnc','addUserXp','removeUserXp','changeUserLevel','toggleUserVip','toggleUserSupporter','viewPublicProfile','toggleUserBlock','loadRedemptions','loadTransactions','loadLeaderboard','loadMedia','findAdminUser','refreshDashboard','systemFnc','systemPoints','systemXp','systemRewards'].forEach(id=>{
     const el=document.getElementById(id);
     if(el) el.disabled=!enabled;
   });
@@ -1325,6 +1326,8 @@ function renderUserDetail(user){
   if(block)block.textContent=user.is_blocked?'UNBLOCK ACCOUNT':'BLOCK ACCOUNT';
   const vip=document.getElementById('toggleUserVip');
   if(vip)vip.textContent=user.fnc_vip?'REMOVE FNC VIP':'ASSIGN FNC VIP';
+  const supporter=document.getElementById('toggleUserSupporter');
+  if(supporter)supporter.textContent=user.fnc_supporter?'REVOKE FNC SUPPORTER':'GRANT FNC SUPPORTER';
 }
 
 async function loadUsers(search=''){
@@ -1402,6 +1405,19 @@ document.getElementById('toggleUserVip')?.addEventListener('click',async()=>{
   selectedAdminUser.fnc_vip=enabled;
   renderUserDetail(selectedAdminUser);
   showUserStatus(enabled?'FNC VIP assigned.':'FNC VIP removed.',true);
+  await loadUsers(document.getElementById('userSearch')?.value||'');
+});
+document.getElementById('toggleUserSupporter')?.addEventListener('click',async()=>{
+  if(!adminReady||!selectedAdminUser)return;
+  const enabled=!selectedAdminUser.fnc_supporter;
+  const label=enabled?'grant FNC Supporter to':'revoke FNC Supporter from';
+  if(!confirm('Confirm: '+label+' '+(selectedAdminUser.twitch_username||'this user')+'?'))return;
+  const {data,error}=await supabaseClient.rpc('admin_set_viewer_supporter',{p_user_id:selectedAdminUser.id,p_enabled:enabled});
+  if(error){showUserStatus('FNC Supporter update failed: '+error.message);return;}
+  if(data!==true){showUserStatus('FNC Supporter update failed: user not found or not authorized');return;}
+  selectedAdminUser.fnc_supporter=enabled;
+  renderUserDetail(selectedAdminUser);
+  showUserStatus(enabled?'FNC Supporter granted.':'FNC Supporter revoked.',true);
   await loadUsers(document.getElementById('userSearch')?.value||'');
 });
 document.getElementById('searchUsers')?.addEventListener('click',()=>loadUsers(document.getElementById('userSearch')?.value||''));
