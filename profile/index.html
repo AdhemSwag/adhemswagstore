@@ -799,9 +799,15 @@ function renderProfileBadges(level,profile,streakBadgeIds,currentStreak){
   {id:'streak_30',streams:30,xp:500,name:'30 LIVE MAX',icon:'👑',glow:'rgba(190,143,255,.2)',edge:'rgba(190,143,255,.52)',card:'rgba(190,143,255,.11)',text:'#d5b4ff'}
  ];
  const liveStreak=Math.max(0,Number(currentStreak)||0);
+ // Display exactly one streak badge: the highest permanently earned tier.
+ // If no tier is earned yet, show the highest reached milestone, or the next progress tier.
+ const highestEarnedIndex=streakLevels.reduce((best,tier,index)=>earned.has(tier.id)?index:best,-1);
+ const highestReachedIndex=streakLevels.reduce((best,tier,index)=>liveStreak>=tier.streams?index:best,-1);
+ const visibleStreakIndex=highestEarnedIndex>=0?highestEarnedIndex:(highestReachedIndex>=0?highestReachedIndex:0);
  streakLevels.forEach((tier,index)=>{
   const suffix=tier.streams;
   const card=document.getElementById(suffix===3?'badgeTwitchStreakCard':'badgeTwitchStreakCard'+suffix);
+  if(card)card.style.display=index===visibleStreakIndex?'flex':'none';
   const badgeIcon=document.getElementById('badgeTwitchStreakIcon'+suffix);
   const badgeName=document.getElementById('badgeTwitchStreakName'+suffix);
   const state=document.getElementById('badgeTwitchStreakState'+suffix);
