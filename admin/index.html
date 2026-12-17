@@ -1978,7 +1978,7 @@ async function runSystemHealth(){
    add('XP / FNC CONFIG',!error?'OK':'ERROR',error?error.message:('XP '+(data?.xp_enabled?'ON':'OFF')+' • FNC '+(data?.points_enabled?'ON':'OFF')));
  }catch(e){add('XP / FNC CONFIG','ERROR',e.message||'Config check failed');}
  try{
-   const r=await fetch('https://lpmocfdfpebcaseffugg.supabase.co/functions/v1/twitch-live-status',{method:'GET',cache:'no-store'});
+   const r=await fetch('https://adhemswag-live-status-cache.adhemzino.workers.dev/',{method:'GET',cache:'no-store'});
    const t=await r.text(); add('TWITCH LIVE STATUS',r.ok?'OK':'WARNING',r.ok?(t.slice(0,180)||'Endpoint reachable'):'HTTP '+r.status);
  }catch(e){add('TWITCH LIVE STATUS','ERROR',e.message||'Endpoint unreachable');}
  try{
