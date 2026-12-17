@@ -1734,6 +1734,8 @@ body.admin-public-preview.admin-authorized-preview.admin-owner-tools-visible .pr
 .badge-item:after{content:"";position:absolute;right:-26px;top:-34px;width:92px;height:92px;border:1px solid var(--badge-edge,rgba(17,217,247,.18));border-radius:50%;box-shadow:0 0 0 10px rgba(255,255,255,.012),0 0 0 22px rgba(255,255,255,.009);pointer-events:none}
 .badge-item:hover{transform:translateY(-3px);border-color:rgba(17,217,247,.38)!important;box-shadow:0 14px 32px rgba(0,0,0,.28),0 0 22px rgba(17,217,247,.055)}
 .badge-item.locked{opacity:.78;filter:saturate(.72)}
+/* Keep the collection clean: only earned badges are visible. */
+.badge-item.locked,.badge-item.in-progress{display:none!important}
 .badge-icon{width:52px!important;height:52px!important;border-radius:15px!important;border:1px solid var(--badge-edge,rgba(17,217,247,.28))!important;background:linear-gradient(145deg,var(--badge-glow,rgba(17,217,247,.12)),rgba(5,9,13,.85))!important;font-size:27px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 7px 18px rgba(0,0,0,.22)!important}
 .badge-name{margin-top:15px!important;font:800 12px Rajdhani,sans-serif!important;letter-spacing:.1em!important}
 .badge-state{font-size:9px!important;letter-spacing:.075em!important;line-height:1.5!important}
