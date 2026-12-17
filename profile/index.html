@@ -704,9 +704,13 @@ body.mobile-menu-open{overflow:hidden!important}
       <div><div class="badge-name">FNC VIP</div><div class="badge-state" id="badgeVipState">ADMIN ASSIGNMENT REQUIRED</div></div>
     </div>
     <div class="badge-item locked" id="badgeTwitchStreakCard" style="--badge-glow:rgba(17,217,247,.16);--badge-edge:rgba(17,217,247,.38);--badge-card:rgba(17,217,247,.09);--badge-text:#65e8f8">
-      <div class="badge-icon" id="badgeTwitchStreakIcon">🔥</div>
-      <div><div class="badge-name" id="badgeTwitchStreakName">WATCH STREAK</div><div class="badge-state" id="badgeTwitchStreakState">PROGRESS 0/3 STREAMS · +25 XP</div></div>
+      <div class="badge-icon" id="badgeTwitchStreakIcon3">🔥</div>
+      <div><div class="badge-name" id="badgeTwitchStreakName3">STREAK STARTER</div><div class="badge-state" id="badgeTwitchStreakState3">PROGRESS 0/3 STREAMS · +25 XP</div></div>
     </div>
+    <div class="badge-item locked" id="badgeTwitchStreakCard5"><div class="badge-icon" id="badgeTwitchStreakIcon5">🥉</div><div><div class="badge-name" id="badgeTwitchStreakName5">STREAK BRONZE</div><div class="badge-state" id="badgeTwitchStreakState5">PROGRESS 0/5 STREAMS · +50 XP</div></div></div>
+    <div class="badge-item locked" id="badgeTwitchStreakCard10"><div class="badge-icon" id="badgeTwitchStreakIcon10">🥈</div><div><div class="badge-name" id="badgeTwitchStreakName10">STREAK SILVER</div><div class="badge-state" id="badgeTwitchStreakState10">PROGRESS 0/10 STREAMS · +100 XP</div></div></div>
+    <div class="badge-item locked" id="badgeTwitchStreakCard20"><div class="badge-icon" id="badgeTwitchStreakIcon20">🥇</div><div><div class="badge-name" id="badgeTwitchStreakName20">STREAK GOLD</div><div class="badge-state" id="badgeTwitchStreakState20">PROGRESS 0/20 STREAMS · +250 XP</div></div></div>
+    <div class="badge-item locked" id="badgeTwitchStreakCard30"><div class="badge-icon" id="badgeTwitchStreakIcon30">👑</div><div><div class="badge-name" id="badgeTwitchStreakName30">30 LIVE MAX</div><div class="badge-state" id="badgeTwitchStreakState30">PROGRESS 0/30 STREAMS · +500 XP</div></div></div>
   </div>
 </section>
 </main>
@@ -761,17 +765,23 @@ function setProfileBadgeState(cardId,stateId,unlocked,label){
  if(state)state.textContent=label;
 }
 function renderProfileBadges(level,profile,streakBadgeIds,currentStreak){
- const b=getLevelBadge(level);
+ const numericLevel=Math.max(1,Number(level)||1);
+ const b=getLevelBadge(numericLevel);
+ const levelCard=document.getElementById('badgeLevelCard');
  const icon=document.getElementById('badgeLevelIcon'),name=document.getElementById('badgeLevelName');
  if(icon)icon.innerHTML='<img src="'+b.icon+'" alt="'+b.name+' badge" width="38" height="38" loading="lazy">';
  if(name)name.textContent=b.name;
+ // Fennec is the base XP badge, so every profile owns one; its tier changes with level.
+ if(levelCard){levelCard.classList.add('unlocked');levelCard.classList.remove('locked','in-progress');}
+ const levelState=levelCard?.querySelector('.badge-state');
+ if(levelState)levelState.textContent='LEVEL '+numericLevel+' · XP PROGRESSION';
  const p=profile||{};
- // Account badges and streak awards are rendered only from trusted server responses.
+ // These statuses come only from the existing trusted profile response.
  const subscriber=p.twitch_subscription_verified===true;
  const supporter=p.fnc_supporter===true||p.has_confirmed_donation===true;
  const vip=p.fnc_vip===true;
  setProfileBadgeState('badgeSubCard','badgeSubState',subscriber,subscriber?'VERIFIED TWITCH SUBSCRIBER':'AWAITING SECURE VERIFICATION');
- setProfileBadgeState('badgeSupporterCard','badgeSupporterState',supporter,supporter?'CONFIRMED DONOR':'FIRST CONFIRMED DONATION REQUIRED');
+ setProfileBadgeState('badgeSupporterCard','badgeSupporterState',supporter,supporter?'FNC SUPPORTER ACTIVE':'CONFIRMED SUPPORT REQUIRED');
  setProfileBadgeState('badgeVipCard','badgeVipState',vip,vip?'VIP ASSIGNED BY ADMIN':'ADMIN ASSIGNMENT REQUIRED');
  const earned=new Set(Array.isArray(streakBadgeIds)?streakBadgeIds:[]);
  const streakLevels=[
@@ -782,32 +792,31 @@ function renderProfileBadges(level,profile,streakBadgeIds,currentStreak){
   {id:'streak_30',streams:30,xp:500,name:'30 LIVE MAX',icon:'👑',glow:'rgba(190,143,255,.2)',edge:'rgba(190,143,255,.52)',card:'rgba(190,143,255,.11)',text:'#d5b4ff'}
  ];
  const liveStreak=Math.max(0,Number(currentStreak)||0);
- const tier=[...streakLevels].reverse().find(item=>liveStreak>=item.streams||earned.has(item.id))||streakLevels[0];
- const next=streakLevels.find(item=>item.streams>tier.streams);
- const card=document.getElementById('badgeTwitchStreakCard');
- const badgeIcon=document.getElementById('badgeTwitchStreakIcon');
- const badgeName=document.getElementById('badgeTwitchStreakName');
- const state=document.getElementById('badgeTwitchStreakState');
- const isEarned=earned.has(tier.id);
- const reached=liveStreak>=tier.streams;
- if(card){
-  card.classList.toggle('unlocked',isEarned);
-  card.classList.toggle('locked',!isEarned&&!reached);
-  card.classList.toggle('in-progress',!isEarned&&reached);
-  card.style.setProperty('--badge-glow',tier.glow);
-  card.style.setProperty('--badge-edge',tier.edge);
-  card.style.setProperty('--badge-card',tier.card);
-  card.style.setProperty('--badge-text',tier.text);
- }
- if(badgeIcon)badgeIcon.textContent=tier.icon;
- if(badgeName)badgeName.textContent=liveStreak>0||isEarned?tier.name:'WATCH STREAK';
- if(state){
-  state.textContent=isEarned
-   ? 'UNLOCKED · +'+tier.xp+' XP EARNED'+(next?' · NEXT '+next.streams+' LIVE':' · MAX LEVEL')
+ streakLevels.forEach((tier,index)=>{
+  const suffix=tier.streams;
+  const card=document.getElementById(suffix===3?'badgeTwitchStreakCard':'badgeTwitchStreakCard'+suffix);
+  const badgeIcon=document.getElementById('badgeTwitchStreakIcon'+suffix);
+  const badgeName=document.getElementById('badgeTwitchStreakName'+suffix);
+  const state=document.getElementById('badgeTwitchStreakState'+suffix);
+  const isEarned=earned.has(tier.id);
+  const reached=liveStreak>=tier.streams;
+  if(card){
+   card.classList.toggle('unlocked',isEarned);
+   card.classList.toggle('locked',!isEarned&&!reached);
+   card.classList.toggle('in-progress',!isEarned&&reached);
+   card.style.setProperty('--badge-glow',tier.glow);
+   card.style.setProperty('--badge-edge',tier.edge);
+   card.style.setProperty('--badge-card',tier.card);
+   card.style.setProperty('--badge-text',tier.text);
+  }
+  if(badgeIcon)badgeIcon.textContent=tier.icon;
+  if(badgeName)badgeName.textContent=tier.name;
+  if(state)state.textContent=isEarned
+   ? 'UNLOCKED · +'+tier.xp+' XP EARNED'
    : reached
      ? 'MILESTONE REACHED · XP PENDING'
      : 'PROGRESS '+liveStreak+'/'+tier.streams+' STREAMS · +'+tier.xp+' XP';
- }
+ });
 }
 
 let twitchStreakBadgeRefreshTimer=null;
