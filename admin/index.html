@@ -485,31 +485,80 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
     </section>
 
     <section id="fnc-analytics" class="panel">
-      <div class="section">
-        <h2>FNC <span style="color:var(--cyan)">ECONOMY</span></h2>
-        <p>Read-only overview of FNC inflow, spending and refunds from recorded transactions.</p>
-        <div class="cards" style="margin-top:18px">
-          <div class="card"><small>Total FNC Earned</small><div class="metric" id="faEarned">—</div></div>
-          <div class="card"><small>FNC Spent</small><div class="metric" id="faSpent">—</div></div>
-          <div class="card"><small>FNC Refunded</small><div class="metric" id="faRefunded">—</div></div>
-          <div class="card"><small>Net Economy Flow</small><div class="metric" id="faNet">—</div></div>
-          <div class="card"><small>Watch FNC</small><div class="metric" id="faWatch">—</div></div>
-          <div class="card"><small>Legacy Imported</small><div class="metric" id="faLegacy">—</div></div>
-        </div>
-        <div class="actions"><button class="btn primary" id="refreshFncAnalytics">REFRESH FNC ANALYTICS</button><span id="faUpdated" style="font:10px 'JetBrains Mono',monospace;color:var(--muted);align-self:center"></span></div>
-      </div>
-      <div class="section">
-        <h2>FNC <span style="color:var(--cyan)">FLOW</span></h2>
-        <div class="table-wrap"><table><thead><tr><th>Type</th><th>Source</th><th>Platform</th><th>Transactions</th><th>Total FNC</th></tr></thead><tbody id="fncAnalyticsList"><tr><td colspan="5">Not loaded.</td></tr></tbody></table></div>
-      </div>
-      <div class="section">
-        <h2>TOP <span style="color:var(--cyan)">FNC EARNERS</span></h2>
-        <p>Lifetime FNC earned per viewer, current FNC balance, XP, level and watch time. Read-only leaderboard.</p>
-        <div class="table-wrap"><table><thead><tr><th>#</th><th>Twitch viewer</th><th>Total FNC earned</th><th>Current FNC</th><th>XP</th><th>Level</th><th>Watch hours</th></tr></thead><tbody id="faTopEarners"><tr><td colspan="7">Not loaded.</td></tr></tbody></table></div>
-      </div>
-    </section>
+  <div class="section">
+    <h2>FNC <span style="color:var(--cyan)">ECONOMY & REWARD ANALYTICS</span></h2>
+    <p>Read-only FNC ledger overview. All reporting periods use Algeria time (Africa/Algiers). Base watch reward: 1 FNC per verified active minute for a normal viewer; subscriber multipliers are reflected in the actual FNC total. Watch minutes count verified reward ticks.</p>
+    <div class="cards" style="margin-top:18px">
+      <div class="card"><small>LIFETIME · TOTAL EARNED</small><div class="metric" id="faEarned">—</div></div>
+      <div class="card"><small>LIFETIME · CURRENT BALANCE</small><div class="metric" id="faBalance">—</div></div>
+      <div class="card"><small>LIFETIME · SPENT</small><div class="metric" id="faSpent">—</div></div>
+      <div class="card"><small>LIFETIME · REFUNDED IN REDEMPTIONS</small><div class="metric" id="faRefunded">—</div></div>
+      <div class="card"><small>REFUNDS LOGGED IN TRANSACTIONS</small><div class="metric" id="faRefundLedger">—</div></div>
+      <div class="card"><small>REFUND LOG GAPS</small><div class="metric" id="faRefundGap">—</div></div>
+      <div class="card"><small>LIFETIME · NET LEDGER FLOW</small><div class="metric" id="faNet">—</div></div>
+      <div class="card"><small>BALANCE GAP VS LEDGER</small><div class="metric" id="faBalanceGap">—</div></div>
+      <div class="card"><small>PROFILES WITH BALANCE MISMATCH</small><div class="metric" id="faBalanceMismatch">—</div></div>
+      <div class="card"><small>PROFILE COUNTERS TO CHECK</small><div class="metric" id="faCounterMismatch">—</div></div>
+      <div class="card"><small>PROFILE COUNTER DELTA</small><div class="metric" id="faCounterDelta">—</div></div>
+    </div>
+    <h3 style="margin-top:22px">TODAY <small style="color:var(--muted)">· ALGERIA TIME</small></h3>
+    <div class="cards">
+      <div class="card"><small>FNC EARNED</small><div class="metric" id="faTodayEarned">—</div></div>
+      <div class="card"><small>FNC SPENT</small><div class="metric" id="faTodaySpent">—</div></div>
+      <div class="card"><small>FNC NET</small><div class="metric" id="faTodayNet">—</div></div>
+      <div class="card"><small>WATCH MINUTES</small><div class="metric" id="faTodayMinutes">—</div></div>
+    </div>
+    <h3 style="margin-top:22px">THIS WEEK <small style="color:var(--muted)">· MONDAY RESET</small></h3>
+    <div class="cards">
+      <div class="card"><small>FNC EARNED</small><div class="metric" id="faWeekEarned">—</div></div>
+      <div class="card"><small>FNC SPENT</small><div class="metric" id="faWeekSpent">—</div></div>
+      <div class="card"><small>FNC NET</small><div class="metric" id="faWeekNet">—</div></div>
+      <div class="card"><small>WATCH MINUTES</small><div class="metric" id="faWeekMinutes">—</div></div>
+    </div>
+    <h3 style="margin-top:22px">THIS MONTH</h3>
+    <div class="cards">
+      <div class="card"><small>FNC EARNED</small><div class="metric" id="faMonthEarned">—</div></div>
+      <div class="card"><small>FNC SPENT</small><div class="metric" id="faMonthSpent">—</div></div>
+      <div class="card"><small>FNC NET</small><div class="metric" id="faMonthNet">—</div></div>
+      <div class="card"><small>WATCH MINUTES</small><div class="metric" id="faMonthMinutes">—</div></div>
+    </div>
+    <div class="actions" style="margin-top:16px">
+      <button class="btn primary" id="refreshFncAnalytics" type="button">REFRESH FNC ANALYTICS</button>
+      <span id="faUpdated" style="font:10px 'JetBrains Mono',monospace;color:var(--muted);align-self:center"></span>
+    </div>
+    <div class="notice" id="faStatus" style="margin-top:12px">FNC analytics load only when you open this section.</div>
+  </div>
+  <div class="section">
+    <h2>VIEWER <span style="color:var(--cyan)">EARNINGS BREAKDOWN</span></h2>
+    <p>Every profile is listed separately: lifetime ledger earnings, profile counter, ledger delta, current-balance delta, today, this week, this month and verified watch minutes. Test accounts are excluded. A non-zero balance delta is a reconciliation flag, not an automatic correction.</p>
+    <div class="form-grid">
+      <div class="field"><label>Search Twitch username</label><input id="faUserSearch" type="search" placeholder="Search a viewer…"></div>
+      <div class="field"><label>Rank viewers by</label><select id="faUserSort">
+        <option value="month_earned">Most earned this month</option>
+        <option value="today_earned">Most earned today</option>
+        <option value="week_earned">Most earned this week</option>
+        <option value="lifetime_earned">Lifetime total earned</option>
+        <option value="current_balance">Current FNC balance</option>
+      </select></div>
+    </div>
+    <div class="table-wrap"><table><thead><tr>
+      <th>#</th><th>Twitch viewer</th><th>Lifetime ledger earned</th><th>Profile counter</th><th>Ledger Δ</th><th>Today</th><th>This week</th><th>This month</th><th>Watch min · Today</th><th>Watch min · Week</th><th>Watch min · Month</th><th>Current balance</th><th>Balance Δ</th>
+    </tr></thead><tbody id="faTopEarners"><tr><td colspan="13">Open FNC Economy to load viewer statistics.</td></tr></tbody></table></div>
+    <div class="notice" id="faViewerCount" style="margin-top:10px">— viewers</div>
+  </div>
+  <div class="section">
+    <h2>REFUND <span style="color:var(--cyan)">RECONCILIATION</span></h2>
+    <p>Refunds marked as completed in redemption history are compared with their matching FNC ledger transactions. Any row below needs manual review; no automatic balance changes are made.</p>
+    <div class="table-wrap"><table><thead><tr><th>Viewer</th><th>FNC marked refunded</th><th>Redemption status</th><th>Refund date · Algeria time</th><th>Ledger check</th></tr></thead><tbody id="faRefundGaps"><tr><td colspan="5">Not loaded.</td></tr></tbody></table></div>
+  </div>
+  <div class="section">
+    <h2>FNC <span style="color:var(--cyan)">SOURCE BREAKDOWN · THIS MONTH</span></h2>
+    <p>Watch is counted from one verified reward tick per eligible minute. Other sources are grouped from the transaction ledger. XP-only records are excluded.</p>
+    <div class="table-wrap"><table><thead><tr><th>Type</th><th>Source</th><th>Platform</th><th>Entries / Ticks</th><th>Total FNC</th></tr></thead><tbody id="fncAnalyticsList"><tr><td colspan="5">Not loaded.</td></tr></tbody></table></div>
+  </div>
+</section>
 
-    <section id="watch-monitor" class="panel">
+<section id="watch-monitor" class="panel">
       <div class="section">
         <h2>FNC <span style="color:var(--cyan)">WATCH MONITORING</span></h2>
         <p>Read-only production diagnostics. Health is based on fresh database observations, actual reward ticks, verified Twitch authorization and cron results — never on deployment status alone. Auto-refreshes every 30 seconds while this panel is open.</p>
@@ -1587,34 +1636,75 @@ async function loadRewardAnalytics(){
    ['raTopItems','raTopBuyers'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<tr><td colspan="4">Analytics unavailable.</td></tr>';});
  }
 }
+function renderFncAnalyticsUsers(){
+ const body=document.getElementById('faTopEarners');
+ if(!body)return;
+ const all=Array.isArray(window.__fncAnalyticsUsers)?window.__fncAnalyticsUsers:[];
+ const term=(document.getElementById('faUserSearch')?.value||'').trim().toLowerCase();
+ const sortKey=document.getElementById('faUserSort')?.value||'month_earned';
+ const rows=all.filter(u=>String(u.username||'').toLowerCase().includes(term));
+ rows.sort((a,b)=>Number(b[sortKey]||0)-Number(a[sortKey]||0)||Number(b.lifetime_earned||0)-Number(a.lifetime_earned||0));
+ body.innerHTML=rows.map((u,i)=>'<tr><td>'+(i+1)+'</td><td><strong>'+escapeHtml(u.username||'Unknown viewer')+'</strong>'+(u.is_blocked?' <small style="color:var(--danger)">BLOCKED</small>':'')+'</td><td>'+Number(u.lifetime_earned||0).toLocaleString()+'</td><td>'+Number(u.profile_total_earned||0).toLocaleString()+'</td><td style="color:'+(Number(u.ledger_difference||0)===0?'var(--ok)':'var(--danger)')+';font-weight:700">'+(Number(u.ledger_difference||0)>0?'+':'')+Number(u.ledger_difference||0).toLocaleString()+'</td><td>'+Number(u.today_earned||0).toLocaleString()+'</td><td>'+Number(u.week_earned||0).toLocaleString()+'</td><td>'+Number(u.month_earned||0).toLocaleString()+'</td><td>'+Number(u.today_watch_minutes||0).toLocaleString()+'</td><td>'+Number(u.week_watch_minutes||0).toLocaleString()+'</td><td>'+Number(u.month_watch_minutes||0).toLocaleString()+'</td><td><strong>'+Number(u.current_balance||0).toLocaleString()+'</strong></td><td style="color:'+(Number(u.balance_difference||0)===0?'var(--ok)':'var(--danger)')+';font-weight:700">'+(Number(u.balance_difference||0)>0?'+':'')+Number(u.balance_difference||0).toLocaleString()+'</td></tr>').join('')||'<tr><td colspan="13">No viewers match this search.</td></tr>';
+ const count=document.getElementById('faViewerCount');
+ if(count)count.textContent=rows.length.toLocaleString()+' / '+all.length.toLocaleString()+' viewers shown';
+}
+document.getElementById('faUserSearch')?.addEventListener('input',renderFncAnalyticsUsers);
+document.getElementById('faUserSort')?.addEventListener('change',renderFncAnalyticsUsers);
+
 async function loadFncAnalytics(){
- if(!adminReady)return;
- const tbody=document.getElementById('fncAnalyticsList'); if(!tbody)return;
- tbody.innerHTML='<tr><td colspan="5">Loading…</td></tr>';
+ if(!adminReady||window.__faLoading)return;
+ const tbody=document.getElementById('fncAnalyticsList');
+ if(!tbody)return;
+ window.__faLoading=true;
+ const status=document.getElementById('faStatus');
+ if(status)status.textContent='Calculating verified FNC totals…';
+ tbody.innerHTML='<tr><td colspan="5">Loading monthly FNC source breakdown…</td></tr>';
  try{
-   const [rows,topUsers]=await Promise.all([
-     fetchAllAdminRows('transactions','type,source,platform,amount'),
-     supabaseClient.from('users').select('id,twitch_username,total_fnc_earned,fnc_points,xp,level,total_watch_minutes,is_test').eq('is_test',false).order('total_fnc_earned',{ascending:false}).limit(30)
-   ]);
-   if(topUsers.error)throw topUsers.error;
-   const sum=(f)=>rows.filter(f).reduce((s,x)=>s+Number(x.amount||0),0);
-   const earned=sum(x=>Number(x.amount||0)>0&&x.type!=='admin_adjustment');
-   const spent=Math.abs(sum(x=>x.type==='redemption'&&Number(x.amount||0)<0));
-   const refunded=sum(x=>x.type==='admin_adjustment'&&x.source==='redemption_refund');
-   const watch=sum(x=>x.type==='watch_fnc');
-   const legacy=sum(x=>x.type==='import'&&x.source==='streamelements_legacy');
-   const net=earned+refunded-spent;
-   const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=Number(v).toLocaleString();};
-   set('faEarned',earned);set('faSpent',spent);set('faRefunded',refunded);set('faNet',net);set('faWatch',watch);set('faLegacy',legacy);
-   const map={};rows.forEach(x=>{const k=[x.type||'—',x.source||'—',x.platform||'—'].join('|');if(!map[k])map[k]={type:x.type||'—',source:x.source||'—',platform:x.platform||'—',count:0,total:0};map[k].count++;map[k].total+=Number(x.amount||0);});
-   tbody.innerHTML=Object.values(map).sort((a,b)=>Math.abs(b.total)-Math.abs(a.total)).map(x=>'<tr><td>'+escapeHtml(x.type)+'</td><td>'+escapeHtml(x.source)+'</td><td>'+escapeHtml(x.platform)+'</td><td>'+x.count.toLocaleString()+'</td><td>'+x.total.toLocaleString()+'</td></tr>').join('')||'<tr><td colspan="5">No transactions.</td></tr>';
-   const earnBody=document.getElementById('faTopEarners');
-   if(earnBody)earnBody.innerHTML=(topUsers.data||[]).map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+escapeHtml(x.twitch_username||'—')+'</td><td>'+Number(x.total_fnc_earned||0).toLocaleString()+'</td><td>'+Number(x.fnc_points||0).toLocaleString()+'</td><td>'+Number(x.xp||0).toLocaleString()+'</td><td>'+Number(x.level||1).toLocaleString()+'</td><td>'+(Number(x.total_watch_minutes||0)/60).toFixed(1)+'</td></tr>').join('')||'<tr><td colspan="7">No viewer data.</td></tr>';
-   const u=document.getElementById('faUpdated');if(u)u.textContent='Updated '+new Date().toLocaleTimeString();
+   const {data,error}=await supabaseClient.rpc('admin_fnc_analytics_v1');
+   if(error)throw error;
+   if(!data||!data.summary)throw new Error('The analytics RPC returned an incomplete response.');
+   const summary=data.summary;
+   const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=Number(value||0).toLocaleString();};
+   set('faEarned',summary.lifetime_earned);
+   set('faBalance',summary.current_balance);
+   set('faSpent',summary.lifetime_spent);
+   set('faRefunded',summary.lifetime_refunded);
+   set('faRefundLedger',summary.lifetime_refund_ledger_total);
+   const refundGapCount=Number(summary.refunds_missing_ledger||0), refundGapAmount=Number(summary.refund_missing_amount||0);
+   const refundGapMetric=document.getElementById('faRefundGap');
+   if(refundGapMetric)refundGapMetric.textContent=refundGapCount.toLocaleString()+' · '+refundGapAmount.toLocaleString()+' FNC';
+   set('faNet',summary.lifetime_net);
+   set('faBalanceGap',summary.balance_gap);
+   set('faBalanceMismatch',summary.profiles_with_balance_difference);
+   set('faCounterMismatch',summary.profiles_with_counter_difference);
+   set('faCounterDelta',summary.ledger_counter_delta);
+   set('faTodayEarned',summary.today_earned);set('faTodaySpent',summary.today_spent);set('faTodayNet',summary.today_net);set('faTodayMinutes',summary.today_watch_minutes);
+   set('faWeekEarned',summary.week_earned);set('faWeekSpent',summary.week_spent);set('faWeekNet',summary.week_net);set('faWeekMinutes',summary.week_watch_minutes);
+   set('faMonthEarned',summary.month_earned);set('faMonthSpent',summary.month_spent);set('faMonthNet',summary.month_net);set('faMonthMinutes',summary.month_watch_minutes);
+   window.__fncAnalyticsUsers=Array.isArray(data.users)?data.users:[];
+   renderFncAnalyticsUsers();
+   const flows=Array.isArray(data.flows)?data.flows:[];
+   tbody.innerHTML=flows.map(x=>'<tr><td>'+escapeHtml(x.type||'—')+'</td><td>'+escapeHtml(x.source||'—')+'</td><td>'+escapeHtml(x.platform||'—')+'</td><td>'+Number(x.transaction_count||0).toLocaleString()+'</td><td>'+Number(x.total_fnc||0).toLocaleString()+'</td></tr>').join('')||'<tr><td colspan="5">No FNC activity recorded this month.</td></tr>';
+   const refundGaps=Array.isArray(data.refund_gaps)?data.refund_gaps:[];
+   const refundBody=document.getElementById('faRefundGaps');
+   if(refundBody)refundBody.innerHTML=refundGaps.map(x=>'<tr><td><strong>'+escapeHtml(x.username||'Unknown viewer')+'</strong></td><td>'+Number(x.fnc||0).toLocaleString()+'</td><td>'+escapeHtml(x.status||'—')+'</td><td>'+ (x.refunded_at?new Date(x.refunded_at).toLocaleString('en-GB',{timeZone:'Africa/Algiers'}):'—') +'</td><td style="color:var(--danger);font-weight:700">MISSING TRANSACTION</td></tr>').join('')||'<tr><td colspan="5">All recorded refunds have a matching FNC transaction.</td></tr>';
+   const updated=document.getElementById('faUpdated');
+   if(updated)updated.textContent='Updated '+new Date().toLocaleString('en-GB',{timeZone:'Africa/Algiers'});
+   if(status){
+     const mismatch=Number(summary.profiles_with_counter_difference||0);
+     const gap=Number(summary.balance_gap||0);
+     const balanceMismatch=Number(summary.profiles_with_balance_difference||0);
+     status.textContent='Verified aggregate loaded · '+Number(summary.total_users||0).toLocaleString()+' profiles · Algeria time · Read-only'+(mismatch||gap||balanceMismatch||refundGapCount?' · RECONCILIATION WARNING: '+mismatch+' profile counter(s) differ from the transaction ledger; '+balanceMismatch+' balance(s) differ from transaction net; aggregate balance gap '+gap.toLocaleString()+' FNC; '+refundGapCount+' refund log gap(s) totalling '+refundGapAmount.toLocaleString()+' FNC. These are data discrepancies, not proof of lost FNC. No balances were changed.':' · Ledger, profile counters, balances and refund records match.');
+     status.style.borderLeftColor=(mismatch||gap||balanceMismatch||refundGapCount)?'var(--danger)':'var(--ok)';
+   }
  }catch(error){
    console.error('[Admin] FNC analytics failed:',error);
-   tbody.innerHTML='<tr><td colspan="5">Unable to load complete FNC analytics.</td></tr>';
-   const el=document.getElementById('faTopEarners');if(el)el.innerHTML='<tr><td colspan="7">Analytics unavailable.</td></tr>';
+   tbody.innerHTML='<tr><td colspan="5">Unable to load FNC analytics: '+escapeHtml(error?.message||'Unknown error')+'</td></tr>';
+   const users=document.getElementById('faTopEarners');
+   if(users)users.innerHTML='<tr><td colspan="13">Viewer analytics unavailable.</td></tr>';
+   if(status)status.textContent='Analytics unavailable. No balances or reward settings were changed.';
+ }finally{
+   window.__faLoading=false;
  }
 }
 async function loadWatchMonitor(){
