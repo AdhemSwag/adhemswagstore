@@ -3027,7 +3027,7 @@ const adminIcons={"dashboard":"<path d='M4 13h6V4H4v9Zm10 7h6V4h-6v16ZM4 20h6v-3
   el('saveSponsor')?.addEventListener('click',saveSponsor);el('clearSponsor')?.addEventListener('click',clearSponsor);
   el('saveStorePromoFlags')?.addEventListener('click',saveStorePromoFlags);
   document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.panel==='sponsors')loadSponsors()}));
-  setTimeout(loadSponsors,800);
+  // Sponsors are fetched only when the Sponsors panel is opened (avoid an unused startup query).
 })();
 </script>
 <style id="adhemswag-global-sidebar-typography-v1">
