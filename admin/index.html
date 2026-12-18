@@ -381,23 +381,23 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
   </div>
 </div>
 <div class="admin-shell">
-  <aside class="admin-nav">
-    <a class="brand" href="/"><img src="/apple-touch-icon.png" alt="AdhemSwag logo"><span>ADHEMSWAG<span>.</span></span></a>
-    <div class="nav-label">Admin</div>
-    <button class="nav-btn" data-panel="stream-alert-studio">STREAM ALERT STUDIO</button>
-    <a class="nav-btn" href="/admin/pickem/" style="display:block;text-decoration:none;color:var(--cyan);border:1px solid rgba(17,217,247,.2);margin:5px 0">CS2 PICK’EM MANAGER ↗</a>\n    <a class="nav-btn" href="/admin/minigames/" style="display:block;text-decoration:none;color:#ffad70;border:1px solid rgba(255,122,24,.24);margin:5px 0">MINIGAMES / CS2 BETTING ↗</a>
-    <button class="nav-btn active" data-panel="dashboard">Dashboard</button>
-    <button class="nav-btn" data-panel="google-analytics">Google Analytics</button>
-    <button class="nav-btn" data-panel="rewards">Rewards / Store</button><button class="nav-btn" data-panel="sponsors">Sponsors</button>
-<button class="nav-btn" data-panel="logs">Admin Logs</button>
-    <button class="nav-btn" data-panel="redemptions">Redemptions</button>
-    <button class="nav-btn" data-panel="viewers">Viewers</button>
-    <button class="nav-btn" data-panel="transactions">Transactions</button>
-    <button class="nav-btn" data-panel="system">System</button>
-    <button class="nav-btn" data-panel="stream-control-center">STREAM CONTROL</button>
-    <button class="nav-btn" data-panel="watch-monitor">FNC Watch Monitoring</button>
-    <button class="nav-btn" data-panel="fnc-settings">FNC Points</button><button class="nav-btn" data-panel="live-codes">Live Codes</button><button class="nav-btn" data-panel="leaderboard">Users / Member Management</button><button class="nav-btn" data-panel="media">Media</button><button class="nav-btn" data-panel="admin-access">Admin Access</button><button class="nav-btn" data-panel="reward-analytics">Reward Analytics</button><button class="nav-btn" data-panel="fnc-analytics">FNC Economy</button><button class="nav-btn" data-panel="security-audit">Security & Audit</button><button class="nav-btn" data-panel="operations">Operations</button>
-  </aside>
+  <aside class="admin-nav" aria-label="Admin navigation">
+<a class="brand" href="/"><img src="/apple-touch-icon.png" alt="AdhemSwag logo"><span>ADHEMSWAG<span>.</span></span></a>
+<div class="admin-nav-heading"><span>WORKSPACE</span><span class="admin-nav-live">ADMIN</span></div>
+<label class="admin-nav-search"><span aria-hidden="true">⌕</span><input id="adminNavSearch" type="search" placeholder="Search admin…" autocomplete="off" aria-label="Search admin sections"><kbd>/</kbd></label>
+<div class="admin-nav-group" data-admin-nav-group="overview"><div class="nav-label">Overview</div>
+<button class="nav-btn active" data-panel="dashboard" data-admin-nav-item>Dashboard</button><button class="nav-btn" data-panel="google-analytics" data-admin-nav-item>Google Analytics</button><button class="nav-btn" data-panel="operations" data-admin-nav-item>Operations</button></div>
+<div class="admin-nav-group" data-admin-nav-group="community"><div class="nav-label">Community</div>
+<button class="nav-btn" data-panel="viewers" data-admin-nav-item>Viewers</button><button class="nav-btn" data-panel="leaderboard" data-admin-nav-item>Users / Members</button><button class="nav-btn" data-panel="redemptions" data-admin-nav-item>Redemptions</button><button class="nav-btn" data-panel="transactions" data-admin-nav-item>Transactions</button></div>
+<div class="admin-nav-group" data-admin-nav-group="rewards"><div class="nav-label">Rewards & Partners</div>
+<button class="nav-btn" data-panel="rewards" data-admin-nav-item>Rewards / Store</button><button class="nav-btn" data-panel="live-codes" data-admin-nav-item>Live Codes</button><button class="nav-btn" data-panel="sponsors" data-admin-nav-item>Sponsors</button><button class="nav-btn" data-panel="media" data-admin-nav-item>Media</button>
+<a class="nav-btn nav-link" href="/admin/pickem/" data-admin-nav-item>CS2 Pick’em Manager <span aria-hidden="true">↗</span></a><a class="nav-btn nav-link" href="/admin/minigames/" data-admin-nav-item>Minigames / CS2 Betting <span aria-hidden="true">↗</span></a></div>
+<div class="admin-nav-group" data-admin-nav-group="stream"><div class="nav-label">Stream & FNC</div>
+<button class="nav-btn nav-btn-featured" data-panel="stream-alert-studio" data-admin-nav-item>Stream Alert Studio</button><button class="nav-btn" data-panel="stream-control-center" data-admin-nav-item>Stream Control</button><button class="nav-btn" data-panel="watch-monitor" data-admin-nav-item>FNC Watch Monitoring</button><button class="nav-btn" data-panel="fnc-settings" data-admin-nav-item>FNC Points</button><button class="nav-btn" data-panel="fnc-analytics" data-admin-nav-item>FNC Economy</button></div>
+<div class="admin-nav-group" data-admin-nav-group="platform"><div class="nav-label">Platform & Security</div>
+<button class="nav-btn" data-panel="system" data-admin-nav-item>System</button><button class="nav-btn" data-panel="logs" data-admin-nav-item>Admin Logs</button><button class="nav-btn" data-panel="security-audit" data-admin-nav-item>Security & Audit</button><button class="nav-btn" data-panel="admin-access" data-admin-nav-item>Admin Access</button></div>
+<div class="admin-nav-footer"><span class="admin-nav-status-dot"></span> AdhemSwag Control Center</div>
+</aside>
 
   <main class="main">
     <div class="top">
@@ -3101,5 +3101,38 @@ document.getElementById('enableRedemptionBrowserNotifications')?.addEventListene
   pointer-events: none !important;
 }
 </style>
+
+<style id="adhemswag-admin-sidebar-pro-v1">
+.admin-shell{grid-template-columns:264px minmax(0,1fr);align-items:start}
+.admin-nav{position:sticky;top:0;height:100vh;min-height:100vh;overflow-y:auto;overflow-x:hidden;padding:22px 15px 16px;display:flex;flex-direction:column;gap:4px;border-right:1px solid rgba(17,217,247,.17);background:linear-gradient(180deg,rgba(8,13,18,.99),rgba(5,7,10,.985));box-shadow:12px 0 40px rgba(0,0,0,.16);scrollbar-width:thin}
+.admin-nav .brand{padding:5px 10px 18px;margin-bottom:6px;border-bottom:1px solid rgba(17,217,247,.1);font-size:16px}
+.admin-nav-heading{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 8px;color:#dce8ec;font:700 10px 'JetBrains Mono',monospace;letter-spacing:.15em}
+.admin-nav-live{padding:4px 7px;border:1px solid rgba(60,231,165,.2);border-radius:5px;color:#3ce7a5;font-size:8px;letter-spacing:.12em}
+.admin-nav-search{height:40px;display:flex;align-items:center;gap:8px;margin:0 3px 10px;padding:0 10px;border:1px solid rgba(17,217,247,.17);border-radius:9px;background:rgba(17,217,247,.035);color:#6f8991}
+.admin-nav-search>span{font-size:20px;line-height:1}
+.admin-nav-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#eaf6f8;font:12px Inter,sans-serif}
+.admin-nav-search input::placeholder{color:#71848a}
+.admin-nav-search kbd{padding:2px 5px;border:1px solid rgba(17,217,247,.15);border-radius:4px;color:#6b7a80;font:10px 'JetBrains Mono',monospace}
+.admin-nav-group{display:flex;flex-direction:column;gap:3px;margin:0 0 7px}
+.admin-nav .nav-label{padding:10px 10px 5px;color:#71858c;font-size:9px;letter-spacing:.16em}
+.admin-nav .nav-btn{position:relative;display:flex;align-items:center;gap:11px;width:100%;min-height:39px;padding:9px 11px;border:1px solid transparent;border-radius:8px;color:#9aabb0;font:600 11px Inter,sans-serif;letter-spacing:.01em;transition:background .16s ease,border-color .16s ease,color .16s ease}
+.admin-nav .nav-btn:hover{color:#eaf6f8;background:rgba(17,217,247,.065);border-color:rgba(17,217,247,.1)}
+.admin-nav .nav-btn.active{color:#11d9f7;background:linear-gradient(90deg,rgba(17,217,247,.13),rgba(17,217,247,.045));border-color:rgba(17,217,247,.2);box-shadow:inset 2px 0 #11d9f7}
+.admin-nav .nav-btn-featured{color:#b5f5ff}
+.admin-nav .nav-btn-featured:not(.active){background:rgba(17,217,247,.045);border-color:rgba(17,217,247,.12)}
+.admin-nav .nav-btn .mobile-admin-icon{display:block!important;width:17px;height:17px;flex:0 0 17px;opacity:.82}
+.admin-nav .nav-btn.active .mobile-admin-icon{opacity:1}
+.admin-nav .nav-btn.nav-link{text-decoration:none;color:#a9cbd1}
+.admin-nav .nav-btn.nav-link>span{margin-left:auto;color:#11d9f7}
+.admin-nav [data-admin-nav-item][hidden],.admin-nav-group[hidden]{display:none!important}
+.admin-nav-footer{display:flex;align-items:center;gap:8px;margin:auto 7px 2px;padding:13px 5px 2px;border-top:1px solid rgba(17,217,247,.1);color:#64767d;font:9px 'JetBrains Mono',monospace;letter-spacing:.04em}
+.admin-nav-status-dot{width:7px;height:7px;border-radius:50%;background:#3ce7a5;box-shadow:0 0 9px rgba(60,231,165,.55)}
+@media(max-width:900px){.admin-shell{grid-template-columns:minmax(0,1fr)}.admin-nav{position:fixed!important;top:0!important;left:0!important;bottom:0!important;height:100dvh!important;min-height:0!important;width:min(330px,88vw)!important;max-width:88vw!important;padding:18px 15px 24px!important;display:flex!important;flex-direction:column!important;gap:4px!important;border-right:1px solid rgba(17,217,247,.25)!important;border-bottom:0!important;transform:translate3d(-110%,0,0)!important;visibility:hidden!important;pointer-events:none!important;z-index:2147483001!important;transition:transform .25s ease,visibility .25s ease!important}.admin-nav.mobile-open{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}.admin-nav .brand{display:flex!important}.admin-nav .nav-label{display:block!important}.admin-nav .nav-btn{width:100%!important;white-space:normal!important}.admin-nav-footer{margin-top:auto}.main{padding:30px 20px 50px}}
+@media(max-width:560px){.admin-nav-search{height:42px}.admin-nav .nav-btn{min-height:43px;font-size:12px}.admin-nav-group{margin-bottom:8px}}
+</style>
+<script id="adhemswag-admin-nav-search-v1">
+(()=>{const input=document.getElementById('adminNavSearch');if(!input)return;const items=[...document.querySelectorAll('.admin-nav [data-admin-nav-item]')],groups=[...document.querySelectorAll('.admin-nav-group')];const apply=()=>{const q=input.value.trim().toLocaleLowerCase();for(const item of items)item.hidden=!!q&&!item.textContent.toLocaleLowerCase().includes(q);for(const group of groups)group.hidden=!group.querySelector('[data-admin-nav-item]:not([hidden])')};input.addEventListener('input',apply);document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')){e.preventDefault();input.focus()}if(e.key==='Escape'&&document.activeElement===input){input.value='';apply();input.blur()}});})();
+</script>
+
 </body>
 </html>
