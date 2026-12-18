@@ -1,7 +1,3 @@
---c1f31e7e9050f764a5217faf3a47ccccd5ab1f9c5c2e63afbab41ddc678e
-Content-Disposition: form-data; name="worker.js"; filename="worker.js"
-Content-Type: application/javascript+module
-
 import { DurableObject } from "cloudflare:workers";
 const BRIDGE = "https://lpmocfdfpebcaseffugg.supabase.co/functions/v1/twitch-irc-bridge";
 const json = (value, status = 200) => new Response(JSON.stringify(value), {status,headers:{"content-type":"application/json","cache-control":"no-store"}});
@@ -147,4 +143,3 @@ export default {
   },
   async scheduled(event,env,ctx){ctx.waitUntil(tick(env));}
 };
---c1f31e7e9050f764a5217faf3a47ccccd5ab1f9c5c2e63afbab41ddc678e--
