@@ -1,7 +1,3 @@
---c1f31e7e9050f764a5217faf3a47ccccd5ab1f9c5c2e63afbab41ddc678e
-Content-Disposition: form-data; name="worker.js"; filename="worker.js"
-Content-Type: application/javascript+module
-
 import { DurableObject } from "cloudflare:workers";
 const BRIDGE = "https://lpmocfdfpebcaseffugg.supabase.co/functions/v1/twitch-irc-bridge";
 const json = (value, status = 200) => new Response(JSON.stringify(value), {status,headers:{"content-type":"application/json","cache-control":"no-store"}});
@@ -94,7 +90,8 @@ export class TwitchIrcBridge extends DurableObject {
   }
 
   async flush(){
-    this.ctx.storage.sql.exec("DELETE FROM pending WHERE created_at < ?",Date.now()-900000);
+    // Keep unacknowledged messages until the bridge confirms processing.
+    // Age-based deletion caused silent loss during upstream outages.
     const rows=this.ctx.storage.sql.exec("SELECT message_id,payload FROM pending ORDER BY created_at LIMIT 30").toArray();
     if(!rows.length)return;
     const messages=[];const validRows=[];
@@ -147,4 +144,3 @@ export default {
   },
   async scheduled(event,env,ctx){ctx.waitUntil(tick(env));}
 };
---c1f31e7e9050f764a5217faf3a47ccccd5ab1f9c5c2e63afbab41ddc678e--
