@@ -1988,7 +1988,7 @@ async function pollRedemptionNotifications(){
 function startRedemptionNotifications(){
  pollRedemptionNotifications();
  clearInterval(redemptionPollTimer);
- redemptionPollTimer=setInterval(pollRedemptionNotifications,120000);
+ redemptionPollTimer=setInterval(()=>{if(document.visibilityState!=='hidden')pollRedemptionNotifications();},300000);
 }
 
 async function loadRedemptions(){
@@ -2796,7 +2796,7 @@ async function loadMissionJoinStats(){
     if(refresh)refresh.disabled=false;
   }
 }
-setInterval(()=>{if(adminReady&&document.visibilityState!=='hidden')loadMissionJoinStats();},180000);
+setInterval(()=>{if(adminReady&&document.visibilityState!=='hidden')loadMissionJoinStats();},300000);
 
 document.querySelectorAll('.nav-btn').forEach(btn=>{
   btn.addEventListener('click',()=>{
