@@ -425,7 +425,7 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
           <div class="card mission-enrollment-card"><small>DAILY · JOINED TODAY</small><div class="metric" id="missionDailyJoinedCount">—</div><span class="mission-period-hint">Unique accounts · Algeria time</span></div>
           <div class="card mission-enrollment-card"><small>WEEKLY · JOINED THIS WEEK</small><div class="metric" id="missionWeeklyJoinedCount">—</div><span class="mission-period-hint">Unique accounts · Algeria time</span></div>
         </div>
-        <div class="actions mission-enrollment-actions"><button class="btn primary" id="refreshMissionStats" type="button">REFRESH COUNTS</button><span class="mission-auto-refresh">AUTO-REFRESH · EVERY 60 SECONDS</span></div>
+        <div class="actions mission-enrollment-actions"><button class="btn primary" id="refreshMissionStats" type="button">REFRESH COUNTS</button><span class="mission-auto-refresh">AUTO-REFRESH · EVERY 5 MINUTES</span></div>
         <div class="notice mission-enrollment-status" id="missionStatsStatus" aria-live="polite">Counts load after secure Admin access is verified.</div>
       </div>
       <div class="section">
@@ -1255,28 +1255,12 @@ async function verifyAdmin() {
 
     setControls(true);
     setSecurity('Twitch admin verified. Reward image upload and reward management are enabled.', true);
-    updateLoader(20,'ADMIN VERIFIED — LOADING REWARDS…');
-    await loadRewards();
-    await loadAccessCodeRewards();
-updateLoader(42,'LOADING ADMIN LOGS…');
-    await loadAdminLogs();
-    updateLoader(52,'LOADING VIEWERS…');
-    await loadUsers();
-    updateLoader(64,'LOADING FNC SETTINGS…');
-    await loadFncSettings();
-    updateLoader(74,'LOADING DASHBOARD…');
+    updateLoader(72,'LOADING DASHBOARD…');
+    // Load only the active Dashboard at sign-in. Other Admin panels fetch their
+    // own data when opened, reducing unnecessary Supabase requests at startup.
     await refreshDashboard();
     await loadMissionJoinStats();
-    updateLoader(82,'LOADING REDEMPTIONS & TRANSACTIONS…');
-    await loadRedemptions();
     startRedemptionNotifications();
-    await loadTransactions();
-    updateLoader(90,'LOADING LEADERBOARD & MEDIA…');
-    await loadLeaderboard();
-    await loadMedia();
-    updateLoader(96,'LOADING ADMIN ACCESS & SYSTEM…');
-    await loadAdminAccess();
-    await updateSystemButtons();
     finishLoader();
     return true;
   } catch (error) {
@@ -2809,7 +2793,7 @@ async function loadMissionJoinStats(){
     if(refresh)refresh.disabled=false;
   }
 }
-setInterval(()=>{if(adminReady&&document.visibilityState!=='hidden')loadMissionJoinStats();},300000);
+setInterval(()=>{if(adminReady&&document.visibilityState==='visible'&&document.getElementById('dashboard')?.classList.contains('active'))loadMissionJoinStats();},300000);
 
 document.querySelectorAll('.nav-btn').forEach(btn=>{
   btn.addEventListener('click',()=>{
@@ -2819,9 +2803,26 @@ document.querySelectorAll('.nav-btn').forEach(btn=>{
     const panel=document.getElementById(btn.dataset.panel);
     if(!panel)return;
     panel.classList.add('active');
-    if(btn.dataset.panel==='rewards')loadFlexyInventory();
-    if(btn.dataset.panel==='watch-monitor')loadWatchMonitor();
-    if(btn.dataset.panel==='operations')loadOperations();
+    // Fetch data only for the panel the administrator actually opens.
+    switch(btn.dataset.panel){
+      case 'dashboard': refreshDashboard(); loadMissionJoinStats(); break;
+      case 'google-analytics': loadGoogleAnalytics(); break;
+      case 'rewards': loadRewards(); loadAccessCodeRewards(); loadFlexyInventory(); break;
+      case 'logs': loadAdminLogs(); break;
+      case 'viewers': loadUsers(); break;
+      case 'transactions': loadTransactions(); break;
+      case 'redemptions': loadRedemptions(); break;
+      case 'leaderboard': loadLeaderboard(); break;
+      case 'media': loadMedia(); break;
+      case 'admin-access': loadAdminAccess(); break;
+      case 'fnc-settings': loadFncSettings(); loadBonusSettings(); break;
+      case 'system': updateSystemButtons(); break;
+      case 'reward-analytics': loadRewardAnalytics(); break;
+      case 'fnc-analytics': loadFncAnalytics(); break;
+      case 'security-audit': loadSecurityAudit(); break;
+      case 'watch-monitor': loadWatchMonitor(); break;
+      case 'operations': loadOperations(); break;
+    }
     requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'smooth'}));
   });
 });
@@ -2955,12 +2956,7 @@ document.getElementById('systemXp')?.addEventListener('click',()=>toggleAdminSys
 (async () => {
   await captureTwitchWatchCallback();
   await verifyAdmin();
-  await loadBonusSettings();
-  await loadRewardAnalytics();
-  await loadFncAnalytics();
-  await loadSecurityAudit();
 })();
-setTimeout(startRedemptionNotifications, 1500);
 
 </script>
 <div class="mobile-nav-scrim" data-mobile-scrim></div>
