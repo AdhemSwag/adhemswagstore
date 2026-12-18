@@ -1315,6 +1315,7 @@
                                 <option value="coin">Arcade Coin</option>
                                 <option value="ping">Subtle Ping</option>
                                 <option value="double">Double Tap</option>
+                                <option value="mirage">Mirage — You got bamboozled</option>
                             </select>
                         </div>
                         <div class="ctrl-field">
@@ -1623,6 +1624,7 @@
             coin: { notes: [987.77, 1318.51], step: 0.09, type: 'square' },
             ping: { notes: [880, 1318.51], step: 0.14, type: 'sine' },
             double: { notes: [523.25, 659.25, 783.99, 1046.5], step: 0.08, type: 'triangle' }
+            ,mirage: { notes: [], step: 0, type: 'sine' }
         };
 
         function scheduleNotes(ctx) {
@@ -1666,8 +1668,18 @@
             });
         }
 
+        const mirageAudio = new Audio('/stream-alert/assets/mirage-alert.mp3');
+        mirageAudio.preload = 'auto';
+
         async function playSound() {
             try {
+                if (cfg.mute || cfg.volume <= 0) return;
+                if (cfg.sound === 'mirage') {
+                    mirageAudio.volume = Math.max(0, Math.min(1, cfg.volume / 100));
+                    mirageAudio.currentTime = 0;
+                    try { await mirageAudio.play(); } catch (e) { }
+                    return;
+                }
                 const ctx = getAudioContext();
                 if (!ctx) return;
                 if (ctx.state === 'suspended') {
