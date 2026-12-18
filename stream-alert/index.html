@@ -1595,6 +1595,7 @@
         let hideTimer = null;
         let pendingTestSound = false;
         let pinAlert = false;
+        let broadcastChannel = null;
 
         function getAudioContext() {
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1769,7 +1770,7 @@
             const tkImg = document.getElementById('tk-img');
 
             const testItem = {
-                id: 'overlay-test',
+                id: 'overlay-test-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8),
                 viewer: (tkViewer && tkViewer.value.trim()) || 'AdhemSwag Viewer',
                 reward: (tkReward && tkReward.value.trim()) || 'StatTrak™ Tec-9 | Snek-9 (Minimal Wear)',
                 fnc: tkFnc ? Number(tkFnc.value || 0) : 3810,
@@ -1783,6 +1784,23 @@
                 setTimeout(() => show(testItem), 120);
             } else {
                 show(testItem);
+            }
+            return testItem;
+        }
+
+        async function broadcastTestAlert(item) {
+            if (!broadcastChannel || !item) return false;
+            try {
+                const status = await broadcastChannel.send({
+                    type: 'broadcast',
+                    event: 'new_redemption',
+                    payload: item
+                });
+                if (status !== 'ok') console.warn('[Stream Alert] Test broadcast status:', status);
+                return status === 'ok';
+            } catch (error) {
+                console.warn('[Stream Alert] Test broadcast failed:', error);
+                return false;
             }
         }
 
@@ -2012,7 +2030,8 @@
                     el('tk-reward').value = p.reward;
                     el('tk-fnc').value = p.fnc;
                     el('tk-img').value = p.img;
-                    triggerTestAlert();
+                    const testItem = triggerTestAlert();
+                    broadcastTestAlert(testItem);
                 });
             });
 
@@ -2039,11 +2058,13 @@
             el('test-sound-btn').addEventListener('click', async (e) => {
                 e.stopPropagation();
                 await unlockAudio();
-                triggerTestAlert();
+                const testItem = triggerTestAlert();
+                await broadcastTestAlert(testItem);
             });
             el('trigger-test-btn').addEventListener('click', async () => {
                 await unlockAudio();
-                triggerTestAlert();
+                const testItem = triggerTestAlert();
+                await broadcastTestAlert(testItem);
             });
             el('sound-only-btn').addEventListener('click', async () => {
                 await unlockAudio();
@@ -2288,8 +2309,8 @@
                     'sb_publishable_vNkDqYd81b2krZAisUhb2g_c_uwyvRp',
                     { realtime: { params: { eventsPerSecond: 5 } } }
                 );
-                realtimeClient
-                    .channel('adhemswag-stream-alert')
+                broadcastChannel = realtimeClient.channel('adhemswag-stream-alert');
+                broadcastChannel
                     .on('broadcast', { event: 'new_redemption' }, ({ payload }) => processAlert(payload))
                     .subscribe((status) => {
                         realtimeReady = status === 'SUBSCRIBED';
