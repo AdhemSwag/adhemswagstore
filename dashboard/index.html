@@ -1387,6 +1387,21 @@ footer .footer-copy .row{margin:0;}
         </div>
         <a href="/missions/" class="btn btn-primary" style="white-space:nowrap">JOIN MISSIONS ↗</a>
       </div>
+      <section class="redeem-live-card" id="dashboardLiveCodeCard" aria-labelledby="dashboardLiveCodeTitle">
+        <div class="redeem-live-grid">
+          <div>
+            <div class="redeem-live-kicker"><span class="redeem-live-dot" aria-hidden="true"></span> COMMUNITY LIVE REWARD</div>
+            <h2 class="redeem-live-title" id="dashboardLiveCodeTitle">GOT A <span>LIVE CODE?</span></h2>
+            <p class="redeem-live-text">Enter the code shared by AdhemSwag during the Twitch live stream. Redeem it once to add the FNC reward directly to your account. Connect Twitch and complete your profile first.</p>
+            <div class="redeem-home-box">
+              <input id="dashboardLiveCodeInput" type="text" maxlength="64" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ENTER LIVE CODE" aria-label="Live reward code">
+              <button id="dashboardLiveCodeButton" type="button">REDEEM CODE</button>
+            </div>
+            <p class="redeem-home-status" id="dashboardLiveCodeStatus" role="status" aria-live="polite">ONE REDEMPTION PER VIEWER · LIMITED USE CODES</p>
+          </div>
+          <div class="redeem-live-ticket" aria-hidden="true"><span class="ticket-icon">✦</span><strong>FNC REWARD</strong><small>FROM THE LIVE STREAM</small></div>
+        </div>
+      </section>
       </div>
 
     </div>
@@ -2617,6 +2632,42 @@ footer .footer-copy .row{margin:0;}
  }
  refresh();
  window.setInterval(refresh,300000);
+})();
+</script>
+
+<script id="dashboard-live-code-redeem">
+(function(){
+  function initDashboardLiveCode(){
+    const input=document.getElementById('dashboardLiveCodeInput');
+    const button=document.getElementById('dashboardLiveCodeButton');
+    const status=document.getElementById('dashboardLiveCodeStatus');
+    if(!input||!button||!status||button.dataset.bound==='1')return;
+    button.dataset.bound='1';
+    const show=(message,type='')=>{status.textContent=message;status.className='redeem-home-status'+(type?' '+type:'');};
+    async function redeem(){
+      const code=input.value.trim().toUpperCase();
+      if(!code){show('ENTER A LIVE CODE.','err');return;}
+      const client=window.AdhemAuth;
+      if(!client){show('ACCOUNT CONNECTION IS NOT READY. PLEASE RELOAD.','err');return;}
+      button.disabled=true;show('CHECKING CODE…');
+      try{
+        const {data:{session}}=await client.auth.getSession();
+        if(!session?.user){show('CONNECT YOUR ACCOUNT FIRST.','err');return;}
+        const {data,error}=await client.rpc('redeem_live_code',{p_code:code});
+        if(error)throw error;
+        if(!data?.ok)throw new Error(data?.message||'CODE COULD NOT BE REDEEMED.');
+        input.value='';
+        show('✓ +'+Number(data.reward_fnc||0).toLocaleString()+' FNC ADDED TO YOUR BALANCE.','ok');
+        await window.AdhemSwagAuth?.refreshAccountUI?.();
+      }catch(error){
+        show(String(error?.message||'Unable to redeem this code.').replaceAll('_',' ').toUpperCase(),'err');
+      }finally{button.disabled=false;}
+    }
+    button.addEventListener('click',redeem);
+    input.addEventListener('keydown',event=>{if(event.key==='Enter')redeem();});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initDashboardLiveCode,{once:true});
+  else initDashboardLiveCode();
 })();
 </script>
 </body>

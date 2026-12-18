@@ -735,6 +735,10 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
   <div class="section">
     <h2>CODE INVENTORY</h2>
     <div class="table-wrap"><table><thead><tr><th>Code</th><th>FNC</th><th>Uses</th><th>Expires</th><th>Status</th><th>Action</th></tr></thead><tbody id="liveCodeAdminList"><tr><td colspan="6">Press REFRESH LIST to load codes.</td></tr></tbody></table></div>
+    <div id="liveCodeRedemptionDetails" class="section" style="display:none;margin-top:14px">
+      <h3 id="liveCodeRedemptionTitle">CODE REDEMPTIONS</h3>
+      <div class="table-wrap"><table><thead><tr><th>Viewer</th><th>FNC received</th><th>Redeemed at</th><th>Profile</th></tr></thead><tbody id="liveCodeRedemptionList"></tbody></table></div>
+    </div>
   </div>
 </section>
 
@@ -2233,7 +2237,27 @@ async function loadLightweightLiveCodes(){
     const exhausted=Number(row.uses_count)>=Number(row.max_uses);
     const status=!row.active?'DISABLED':expired?'EXPIRED':exhausted?'USED':'ACTIVE';
     const canDisable=row.active&&!expired&&!exhausted;
-    return '<tr><td><code>'+escapeHtml(row.code)+'</code> <button class="btn" data-live-code-copy="'+escapeHtml(row.code)+'">COPY</button></td><td>'+Number(row.reward_fnc).toLocaleString()+'</td><td>'+Number(row.uses_count)+' / '+Number(row.max_uses)+'</td><td>'+(row.expires_at?new Date(row.expires_at).toLocaleString():'—')+'</td><td>'+status+'</td><td>'+(canDisable?'<button class="btn danger" data-live-code-disable="'+row.id+'">DISABLE</button>':'—')+'</td></tr>';
+    return '<tr><td><code>'+escapeHtml(row.code)+'</code> <button class="btn" data-live-code-copy="'+escapeHtml(row.code)+'">COPY</button></td><td>'+Number(row.reward_fnc).toLocaleString()+'</td><td>'+Number(row.uses_count)+' / '+Number(row.max_uses)+'</td><td>'+(row.expires_at?new Date(row.expires_at).toLocaleString():'—')+'</td><td>'+status+'</td><td><button class="btn" data-live-code-view="'+row.id+'" data-live-code-label="'+escapeHtml(row.code)+'">VIEW USED</button> '+(canDisable?'<button class="btn danger" data-live-code-disable="'+row.id+'">DISABLE</button>':'')+'</td></tr>';
+  }).join('');
+}
+async function loadLiveCodeRedemptions(codeId,codeLabel){
+  if(!adminReady)return;
+  const panel=document.getElementById('liveCodeRedemptionDetails');
+  const title=document.getElementById('liveCodeRedemptionTitle');
+  const tbody=document.getElementById('liveCodeRedemptionList');
+  if(!panel||!tbody)return;
+  panel.style.display='block';
+  title.textContent='REDEMPTIONS · '+codeLabel;
+  tbody.innerHTML='<tr><td colspan="4">Loading…</td></tr>';
+  const {data,error}=await supabaseClient.from('live_code_redemptions')
+    .select('id,user_id,reward_fnc,redeemed_at,users(twitch_username,twitch_user_id)')
+    .eq('code_id',codeId).order('redeemed_at',{ascending:false}).limit(100);
+  if(error){tbody.innerHTML='<tr><td colspan="4">'+escapeHtml(error.message)+'</td></tr>';return;}
+  if(!data?.length){tbody.innerHTML='<tr><td colspan="4">No viewers have redeemed this code yet.</td></tr>';return;}
+  tbody.innerHTML=data.map(row=>{
+    const viewer=row.users?.twitch_username||row.users?.twitch_user_id||row.user_id;
+    const profile=row.users?.twitch_username?'../profile/?viewer='+encodeURIComponent(row.users.twitch_username):'';
+    return '<tr><td>'+escapeHtml(viewer)+'</td><td>'+Number(row.reward_fnc).toLocaleString()+' FNC</td><td>'+new Date(row.redeemed_at).toLocaleString()+'</td><td>'+(profile?'<a href="'+profile+'" target="_blank" rel="noopener">OPEN PROFILE</a>':'—')+'</td></tr>';
   }).join('');
 }
 document.getElementById('generateLiveCode')?.addEventListener('click',()=>{
@@ -2263,6 +2287,8 @@ document.getElementById('refreshLiveCodes')?.addEventListener('click',loadLightw
 document.getElementById('liveCodeAdminList')?.addEventListener('click',async e=>{
   const copy=e.target.closest('[data-live-code-copy]');
   if(copy){try{await navigator.clipboard.writeText(copy.dataset.liveCodeCopy);copy.textContent='COPIED';}catch{copy.textContent='SELECT CODE';}return;}
+  const view=e.target.closest('[data-live-code-view]');
+  if(view){await loadLiveCodeRedemptions(view.dataset.liveCodeView,view.dataset.liveCodeLabel||'');return;}
   const disable=e.target.closest('[data-live-code-disable]');
   if(!disable||!adminReady||!confirm('Disable this live code?'))return;
   disable.disabled=true;

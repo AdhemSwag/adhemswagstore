@@ -1126,8 +1126,8 @@ window.addEventListener('adhem:viewer', async function(e){
   const isRefund=x.source==='redemption_refund';
   items.push({
    date:x.created_at,
-   type:isRefund?'refund':(x.type||'activity'),
-   desc:isRefund?'FNC REFUND'+(x.metadata?.reason?' · '+x.metadata.reason:''):(x.source||'FNC activity'),
+   type:isRefund?'refund':(x.source==='live_code'?'live_code':(x.type||'activity')),
+   desc:isRefund?'FNC REFUND'+(x.metadata?.reason?' · '+x.metadata.reason:''):(x.source==='live_code'?'LIVE CODE REWARD':(x.source||'FNC activity')),
    amount:Number(x.amount||0)
   });
  });
@@ -1156,7 +1156,7 @@ if(accessRoot){
  if(!items.length){history.innerHTML='<div class="empty-history">No activity yet. Your FNC earnings, XP activity, redemptions and refunds will appear here.</div>';return}
  history.innerHTML=items.slice(0,30).map(x=>{
   const isRejected=x.type==='redemption' && x.status==='rejected';
-  const typeLabel=x.type==='refund'?'REFUND':'REDEMPTION';
+  const typeLabel=x.type==='refund'?'REFUND':(x.type==='live_code'?'LIVE CODE':'REDEMPTION');
   const statusLabel=isRejected?' · REJECTED · REFUNDED':(x.status?' · '+x.status.toUpperCase():'');
   const viewerMessage=x.admin_message||(isRejected?x.rejection_reason:null);
   const reason=viewerMessage?'<div class="history-reason">'+(isRejected?'Rejection reason: ':'Admin message: ')+esc(viewerMessage)+'</div>':'';
