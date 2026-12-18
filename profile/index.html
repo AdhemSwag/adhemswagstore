@@ -876,7 +876,7 @@ function startTwitchStreakBadgeAutoRefresh(client,username,mode,profile,initialB
   }
  };
  twitchStreakBadgeRefreshHandler=refresh;
- twitchStreakBadgeRefreshTimer=setInterval(refresh,180000);
+ twitchStreakBadgeRefreshTimer=setInterval(refresh,300000);
  document.addEventListener('visibilitychange',refresh);
  window.addEventListener('focus',refresh);
 }
