@@ -1592,4 +1592,4 @@
 })();
 
 /* Load the site-wide sponsor rotation on pages using the shared language script. */
-(function(){if(document.querySelector('script[data-adhem-sponsor-rotation]'))return;var s=document.createElement('script');s.src='/assets/sponsor-rotation.js?v=5';s.defer=true;s.setAttribute('data-adhem-sponsor-rotation','1');document.head.appendChild(s);})();
+(function(){if(document.querySelector('script[data-adhem-sponsor-rotation]'))return;var s=document.createElement('script');s.src='/assets/sponsor-rotation.js?v=6';s.defer=true;s.setAttribute('data-adhem-sponsor-rotation','1');document.head.appendChild(s);})();
