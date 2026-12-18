@@ -995,7 +995,7 @@
     // Pick'em Admin reuses this exact auth client, but must not inject public-site UI.
     if (window.location.pathname.replace(/\/+$/, '') === '/admin/pickem') return;
     injectAccountRewards();
-    loadActiveSponsor();
+    // Sponsor display is owned by the shared assets/sponsor-rotation.js loader.
     startTopbarStatus();
     bindAccountMenu();
     bindAuthButtons();
