@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Stream Alert Studio | AdhemSwag</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05070a;--panel:#0b0f12;--cyan:#11d9f7;--muted:#819198;--line:rgba(17,217,247,.18);--white:#eaf6f8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,rgba(17,217,247,.09),transparent 42%),var(--bg);color:var(--white);font-family:Inter,sans-serif}.wrap{width:min(900px,calc(100% - 32px));margin:0 auto;padding:36px 0 70px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{font:700 16px 'JetBrains Mono',monospace;letter-spacing:.08em}.brand span,h1 span{color:var(--cyan)}a{color:var(--cyan);text-decoration:none}.eyebrow{font:10px 'JetBrains Mono',monospace;letter-spacing:.2em;color:#0a9fb4;margin-top:48px}h1{font:700 clamp(42px,7vw,68px) Rajdhani,sans-serif;line-height:.98;margin:10px 0}p{color:var(--muted);font-size:14px;line-height:1.65}.panel{margin-top:28px;padding:24px;border:1px solid var(--line);background:rgba(11,15,18,.94);border-radius:10px}.panel h2{font:700 24px Rajdhani,sans-serif;margin:0}.field{display:grid;gap:9px;margin-top:20px}.field label{font:10px 'JetBrains Mono',monospace;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}select,input{width:100%;padding:14px;border:1px solid var(--line);border-radius:5px;background:#070b0e;color:var(--white);font:14px Inter,sans-serif}.url{margin-top:18px;padding:14px;border:1px solid rgba(17,217,247,.22);background:#05090c;border-radius:5px;overflow-wrap:anywhere;font:12px 'JetBrains Mono',monospace;line-height:1.7;color:#b9f5ff}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.btn{border:1px solid var(--line);background:transparent;color:var(--cyan);padding:12px 16px;border-radius:5px;font:700 11px 'JetBrains Mono',monospace;cursor:pointer}.btn.primary{background:var(--cyan);color:#03181c}.note{margin-top:18px;padding:13px 15px;border-left:2px solid var(--cyan);background:rgba(17,217,247,.04);font-size:12px;color:var(--muted);line-height:1.6}.status{min-height:18px;margin-top:10px;color:#3ce7a5;font-size:12px}.back{font:11px 'JetBrains Mono',monospace}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><div class="brand">ADHEMSWAG<span>.</span> / STUDIO</div><a class="back" href="/admin/">← BACK TO ADMIN</a></div>
+  <div class="eyebrow">// STREAM TOOLS</div>
+  <h1>STREAM ALERT <span>STUDIO</span></h1>
+  <p>Configure the sound used by your purchase alert and generate the OBS Browser Source URL. Your existing Mix It Up integration is not changed here.</p>
+  <section class="panel">
+    <h2>Alert configuration</h2>
+    <div class="field"><label for="sound">Alert sound</label><select id="sound"><option value="mirage">Mirage — You got bamboozled</option><option value="double">Double Tap</option><option value="none">No sound</option></select></div>
+    <div class="field"><label for="scale">Alert scale</label><select id="scale"><option value="0.6">0.6 — Compact (current)</option><option value="0.7">0.7</option><option value="0.8">0.8</option><option value="0.9">0.9</option><option value="1">1.0 — Full size</option></select></div>
+    <div class="field"><label>OBS Browser Source URL</label><div class="url" id="obsUrl" aria-live="polite"></div></div>
+    <div class="actions"><button class="btn primary" id="copy" type="button">COPY OBS URL</button><button class="btn" id="open" type="button">OPEN ALERT PREVIEW</button></div>
+    <div class="status" id="status" role="status"></div>
+    <div class="note">After changing the sound, copy the generated URL and paste it into OBS → Browser Source → Properties. Refresh the browser source in OBS. This studio only generates the URL; it does not change your Twitch bot or Mix It Up.</div>
+  </section>
+</main>
+<script>
+const sound=document.getElementById('sound'),scale=document.getElementById('scale'),urlBox=document.getElementById('obsUrl'),status=document.getElementById('status');
+function buildUrl(){const cfg={scale:Number(scale.value),sound:sound.value};const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(cfg))));const url=location.origin+'/stream-alert/?c='+encoded;urlBox.textContent=url;return url}
+sound.addEventListener('change',buildUrl);scale.addEventListener('change',buildUrl);
+document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(buildUrl());status.textContent='OBS URL copied.'}catch(e){status.textContent='Copy blocked by browser. Select and copy the URL above.'}});
+document.getElementById('open').addEventListener('click',()=>window.open(buildUrl(),'_blank','noopener'));
+buildUrl();
+</script>
+</body>
+</html>
