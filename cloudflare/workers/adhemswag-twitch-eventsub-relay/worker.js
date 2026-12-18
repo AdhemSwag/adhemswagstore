@@ -1,7 +1,3 @@
---fee354ba9d6e6c19dff237dff0a7fc64aa896ddc19394c55563f58cd253b
-Content-Disposition: form-data; name="worker.js"; filename="worker.js"
-Content-Type: application/javascript+module
-
 import { DurableObject } from "cloudflare:workers";
 const UPSTREAM = "https://lpmocfdfpebcaseffugg.supabase.co/functions/v1/twitch-chat-eventsub";
 export class EventRelay extends DurableObject {
@@ -49,4 +45,3 @@ export default {
     return env.EVENTS.get(env.EVENTS.idFromName("adhemswag-twitch-eventsub")).fetch(request);
   }
 };
---fee354ba9d6e6c19dff237dff0a7fc64aa896ddc19394c55563f58cd253b--
