@@ -977,7 +977,7 @@ document.getElementById('savePicks').addEventListener('click',async()=>{
  }finally{
   button.textContent='SAVE MY PICKS';render();console.groupEnd();
  }
-});db.auth.onAuthStateChange(()=>setTimeout(load,0));setInterval(()=>{if(eventRow)render();},15000);setInterval(()=>{if(eventRow)loadEvent(eventRow.id).catch(e=>console.warn('[Pickem refresh]',e));},60000);load();})();
+});async function refreshPickemPublicData(){if(!eventRow||eventRow.status==='completed')return;try{const r=await publicDb.from('pickem_matches').select('id,event_id,match_code,stage,team_a,team_b,team_a_display,team_b_display,team_a_logo_url,team_b_logo_url,starts_at,lock_at,winner_team,points,display_order,score_team_a,score_team_b').eq('event_id',eventRow.id).order('display_order');if(r.error)throw r.error;const fresh=r.data||[];const signature=JSON.stringify(fresh.map(m=>[m.id,m.team_a,m.team_b,m.team_a_display,m.team_b_display,m.team_a_logo_url,m.team_b_logo_url,m.winner_team,m.score_team_a,m.score_team_b]));if(signature!==lastMatchSignature){lastMatchSignature=signature;matches=fresh;resolveTeamLogos();render();renderBracket();}await loadLeaderboard();}catch(e){console.warn('[Pickem shared refresh]',e);}}db.auth.onAuthStateChange(()=>setTimeout(load,0));setInterval(()=>{if(eventRow)render();},15000);setInterval(()=>{void refreshPickemPublicData();},60000);load();})();
 </script><style id="adhemswag-pickem-site-theme-v3">
 :root{--cyan:#11d9f7;--line:rgba(17,217,247,.2)}
 html,body{background-color:#070b0e;color:#eaf6f8}
