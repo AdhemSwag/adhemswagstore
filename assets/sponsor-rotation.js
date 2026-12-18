@@ -1,4 +1,4 @@
-/* AdhemSwag global sponsor display: rotates active RIGHT/LEFT campaigns every 15 seconds. */
+/* AdhemSwag global sponsor display: cached, configurable right-side campaigns. */
 (function(){
   'use strict';
   if (window.__adhemSponsorRotationStarted) return;
@@ -8,7 +8,6 @@
   const CACHE_KEY = 'adhemswag_sponsor_campaigns_v1';
   const CACHE_TTL_MS = 60000;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const now = Date.now();
   let campaigns = [], index = 0, timer = null, dismissed = false, host = null, initialized = false;
   const headers = {'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY};
   async function rpc(name,id){
@@ -94,7 +93,6 @@
       campaigns=rows.filter(eligible);
       if(!campaigns.length) return;
       render();
-      scheduleNext();
     }catch(err){console.warn('Sponsor rotation unavailable',err)}
   }
   const languageObserver=new MutationObserver(syncSponsorPosition);
