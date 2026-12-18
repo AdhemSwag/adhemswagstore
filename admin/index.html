@@ -2818,7 +2818,7 @@ document.getElementById('refreshDashboard')?.addEventListener('click',refreshDas
 document.getElementById('refreshWatchMonitor')?.addEventListener('click',loadWatchMonitor);
 document.getElementById('refreshFlexyInventory')?.addEventListener('click',loadFlexyInventory);
 document.getElementById('refreshOperations')?.addEventListener('click',loadOperations);
-setInterval(()=>{const panel=document.getElementById('watch-monitor');if(adminReady&&panel?.classList.contains('active')&&document.visibilityState==='visible')loadWatchMonitor();},60000);
+setInterval(()=>{const panel=document.getElementById('watch-monitor');if(adminReady&&panel?.classList.contains('active')&&document.visibilityState==='visible')loadWatchMonitor();},120000);
 
 async function loadFlexyInventory(){
  const body=document.getElementById('flexyInventoryRows');if(!body||!adminReady)return;
