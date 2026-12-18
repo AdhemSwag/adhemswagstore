@@ -1,5 +1,7 @@
 import { DurableObject } from "cloudflare:workers";
 const BRIDGE = "https://lpmocfdfpebcaseffugg.supabase.co/functions/v1/twitch-irc-bridge";
+const MAX_PENDING = 5000;
+const RESUME_PENDING = 1000;
 const json = (value, status = 200) => new Response(JSON.stringify(value), {status,headers:{"content-type":"application/json","cache-control":"no-store"}});
 function unescapeTag(value) { return value.replace(/\\s/g," ").replace(/\\:/g,";").replace(/\\\\/g,"\\").replace(/\\r/g,"\r").replace(/\\n/g,"\n"); }
 function parsePrivmsg(rawLine) {
@@ -20,7 +22,7 @@ export class TwitchIrcBridge extends DurableObject {
     const path=new URL(req.url).pathname;
     if(path==="/status"){
       const n=this.ctx.storage.sql.exec("SELECT COUNT(*) AS n FROM pending").one().n;
-      return json({state:this.state,channel:this.cfg?.login||null,joined:this.joined,pending:Number(n),message_count:this.messageCount,last_message_at:this.lastMessageAt,last_server_message:this.lastServerMessage,last_ingest_status:this.lastIngestStatus,last_error:this.err});
+      return json({state:this.state,channel:this.cfg?.login||null,joined:this.joined,pending:Number(n),max_pending:MAX_PENDING,backpressure:Number(n)>=MAX_PENDING||this.state==="backpressure",message_count:this.messageCount,last_message_at:this.lastMessageAt,last_server_message:this.lastServerMessage,last_ingest_status:this.lastIngestStatus,last_error:this.err});
     }
     if(path==="/stop"){
       this.cfg=null;this.token="";this.state="stopped";this.joined=false;this.err="stream_offline";
@@ -32,16 +34,18 @@ export class TwitchIrcBridge extends DurableObject {
     if(!b.access_token||!b.login)return json({error:"missing_credentials"},400);
     this.cfg={token:String(b.access_token),login:String(b.login).trim().toLowerCase()};
     if(this.ws&&this.token!==this.cfg.token){try{this.ws.close(1000,"token_rotated");}catch{}this.ws=null;this.retryAt=0;}
-    await this.connect();await this.flush();
+    await this.flush();await this.connect();
     return json({ok:true,state:this.state,joined:this.joined,last_error:this.err});
   }
   async connect(){
     if(!this.cfg)return;if(this.ws&&(this.ws.readyState===0||this.ws.readyState===1))return;if(Date.now()<this.retryAt)return;
+    const queued=Number(this.ctx.storage.sql.exec("SELECT COUNT(*) AS n FROM pending").one().n);
+    if(queued>RESUME_PENDING){this.state="backpressure";this.err="chat_queue_backpressure";return;}
     try{
       const socket=new WebSocket("wss://irc-ws.chat.twitch.tv:443");this.ws=socket;this.token=this.cfg.token;this.state="connecting";this.joined=false;this.err=null;console.info("irc_connect_start",{channel:this.cfg.login});
       socket.addEventListener("open",()=>{try{socket.send("PASS oauth:"+this.cfg.token);socket.send("NICK "+this.cfg.login);socket.send("CAP REQ :twitch.tv/tags twitch.tv/commands");socket.send("JOIN #"+this.cfg.login);this.state="authenticating";console.info("irc_socket_open",{channel:this.cfg.login});}catch(e){this.err="irc_auth_send_failed";this.state="error";console.error("irc_auth_send_failed",String(e));try{socket.close();}catch{}}});
       socket.addEventListener("message",e=>{void this.handleData(String(e.data)).catch(error=>{this.err="irc_processing_failed";console.error("irc_processing_failed",String(error));});});
-      socket.addEventListener("close",e=>{if(this.ws===socket)this.ws=null;this.joined=false;this.state=this.cfg?"disconnected":"stopped";this.retryAt=Date.now()+10000;console.warn("irc_socket_closed",{code:e.code,reason:String(e.reason||"").slice(0,120)});});
+      socket.addEventListener("close",e=>{if(this.ws===socket)this.ws=null;this.joined=false;this.state=this.cfg?(this.state==="backpressure"?"backpressure":"disconnected"):"stopped";this.retryAt=Date.now()+10000;console.warn("irc_socket_closed",{code:e.code,reason:String(e.reason||"").slice(0,120)});});
       socket.addEventListener("error",()=>{this.err="irc_socket_error";this.state="error";console.error("irc_socket_error");try{socket.close();}catch{}});
     }catch(e){this.state="error";this.err="irc_connection_failed";this.retryAt=Date.now()+15000;console.error("irc_connection_failed",String(e));}
   }
@@ -63,8 +67,12 @@ export class TwitchIrcBridge extends DurableObject {
       if(!m.message_id||!m.twitch_user_id){console.warn("irc_privmsg_missing_tags",{has_id:!!m.message_id,has_user_id:!!m.twitch_user_id});continue;}
       if(this.cfg?.login&&m.channel!==this.cfg.login)continue;
       this.messageCount++;this.lastMessageAt=new Date().toISOString();console.info("irc_privmsg_received",{login:m.login,channel:m.channel});
+      const queued=Number(this.ctx.storage.sql.exec("SELECT COUNT(*) AS n FROM pending").one().n);
+      if(queued>=MAX_PENDING){this.state="backpressure";this.err="chat_queue_backpressure";console.error("irc_queue_capacity_reached",{pending:queued,max_pending:MAX_PENDING});try{this.ws?.close(1013,"queue_backpressure");}catch{}return;}
       this.ctx.storage.sql.exec("INSERT OR IGNORE INTO pending(message_id,payload,created_at) VALUES(?,?,?)",m.message_id,JSON.stringify(m),Date.now());
       await this.scheduleFlush();
+      const afterInsert=Number(this.ctx.storage.sql.exec("SELECT COUNT(*) AS n FROM pending").one().n);
+      if(afterInsert>=MAX_PENDING){this.state="backpressure";this.err="chat_queue_backpressure";console.error("irc_queue_capacity_reached",{pending:afterInsert,max_pending:MAX_PENDING});try{this.ws?.close(1013,"queue_backpressure");}catch{}return;}
     }
   }
   async fallbackSingles(rows){
@@ -86,6 +94,7 @@ export class TwitchIrcBridge extends DurableObject {
     this.err=null;console.info("irc_supabase_single_fallback_ok",{count:rows.length});
     const remaining=Number(this.ctx.storage.sql.exec("SELECT COUNT(*) AS n FROM pending").one().n);
     if(remaining>0)await this.ctx.storage.setAlarm(Date.now()+250);
+    else if(this.state==="backpressure"&&this.cfg)await this.connect();
     return true;
   }
 
@@ -93,7 +102,7 @@ export class TwitchIrcBridge extends DurableObject {
     // Keep unacknowledged messages until the bridge confirms processing.
     // Age-based deletion caused silent loss during upstream outages.
     const rows=this.ctx.storage.sql.exec("SELECT message_id,payload FROM pending ORDER BY created_at LIMIT 30").toArray();
-    if(!rows.length)return;
+    if(!rows.length){if(this.state==="backpressure"&&this.cfg)await this.connect();return;}
     const messages=[];const validRows=[];
     for(const row of rows){
       try{messages.push(JSON.parse(String(row.payload)));validRows.push(row);}
@@ -122,6 +131,7 @@ export class TwitchIrcBridge extends DurableObject {
       this.err=null;console.info("irc_supabase_batch_ingest_ok",{status:response.status,count:processedSet.size});
       const remaining=Number(this.ctx.storage.sql.exec("SELECT COUNT(*) AS n FROM pending").one().n);
       if(remaining>0)await this.ctx.storage.setAlarm(Date.now()+250);
+      else if(this.state==="backpressure"&&this.cfg)await this.connect();
     }
   }
 }
