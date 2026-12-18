@@ -1,7 +1,3 @@
---fa089b22c31f35d9a35973cef137b521edb3e9f467746febe14fac130dc5
-Content-Disposition: form-data; name="worker.js"; filename="worker.js"
-Content-Type: application/javascript+module
-
 /**
  * Welcome to Cloudflare Workers! This is your first worker.
  *
@@ -19,4 +15,3 @@ export default {
     return new Response('Hello World!');
   }
 };
---fa089b22c31f35d9a35973cef137b521edb3e9f467746febe14fac130dc5--
