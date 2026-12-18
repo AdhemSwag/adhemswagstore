@@ -384,7 +384,7 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
   <aside class="admin-nav">
     <a class="brand" href="/"><img src="/apple-touch-icon.png" alt="AdhemSwag logo"><span>ADHEMSWAG<span>.</span></span></a>
     <div class="nav-label">Admin</div>
-    <a class="nav-btn" href="/stream-alert/studio/" style="display:block;text-decoration:none;color:var(--cyan);border:1px solid rgba(17,217,247,.32);margin:5px 0 12px;background:rgba(17,217,247,.045)">STREAM ALERT STUDIO ↗</a>
+    <button class="nav-btn" data-panel="stream-alert-studio">STREAM ALERT STUDIO</button>
     <a class="nav-btn" href="/admin/pickem/" style="display:block;text-decoration:none;color:var(--cyan);border:1px solid rgba(17,217,247,.2);margin:5px 0">CS2 PICK’EM MANAGER ↗</a>\n    <a class="nav-btn" href="/admin/minigames/" style="display:block;text-decoration:none;color:#ffad70;border:1px solid rgba(255,122,24,.24);margin:5px 0">MINIGAMES / CS2 BETTING ↗</a>
     <button class="nav-btn active" data-panel="dashboard">Dashboard</button>
     <button class="nav-btn" data-panel="google-analytics">Google Analytics</button>
@@ -929,6 +929,18 @@ h1{font:700 clamp(38px,5vw,62px) Rajdhani,sans-serif;line-height:1;text-transfor
             <button class="btn" id="testTwitchWatch" type="button">RUN DIAGNOSTIC TEST</button>
           </div>
         </div>
+      </div>
+    </section>
+    <section id="stream-alert-studio" class="panel">
+      <div class="top">
+        <div>
+          <div class="eyebrow">// VISUAL OVERLAY EDITOR</div>
+          <h1>STREAM ALERT <span>STUDIO</span></h1>
+          <p class="subtitle">Customize the live purchase alert, preview changes and copy the OBS browser-source URL.</p>
+        </div>
+      </div>
+      <div style="width:100%;height:calc(100vh - 190px);min-height:780px;overflow:hidden;border:1px solid rgba(17,217,247,.2);border-radius:12px;background:#05070a">
+        <iframe title="AdhemSwag Stream Alert Studio" src="/stream-alert/?dashboard=1" style="display:block;width:100%;height:100%;border:0" loading="lazy" allow="autoplay; clipboard-read; clipboard-write"></iframe>
       </div>
     </section>
     <section id="stream-control-center" class="panel">
