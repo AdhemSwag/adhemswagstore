@@ -41,16 +41,11 @@
       #adhemswag-sponsor-rotation img{display:block;width:100%;height:auto;max-height:240px;object-fit:contain;object-position:center;background:rgba(255,255,255,.035);border-radius:7px}
       #adhemswag-sponsor-rotation .adhem-sponsor-name{margin-top:7px;text-align:center;font-size:12px;font-weight:800;letter-spacing:.04em}
       #adhemswag-sponsor-rotation .adhem-sponsor-code{margin-top:4px;text-align:center;color:#11d9f7;font:700 10px 'JetBrains Mono',monospace}
-      @media(max-width:700px){#adhemswag-sponsor-rotation{right:8px;top:auto;bottom:calc(94px + env(safe-area-inset-bottom,0px));transform:none;width:150px;min-width:150px;max-width:150px;padding:8px;border-radius:10px}#adhemswag-sponsor-rotation img{max-height:150px}#adhemswag-sponsor-rotation .adhem-sponsor-head{font-size:8px}#adhemswag-sponsor-rotation .adhem-sponsor-name{font-size:10px}#adhemswag-sponsor-rotation .adhem-sponsor-code{font-size:9px}}
+      @media(max-width:700px){#adhemswag-sponsor-rotation{display:none!important}}
       /* DZ/RTL: pin the sponsor to the physical left edge, independent of language-class timing. */
       html.adhem-lang-dz #adhemswag-sponsor-rotation,
       html[dir="rtl"] #adhemswag-sponsor-rotation,
       body.adhem-lang-dz #adhemswag-sponsor-rotation{right:auto!important;left:14px!important}
-      @media(max-width:700px){
-        html.adhem-lang-dz #adhemswag-sponsor-rotation,
-        html[dir="rtl"] #adhemswag-sponsor-rotation,
-        body.adhem-lang-dz #adhemswag-sponsor-rotation{left:8px!important;right:auto!important}
-      }
     `;
     document.head.appendChild(style);document.body.appendChild(host);syncSponsorPosition();return host;
   }
@@ -75,6 +70,7 @@
   }
   async function init(){
     if(initialized) return;
+    if(window.matchMedia && window.matchMedia('(max-width:700px)').matches) return;
     initialized=true;
     try{
       let rows=null;
@@ -98,6 +94,12 @@
   languageObserver.observe(document.documentElement,{attributes:true,attributeFilter:['dir','class']});
   window.addEventListener('resize',()=>{
     const mobile=window.matchMedia && window.matchMedia('(max-width:700px)').matches;
+    if(mobile){
+      if(timer){clearTimeout(timer);timer=null;}
+      if(host){host.remove();host=null;}
+      initialized=false;
+      return;
+    }
     if(host===null && campaigns.length){dismissed=false;render();if(campaigns.length>1 && !timer)scheduleNext();}
     else if(host)syncSponsorPosition();
     else if(!initialized)init();
