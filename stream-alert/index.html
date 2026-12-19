@@ -1671,8 +1671,16 @@
         const mirageAudio = new Audio('/stream-alert/assets/mirage-alert.mp3');
         mirageAudio.preload = 'auto';
 
+        // Keep sound styles mutually exclusive: a previously started Mirage clip
+        // must never continue underneath a newly selected synthesized preset.
+        function stopMirageAudio() {
+            mirageAudio.pause();
+            try { mirageAudio.currentTime = 0; } catch (e) { }
+        }
+
         async function playSound() {
             try {
+                stopMirageAudio();
                 if (cfg.mute || cfg.volume <= 0) return;
                 if (cfg.sound === 'mirage') {
                     mirageAudio.volume = Math.max(0, Math.min(1, cfg.volume / 100));
@@ -1972,6 +1980,8 @@
             const bindVal = (id, key, parser = (v) => v, labelId = null, suffix = '') => {
                 el(id).addEventListener('input', () => {
                     cfg[key] = parser(el(id).value);
+                    if (key === 'sound' && cfg.sound !== 'mirage') stopMirageAudio();
+                    if (key === 'volume' && cfg.volume <= 0) stopMirageAudio();
                     if (labelId) el(labelId).textContent = (key === 'scale' ? Number(cfg[key]).toFixed(2) : cfg[key]) + suffix;
                     applyConfig(true);
                 });
