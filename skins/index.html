@@ -637,10 +637,52 @@ body.mobile-menu-open{overflow:hidden!important}
   function populateRarities(items){if(!rarity)return;rarity.replaceChildren(new Option('All rarities','all'));const names=[...new Set(items.map(x=>typeof x.rarity==='string'?x.rarity:x.rarity?.name).filter(Boolean))].sort((a,b)=>a.localeCompare(b));names.forEach(n=>rarity.add(new Option(n,n)));}
   const catalogueMarketHashName=item=>{const base=String(item.market_hash_name||item.name||'').trim();if(item._type!=='weapon'||/\((Factory New|Minimal Wear|Field-Tested|Well-Worn|Battle-Scarred)\)$/i.test(base))return base;return base+' ('+(catalogueWear?.value||'Field-Tested')+')';};
   const catalogueQuote=item=>{const data=cataloguePriceCache.get(catalogueMarketHashName(item));const market=catalogueMarket?.value||'steam',v=data?.[market];return [v?.ask,v?.median,v?.bid,v?.highest_bid].find(x=>typeof x==='number'&&Number.isFinite(x)&&x>0)??null;}; 
+  
   const topButton=document.getElementById('skinTop10Load'),topStatus=document.getElementById('skinTop10Status'),topList=document.getElementById('skinTop10List'),topMeta=document.getElementById('skinTop10Meta');
   const topRows=()=>allSkins.filter(item=>item._type==='weapon').map(item=>({item,name:catalogueMarketHashName(item)})).filter((row,index,rows)=>rows.findIndex(other=>other.name===row.name)===index);
-  const drawTop10=()=>{const market=catalogueMarket?.value||'steam',wear=catalogueWear?.value||'Field-Tested',labels={steam:'Steam',skinport:'Skinport',buff:'BUFF163',youpin:'YouPin',csfloat:'CSFloat',waxpeer:'Waxpeer',skincash:'SkinCash'};const ranked=topRows().map(row=>({item:row.item,quote:cataloguePriceCache.get(row.name)?.[market]})).map(row=>{const q=row.quote||{};const price=[q.ask,q.median,q.bid,q.highest_bid].find(v=>typeof v==='number'&&Number.isFinite(v)&&v>0)??null;return {...row,price};}).filter(row=>row.price!==null).sort((a,b)=>b.price-a.price).slice(0,10);topMeta.textContent='Marketplace: '+(labels[market]||market)+' · Wear: '+wear+' · USD';topList.replaceChildren();ranked.forEach((row,index)=>{const b=document.createElement('button');b.type='button';b.className='skin-top10-item';b.dataset.top10Name=row.item.name;const rank=document.createElement('span');rank.className='skin-top10-rank';rank.textContent=String(index+1).padStart(2,'0');const image=document.createElement('img');image.loading='lazy';image.alt='';image.src=itemImage(row.item);const name=document.createElement('span');name.className='skin-top10-name';name.textContent=row.item.name;const m=document.createElement('small');m.className='skin-top10-market';m.textContent=(labels[market]||market)+' · '+wear;name.appendChild(m);const price=document.createElement('strong');price.className='skin-top10-price';price.textContent='
-  const catalogueFreshnessLabel=item=>{const market=catalogueMarket?.value||'steam',v=cataloguePriceCache.get(catalogueMarketHashName(item))?.[market],raw=v?.updated_at;if(!raw)return 'time unavailable';const date=new Date(raw);if(!Number.isFinite(date.getTime()))return 'invalid timestamp';const age=Math.max(0,Date.now()-date.getTime()),mins=Math.floor(age/60000),label=mins<1?'just now':mins<60?mins+'m ago':mins<1440?Math.floor(mins/60)+'h ago':Math.floor(mins/1440)+'d ago',limit=({steam:30*60*60*1000,skinport:30*60*1000,buff:2*60*60*1000,youpin:2*60*60*1000,csfloat:3*60*60*1000})[market]||2*60*60*1000;return (age>limit?'STALE · ':'updated ')+label;};
+  const drawTop10=()=>{
+    const market=catalogueMarket?.value||'steam';
+    const wear=catalogueWear?.value||'Field-Tested';
+    const labels={steam:'Steam',skinport:'Skinport',buff:'BUFF163',youpin:'YouPin',csfloat:'CSFloat',waxpeer:'Waxpeer',skincash:'SkinCash'};
+    const ranked=topRows().map(row=>({item:row.item,quote:cataloguePriceCache.get(row.name)?.[market]})).map(row=>{
+      const q=row.quote||{};
+      const price=[q.ask,q.median,q.bid,q.highest_bid].find(v=>typeof v==='number'&&Number.isFinite(v)&&v>0)??null;
+      return {...row,price};
+    }).filter(row=>row.price!==null).sort((a,b)=>b.price-a.price).slice(0,10);
+    topMeta.textContent='Marketplace: '+(labels[market]||market)+' | Wear: '+wear+' | USD';
+    topList.replaceChildren();
+    ranked.forEach((row,index)=>{
+      const button=document.createElement('button');button.type='button';button.className='skin-top10-item';button.dataset.top10Name=row.item.name;
+      const rank=document.createElement('span');rank.className='skin-top10-rank';rank.textContent=String(index+1).padStart(2,'0');
+      const image=document.createElement('img');image.loading='lazy';image.alt='';image.src=itemImage(row.item);
+      const name=document.createElement('span');name.className='skin-top10-name';name.textContent=row.item.name;
+      const marketName=document.createElement('small');marketName.className='skin-top10-market';marketName.textContent=(labels[market]||market)+' | '+wear;name.appendChild(marketName);
+      const price=document.createElement('strong');price.className='skin-top10-price';price.textContent=String(row.price.toFixed(2))+' USD';
+      button.append(rank,image,name,price);topList.appendChild(button);
+    });
+    topStatus.textContent=ranked.length?'Top '+ranked.length+' priced skins.':'No valid prices returned for this marketplace.';
+  };
+  const loadTop10=async()=>{
+    if(top10Busy||!allSkins.length)return;
+    top10Busy=true;topButton.disabled=true;topButton.textContent='SCANNING...';
+    const names=topRows().map(row=>row.name),missing=names.filter(name=>!cataloguePriceCache.has(name));let scanned=0,failed=0;
+    topStatus.textContent='Checking '+names.length+' weapon skin variants.';
+    try{
+      for(let i=0;i<missing.length;i+=100){
+        const batch=missing.slice(i,i+100);
+        try{
+          const response=await fetch(OPEN_SKIN_API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({kind:'batch',items:batch})});
+          if(!response.ok)throw new Error('HTTP '+response.status);
+          const payload=await response.json(),data=payload?.data||payload?.results;
+          if(!data)throw new Error('Invalid batch');
+          batch.forEach(name=>{const row=Array.isArray(data)?data.find(entry=>entry?.item===name):data[name];cataloguePriceCache.set(name,row||{});});
+        }catch(error){failed++;console.warn('CS2 Top 10 batch unavailable:',error);}
+        scanned+=batch.length;topStatus.textContent='Scanned '+scanned+' / '+missing.length+' variants | '+failed+' errors';
+      }
+      drawTop10();if(failed)topStatus.textContent+=' | Some batches failed; press refresh to retry.';
+    }finally{top10Busy=false;topButton.disabled=false;topButton.textContent='REFRESH TOP 10';}
+  };
+const catalogueFreshnessLabel=item=>{const market=catalogueMarket?.value||'steam',v=cataloguePriceCache.get(catalogueMarketHashName(item))?.[market],raw=v?.updated_at;if(!raw)return 'time unavailable';const date=new Date(raw);if(!Number.isFinite(date.getTime()))return 'invalid timestamp';const age=Math.max(0,Date.now()-date.getTime()),mins=Math.floor(age/60000),label=mins<1?'just now':mins<60?mins+'m ago':mins<1440?Math.floor(mins/60)+'h ago':Math.floor(mins/1440)+'d ago',limit=({steam:30*60*60*1000,skinport:30*60*1000,buff:2*60*60*1000,youpin:2*60*60*1000,csfloat:3*60*60*1000})[market]||2*60*60*1000;return (age>limit?'STALE · ':'updated ')+label;};
   function baseItems(){const q=search.value.trim().toLocaleLowerCase();return allSkins.filter(item=>{const cat=item._type==='weapon'?categoryFor(item.name):item._type;const rarityName=typeof item.rarity==='string'?item.rarity:item.rarity?.name||'';const isStatTrak=/stattrak/i.test(item.name);if(showFavorites&&!favoriteIds.has(String(item.id||item.market_hash_name||item.name)))return false;if(rarity?.value!=='all'&&rarityName!==rarity.value)return false;if(stattrak?.value==='yes'&&!isStatTrak)return false;if(stattrak?.value==='no'&&isStatTrak)return false;return(!q||item.name.toLocaleLowerCase().includes(q)||String(item.search_slug||'').includes(slug(q)))&&(category.value==='all'||category.value===cat||(cat==='weapon'&&category.value===weaponClassFor(item.name)))&&(weapon.value==='all'||(item._type==='weapon'&&String(item.name).split('|')[0].trim()===weapon.value));});}
   function currentItems(){const minRaw=catalogueMin?.value?.trim()||'',maxRaw=catalogueMax?.value?.trim()||'';const min=minRaw===''?null:Number(minRaw),max=maxRaw===''?null:Number(maxRaw);let items=baseItems();if(min!==null||max!==null)items=items.filter(item=>{const price=catalogueQuote(item);return price!==null&&(min===null||price>=min)&&(max===null||price<=max);});if(sort.value==='price-low'||sort.value==='price-high'){items.sort((a,b)=>{const av=catalogueQuote(a),bv=catalogueQuote(b);if(av===null&&bv===null)return a.name.localeCompare(b.name);if(av===null)return 1;if(bv===null)return -1;return sort.value==='price-low'?av-bv:bv-av;});}else if(sort.value==='daily'){const day=new Date(),dayKey=Date.UTC(day.getUTCFullYear(),day.getUTCMonth(),day.getUTCDate());const dailyKey=item=>{const value=String(dayKey)+'|'+String(item.id||item.market_hash_name||item.name);let hash=2166136261;for(let i=0;i<value.length;i++){hash^=value.charCodeAt(i);hash=Math.imul(hash,16777619);}return hash>>>0;};items.sort((a,b)=>dailyKey(a)-dailyKey(b)||a.name.localeCompare(b.name));}else items.sort((a,b)=>sort.value==='name-desc'?b.name.localeCompare(a.name):a.name.localeCompare(b.name));return items;}
   const loadCataloguePrices=async items=>{const now=Date.now(),names=[...new Set(items.map(catalogueMarketHashName).filter(name=>name&&!cataloguePriceCache.has(name)&&!cataloguePricePending.has(name)&&(!cataloguePriceErrors.has(name)||now-cataloguePriceErrors.get(name)>=60000)))];if(!names.length)return;for(let i=0;i<names.length;i+=100){const chunk=names.slice(i,i+100);chunk.forEach(name=>cataloguePricePending.add(name));try{const response=await fetch(OPEN_SKIN_API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({kind:'batch',items:chunk}),cache:'no-store'});if(!response.ok)throw new Error('Price batch HTTP '+response.status);const payload=await response.json(),validData=!!payload?.data&&typeof payload.data==='object'&&!Array.isArray(payload.data),data=validData?payload.data:{},rows=Array.isArray(payload?.results)?payload.results:null;if(!payload||typeof payload!=='object'||(!validData&&!rows))throw new Error('Invalid price batch response');chunk.forEach(name=>{const quote=data[name]||rows?.find(row=>row?.item===name)||null;cataloguePriceCache.set(name,quote);cataloguePriceErrors.delete(name);});}catch(error){console.warn('CS2 catalogue prices temporarily unavailable:',error);chunk.forEach(name=>cataloguePriceErrors.set(name,Date.now()));}finally{chunk.forEach(name=>cataloguePricePending.delete(name));}}render();};
