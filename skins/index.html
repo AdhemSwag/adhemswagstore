@@ -747,72 +747,7 @@ const catalogueFreshnessLabel=item=>{const market=catalogueMarket?.value||'steam
   topList?.addEventListener('click',event=>{const b=event.target.closest('[data-top10-name]');if(!b)return;search.value=b.dataset.top10Name;category.value='all';weapon.value='all';if(rarity)rarity.value='all';if(stattrak)stattrak.value='all';visibleCount=PAGE_SIZE;render();const card=[...grid.querySelectorAll('.skin-card')].find(item=>item.dataset.skinName===b.dataset.top10Name);card?.click();});
   recentList?.addEventListener('click',event=>{const button=event.target.closest('[data-recent-name]');if(!button)return;search.value=button.dataset.recentName;category.value='all';weapon.value='all';if(rarity)rarity.value='all';if(stattrak)stattrak.value='all';showFavorites=false;visibleCount=PAGE_SIZE;render();const card=[...grid.querySelectorAll('.skin-card')].find(x=>x.dataset.skinName===button.dataset.recentName);card?.click();});
   loadButton.addEventListener('click',()=>{visibleCount+=PAGE_SIZE;render();});renderRecent();init();
-})();
-+row.price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});b.append(rank,image,name,price);topList.appendChild(b);});topStatus.textContent=ranked.length?'Top '+ranked.length+' priced skins · live market quotes.':'No valid prices returned for this marketplace.';};
-  const loadTop10=async()=>{if(top10Busy||!allSkins.length)return;top10Busy=true;topButton.disabled=true;topButton.textContent='SCANNING…';const names=topRows().map(row=>row.name),missing=names.filter(name=>!cataloguePriceCache.has(name));let scanned=0,failed=0;topStatus.textContent='Checking '+names.length+' weapon skin variants.';try{for(let i=0;i<missing.length;i+=100){const batch=missing.slice(i,i+100);try{const response=await fetch(OPEN_SKIN_API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({kind:'batch',items:batch})});if(!response.ok)throw new Error('HTTP '+response.status);const payload=await response.json(),data=payload?.data||payload?.results;if(!data)throw new Error('Invalid batch');batch.forEach(name=>{const row=Array.isArray(data)?data.find(entry=>entry?.item===name):data[name];cataloguePriceCache.set(name,row||{});});}catch(error){failed++;console.warn('CS2 Top 10 batch unavailable:',error);}scanned+=batch.length;topStatus.textContent='Scanned '+scanned+' / '+missing.length+' variants · '+failed+' errors';}drawTop10();if(failed)topStatus.textContent+=' · Some batches failed; refresh to retry.';}finally{top10Busy=false;topButton.disabled=false;topButton.textContent='REFRESH TOP 10';}};
-
-  const catalogueFreshnessLabel=item=>{const market=catalogueMarket?.value||'steam',v=cataloguePriceCache.get(catalogueMarketHashName(item))?.[market],raw=v?.updated_at;if(!raw)return 'time unavailable';const date=new Date(raw);if(!Number.isFinite(date.getTime()))return 'invalid timestamp';const age=Math.max(0,Date.now()-date.getTime()),mins=Math.floor(age/60000),label=mins<1?'just now':mins<60?mins+'m ago':mins<1440?Math.floor(mins/60)+'h ago':Math.floor(mins/1440)+'d ago',limit=({steam:30*60*60*1000,skinport:30*60*1000,buff:2*60*60*1000,youpin:2*60*60*1000,csfloat:3*60*60*1000})[market]||2*60*60*1000;return (age>limit?'STALE · ':'updated ')+label;};
-  function baseItems(){const q=search.value.trim().toLocaleLowerCase();return allSkins.filter(item=>{const cat=item._type==='weapon'?categoryFor(item.name):item._type;const rarityName=typeof item.rarity==='string'?item.rarity:item.rarity?.name||'';const isStatTrak=/stattrak/i.test(item.name);if(showFavorites&&!favoriteIds.has(String(item.id||item.market_hash_name||item.name)))return false;if(rarity?.value!=='all'&&rarityName!==rarity.value)return false;if(stattrak?.value==='yes'&&!isStatTrak)return false;if(stattrak?.value==='no'&&isStatTrak)return false;return(!q||item.name.toLocaleLowerCase().includes(q)||String(item.search_slug||'').includes(slug(q)))&&(category.value==='all'||category.value===cat||(cat==='weapon'&&category.value===weaponClassFor(item.name)))&&(weapon.value==='all'||(item._type==='weapon'&&String(item.name).split('|')[0].trim()===weapon.value));});}
-  function currentItems(){const minRaw=catalogueMin?.value?.trim()||'',maxRaw=catalogueMax?.value?.trim()||'';const min=minRaw===''?null:Number(minRaw),max=maxRaw===''?null:Number(maxRaw);let items=baseItems();if(min!==null||max!==null)items=items.filter(item=>{const price=catalogueQuote(item);return price!==null&&(min===null||price>=min)&&(max===null||price<=max);});if(sort.value==='price-low'||sort.value==='price-high'){items.sort((a,b)=>{const av=catalogueQuote(a),bv=catalogueQuote(b);if(av===null&&bv===null)return a.name.localeCompare(b.name);if(av===null)return 1;if(bv===null)return -1;return sort.value==='price-low'?av-bv:bv-av;});}else if(sort.value==='daily'){const day=new Date(),dayKey=Date.UTC(day.getUTCFullYear(),day.getUTCMonth(),day.getUTCDate());const dailyKey=item=>{const value=String(dayKey)+'|'+String(item.id||item.market_hash_name||item.name);let hash=2166136261;for(let i=0;i<value.length;i++){hash^=value.charCodeAt(i);hash=Math.imul(hash,16777619);}return hash>>>0;};items.sort((a,b)=>dailyKey(a)-dailyKey(b)||a.name.localeCompare(b.name));}else items.sort((a,b)=>sort.value==='name-desc'?b.name.localeCompare(a.name):a.name.localeCompare(b.name));return items;}
-  const loadCataloguePrices=async items=>{const now=Date.now(),names=[...new Set(items.map(catalogueMarketHashName).filter(name=>name&&!cataloguePriceCache.has(name)&&!cataloguePricePending.has(name)&&(!cataloguePriceErrors.has(name)||now-cataloguePriceErrors.get(name)>=60000)))];if(!names.length)return;for(let i=0;i<names.length;i+=100){const chunk=names.slice(i,i+100);chunk.forEach(name=>cataloguePricePending.add(name));try{const response=await fetch(OPEN_SKIN_API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({kind:'batch',items:chunk}),cache:'no-store'});if(!response.ok)throw new Error('Price batch HTTP '+response.status);const payload=await response.json(),validData=!!payload?.data&&typeof payload.data==='object'&&!Array.isArray(payload.data),data=validData?payload.data:{},rows=Array.isArray(payload?.results)?payload.results:null;if(!payload||typeof payload!=='object'||(!validData&&!rows))throw new Error('Invalid price batch response');chunk.forEach(name=>{const quote=data[name]||rows?.find(row=>row?.item===name)||null;cataloguePriceCache.set(name,quote);cataloguePriceErrors.delete(name);});}catch(error){console.warn('CS2 catalogue prices temporarily unavailable:',error);chunk.forEach(name=>cataloguePriceErrors.set(name,Date.now()));}finally{chunk.forEach(name=>cataloguePricePending.delete(name));}}render();};
-  function render(){const candidates=baseItems(),items=currentItems(),shown=items.slice(0,visibleCount),priceFilterActive=Boolean(catalogueMin?.value?.trim()||catalogueMax?.value?.trim()),priceCandidates=priceFilterActive||sort.value==='price-low'||sort.value==='price-high'?candidates.slice(0,visibleCount):shown;count.innerHTML='<strong>'+items.length.toLocaleString('en-US')+'</strong> items found · '+shown.length.toLocaleString('en-US')+' shown';grid.replaceChildren();if(!shown.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='No items match this search. Try another name or filter.';grid.appendChild(empty);}else{const fragment=document.createDocumentFragment();shown.forEach(item=>{const cat=item._type==='weapon'?categoryFor(item.name):item._type;const card=document.createElement('article');card.className='skin-card';card.dataset.skinName=item.name;const favorite=document.createElement('button');favorite.type='button';favorite.className='skin-favorite';const favoriteId=String(item.id||item.market_hash_name||item.name);favorite.dataset.favoriteId=favoriteId;favorite.setAttribute('aria-label',favoriteIds.has(favoriteId)?'Remove from favorites':'Add to favorites');favorite.setAttribute('aria-pressed',String(favoriteIds.has(favoriteId)));favorite.textContent=favoriteIds.has(favoriteId)?'★':'☆';card.dataset.skinId=String(item.id||'');card.dataset.itemType=item._type;card.dataset.marketHashName=item.market_hash_name||item.name;const imageBox=document.createElement('div');imageBox.className='skin-image';const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt=item.name;img.src=itemImage(item);img.onerror=()=>{img.onerror=null;img.remove();const f=document.createElement('span');f.className='skin-placeholder';f.textContent=cat==='collection'?'COLLECTION ARTWORK UNAVAILABLE':'PREVIEW UNAVAILABLE';f.setAttribute('aria-label','Image unavailable for '+item.name);imageBox.appendChild(f);};if(img.src)imageBox.appendChild(img);else{const f=document.createElement('span');f.className='skin-placeholder';f.textContent='PREVIEW UNAVAILABLE';imageBox.appendChild(f);}const info=document.createElement('div');info.className='skin-info';const type=document.createElement('div');type.className='skin-type';type.textContent=labelFor(cat);const title=document.createElement('div');title.className='skin-name';title.textContent=item.name;const subtitle=document.createElement('div');subtitle.className='skin-weapon';subtitle.textContent=item.team?.name||item.collections?.[0]?.name||item.rarity?.name||labelFor(cat);info.append(type,title,subtitle);const price=document.createElement('div');price.className='skin-card-price';const priceValue=catalogueQuote(item);const marketName=({steam:'Steam',skinport:'Skinport',buff:'BUFF163',youpin:'YouPin',csfloat:'CSFloat'})[catalogueMarket?.value||'steam'];const priceError=cataloguePriceErrors.has(catalogueMarketHashName(item));price.textContent=priceValue!==null?marketName+' USD '+priceValue.toFixed(2):priceError?'PRICE ERROR · RETRY':'PRICE —';if(priceError)price.title='Temporary price-data error. Refresh the catalogue or load more to retry.';const priceHint=document.createElement('small');priceHint.textContent=(item._type==='weapon'?(catalogueWear?.value||'Field-Tested'):'Market data')+(priceValue!==null?' · '+catalogueFreshnessLabel(item):'');price.appendChild(priceHint);info.appendChild(price);card.setAttribute('role','button');card.setAttribute('tabindex','0');card.setAttribute('aria-label','Open details for '+item.name);card.append(imageBox,info,favorite);fragment.appendChild(card);});grid.appendChild(fragment);}const priceScanActive=priceFilterActive||sort.value==='price-low'||sort.value==='price-high';loadWrap.hidden=priceScanActive?!(visibleCount<candidates.length||shown.length<items.length):shown.length>=items.length;updateFavoritesUI();loadCataloguePrices(priceCandidates);}
-  async function init(){
-    const types=['weapon','agent','sticker','collection','case'];
-    const endpoint={weapon:'skins',agent:'agents',sticker:'stickers',collection:'collections',case:'crates'};
-    const timeoutFetch=async(url,ms=45000)=>{
-      const controller=new AbortController();
-      const timer=setTimeout(()=>controller.abort(),ms);
-      try{return await fetch(url,{cache:'force-cache',signal:controller.signal,headers:{Accept:'application/json'}});}
-      finally{clearTimeout(timer);}
-    };
-    try{
-      grid.innerHTML='<div class="status">Loading CS2 catalogue…</div>';
-      const settled=await Promise.allSettled(types.map(async type=>{
-        const response=await timeoutFetch(API+'/'+endpoint[type]+'.json');
-        if(!response.ok)throw new Error(endpoint[type]+' HTTP '+response.status);
-        const data=await response.json();
-        const rows=Array.isArray(data)?data:(Array.isArray(data.items)?data.items:Object.values(data));
-        if(!Array.isArray(rows)||!rows.length)throw new Error(endpoint[type]+' returned no items');
-        return rows.filter(x=>x&&x.name).map(x=>({
-          ...x,
-          id:String(x.id||x.def_index||x.name),
-          name:String(x.name),
-          market_hash_name:String(x.market_hash_name||x.name),
-          image:x.image||x.image_url||x.media?.primary_image_png||'',
-          search_slug:slug(x.name),
-          _type:type
-        }));
-      }));
-      const failed=[];
-      allSkins=settled.flatMap((result,index)=>{
-        if(result.status==='fulfilled')return result.value;
-        failed.push(types[index]);
-        console.warn('CS2 catalogue category failed:',types[index],result.reason);
-        return [];
-      });
-      if(!allSkins.some(x=>x._type==='weapon'))throw new Error('CS2 skins dataset could not be loaded');
-      populateWeapons(allSkins);
-      populateRarities(allSkins);
-      renderRecent();
-      document.getElementById('sourceStatus').textContent=failed.length
-        ?'SOURCE: CS2 ITEM DATABASE · PARTIAL'
-        :'SOURCE: CS2 ITEM DATABASE';
-      render();
-      if(failed.length)console.warn('Some CS2 categories are temporarily unavailable:',failed.join(', '));
-    }catch(error){
-      console.error('CS2 catalogue failed:',error);
-      grid.innerHTML='<div class="status">CS2 catalogue is temporarily unavailable. Please refresh in a moment.</div>';
-      count.textContent='Catalogue unavailable';
-      document.getElementById('sourceStatus').textContent='SOURCE: TEMPORARILY UNAVAILABLE';
-    }
-  }
-  favoritesToggle?.addEventListener('click',()=>{showFavorites=!showFavorites;visibleCount=PAGE_SIZE;render();});
-  grid.addEventListener('click',event=>{const button=event.target.closest('[data-favorite-id]');if(!button)return;event.preventDefault();event.stopPropagation();const id=button.dataset.favoriteId;if(favoriteIds.has(id))favoriteIds.delete(id);else favoriteIds.add(id);saveFavorites();render();});
-  [search,category,weapon,rarity,stattrak,sort,catalogueMarket,catalogueWear,catalogueMin,catalogueMax].filter(Boolean).forEach(control=>control.addEventListener(control===search||control===catalogueMin||control===catalogueMax?'input':'change',()=>{visibleCount=PAGE_SIZE;render();}));
-  recentList?.addEventListener('click',event=>{const button=event.target.closest('[data-recent-name]');if(!button)return;search.value=button.dataset.recentName;category.value='all';weapon.value='all';if(rarity)rarity.value='all';if(stattrak)stattrak.value='all';showFavorites=false;visibleCount=PAGE_SIZE;render();const card=[...grid.querySelectorAll('.skin-card')].find(x=>x.dataset.skinName===button.dataset.recentName);card?.click();});
-  loadButton.addEventListener('click',()=>{visibleCount+=PAGE_SIZE;render();});renderRecent();init();
-})();
-</script>
+})();</script>
 <script src="/assets/language-switcher.js?v=20" defer></script>
 <script src="/assets/skins-nav.js?v=2" defer></script>
 
