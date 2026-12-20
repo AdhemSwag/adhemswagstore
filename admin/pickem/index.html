@@ -230,7 +230,7 @@ window.__adhemPickemAuthReady=(async()=>{
   $('message').textContent='Connecting to Twitch…';
   try{
    const db=await window.__adhemPickemAuthReady;
-   const result=await db.auth.signInWithOAuth({provider:'twitch',options:{redirectTo:'https://adhemswag.com/dashboard/?return=admin',skipBrowserRedirect:true,queryParams:{force_verify:'true'}}});
+   const result=await db.auth.signInWithOAuth({provider:'twitch',options:{redirectTo:'https://adhemswag.com/admin/pickem/',skipBrowserRedirect:true,queryParams:{force_verify:'true'}}});
    if(result.error)throw result.error;
    if(!result.data?.url)throw new Error('Supabase did not return a Twitch authorization URL.');
    window.location.assign(result.data.url);
