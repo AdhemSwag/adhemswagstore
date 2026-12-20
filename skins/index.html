@@ -612,7 +612,7 @@ body.mobile-menu-open{overflow:hidden!important}
 (() => {
   const API = 'https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en';
   const grid=document.getElementById('skinGrid'),search=document.getElementById('skinSearch'),category=document.getElementById('categoryFilter'),weapon=document.getElementById('weaponFilter'),rarity=document.getElementById('rarityFilter'),stattrak=document.getElementById('stattrakFilter'),sort=document.getElementById('sortFilter'),count=document.getElementById('resultCount'),loadWrap=document.getElementById('loadMoreWrap'),loadButton=document.getElementById('loadMore'),recentPanel=document.getElementById('skinRecentPanel'),recentList=document.getElementById('skinRecentList'),catalogueMarket=document.getElementById('catalogueMarketFilter'),catalogueWear=document.getElementById('catalogueWearFilter'),catalogueMin=document.getElementById('catalogueMinPrice'),catalogueMax=document.getElementById('catalogueMaxPrice');
-  const PAGE_SIZE=48,OPEN_SKIN_API='/api/cs2-skins-market';let allSkins=[],visibleCount=PAGE_SIZE,showFavorites=false,top10Busy=false;const cataloguePriceCache=new Map(),cataloguePricePending=new Set(),cataloguePriceErrors=new Map();
+  const PAGE_SIZE=48,OPEN_SKIN_API='/api/cs2-skins-market';let allSkins=[],visibleCount=PAGE_SIZE,showFavorites=false,top10Busy=false,top10Loaded=false;const cataloguePriceCache=new Map(),cataloguePricePending=new Set(),cataloguePriceErrors=new Map();
   const FAVORITES_KEY='adhemswag_cs2_skin_favorites_v1';
   const RECENT_KEY='adhemswag_cs2_skin_recent_v1';
   let recentNames=[];
@@ -660,12 +660,12 @@ body.mobile-menu-open{overflow:hidden!important}
       const price=document.createElement('strong');price.className='skin-top10-price';price.textContent=String(row.price.toFixed(2))+' USD';
       button.append(rank,image,name,price);topList.appendChild(button);
     });
-    topStatus.textContent=ranked.length?'Top '+ranked.length+' priced skins.':'No valid prices returned for this marketplace.';
+    top10Loaded=true;topStatus.textContent=ranked.length?'Top '+ranked.length+' priced skins.':'No valid prices returned for this marketplace.';
   };
   const loadTop10=async()=>{
     if(top10Busy||!allSkins.length)return;
     top10Busy=true;topButton.disabled=true;topButton.textContent='SCANNING...';
-    const names=topRows().map(row=>row.name),missing=names.filter(name=>!cataloguePriceCache.has(name));let scanned=0,failed=0;
+    const names=topRows().map(row=>row.name),missing=names.filter(name=>!cataloguePriceCache.has(name)||!cataloguePriceCache.get(name));let scanned=0,failed=0;
     topStatus.textContent='Checking '+names.length+' weapon skin variants.';
     try{
       for(let i=0;i<missing.length;i+=100){
@@ -739,7 +739,7 @@ const catalogueFreshnessLabel=item=>{const market=catalogueMarket?.value||'steam
   }
   favoritesToggle?.addEventListener('click',()=>{showFavorites=!showFavorites;visibleCount=PAGE_SIZE;render();});
   grid.addEventListener('click',event=>{const button=event.target.closest('[data-favorite-id]');if(!button)return;event.preventDefault();event.stopPropagation();const id=button.dataset.favoriteId;if(favoriteIds.has(id))favoriteIds.delete(id);else favoriteIds.add(id);saveFavorites();render();});
-  [search,category,weapon,rarity,stattrak,sort,catalogueMarket,catalogueWear,catalogueMin,catalogueMax].filter(Boolean).forEach(control=>control.addEventListener(control===search||control===catalogueMin||control===catalogueMax?'input':'change',()=>{visibleCount=PAGE_SIZE;render();if(topList?.childElementCount){if(control===catalogueWear)loadTop10();else drawTop10();}}));
+  [search,category,weapon,rarity,stattrak,sort,catalogueMarket,catalogueWear,catalogueMin,catalogueMax].filter(Boolean).forEach(control=>control.addEventListener(control===search||control===catalogueMin||control===catalogueMax?'input':'change',()=>{visibleCount=PAGE_SIZE;render();if(top10Loaded){if(control===catalogueWear)loadTop10();else drawTop10();}}));
   category?.addEventListener('change',()=>{if(category.value!=='all')weapon.value='all';document.querySelectorAll('[data-skin-weapon-class]').forEach(b=>b.classList.toggle('active',b.dataset.skinWeaponClass===category.value));document.querySelectorAll('[data-skin-category]').forEach(b=>b.classList.toggle('active',b.dataset.skinCategory===category.value));visibleCount=PAGE_SIZE;render();});
   document.querySelectorAll('[data-skin-category]').forEach(b=>b.addEventListener('click',()=>{category.value=b.dataset.skinCategory;category.dispatchEvent(new Event('change',{bubbles:true}));}));
   document.querySelectorAll('[data-skin-weapon-class]').forEach(b=>b.addEventListener('click',()=>{category.value=b.dataset.skinWeaponClass;category.dispatchEvent(new Event('change',{bubbles:true}));}));
