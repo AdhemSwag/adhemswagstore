@@ -556,20 +556,29 @@ window.__adhemPickemAuthReady=(async()=>{
   return Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label+' timed out. Please reload the page and sign in again.')),ms))]);
  }
  async function boot(session){
-  // INITIAL_SESSION and getSession can resolve almost together. Queue the newest
-  // session instead of dropping it while another boot is still checking access.
+  // Serialize auth events and always verify against the latest persisted Supabase session.
   if(bootInFlight){queuedBoot=true;queuedSession=session;return;}
   bootInFlight=true;
   try{
-   $('message').textContent='Checking admin access…';
-   if(!session?.user){
-    $('message').textContent='No active Twitch session found. Sign in first, then reopen this page.';
+   $('message').textContent='Restoring Twitch session…';
+   const restored=await withTimeout(db.auth.getSession(),'Twitch session restore',10000);
+   if(restored.error)throw restored.error;
+   const activeSession=restored.data?.session||session||null;
+   if(!activeSession?.user){
+    $('workspace').hidden=true;$('login').hidden=false;
+    $('message').textContent='No active Twitch session found. Click SIGN IN WITH TWITCH to connect.';
     return;
    }
-   const a=await withTimeout(db.rpc('is_pickem_admin'),'Admin permission check');
-   if(a.error)throw a.error;
+   $('message').textContent='Twitch connected · checking administrator permission…';
+   const a=await withTimeout(db.rpc('is_pickem_admin'),'Admin permission check',10000);
+   if(a.error){
+    console.error('[Pickem Admin] Permission RPC failed:',a.error);
+    const detail=[a.error.message,a.error.code,a.error.details].filter(Boolean).join(' · ');
+    throw new Error('Admin permission check failed'+(detail?': '+detail:''));
+   }
    if(a.data!==true){
-    $('message').textContent='Admin access denied. This page is restricted to Pick’em administrators.';
+    $('workspace').hidden=true;$('login').hidden=false;
+    $('message').textContent='Twitch connected, but this account is not authorized for Pick’em Admin.';
     return;
    }
    $('login').hidden=true;$('workspace').hidden=false;
@@ -584,7 +593,9 @@ window.__adhemPickemAuthReady=(async()=>{
    if(!refreshTimer)refreshTimer=setInterval(()=>refresh().catch(e=>{$('message').textContent='Dashboard refresh error: '+e.message}),30000);
    $('message').textContent='Admin access verified · dashboard ready.';
   }catch(e){
-   $('message').textContent='Admin panel error: '+(e.message||String(e));
+   console.error('[Pickem Admin] Access/bootstrap error:',e);
+   $('workspace').hidden=true;$('login').hidden=false;
+   $('message').textContent='Pick’em Admin could not verify access: '+(e.message||String(e))+' · Please reload and try again.';
   }finally{
    bootInFlight=false;
    if(queuedBoot){const nextSession=queuedSession;queuedBoot=false;queuedSession=null;setTimeout(()=>boot(nextSession),0);}
