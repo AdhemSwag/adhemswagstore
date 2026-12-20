@@ -198,6 +198,8 @@ body{padding-left:248px!important;background:#07090c!important}
 
 <script>
 window.__adhemPickemAuthReady=(async()=>{
+ const status=document.getElementById('message');
+ if(status)status.textContent='Loading secure Pick’em authentication…';
  const loadScript=(src,timeoutMs=12000)=>new Promise((resolve,reject)=>{
   const script=document.createElement('script');script.src=src;script.async=true;
   const timer=setTimeout(()=>{script.remove();reject(new Error('Loading '+src+' timed out. Check CDN/network blocking and reload.'));},timeoutMs);
@@ -209,11 +211,15 @@ window.__adhemPickemAuthReady=(async()=>{
   try{await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');}
   catch(firstError){try{await loadScript('https://unpkg.com/@supabase/supabase-js@2');}catch(secondError){throw new Error('Supabase library unavailable: '+secondError.message);}}
  }
- if(!window.AdhemAuth?.auth){
-  await loadScript('/auth.js');
- }
- const client=window.AdhemAuth;
- if(!client?.auth?.getSession)throw new Error('The shared AdhemSwag authentication client did not initialize.');
+ // Pick’em uses an isolated PKCE client. Reusing /auth.js here made two Supabase
+ // clients inspect the same OAuth callback and compete over the shared verifier.
+ // A dedicated storage key keeps the admin callback independent of the public site.
+ const client=window.supabase.createClient(
+  'https://lpmocfdfpebcaseffugg.supabase.co',
+  'sb_publishable_vNkDqYd81b2krZAisUhb2g_c_uwyvRp',
+  {auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true,autoRefreshToken:true,storageKey:'adhemswag-pickem-admin-auth'}}
+ );
+ if(!client?.auth?.getSession)throw new Error('Pick’em authentication client did not initialize.');
  return client;
 })();
 </script>
