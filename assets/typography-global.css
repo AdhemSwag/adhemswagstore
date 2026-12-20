@@ -1,0 +1,54 @@
+/* AdhemSwag — shared readable typography system
+   Keep the existing dark esports theme, colors, layouts and component styling. */
+:root {
+  --as-font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --as-font-heading: "Rajdhani", "Inter", system-ui, sans-serif;
+  --as-text-base: 16px;
+}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body, body :where(button, input, select, textarea) {
+  font-family: var(--as-font-body);
+}
+body {
+  font-size: var(--as-text-base);
+  line-height: 1.6;
+}
+:where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--as-font-heading);
+  line-height: 1.16;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.15rem, 4.2vw, 3.65rem); line-height: 1.06; }
+h2 { font-size: clamp(1.65rem, 2.8vw, 2.25rem); }
+h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); }
+h4 { font-size: 1.125rem; }
+:where(p, li, dd, dt, blockquote, figcaption) { font-size: 1rem; line-height: 1.65; }
+:where(label, input, select, textarea, button) { font-size: 0.9375rem; }
+:where(input, select, textarea) { line-height: 1.45; }
+:where(th, td) { font-size: 0.875rem; line-height: 1.5; }
+:where(nav a, .sidebar-link, .mobile-bottom-nav a, .mobile-bottom-nav button) {
+  font-size: 0.875rem;
+}
+:where(.eyebrow, .kicker, .sidebar-section-label, .section-label, .status-label) {
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+:where(.muted, .description, .lede, .note, .help-text, .form-hint) {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+:where(.site-footer, footer) { line-height: 1.6; }
+:where(button, .button, [role="button"]) { line-height: 1.35; }
+:where(a, button, input, select, textarea) { -webkit-tap-highlight-color: transparent; }
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  :where(p, li, dd, dt, blockquote, figcaption) { font-size: 1rem; }
+  :where(label, input, select, textarea, button) { font-size: 1rem; }
+  :where(th, td) { font-size: 0.875rem; }
+  :where(.eyebrow, .kicker, .sidebar-section-label, .section-label, .status-label) { font-size: 0.75rem; }
+  h1 { font-size: clamp(2rem, 8vw, 3rem); }
+}
+[dir="rtl"] body,
+[dir="rtl"] body :where(button, input, select, textarea) {
+  font-family: var(--as-font-body);
+}
