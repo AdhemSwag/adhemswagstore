@@ -290,14 +290,19 @@
   refreshMarketButton();
   updateDiagnostics();
   const showViewer=()=>{
-    if(!viewer||!activeSkinName)return;
+    if(!viewer||!activeSkinName||activeItemType!=='weapon')return;
     preview.hidden=true;viewer.hidden=false;viewer.replaceChildren();
     const frame=document.createElement('iframe');
     frame.src=inspectUrl(activeMarketHashName||activeSkinName);
     frame.title='3D inspection — '+activeSkinName;
-    frame.loading='lazy';frame.allow='fullscreen';frame.referrerPolicy='strict-origin-when-cross-origin';
+    frame.loading='eager';frame.allow='fullscreen; xr-spatial-tracking';frame.referrerPolicy='strict-origin-when-cross-origin';
     frame.style.cssText='display:block;width:100%;height:100%;min-height:360px;border:0;background:transparent';
-    viewer.appendChild(frame);
+    const tools=document.createElement('div');tools.className='skin-viewer-tools';
+    const fullscreen=document.createElement('button');fullscreen.type='button';fullscreen.textContent='FULLSCREEN';
+    fullscreen.setAttribute('aria-label','Open 3D viewer fullscreen');
+    fullscreen.addEventListener('click',async()=>{try{if(document.fullscreenElement){await document.exitFullscreen();}else if(viewer.requestFullscreen){await viewer.requestFullscreen();}}catch(_){fullscreen.textContent='FULLSCREEN UNAVAILABLE';}});
+    const open=document.createElement('a');open.href=frame.src;open.target='_blank';open.rel='noopener noreferrer';open.textContent='OPEN VIEWER ↗';
+    tools.append(fullscreen,open);viewer.append(frame,tools);
   };
   document.getElementById('skinGrid')?.addEventListener('click',event=>{
     const card=event.target.closest('.skin-card');if(!card) return;
@@ -313,7 +318,7 @@
     if(marketTitle)marketTitle.textContent=(activeItemType==='weapon'?'SKIN':activeItemType.toUpperCase())+' MARKET PRICES';
     const variantsTitle=document.querySelector('.skin-variants-title');
     if(variantsTitle)variantsTitle.textContent=isWeapon?'ALL WEAR VARIANTS ⓘ':activeItemType==='sticker'?'STICKER MARKET ITEM':'ITEM MARKET PRICE';
-    if(inspect){inspect.style.display=isWeapon?'':'none';inspect.href='#';inspect.textContent='INSPECT IN 3D';}
+    if(inspect){inspect.style.display=isWeapon?'':'none';inspect.href=isWeapon?inspectUrl(activeMarketHashName||activeSkinName):'#';inspect.textContent='INSPECT IN 3D';inspect.setAttribute('aria-label','Inspect '+activeSkinName+' in 3D');}
     loadVariantPrices();
     const buy=document.querySelector('.skin-detail-action.buy');
     if(buy)buy.style.display=activeItemType==='collection'?'none':'';
