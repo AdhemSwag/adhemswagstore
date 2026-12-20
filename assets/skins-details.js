@@ -113,7 +113,24 @@
     setPriceDiagnostic(name,{openSkin:'Checking OpenSkin V1',result:'Pending'});
     let openSkinData=null,openSkinError=null;
     try{
-      openSkinData=await fetchJson(OPEN_SKIN_API+'?kind=prices&item='+encodeURIComponent(name)+'&markets='+encodeURIComponent(markets.join(',')));
+      const priceUrl=OPEN_SKIN_API+'?kind=prices&item='+encodeURIComponent(name)+'&markets='+encodeURIComponent(markets.join(','));
+      for(let attempt=0;attempt<2;attempt++){
+        try{
+          openSkinData=await fetchJson(priceUrl);
+          openSkinError=null;
+          break;
+        }catch(error){
+          openSkinError=error;
+          const retryable=['network_error','timeout','provider_unavailable','rate_limited'].includes(error?.code);
+          if(attempt===0&&retryable){
+            setPriceDiagnostic(name,{openSkin:'Temporary API error; retrying once',result:error.message||error.code});
+            await new Promise(resolve=>setTimeout(resolve,900));
+            if(req!==priceRequest)return null;
+            continue;
+          }
+          throw error;
+        }
+      }
       if(req!==priceRequest)return null;
       if(!openSkinData||typeof openSkinData!=='object'||!openSkinData.prices||typeof openSkinData.prices!=='object'||Array.isArray(openSkinData.prices)){
         throw new PriceRequestError('OpenSkin response has an invalid prices object',200,'invalid_schema');
@@ -180,7 +197,8 @@
       });
       if(req!==priceRequest)return [];
       if(!Array.isArray(data?.data))throw new PriceRequestError('History response does not contain a data array',200,'invalid_schema');
-      points=data.data.map(normalizeHistoryPoint).filter(Boolean);
+      const fromMs=Date.parse(fmt(from)+'T00:00:00Z'),toMs=Date.parse(fmt(to)+'T23:59:59.999Z');
+      points=data.data.map(normalizeHistoryPoint).filter(point=>{if(!point)return false;const time=Date.parse(point.timestamp);return Number.isFinite(time)&&time>=fromMs&&time<=toMs;});
       diagnostics.history=points.length?'OpenSkin V1 · '+points.length+' usable points':'OpenSkin V1 · no history points for this range';
       updateDiagnostics();
     }catch(error){
@@ -228,7 +246,7 @@
       const poly=xy.map(v=>v.join(',')).join(' '),fmt=n=>money(n),first=new Date(p[0].timestamp),last=new Date(p[p.length-1].timestamp);
       const dateFmt=d=>d.toLocaleDateString(undefined,{month:'short',day:'numeric'});
       historyChart.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+labels[market]+' daily price history"><line x1="0" y1="'+h/2+'" x2="'+w+'" y2="'+h/2+'" stroke="#30363b" stroke-dasharray="3 5"/><polyline points="'+poly+'" fill="none" stroke="#55c8f4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="4" y="12" fill="#9da6ad" font-size="10">'+fmt(max)+'</text><text x="4" y="'+(h-17)+'" fill="#9da6ad" font-size="10">'+fmt(min)+'</text><text x="'+pad+'" y="'+(h-2)+'" fill="#718994" font-size="10">'+dateFmt(first)+'</text><text x="'+(w-pad)+'" y="'+(h-2)+'" text-anchor="end" fill="#718994" font-size="10">'+dateFmt(last)+'</text></svg>';
-      if(historySource)historySource.textContent=source+' · '+labels[market]+' · '+p.length+' daily data points · '+dateFmt(first)+' – '+dateFmt(last)+' · '+displayCurrency;
+      if(historySource){const latest=p[p.length-1];historySource.textContent=source+' · '+labels[market]+' · '+p.length+' positive daily points · '+dateFmt(first)+' – '+dateFmt(last)+' · latest '+money(latest.price)+' on '+dateFmt(new Date(latest.timestamp))+' · '+displayCurrency;}
     }catch(_){
       if(req===priceRequest&&historyReq===historyRequest){historyChart.textContent='Price history is temporarily unavailable. Please try again shortly.';if(historySource)historySource.textContent='History provider unavailable';}
     }
@@ -240,11 +258,19 @@
     const bid=typeof bidValue==='number'&&Number.isFinite(bidValue)&&bidValue>0?bidValue:null;
     const median=typeof v?.median==='number'&&Number.isFinite(v.median)&&v.median>0?v.median:null;
     if(!ask&&!bid&&!median)return null;
-    const quote=ask?money(ask)+' ask':median?money(median)+' median':money(bid)+' bid';
-    const updated=v?.updated_at?new Date(v.updated_at):null;
-    const date=updated&&Number.isFinite(updated.getTime())?' · '+updated.toLocaleDateString(undefined,{day:'numeric',month:'short'}):'';
+    const sourceCurrency=String(v?.currency||'USD').toUpperCase();
+    const sourceMoney=value=>sourceCurrency==='USD'?money(value):new Intl.NumberFormat(undefined,{style:'currency',currency:sourceCurrency,maximumFractionDigits:2}).format(value);
+    const quote=ask?sourceMoney(ask)+' ask':median?sourceMoney(median)+' median':sourceMoney(bid)+' bid';
+    const rawUpdated=v?.updated_at,updated=rawUpdated?new Date(rawUpdated):null;
+    const age=updated&&Number.isFinite(updated.getTime())?Math.max(0,Date.now()-updated.getTime()):null;
+    const mins=age===null?null:Math.floor(age/60000);
+    const ageLabel=mins===null?'timestamp unavailable':mins<1?'just now':mins<60?mins+'m ago':mins<1440?Math.floor(mins/60)+'h ago':Math.floor(mins/1440)+'d ago';
+    const staleAfter=({steam:30*60*60*1000,skinport:30*60*1000,buff:2*60*60*1000,youpin:2*60*60*1000,csfloat:3*60*60*1000})[m]||2*60*60*1000;
+    const freshness=age===null?' · '+ageLabel:' · '+(age>staleAfter?'STALE · ':'updated ')+ageLabel+' ('+updated.toLocaleString()+')';
+    const native=v?.native_currency,nativeAsk=typeof native?.ask==='number'&&Number.isFinite(native.ask)&&native.ask>0?native.ask:null;
+    const nativeText=nativeAsk&&typeof native?.code==='string'?' · '+native.code+' '+nativeAsk.toFixed(2)+' native ask':'';
     const backup=m==='steam'&&(source==='supabase'||source==='mixed')?' · backup':'';
-    return labels[m]+' '+quote+(ask&&bid?' · '+money(bid)+' bid':'')+date+backup;
+    return labels[m]+' '+quote+(ask&&bid?' · '+sourceMoney(bid)+' bid':'')+nativeText+freshness+backup;
   }).filter(Boolean).join(' · ')||'Not listed on selected markets';
   const loadVariantPrices=async()=>{if(!activeSkinName||!variantList)return;const req=++priceRequest;variantPrices={};variantSources={};variantErrors={};retryPriceButton.hidden=true;const skin=activeItemType==='weapon';if(!skin){const label=activeItemType==='agent'?'Agent':activeItemType==='sticker'?'Sticker':activeItemType==='case'?'Case':'Collection';if(activeItemType==='collection'){variantList.innerHTML='<div class="skin-variant-row"><span>Collection</span><strong>—</strong></div>';marketStatus.textContent='Collections are not individually tradable.';historyChart.textContent='No direct market history for a collection.';retryPriceButton.hidden=true;return;}variantList.innerHTML='<div class="skin-variant-row selected" data-wear="base"><span>'+label+'</span><strong>Loading…</strong></div>';}else variantList.innerHTML=wears.map(w=>'<button type="button" class="skin-variant-row'+(w===activeWear?' selected':'')+'" data-wear="'+w+'"><span>'+w+'</span><strong>Loading…</strong></button>').join('');marketStatus.textContent='Loading marketplace prices…';if(!selectedMarkets().length){marketStatus.textContent='Select a supported marketplace.';retryPriceButton.hidden=true;return;}if(displayCurrency==='EUR'){try{await getRate();}catch(_){marketStatus.textContent='EUR conversion is temporarily unavailable. USD prices can still be viewed; switch to USD and try again later.';return;}}const list=skin?wears:['base'];await Promise.all(list.map(async wear=>{try{const name=skin?activeMarketHashName+' ('+wear+')':activeMarketHashName,d=await fetchPrices(name,req);if(req!==priceRequest||!d)return;variantPrices[wear]=d.prices;variantSources[wear]=d.source||'openskin';const el=variantList.querySelector('[data-wear="'+wear+'"] strong');if(el)el.textContent=formatPrices(d.prices,d.source);}catch(error){if(req!==priceRequest)return;variantPrices[wear]={};variantErrors[wear]=error?.code||'request_failed';const el=variantList.querySelector('[data-wear="'+wear+'"] strong');if(el)el.textContent=(error?.code==='item_unpriced'||error?.code==='item_not_found')?'Not listed':'Temporarily unavailable';}}));if(req!==priceRequest)return;const requestedMarkets=selectedMarkets();const hasAnyPrice=Object.values(variantPrices).some(prices=>requestedMarkets.some(m=>hasPositiveQuote(prices?.[m])));const allUnlisted=list.every(w=>['item_unpriced','item_not_found'].includes(variantErrors[w]));const failedCount=list.filter(w=>variantErrors[w]).length;
     const usedBackup=Object.values(variantSources).some(source=>source==='supabase'||source==='mixed');
