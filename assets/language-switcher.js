@@ -1544,7 +1544,30 @@
       html.adhem-lang-dz pre,
       html.adhem-lang-dz .mono,
       html.adhem-lang-dz .monospace { direction: ltr; text-align: left; }
-      html.adhem-lang-dz .mobile-bottom-nav { direction: rtl; }
+      html.adhem-lang-dz .mobile-bottom-nav { direction: rtl !important; }
+      /* Arabic/Darija typography: use a reliable Arabic-capable system font. */
+      html.adhem-lang-dz body, html.adhem-lang-dz body :where(button,input,select,textarea),
+      html.adhem-lang-dz :where(h1,h2,h3,h4,h5,h6,p,li,label,small,strong,summary) {
+        font-family: Tahoma, Arial, sans-serif !important;
+      }
+      html.adhem-lang-dz body { line-height: 1.8 !important; }
+      html.adhem-lang-dz :where(main,.main,.page,.page-content,.content,.dashboard-content,.admin-main,.panel,.card,.section,.section-card) { direction: rtl; text-align: right; }
+      html.adhem-lang-dz :where(.sidebar,.admin-nav,.mobile-fallback-drawer) { direction: rtl !important; text-align: right !important; }
+      html.adhem-lang-dz :where(.sidebar-link,.admin-nav .nav-btn,.sidebar-group,.sidebar-group .sidebar-link) { direction: rtl !important; text-align: right !important; justify-content: flex-start !important; }
+      html.adhem-lang-dz :where(.sidebar-link,.admin-nav .nav-btn) svg, html.adhem-lang-dz :where(.sidebar-link,.admin-nav .nav-btn) img { flex: 0 0 auto; }
+      html.adhem-lang-dz :where(.adhem-topbar,.site-header,.main-header,.missions-site-header) { direction: rtl !important; text-align: right !important; }
+      html.adhem-lang-dz :where(.adhem-topbar,.site-header,.main-header) > * { min-width: 0; }
+      html.adhem-lang-dz :where(footer,.site-footer,.footer-inner,.footer-copy,.footer-links) { direction: rtl !important; text-align: right !important; }
+      html.adhem-lang-dz :where(footer,.site-footer) a { text-align: right; }
+      html.adhem-lang-dz :where(footer,.site-footer) .footer-socials, html.adhem-lang-dz :where(footer,.site-footer) .social-links { direction: ltr !important; }
+      html.adhem-lang-dz :where(form,.form-row,.form-group,.field,.field-row) { direction: rtl; }
+      html.adhem-lang-dz :where(label,.form-label) { display: block; text-align: right !important; }
+      html.adhem-lang-dz :where(.grid,.cards-grid,.stats-grid,.dashboard-grid) { direction: rtl; }
+      html.adhem-lang-dz :where(th,td) { text-align: right !important; }
+      html.adhem-lang-dz :where(code,pre,.mono,.monospace,.price,.amount,.numeric,[data-numeric]) { direction: ltr !important; unicode-bidi: isolate; text-align: left; }
+      html.adhem-lang-dz :where(input[type=email],input[type=url],input[type=tel],input[type=number],input[type=password]) { direction: ltr !important; text-align: left !important; }
+      @media (min-width:701px) { html.adhem-lang-dz #adhemswag-sponsor-rotation { left:14px !important; right:auto !important; } }
+      @media (max-width:700px) { html.adhem-lang-dz footer .footer-inner { flex-direction:column !important; align-items:flex-end !important; text-align:right !important; } html.adhem-lang-dz .adhem-topbar { flex-wrap:wrap !important; gap:8px !important; } html.adhem-lang-dz #adhemswag-sponsor-rotation { display:none !important; } }
     `;
     (document.head || document.documentElement).appendChild(style);
   }
@@ -1650,7 +1673,7 @@
       html.adhem-lang-dz footer .footer-socials { direction: ltr !important; }
       html.adhem-lang-dz footer .footer-inner > * { min-width: 0; }
       @media (max-width:700px) {
-        html.adhem-lang-dz footer .footer-inner { flex-direction: column !important; align-items: flex-start !important; text-align: right !important; }
+        html.adhem-lang-dz footer .footer-inner { flex-direction: column !important; align-items: flex-end !important; text-align: right !important; }
         html.adhem-lang-dz .adhem-topbar { flex-wrap: wrap !important; gap: 8px !important; }
       }
     `;
