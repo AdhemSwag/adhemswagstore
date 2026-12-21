@@ -1111,8 +1111,8 @@
     'Enter the 10-digit Algerian number. The prefix must match the selected operator.':'أدخل رقم الهاتف الجزائري المكوّن من 10 أرقام. يجب أن تتطابق البداية مع المشغل المحدد.'
   });
 
-  // Algerian Darija: keep CS2/FACEIT terminology in English.
-  translations.dz = {
+  // Algerian Darija: extend the existing dictionary without discarding earlier page translations.
+  Object.assign(translations.dz, {
     'Home':'الرئيسية','Dashboard':'Dashboard','Profile':'البروفايل','My Profile':'البروفايل تاعي','Settings':'الإعدادات',
     'Donate':'دعم AdhemSwag','Faceit':'FACEIT','FAQ':'FAQ','Admin':'Admin','Login':'دخول','Logout':'خروج',
     'Sign in':'دير login','Sign in with Twitch':'دير login بـ Twitch','Connect Twitch':'اربط Twitch',
@@ -1299,7 +1299,7 @@
     'Mission bonuses are separate from normal watch rewards and normal chat XP. They never change standard earning rates, and the existing global XP/FNC switches and daily FNC cap still apply. These missions count verified watch minutes and eligible live days only. Daily missions reset at midnight; weekly missions reset every Monday, using Algeria time.':'بونيس التحديات منفصل على جوائز المشاهدة العادية وXP تاع الشات. ما يبدّلش معدلات الربح العادية، والـ switches العامة تاع XP/FNC والحد اليومي لـ FNC يبقاو كيف كيف. هاد التحديات تحسب غير دقايق المشاهدة الموثّقة وأيام اللايف المؤهّلة. التحديات اليومية تتعاود في نص الليل، والأسبوعية كل نهار الاثنين بتوقيت الجزائر.',
     'Read the Missions FAQ →':'اقرا FAQ تاع التحديات →'
 
-  };
+  });
 
   const labels = { dz: 'DZ', en: 'EN', fr: 'FR' };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
