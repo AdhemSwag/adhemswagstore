@@ -1574,12 +1574,13 @@
   function applySidebarDirection(lang) {
     const rtl = lang === 'dz';
     const mobile = window.matchMedia && window.matchMedia('(max-width:700px)').matches;
+    const tabletAdminDrawer = window.matchMedia && window.matchMedia('(max-width:900px)').matches;
     document.querySelectorAll('.sidebar, .admin-nav, .mobile-fallback-drawer').forEach(el => {
       el.style.setProperty('left', rtl ? 'auto' : '0', 'important');
       el.style.setProperty('right', rtl ? '0' : 'auto', 'important');
       el.style.setProperty('border-right', rtl ? '0' : '1px solid rgba(17,217,247,.32)', 'important');
       el.style.setProperty('border-left', rtl ? '1px solid rgba(17,217,247,.32)' : '0', 'important');
-      if (mobile) {
+      if (mobile || (el.classList.contains('admin-nav') && tabletAdminDrawer)) {
         const open = el.classList.contains('mobile-open');
         el.style.setProperty('transform', open ? 'translate3d(0,0,0)' : (rtl ? 'translate3d(110%,0,0)' : 'translate3d(-110%,0,0)'), 'important');
       } else {
@@ -1649,7 +1650,7 @@
       }
       html.adhem-lang-dz .adhem-topbar { direction: rtl !important;  text-align: right !important; }
       @media (min-width:701px) {
-        html.adhem-lang-dz .admin-shell { direction: rtl !important; grid-template-columns: 220px minmax(0,1fr) !important; }
+        html.adhem-lang-dz .admin-shell { direction: rtl !important; grid-template-columns: 264px minmax(0,1fr) !important; }
         html.adhem-lang-dz .admin-nav { grid-column: 1 !important; grid-row: 1 !important; width: auto !important; min-width: 0 !important; margin: 0 !important; border-right: 0 !important; border-left: 1px solid var(--line, rgba(17,217,247,.25)) !important; text-align: right !important; }
         html.adhem-lang-dz .admin-shell > .main { grid-column: 2 !important; grid-row: 1 !important; width: 100% !important; max-width: none !important; min-width: 0 !important; margin: 0 !important; direction: rtl !important; text-align: right !important; }
         html.adhem-lang-dz .admin-nav .nav-btn { direction: rtl !important; text-align: right !important; }
