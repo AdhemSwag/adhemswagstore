@@ -37,7 +37,7 @@
       :where(main, .main, .page, .page-content, .content, .dashboard-content, .faq-page, .store-page, .admin-main) > .hero h1,
       .profile-hero-copy h1 {
         font-size: clamp(30px, 3.8vw, 48px) !important;
-        line-height: 1.06 !important;
+        line-height: 1.16 !important;
         letter-spacing: -.025em;
       }
       @media (max-width: 700px) {
@@ -46,7 +46,7 @@
         :where(main, .main, .page, .page-content, .content, .dashboard-content, .faq-page, .store-page, .admin-main) > .hero h1,
         .profile-hero-copy h1 {
           font-size: clamp(27px, 7vw, 36px) !important;
-          line-height: 1.08 !important;
+          line-height: 1.18 !important;
         }
       }
     `;
