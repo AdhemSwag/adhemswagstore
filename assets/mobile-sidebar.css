@@ -326,3 +326,88 @@
     pointer-events:none!important;
   }
 }
+
+
+/* DZ RTL layout correction v1 — final shared overrides for desktop, tablet and mobile.
+   Keep structural rows in DOM order; apply RTL to their text and navigation controls. */
+html.adhem-lang-dz body { direction: rtl; }
+html.adhem-lang-dz :where(main,.main,.page,.page-content,.content,.dashboard-content,.settings-main,.faq-page,.store-page,.admin-main) {
+  min-width:0;
+  text-align:right;
+}
+html.adhem-lang-dz :where(.hero-actions,.hero-cta,.cta-row,.button-row,.actions-row,.toolbar,.topbar-actions,
+  .stats-row,.stats-grid,.card-actions,.section-heading,.section-header,.filter-row,.filters-row,
+  .pagination,.social-links,.footer-socials,.adhem-topbar-left) {
+  direction:ltr !important;
+}
+html.adhem-lang-dz :where(.hero-actions,.hero-cta,.cta-row,.button-row,.actions-row,.toolbar,.topbar-actions,
+  .stats-row,.stats-grid,.card-actions,.section-heading,.section-header,.filter-row,.filters-row,
+  .pagination,.social-links,.footer-socials,.adhem-topbar-left) :where(h1,h2,h3,h4,p,span,label,a,button) {
+  direction:rtl;
+  text-align:right;
+}
+html.adhem-lang-dz :where(.sidebar,.admin-nav,.mobile-fallback-drawer) {
+  direction:rtl !important;
+  text-align:right !important;
+}
+html.adhem-lang-dz :where(.sidebar-link,.admin-nav .nav-btn,.mobile-fallback-drawer a) {
+  direction:rtl !important;
+  flex-direction:row !important;
+  justify-content:flex-start !important;
+  text-align:right !important;
+}
+html.adhem-lang-dz :where(.sidebar-section-label) {
+  direction:ltr !important;
+  text-align:right !important;
+  unicode-bidi:plaintext;
+}
+html.adhem-lang-dz :where(code,pre,.mono,.monospace,[dir="ltr"],input[type="email"],input[type="url"],input[type="tel"],input[type="number"],input[type="password"]) {
+  direction:ltr !important;
+  unicode-bidi:isolate;
+  text-align:left !important;
+}
+@media (min-width:701px) {
+  html.adhem-lang-dz body:has(> .sidebar) {
+    padding-left:0 !important;
+    padding-right:220px !important;
+  }
+  html.adhem-lang-dz body > .sidebar {
+    left:auto !important;
+    right:0 !important;
+    border-left:1px solid rgba(17,217,247,.32) !important;
+    border-right:0 !important;
+    box-shadow:-16px 0 55px rgba(0,0,0,.55) !important;
+  }
+  html.adhem-lang-dz .admin-shell {
+    direction:rtl !important;
+    grid-template-columns:264px minmax(0,1fr) !important;
+  }
+  html.adhem-lang-dz .admin-shell > .admin-nav {
+    grid-column:1 !important;
+    grid-row:1 !important;
+  }
+  html.adhem-lang-dz .admin-shell > .main {
+    grid-column:2 !important;
+    grid-row:1 !important;
+    min-width:0 !important;
+  }
+}
+@media (max-width:700px) {
+  html.adhem-lang-dz body .sidebar,
+  html.adhem-lang-dz body .admin-nav,
+  html.adhem-lang-dz body .mobile-fallback-drawer {
+    left:auto !important;
+    right:0 !important;
+    border-right:0 !important;
+    border-left:1px solid rgba(17,217,247,.32) !important;
+    border-radius:13px 0 0 13px !important;
+    box-shadow:-12px 10px 38px rgba(0,0,0,.52) !important;
+    transform:translate3d(110%,0,0) !important;
+  }
+  html.adhem-lang-dz body .sidebar.mobile-open,
+  html.adhem-lang-dz body .admin-nav.mobile-open,
+  html.adhem-lang-dz body .mobile-fallback-drawer.mobile-open {
+    transform:translate3d(0,0,0) !important;
+  }
+  html.adhem-lang-dz .mobile-bottom-nav { direction:rtl !important; }
+}
