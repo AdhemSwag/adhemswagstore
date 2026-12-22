@@ -141,7 +141,7 @@ main{width:min(1180px,100%);margin:auto;padding:34px clamp(14px,4vw,42px) 76px}
 <div class="faq-section" id="betting-faq">
   <div class="faq-heading"><div class="eyebrow">KNOW BEFORE YOU PLAY</div><h2>PREDICTIONS <span>FAQ</span></h2><p>Free CS2 predictions. No FNC stakes, payouts or real-money betting.</p></div>
   <div class="faq-list">
-    <details class="faq-item"><summary>How will CS2 predictions work?</summary><p>When the feature is officially opened, choose the team you think will win each eligible CS2 match. Predictions are for community participation only.</p></details>
+    <details class="faq-item"><summary>How will CS2 predictions work?</summary><p>Choose the team you think will win each eligible CS2 match. Predictions are for community participation only.</p></details>
     <details class="faq-item"><summary>Do I need to spend FNC?</summary><p>No. Predictions are free. No FNC will be deducted, wagered, awarded or paid out.</p></details>
     <details class="faq-item"><summary>Can I change my prediction?</summary><p>Before the configured lock time, an eligible viewer may submit or update a prediction. After the match locks, predictions cannot be added or changed.</p></details>
     <details class="faq-item"><summary>When do predictions close?</summary><p>Predictions close automatically at the configured pre-match lock time. The lock time is checked by the server, not only by the page timer.</p></details>
@@ -149,9 +149,9 @@ main{width:min(1180px,100%);margin:auto;padding:34px clamp(14px,4vw,42px) 76px}
     <details class="faq-item"><summary>How are match results verified?</summary><p>Match information can be imported from PandaScore for review. Results must be verified before they are recorded in the prediction history.</p></details>
     <details class="faq-item"><summary>What happens if a match is postponed or cancelled?</summary><p>The match will remain unavailable for prediction updates until its status is reviewed. No FNC is at risk because this version has no stakes or payouts.</p></details>
     <details class="faq-item"><summary>Will predictions award rewards?</summary><p>No. The current approved version is free and has no FNC rewards or payouts. Any future change would require a separate review and explicit approval before it could be enabled.</p></details>
-    <details class="faq-item"><summary>When will the feature open?</summary><p>It will remain closed while security, match-data and legal checks are completed. We will announce when it is officially ready.</p></details>
+    <details class="faq-item"><summary>When will the feature open?</summary><p>Predictions are available when an administrator publishes an event and its matches.</p></details>
   </div>
-  <p class="faq-disclaimer">CS2 Betting is currently closed. The first approved version is free predictions only: no FNC stakes, deductions, rewards or payouts. Viewer submissions remain disabled until testing and approval are complete.</p>
+  <p class="faq-disclaimer">Free CS2 predictions only. No FNC stakes, deductions, rewards or payouts. Submissions require a complete, active AdhemSwag profile and close automatically before each match.</p>
 </div>
 </main>
 <footer>
@@ -175,17 +175,7 @@ main{width:min(1180px,100%);margin:auto;padding:34px clamp(14px,4vw,42px) 76px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/auth.js"></script>
 <script src="/assets/language-switcher.js?v=23" defer></script>
 <script src="/assets/sidebar-categories.js?v=18" defer></script>
-<script>
-(()=> {
-  const status=document.getElementById('status');
-  const list=document.getElementById('matches');
-  const eventSelect=document.getElementById('eventSelect');
-  status.textContent='CS2 Betting is temporarily closed while security and quality checks are completed.';
-  list.innerHTML='<div class="empty"><strong>COMING BACK SOON</strong><br>Viewer predictions are disabled until the complete system passes testing and receives approval.</div>';
-  eventSelect.innerHTML='<option value="">Temporarily unavailable</option>';
-  eventSelect.disabled=true;
-})();
-</script>
+<script src="/betting/predictions.js?v=1"></script>
 <style id="betting-faq-styles">
 .faq-section{margin:48px 0 8px;padding:clamp(20px,3vw,30px);border:1px solid rgba(17,217,247,.2);border-radius:12px;background:linear-gradient(145deg,rgba(14,23,28,.96),rgba(7,12,16,.96))}
 .faq-heading{margin-bottom:18px}.faq-heading h2{margin:8px 0 5px;font:700 32px Rajdhani,sans-serif;letter-spacing:.04em}.faq-heading h2 span{color:var(--cyan)}.faq-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
