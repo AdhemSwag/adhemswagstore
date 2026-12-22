@@ -1436,6 +1436,15 @@
     'FNC payouts and refunds remain zero until a separately approved settlement is implemented.':'توزيع FNC والاسترجاع يبقاو صفر حتى تتفعّل تسوية بموافقة منفصلة.'
   });
 
+  // Explicit Darija labels for the six shared sidebar groups.
+  Object.assign(translations.dz || (translations.dz = {}), {
+    'GENERAL':'عام',
+    'REWARDS':'المكافآت',
+    'MINIGAMES':'ألعاب مصغّرة',
+    'CS2':'CS2',
+    'COMMUNITY':'المجتمع',
+    'SOCIAL':'التواصل'
+  });
   const labels = { dz: 'DZ', en: 'EN', fr: 'FR' };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function getLang() {
