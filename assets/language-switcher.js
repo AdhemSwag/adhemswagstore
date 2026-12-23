@@ -1192,9 +1192,9 @@
     const wrap = document.createElement('div');
     wrap.id = 'adhemswag-language-switcher';
     wrap.setAttribute('data-no-translate','');
-    wrap.innerHTML = '<label for="adhem-language-select" class="adhem-language-label">LANG</label><select id="adhem-language-select" aria-label="Choose language"><option value="en">EN</option><option value="dz">DZ</option></select>';
+    wrap.innerHTML = '<span class="adhem-language-label">LANG</span><div class="adhem-language-options" role="group" aria-label="Choose language"><button type="button" class="adhem-language-option" data-language="en" aria-pressed="false">EN</button><button type="button" class="adhem-language-option" data-language="dz" aria-pressed="false">DZ</button></div>';
     const style = document.createElement('style');
-    style.textContent = '#adhemswag-language-switcher{position:fixed;top:12px;right:14px;z-index:2147483005;display:flex;align-items:center;gap:5px;padding:5px 7px;background:rgba(5,10,14,.94);border:1px solid rgba(17,217,247,.42);border-radius:9px;box-shadow:0 4px 18px rgba(0,0,0,.35);font:700 10px/1.2 Inter,Arial,sans-serif;color:#11d9f7;backdrop-filter:blur(12px)}#adhemswag-language-switcher .adhem-language-label{font:700 9px/1 JetBrains Mono,monospace;letter-spacing:.08em;color:#8ca4ac}#adhemswag-language-switcher select{appearance:auto;min-width:47px;padding:5px 4px;background:#0b151b;color:#e9fbff;border:1px solid rgba(17,217,247,.25);border-radius:5px;font:700 11px Inter,Arial,sans-serif;cursor:pointer;outline:none}#adhemswag-language-switcher select:focus{border-color:#11d9f7;box-shadow:0 0 0 2px rgba(17,217,247,.15)}html.adhem-lang-dz body{direction:rtl}html.adhem-lang-dz #adhemswag-language-switcher{right:auto;left:14px;direction:ltr}html.adhem-lang-dz #adhemswag-language-switcher .adhem-language-label{direction:ltr}#adhemswag-language-switcher.adhem-language-in-topbar{position:relative!important;top:auto!important;right:auto!important;left:auto!important;margin-left:auto!important;margin-right:8px!important;flex:none!important;box-shadow:none!important;backdrop-filter:none!important}#adhemswag-language-switcher.adhem-language-in-topbar .adhem-language-label{display:inline!important}#adhemswag-language-switcher.adhem-language-in-topbar + .adhem-account{margin-left:8px!important}@media(max-width:700px){#adhemswag-language-switcher{top:10px;right:10px;padding:4px 5px;gap:3px}#adhemswag-language-switcher select{min-width:42px;padding:4px 3px}#adhemswag-language-switcher.adhem-language-in-topbar{margin-right:6px!important;padding:4px!important}#adhemswag-language-switcher.adhem-language-in-topbar .adhem-language-label{display:none!important}html.adhem-lang-dz #adhemswag-language-switcher{left:10px;right:auto}}';
+    style.textContent = '#adhemswag-language-switcher{position:relative;z-index:2147483005;display:inline-flex;align-items:center;gap:5px;padding:4px 5px;background:rgba(5,10,14,.96);border:1px solid rgba(17,217,247,.28);border-radius:11px;box-shadow:0 4px 16px rgba(0,0,0,.28);font:700 10px/1.2 Inter,Arial,sans-serif;color:#11d9f7;flex:none}#adhemswag-language-switcher .adhem-language-label{font:700 8px/1 JetBrains Mono,monospace;letter-spacing:.08em;color:#82949b;padding:0 3px}#adhemswag-language-switcher .adhem-language-options{display:flex;align-items:center;gap:3px;padding:2px;background:rgba(0,0,0,.35);border-radius:8px}#adhemswag-language-switcher .adhem-language-option{appearance:none;min-width:32px;height:27px;padding:0 9px;border:1px solid transparent;border-radius:6px;background:transparent;color:#a8b5bb;font:800 10px/1 Inter,Arial,sans-serif;letter-spacing:.04em;cursor:pointer;transition:background .16s,border-color .16s,color .16s,box-shadow .16s}#adhemswag-language-switcher .adhem-language-option:hover{color:#eafcff;border-color:rgba(17,217,247,.24)}#adhemswag-language-switcher .adhem-language-option.is-active{background:#11d9f7;border-color:#11d9f7;color:#031317;box-shadow:0 2px 9px rgba(17,217,247,.18)}#adhemswag-language-switcher .adhem-language-option:focus-visible{outline:2px solid #11d9f7;outline-offset:2px}html.adhem-lang-dz #adhemswag-language-switcher{direction:ltr}#adhemswag-language-switcher.adhem-language-in-topbar{position:relative!important;top:auto!important;right:auto!important;left:auto!important;margin-left:auto!important;margin-right:8px!important;flex:none!important;box-shadow:none!important;backdrop-filter:none!important}#adhemswag-language-switcher.adhem-language-in-topbar + .adhem-account{margin-left:8px!important}@media(max-width:700px){#adhemswag-language-switcher{padding:3px 4px;gap:2px}#adhemswag-language-switcher .adhem-language-label{display:none!important}#adhemswag-language-switcher .adhem-language-option{min-width:29px;height:25px;padding:0 7px}#adhemswag-language-switcher.adhem-language-in-topbar{margin-right:6px!important;padding:3px!important}}';
     style.textContent += 'html.adhem-lang-dz #adhemswag-language-switcher{left:14px;right:auto} @media(max-width:700px){html.adhem-lang-dz #adhemswag-language-switcher{left:8px;right:auto}}';
     document.head.appendChild(style);
     const rtlLayoutStyle = document.createElement('style');
@@ -1242,9 +1242,20 @@
       topbar.insertBefore(wrap, account);
       wrap.classList.add('adhem-language-in-topbar');
     }
-    const select = wrap.querySelector('select');
-    select.addEventListener('change', () => apply(select.value));
-    select.value = getLang();
+    const options = [...wrap.querySelectorAll('[data-language]')];
+    function syncLanguageButtons() {
+      const selected = getLang();
+      options.forEach(button => {
+        const active = button.dataset.language === selected;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+    options.forEach(button => button.addEventListener('click', () => {
+      apply(button.dataset.language);
+      syncLanguageButtons();
+    }));
+    syncLanguageButtons();
   }
   function init() {
     addSelector();
