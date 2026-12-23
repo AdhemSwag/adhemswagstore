@@ -41,26 +41,14 @@
       #adhemswag-sponsor-rotation img{display:block;width:100%;height:auto;max-height:240px;object-fit:contain;object-position:center;background:rgba(255,255,255,.035);border-radius:7px}
       #adhemswag-sponsor-rotation .adhem-sponsor-name{margin-top:7px;text-align:center;font-size:12px;font-weight:800;letter-spacing:.04em}
       #adhemswag-sponsor-rotation .adhem-sponsor-code{margin-top:4px;text-align:center;color:#11d9f7;font:700 10px 'JetBrains Mono',monospace}
-      @media(max-width:700px){
-#adhemswag-sponsor-rotation{position:relative!important;inset:auto!important;transform:none!important;width:calc(100% - 28px)!important;min-width:0!important;max-width:560px!important;margin:12px auto 16px!important;padding:10px 12px!important;display:block!important;box-sizing:border-box!important;border:1px solid rgba(17,217,247,.28)!important;border-radius:14px!important;background:linear-gradient(135deg,rgba(14,25,32,.98),rgba(5,11,16,.98))!important;box-shadow:0 5px 18px rgba(0,0,0,.22)!important}
-#adhemswag-sponsor-rotation .adhem-sponsor-head{margin:0 0 8px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;font-size:9px!important;letter-spacing:.14em!important}
-#adhemswag-sponsor-rotation a{display:grid!important;grid-template-columns:88px minmax(0,1fr) auto!important;align-items:center!important;gap:12px!important;min-width:0!important}
-#adhemswag-sponsor-rotation .adhem-sponsor-media{width:88px!important;height:62px!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;border-radius:9px!important;background:#fff!important;padding:5px!important;box-sizing:border-box!important}
-#adhemswag-sponsor-rotation img{display:block!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;object-position:center!important;background:transparent!important;border-radius:4px!important}
-#adhemswag-sponsor-rotation .adhem-sponsor-info{min-width:0!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:5px!important}
-#adhemswag-sponsor-rotation .adhem-sponsor-name{margin:0!important;text-align:left!important;font-family:Inter,Arial,sans-serif!important;font-size:13px!important;line-height:1.25!important;font-weight:800!important;letter-spacing:.01em!important;overflow-wrap:anywhere!important;color:#f3fbfc!important}
-#adhemswag-sponsor-rotation .adhem-sponsor-code{margin:0!important;text-align:left!important;font:600 10px/1.3 Inter,Arial,sans-serif!important;color:#a9c1c8!important;overflow-wrap:anywhere!important}
-#adhemswag-sponsor-rotation .adhem-sponsor-code strong{color:#11d9f7!important;font-family:'JetBrains Mono',monospace!important;font-size:10px!important}
-#adhemswag-sponsor-rotation .adhem-sponsor-cta{display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:8px 10px!important;border-radius:8px!important;background:#11d9f7!important;color:#041116!important;font:800 10px/1 Inter,Arial,sans-serif!important;white-space:nowrap!important}
-#adhemswag-sponsor-rotation .adhem-sponsor-close{font-size:18px!important}
-}
+      @media(max-width:700px){#adhemswag-sponsor-rotation{display:none!important;visibility:hidden!important;pointer-events:none!important}}
 @media(max-width:360px){#adhemswag-sponsor-rotation a{grid-template-columns:70px minmax(0,1fr)!important;gap:9px!important}#adhemswag-sponsor-rotation .adhem-sponsor-media{width:70px!important;height:54px!important}#adhemswag-sponsor-rotation .adhem-sponsor-cta{grid-column:2;justify-self:start;padding:7px 9px!important}}
       /* DZ/RTL: pin the sponsor to the physical left edge, independent of language-class timing. */
       html.adhem-lang-dz #adhemswag-sponsor-rotation,
       html[dir="rtl"] #adhemswag-sponsor-rotation,
       body.adhem-lang-dz #adhemswag-sponsor-rotation{right:auto!important;left:14px!important}
     `;
-    document.head.appendChild(style);const mobile=window.matchMedia&&window.matchMedia('(max-width:700px)').matches;const topbar=document.querySelector('.adhem-topbar');if(mobile&&topbar&&topbar.parentNode)topbar.parentNode.insertBefore(host,topbar.nextSibling);else document.body.appendChild(host);syncSponsorPosition();return host;
+    document.head.appendChild(style);document.body.appendChild(host);syncSponsorPosition();return host;
   }
   function render(){
     if(dismissed || !campaigns.length) return;
