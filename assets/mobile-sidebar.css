@@ -319,12 +319,7 @@
     background:rgba(17,217,247,.1)!important;
     border-color:rgba(17,217,247,.18)!important;
   }
-  /* Sponsor rotations are desktop-only; this also hides stale/cached injected ads. */
-  #adhemswag-sponsor-rotation{
-    display:none!important;
-    visibility:hidden!important;
-    pointer-events:none!important;
-  }
+  /* Sponsor rotation is intentionally visible on mobile; position is managed by sponsor-rotation.js. */
 }
 
 

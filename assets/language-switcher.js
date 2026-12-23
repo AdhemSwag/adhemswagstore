@@ -1123,7 +1123,7 @@
       html.adhem-lang-dz :where(code,pre,.mono,.monospace,.price,.amount,.numeric,[data-numeric]) { direction: ltr !important; unicode-bidi: isolate; text-align: left; }
       html.adhem-lang-dz :where(input[type=email],input[type=url],input[type=tel],input[type=number],input[type=password]) { direction: ltr !important; text-align: left !important; }
       @media (min-width:701px) { html.adhem-lang-dz #adhemswag-sponsor-rotation { left:14px !important; right:auto !important; } }
-      @media (max-width:700px) { html.adhem-lang-dz footer .footer-inner { flex-direction:column !important; align-items:flex-end !important; text-align:right !important; } html.adhem-lang-dz .adhem-topbar { flex-wrap:wrap !important; gap:8px !important; } html.adhem-lang-dz #adhemswag-sponsor-rotation { display:none !important; } }
+      @media (max-width:700px) { html.adhem-lang-dz footer .footer-inner { flex-direction:column !important; align-items:flex-end !important; text-align:right !important; } html.adhem-lang-dz .adhem-topbar { flex-wrap:wrap !important; gap:8px !important; } html.adhem-lang-dz #adhemswag-sponsor-rotation { display:block !important; visibility:visible !important; pointer-events:auto !important; } }
     `;
     (document.head || document.documentElement).appendChild(style);
   }
