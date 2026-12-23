@@ -750,7 +750,7 @@ const catalogueFreshnessLabel=item=>{const market=catalogueMarket?.value||'steam
   recentList?.addEventListener('click',event=>{const button=event.target.closest('[data-recent-name]');if(!button)return;search.value=button.dataset.recentName;category.value='all';weapon.value='all';if(rarity)rarity.value='all';if(stattrak)stattrak.value='all';showFavorites=false;visibleCount=PAGE_SIZE;render();const card=[...grid.querySelectorAll('.skin-card')].find(x=>x.dataset.skinName===button.dataset.recentName);card?.click();});
   loadButton.addEventListener('click',()=>{visibleCount+=PAGE_SIZE;render();});renderRecent();init();
 })();</script>
-<script src="/assets/language-switcher.js?v=31" defer></script>
+<script src="/assets/language-switcher.js?v=32" defer></script>
 <script src="/assets/sponsor-rotation.js?v=7" defer></script>
 <script src="/assets/skins-nav.js?v=2" defer></script>
 
