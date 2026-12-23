@@ -1237,9 +1237,10 @@
     document.head.appendChild(rtlLayoutStyle);
     document.body.appendChild(wrap);
     const topbar = document.querySelector('.adhem-topbar');
-    const account = topbar?.querySelector('.adhem-account');
-    if (topbar && account) {
-      topbar.insertBefore(wrap, account);
+    const account = topbar?.querySelector('.adhem-account, [data-account-menu], .adhem-topbar-account');
+    if (topbar) {
+      if (account) topbar.insertBefore(wrap, account);
+      else topbar.appendChild(wrap);
       wrap.classList.add('adhem-language-in-topbar');
     }
     const options = [...wrap.querySelectorAll('[data-language]')];
