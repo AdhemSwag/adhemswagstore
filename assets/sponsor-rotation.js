@@ -41,7 +41,7 @@
       #adhemswag-sponsor-rotation img{display:block;width:100%;height:auto;max-height:240px;object-fit:contain;object-position:center;background:rgba(255,255,255,.035);border-radius:7px}
       #adhemswag-sponsor-rotation .adhem-sponsor-name{margin-top:7px;text-align:center;font-size:12px;font-weight:800;letter-spacing:.04em}
       #adhemswag-sponsor-rotation .adhem-sponsor-code{margin-top:4px;text-align:center;color:#11d9f7;font:700 10px 'JetBrains Mono',monospace}
-      @media(max-width:700px){#adhemswag-sponsor-rotation{display:none!important}}
+      @media(max-width:700px){#adhemswag-sponsor-rotation{width:min(150px,42vw);min-width:112px;max-width:150px;padding:7px;top:auto;bottom:76px;transform:none}#adhemswag-sponsor-rotation img{max-height:110px}#adhemswag-sponsor-rotation .adhem-sponsor-name{font-size:10px}#adhemswag-sponsor-rotation .adhem-sponsor-code{font-size:9px}}
       /* DZ/RTL: pin the sponsor to the physical left edge, independent of language-class timing. */
       html.adhem-lang-dz #adhemswag-sponsor-rotation,
       html[dir="rtl"] #adhemswag-sponsor-rotation,
@@ -70,7 +70,6 @@
   }
   async function init(){
     if(initialized) return;
-    if(window.matchMedia && window.matchMedia('(max-width:700px)').matches) return;
     initialized=true;
     try{
       let rows=null;
@@ -95,9 +94,8 @@
   window.addEventListener('resize',()=>{
     const mobile=window.matchMedia && window.matchMedia('(max-width:700px)').matches;
     if(mobile){
-      if(timer){clearTimeout(timer);timer=null;}
-      if(host){host.remove();host=null;}
-      initialized=false;
+      if(host) syncSponsorPosition();
+      else if(!initialized) init();
       return;
     }
     if(host===null && campaigns.length){dismissed=false;render();if(campaigns.length>1 && !timer)scheduleNext();}
