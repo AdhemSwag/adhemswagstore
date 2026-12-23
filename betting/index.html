@@ -176,7 +176,7 @@ main{width:min(1180px,100%);margin:auto;padding:34px clamp(14px,4vw,42px) 76px}
 <script src="/assets/language-switcher.js?v=23" defer></script>
 <script src="/assets/sidebar-categories.js?v=18" defer></script>
 <script>
-<script src="/betting/fnc-betting.js?v=1"></script>
+const bettingScript=document.createElement('script');bettingScript.src='/betting/fnc-betting.js?v=1';document.body.appendChild(bettingScript);
 </script>
 <style id="betting-faq-styles">
 .faq-section{margin:48px 0 8px;padding:clamp(20px,3vw,30px);border:1px solid rgba(17,217,247,.2);border-radius:12px;background:linear-gradient(145deg,rgba(14,23,28,.96),rgba(7,12,16,.96))}
