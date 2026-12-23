@@ -18,7 +18,7 @@ body {
   line-height: 1.16;
   text-wrap: balance;
 }
-h1 { font-size: clamp(2.15rem, 4.2vw, 3.65rem); line-height: 1.06; }
+h1 { font-size: clamp(2.15rem, 4.2vw, 3.65rem); line-height: 1.16; }
 h2 { font-size: clamp(1.65rem, 2.8vw, 2.25rem); }
 h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); }
 h4 { font-size: 1.125rem; }
@@ -46,7 +46,7 @@ h4 { font-size: 1.125rem; }
   :where(label, input, select, textarea, button) { font-size: 1rem; }
   :where(th, td) { font-size: 0.875rem; }
   :where(.eyebrow, .kicker, .sidebar-section-label, .section-label, .status-label) { font-size: 0.75rem; }
-  h1 { font-size: clamp(2rem, 8vw, 3rem); }
+  h1 { font-size: clamp(2rem, 8vw, 3rem); line-height: 1.18; }
 }
 [dir="rtl"] body,
 [dir="rtl"] body :where(button, input, select, textarea) {
