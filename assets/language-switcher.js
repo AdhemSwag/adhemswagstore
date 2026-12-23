@@ -20,7 +20,7 @@
       'Active':'نشط','Inactive':'غير نشط','Online':'متصل','Offline':'غير متصل','Required':'مطلوب','Optional':'اختياري',
       'Profile Active':'الملف الشخصي نشط','Climb the ranks':'تقدّم في الترتيب','Global Ranking':'الترتيب العالمي',
       'Player Profile':'ملف اللاعب','Trade URL':'رابط التبادل','Steam Profile URL':'رابط ملف Steam',
-      'Discord':'Discord','Twitch':'Twitch','Steam':'Steam','Language':'اللغة','English':'الإنجليزية','French':'الفرنسية','Arabic':'العربية',
+      'Discord':'Discord','Twitch':'Twitch','Steam':'Steam','Language':'اللغة','English':'الإنجليزية','Arabic':'العربية',
       'There are no items to display.':'لا توجد عناصر لعرضها.','No results found':'لم يتم العثور على نتائج',
       'Copied!':'تم النسخ!','Copy':'نسخ','Watch time':'وقت المشاهدة','Daily streak':'سلسلة المشاهدة اليومية',
       'Points Earned':'النقاط المكتسبة','All rights reserved.':'جميع الحقوق محفوظة.','Contact':'اتصل بنا','Community':'المجتمع',
@@ -60,7 +60,7 @@
       'Active':'خدام','Inactive':'ماهوش خدام','Online':'متصل','Offline':'أوفلاين','Required':'لازم','Optional':'اختياري',
       'Profile Active':'البروفايل راهو مفعّل','Climb the ranks':'اطلع في الترتيب','Global Ranking':'الترتيب العالمي',
       'Player Profile':'بروفايل اللاعب','Trade URL':'رابط التبادل','Steam Profile URL':'رابط بروفايل Steam',
-      'Discord':'Discord','Twitch':'Twitch','Steam':'Steam','Language':'اللغة','English':'English','French':'Français','Arabic':'دارجة',
+      'Discord':'Discord','Twitch':'Twitch','Steam':'Steam','Language':'اللغة','English':'English','Arabic':'دارجة',
       'Browser alerts enabled':'تنبيهات المتصفح خدامين','Notifications enabled':'الإشعارات خدامين',
       'There are no items to display.':'ما كاين حتى حاجة باش تتعرض.','No results found':'ما لقينا حتى نتيجة',
       'Copied!':'تنسخ!','Copy':'انسخ','Watch time':'وقت الفرجة','Daily streak':'الستريك اليومي',
@@ -343,7 +343,7 @@
     }
   };
 
-  // FAQ page copy: exact text-node translations for French and Arabic.
+  // FAQ page copy: exact text-node translations for DZ.
 );
 
   // Additional exact-copy coverage for the public DZ interface.
@@ -677,7 +677,7 @@
     'Required':'لازم','Optional':'اختياري','Profile Active':'البروفايل راهو نشط',
     'Climb the ranks':'طلع في الترتيب','Global Ranking':'الترتيب العام','Player Profile':'بروفايل اللاعب',
     'Trade URL':'رابط Trade','Steam Profile URL':'رابط بروفايل Steam','Language':'اللغة',
-    'English':'English','French':'Français','Arabic':'Darija DZ',
+    'English':'English','Arabic':'Darija DZ',
     'Browser alerts enabled':'تنبيهات المتصفح مفعّلين','Notifications enabled':'الإشعارات مفعّلين',
     'There are no items to display.':'ما كاين حتى عنصر باش يبان.','No results found':'ما لقينا حتى نتيجة',
     'Copied!':'تنسخ!','Copy':'انسخ','Watch time':'وقت الفرجة','Daily streak':'السلسلة اليومية',
@@ -868,7 +868,7 @@
     'Online':'Online','Offline':'Offline','Required':'لازم','Optional':'اختياري',
     'Profile Active':'البروفايل راهو خدام','Climb the ranks':'اطلع في الترتيب',
     'Global Ranking':'الترتيب العام','Player Profile':'بروفايل اللاعب','Trade URL':'رابط Trade',
-    'Steam Profile URL':'رابط بروفايل Steam','Language':'اللغة','English':'English','French':'Français',
+    'Steam Profile URL':'رابط بروفايل Steam','Language':'اللغة','English':'English',
     'Arabic':'Darija DZ','There are no items to display.':'ما كاين حتى حاجة باش تبان.',
     'No results found':'ما لقينا حتى نتيجة','Copied!':'تنسخ!','Copy':'انسخ','Watch time':'وقت الفرجة',
     'Daily streak':'الستريك اليومي','Points Earned':'النقاط اللي ربحتهم','Contact':'تواصل معانا',
