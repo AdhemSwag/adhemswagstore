@@ -106,5 +106,30 @@
       render();
     }
   });
+  // Keep Betting synchronized with the exact shared Supabase/Twitch session used by the main site.
+  // This covers session restoration and sign-in/sign-out in another AdhemSwag tab.
+  db.auth.onAuthStateChange((event, session) => {
+    if (event === 'INITIAL_SESSION') return; // Initial state is loaded below.
+    setTimeout(async () => {
+      try {
+        viewer = session?.user || null;
+        profile = null;
+        predictions = [];
+        if (viewer) {
+          const {data:row,error} = await db.from('users')
+            .select('fnc_points,profile_complete,is_blocked')
+            .eq('id',viewer.id).maybeSingle();
+          if (error) throw error;
+          profile = row || null;
+        }
+        if (eventSelect.value) await loadEvent(eventSelect.value);
+        else render();
+        if (!viewer) say('Your Twitch session is not active. Sign in on AdhemSwag and return here; the same session will be used.');
+      } catch (error) {
+        say('Unable to refresh your Twitch session: '+(error.message || 'please reload the page'));
+      }
+    }, 0);
+  });
+
   (async()=>{try{await loadViewer();await loadEvents();}catch(error){say('CS2 betting is temporarily unavailable: '+(error.message||'please try again later'));list.innerHTML='<div class="empty">Your FNC balance has not been changed. Please refresh later.</div>';}})();
 })();
