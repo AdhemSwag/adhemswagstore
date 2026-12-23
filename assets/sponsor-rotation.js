@@ -41,13 +41,35 @@
       #adhemswag-sponsor-rotation img{display:block;width:100%;height:auto;max-height:240px;object-fit:contain;object-position:center;background:rgba(255,255,255,.035);border-radius:7px}
       #adhemswag-sponsor-rotation .adhem-sponsor-name{margin-top:7px;text-align:center;font-size:12px;font-weight:800;letter-spacing:.04em}
       #adhemswag-sponsor-rotation .adhem-sponsor-code{margin-top:4px;text-align:center;color:#11d9f7;font:700 10px 'JetBrains Mono',monospace}
-      @media(max-width:700px){#adhemswag-sponsor-rotation{width:min(150px,42vw);min-width:112px;max-width:150px;padding:7px;top:auto;bottom:76px;transform:none}#adhemswag-sponsor-rotation img{max-height:110px}#adhemswag-sponsor-rotation .adhem-sponsor-name{font-size:10px}#adhemswag-sponsor-rotation .adhem-sponsor-code{font-size:9px}}
+      @media(max-width:700px){
+        /* Mobile: keep the sponsor in normal document flow so it never covers page content. */
+        #adhemswag-sponsor-rotation{
+          position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+          transform:none!important;z-index:2;width:calc(100% - 24px)!important;min-width:0!important;max-width:520px!important;
+          margin:10px auto 12px!important;padding:7px 10px!important;display:flex;align-items:center;gap:10px;
+          box-sizing:border-box;border-radius:10px;background:rgba(5,10,14,.96);
+        }
+        #adhemswag-sponsor-rotation .adhem-sponsor-head{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;margin:0;font-size:8px;letter-spacing:.06em}
+        #adhemswag-sponsor-rotation .adhem-sponsor-close{font-size:16px}
+        #adhemswag-sponsor-rotation>a{min-width:0;flex:1;display:flex;align-items:center;gap:10px}
+        #adhemswag-sponsor-rotation img{flex:0 0 54px;width:54px;height:42px;max-height:42px;object-fit:contain}
+        #adhemswag-sponsor-rotation .adhem-sponsor-name{min-width:0;margin:0;text-align:left;font-size:11px;line-height:1.25}
+        #adhemswag-sponsor-rotation .adhem-sponsor-code{margin:3px 0 0;text-align:left;font-size:9px}
+      }
       /* DZ/RTL: pin the sponsor to the physical left edge, independent of language-class timing. */
       html.adhem-lang-dz #adhemswag-sponsor-rotation,
       html[dir="rtl"] #adhemswag-sponsor-rotation,
       body.adhem-lang-dz #adhemswag-sponsor-rotation{right:auto!important;left:14px!important}
     `;
-    document.head.appendChild(style);document.body.appendChild(host);syncSponsorPosition();return host;
+    document.head.appendChild(style);
+    const topbar=document.querySelector('.adhem-topbar');
+    if(topbar&&topbar.parentNode) topbar.insertAdjacentElement('afterend',host);
+    else {
+      const main=document.querySelector('main');
+      if(main&&main.parentNode) main.parentNode.insertBefore(host,main);
+      else document.body.insertBefore(host,document.body.firstChild);
+    }
+    syncSponsorPosition();return host;
   }
   function render(){
     if(dismissed || !campaigns.length) return;
