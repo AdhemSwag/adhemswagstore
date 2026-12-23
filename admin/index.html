@@ -3114,5 +3114,6 @@ document.getElementById('enableRedemptionBrowserNotifications')?.addEventListene
 (()=>{const input=document.getElementById('adminNavSearch');if(!input)return;const items=[...document.querySelectorAll('.admin-nav [data-admin-nav-item]')],groups=[...document.querySelectorAll('.admin-nav-group')];const apply=()=>{const q=input.value.trim().toLocaleLowerCase();for(const item of items)item.hidden=!!q&&!item.textContent.toLocaleLowerCase().includes(q);for(const group of groups)group.hidden=!group.querySelector('[data-admin-nav-item]:not([hidden])')};input.addEventListener('input',apply);document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')){e.preventDefault();input.focus()}if(e.key==='Escape'&&document.activeElement===input){input.value='';apply();input.blur()}});})();
 </script>
 
+<script src="/assets/sponsor-rotation.js?v=9" defer></script>
 </body>
 </html>
