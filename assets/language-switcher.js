@@ -1035,7 +1035,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function getLang() {
     try { const v = localStorage.getItem(KEY); return ['en','dz'].includes(v) ? v : 'en'; }
-    catch (_) { return 'dz'; }
+    catch (_) { return 'en'; }
   }
   const textNodeState = new WeakMap();
   function translateTextNode(node, lang) {
