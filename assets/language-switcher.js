@@ -618,45 +618,6 @@
   });
 
   // Additional page labels found during the site-wide EN/FR/AR audit.
-  Object.assign(translations.fr, {
-    'WATCH TIME · ALL TIME':'TEMPS DE VISIONNAGE · TOTAL',
-    'DAILY & WEEKLY':'QUOTIDIEN & HEBDOMADAIRE',
-    'COUNTER-STRIKE 2 · SKIN EXPLORER':'COUNTER-STRIKE 2 · EXPLORATEUR DE SKINS',
-    'All categories':'Toutes les catégories',
-    'All weapons':'Toutes les armes',
-    'Pistols':'Pistolets',
-    'Rifles':'Fusils',
-    'SMGs':'Mitraillettes',
-    'Shotguns':'Fusils à pompe',
-    'Machine guns':'Mitrailleuses',
-    'Knives':'Couteaux',
-    'Gloves':'Gants',
-    'Agents':'Agents',
-    'Stickers':'Autocollants',
-    'Collections':'Collections',
-    'Cases':'Caisses',
-    'All rarities':'Toutes les raretés',
-    'StatTrak only':'StatTrak uniquement',
-    'Non-StatTrak':'Sans StatTrak',
-    'Daily rotation':'Rotation quotidienne',
-    'Name A → Z':'Nom A → Z',
-    'Name Z → A':'Nom Z → A',
-    'Loading catalogue…':'Chargement du catalogue…',
-    'Loading CS2 skins…':'Chargement des skins CS2…',
-    'Checking your Twitch-linked profile…':'Vérification de votre profil Twitch…',
-    'Join daily missions after the midnight reset. Only activity after joining counts.':'Rejoignez les missions quotidiennes après la réinitialisation de minuit. Seule l’activité effectuée après votre inscription est comptabilisée.',
-    'Join weekly missions once per week. Progress resets every Monday, using Algeria time.':'Rejoignez les missions hebdomadaires une fois par semaine. La progression est réinitialisée chaque lundi, selon l’heure algérienne.',
-    'Read the Missions FAQ →':'Lire la FAQ des missions →',
-    'Where do I redeem my points?':'Où puis-je échanger mes points ?',
-    'Steam Trade URL':'Lien d’échange Steam',
-    'Where to get Trade URL?':'Où trouver le lien d’échange ?',
-    'Discord ID':'Identifiant Discord',
-    'Choose recharge amount':'Choisissez le montant de recharge',
-    'Choose mobile operator':'Choisissez votre opérateur mobile',
-    'Select operator':'Sélectionner un opérateur',
-    'Mobile phone number':'Numéro de téléphone mobile',
-    'Enter the 10-digit Algerian number. The prefix must match the selected operator.':'Saisissez le numéro algérien à 10 chiffres. Le préfixe doit correspondre à l’opérateur sélectionné.'
-  });
   Object.assign(translations.ar, {
     'WATCH TIME · ALL TIME':'إجمالي وقت المشاهدة',
     'DAILY & WEEKLY':'يومي وأسبوعي',
@@ -1331,15 +1292,6 @@
   else init();
 
   // Business contact page and dashboard partnership card.
-  Object.assign(translations.fr, {
-    'Business':'Business',
-    'PARTNERSHIPS & SPONSORSHIPS':'PARTENARIATS & SPONSORING',
-    'WORK WITH THE ADHEMSWAG BRAND':'COLLABOREZ AVEC LA MARQUE ADHEMSWAG',
-    'For business inquiries, brand activations, stream sponsorships, social media campaigns, or esports events, get in touch directly via email.':'Pour toute demande commerciale, activation de marque, sponsoring de stream, campagne sur les réseaux sociaux ou événement esport, contactez-nous directement par e-mail.',
-    'SEND BUSINESS EMAIL':'ENVOYER UN E-MAIL PROFESSIONNEL',
-    'EMAIL COPIED':'E-MAIL COPIÉ',
-    'COPY NOT AVAILABLE — USE THE EMAIL BUTTON':'COPIE INDISPONIBLE — UTILISEZ LE BOUTON E-MAIL'
-  });
   Object.assign(translations.dz, {
     'Business':'Business',
     'PARTNERSHIPS & SPONSORSHIPS':'شراكات ورعاية',
