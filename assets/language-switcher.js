@@ -1743,6 +1743,27 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
   else init();
+
+  // Business contact page and dashboard partnership card.
+  Object.assign(translations.fr, {
+    'Business':'Business',
+    'PARTNERSHIPS & SPONSORSHIPS':'PARTENARIATS & SPONSORING',
+    'WORK WITH THE ADHEMSWAG BRAND':'COLLABOREZ AVEC LA MARQUE ADHEMSWAG',
+    'For business inquiries, brand activations, stream sponsorships, social media campaigns, or esports events, get in touch directly via email.':'Pour toute demande commerciale, activation de marque, sponsoring de stream, campagne sur les réseaux sociaux ou événement esport, contactez-nous directement par e-mail.',
+    'SEND BUSINESS EMAIL':'ENVOYER UN E-MAIL PROFESSIONNEL',
+    'EMAIL COPIED':'E-MAIL COPIÉ',
+    'COPY NOT AVAILABLE — USE THE EMAIL BUTTON':'COPIE INDISPONIBLE — UTILISEZ LE BOUTON E-MAIL'
+  });
+  Object.assign(translations.dz, {
+    'Business':'Business',
+    'PARTNERSHIPS & SPONSORSHIPS':'شراكات ورعاية',
+    'WORK WITH THE ADHEMSWAG BRAND':'تعاون مع علامة ADHEMSWAG',
+    'For business inquiries, brand activations, stream sponsorships, social media campaigns, or esports events, get in touch directly via email.':'للاستفسارات التجارية، الشراكات، رعاية البثوث، حملات السوشيال ميديا ولا أحداث الرياضات الإلكترونية، تواصل معانا مباشرة بالإيميل.',
+    'SEND BUSINESS EMAIL':'ابعث إيميل للأعمال',
+    'EMAIL COPIED':'تم نسخ الإيميل',
+    'COPY NOT AVAILABLE — USE THE EMAIL BUTTON':'النسخ ما خدمش — استعمل زر الإيميل'
+  });
+
 })();
 
 /* Shared CS2 Skins navigation entry — intentionally isolated from language logic. */
