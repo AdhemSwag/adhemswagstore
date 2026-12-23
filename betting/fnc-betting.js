@@ -44,7 +44,7 @@
     }).join('');
   }
   async function loadEvents() {
-    const {data,error} = await db.from('cs2_betting_events').select('id,title,slug,status,starts_at,ends_at').in('status',['open','completed','cancelled']).order('starts_at',{ascending:true});
+    const {data,error} = await db.from('cs2_betting_events').select('id,title,slug,status,starts_at,ends_at').in('status',['open','live','completed']).order('starts_at',{ascending:true});
     if (error) throw error;
     events = data || [];
     eventSelect.innerHTML = events.map(e=>'<option value="'+esc(e.id)+'">'+esc(e.title)+'</option>').join('') || '<option value="">No open events</option>';
