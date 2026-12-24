@@ -3139,7 +3139,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* Desktop: three equal cards on row one, two centered cards on row two. */
 .as-partners-section .as-partners-grid{
   display:grid!important;
+  width:100%!important;
   grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;
   gap:18px!important;
   align-items:stretch!important;
   justify-items:stretch!important;
@@ -3157,13 +3159,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 }
 .as-partners-section .as-partner-card:nth-child(4){grid-column:2/span 2!important}
 .as-partners-section .as-partner-card:nth-child(5){grid-column:4/span 2!important}
-@media(max-width:820px) and (min-width:561px){
-  .as-partners-section .as-partners-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-  .as-partners-section .as-partner-card,
-  .as-partners-section .as-partner-card:nth-child(4),
-  .as-partners-section .as-partner-card:nth-child(5){grid-column:span 2!important}
-  .as-partners-section .as-partner-card:last-child{grid-column:2/span 2!important}
-}
+/* Keep the requested 3 + 2 composition on desktop and tablet.
+   Switch to one column only on narrow phones. */
 @media(max-width:560px){
   .as-partners-section .as-partners-grid{grid-template-columns:minmax(0,1fr)!important;gap:36px!important}
   .as-partners-section .as-partner-card,
