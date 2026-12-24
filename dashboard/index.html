@@ -3088,6 +3088,53 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 }
 
 </style>
+
+<style id="adhemswag-partner-card-uniform-frame-size-v1">
+/* Make all five partner frames exactly the same dimensions. */
+.as-partners-section .as-partners-grid{
+  grid-auto-rows:260px!important;
+  align-items:stretch!important;
+}
+.as-partners-section .as-partner-card,
+.as-partners-section .as-partner-card:nth-child(4),
+.as-partners-section .as-partner-card:nth-child(5){
+  height:260px!important;
+  min-height:260px!important;
+  max-height:260px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  box-sizing:border-box!important;
+  overflow:visible!important;
+}
+.as-partners-section .as-partner-logo{
+  height:104px!important;
+  min-height:104px!important;
+  max-height:104px!important;
+  flex:0 0 104px!important;
+  box-sizing:border-box!important;
+}
+.as-partners-section .as-partner-info{
+  height:112px!important;
+  min-height:112px!important;
+  max-height:112px!important;
+  flex:1 1 112px!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+}
+.as-partners-section .as-partner-cta{
+  flex:0 0 44px!important;
+  min-height:44px!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:560px){
+  .as-partners-section .as-partners-grid{grid-auto-rows:260px!important}
+  .as-partners-section .as-partner-card,
+  .as-partners-section .as-partner-card:nth-child(4),
+  .as-partners-section .as-partner-card:nth-child(5){
+    height:260px!important;min-height:260px!important;max-height:260px!important;
+  }
+}
+</style>
 <style id="adhemswag-partner-card-grid-alignment-v2">
 /* Desktop: three equal cards on row one, two centered cards on row two. */
 .as-partners-section .as-partners-grid{
