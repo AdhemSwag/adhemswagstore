@@ -1316,7 +1316,6 @@
                                 <option value="coin">Arcade Coin</option>
                                 <option value="ping">Subtle Ping</option>
                                 <option value="double">Double Tap</option>
-                                <option value="mirage">Mirage — You got bamboozled</option>
                             </select>
                         </div>
                         <div class="ctrl-field">
@@ -1462,6 +1461,9 @@
                 }
             } catch (e) { }
         }
+
+        // Always use the original Adventure Treasure preset. Older Studio/OBS URLs may still carry Mirage.
+        if (cfg.sound === 'mirage') cfg.sound = 'premium';
 
         const box = document.getElementById('alert');
         const viewer = document.getElementById('viewer');
