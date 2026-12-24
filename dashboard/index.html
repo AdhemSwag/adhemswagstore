@@ -1247,6 +1247,76 @@ footer .footer-copy .row{margin:0;}
 @media(prefers-reduced-motion:reduce){.as-skins-cta{transition:none}}
 </style>
   <link rel="stylesheet" href="/assets/typography-global.css?v=1">
+
+<style id="adhemswag-homepage-layout-polish-v1">
+/* Homepage-only layout polish: consistent alignment, spacing and responsive cards. */
+#home{
+  width:100%!important;
+  max-width:1360px!important;
+  margin-inline:auto!important;
+  padding:clamp(30px,4.2vw,64px) clamp(20px,3.4vw,48px) 56px!important;
+  box-sizing:border-box!important;
+}
+#home .hero-grid{
+  grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)!important;
+  gap:clamp(22px,2.8vw,38px)!important;
+  align-items:start!important;
+}
+#home .hero-grid>div{min-width:0!important;width:100%!important}
+#home .hero-grid>div:first-child>*{max-width:100%;min-width:0}
+#home .hero-top-row{align-items:center!important;margin-bottom:18px!important}
+#home h1{max-width:700px;line-height:1.04!important;text-wrap:balance}
+#home .lede{max-width:620px!important;line-height:1.65!important}
+#home .cta-row{gap:10px!important;margin-bottom:28px!important}
+#home .stream-card{width:100%!important;min-width:0!important;border-radius:12px;overflow:hidden}
+#home .stream-body{height:auto!important;aspect-ratio:16/9;min-height:220px;max-height:360px}
+#home .follow-sub-row{gap:10px!important}
+#home .follow-btn,#home .sub-btn{min-width:0!important;text-align:center!important;padding-inline:10px!important}
+#home .points-strip{margin-top:16px!important}
+#home .hero-faq{margin-top:22px!important}
+#home .mission-home-card{width:100%;box-sizing:border-box;align-items:center!important}
+#home .redeem-live-card{width:100%!important;max-width:none!important;box-sizing:border-box!important}
+#home .home-goal-skins-grid{width:100%;min-width:0}
+#home .as-pickem-promo{box-sizing:border-box}
+#home .as-socials-section,#home .as-partners-section,#home .as-business-section{
+  width:100%!important;max-width:1180px!important;margin-inline:auto!important;
+  box-sizing:border-box!important;
+}
+#home .as-socials-heading,#home .as-partners-heading{text-align:center}
+#home .as-socials-grid{align-items:stretch!important}
+#home .as-social-card{height:100%;min-width:0;box-sizing:border-box}
+#home .as-partners-grid{align-items:stretch!important}
+#home .as-partner-card{min-width:0!important;box-sizing:border-box!important}
+@media(max-width:1024px){
+  #home{padding-inline:clamp(18px,3vw,30px)!important}
+  #home .hero-grid{gap:24px!important}
+}
+@media(max-width:880px){
+  #home .hero-grid{grid-template-columns:minmax(0,1fr)!important;gap:28px!important}
+  #home .hero-grid>div:first-child{order:1}
+  #home .hero-grid>div:last-child{order:0}
+  #home .stream-body{min-height:200px}
+}
+@media(max-width:640px){
+  #home{padding:26px 16px 42px!important}
+  #home .hero-grid{gap:22px!important}
+  #home h1{font-size:clamp(30px,8vw,42px)!important;line-height:1.08!important}
+  #home .lede{font-size:14px!important;margin-bottom:22px!important}
+  #home .cta-row{gap:9px!important;margin-bottom:20px!important}
+  #home .stream-body{min-height:180px;max-height:none}
+  #home .follow-sub-row{gap:8px!important}
+  #home .as-socials-section,#home .as-partners-section,#home .as-business-section{padding-inline:0!important}
+}
+@media(max-width:380px){
+  #home{padding-inline:12px!important}
+  #home .hero-top-row{gap:10px!important}
+  #home .radar-wrap{width:44px;height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  #home .as-social-card,#home .as-partner-card{transition:none!important}
+}
+</style>
+
 </head>
 <body>
 
