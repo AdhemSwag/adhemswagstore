@@ -1,7 +1,7 @@
-/* AdhemSwag site language switcher: EN default, DZ optional. UI-only; no reward/auth logic. */
+/* AdhemSwag site language switcher: DZ default, EN optional. UI-only; no reward/auth logic. */
 (function () {
   'use strict';
-  const KEY = 'adhemswag-language-v2';
+  const KEY = 'adhemswag-language-v3';
   const translations = {
     // Legacy Arabic dictionary retained internally only; DZ is the public RTL option.
     ar: {
@@ -995,8 +995,8 @@
   const labels = { en: 'EN', dz: 'DZ' };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function getLang() {
-    try { const v = localStorage.getItem(KEY); return ['en','dz'].includes(v) ? v : 'en'; }
-    catch (_) { return 'en'; }
+    try { const v = localStorage.getItem(KEY); return ['en','dz'].includes(v) ? v : 'dz'; }
+    catch (_) { return 'dz'; }
   }
   const textNodeState = new WeakMap();
   function translateTextNode(node, lang) {
@@ -1033,7 +1033,7 @@
     }
   }
   function apply(lang) {
-    if (!['en','dz'].includes(lang)) lang = 'en';
+    if (!['en','dz'].includes(lang)) lang = 'dz';
     document.documentElement.lang = lang === 'dz' ? 'ar-DZ' : lang;
     document.documentElement.dir = lang === 'dz' ? 'rtl' : 'ltr';
     document.documentElement.classList.toggle('adhem-lang-dz', lang === 'dz');
@@ -1053,7 +1053,6 @@
     translateAttributes(document.body || document.documentElement, lang);
     const select = document.querySelector('#adhemswag-language-switcher select');
     if (select) select.value = lang;
-    try { localStorage.setItem(KEY, lang); } catch (_) {}
   }
   function ensureDarijaInterfaceStyles() {
     if (document.getElementById('adhem-dz-interface-styles')) return;
@@ -1250,6 +1249,7 @@
     }
     options.forEach(button => button.addEventListener('click', () => {
       apply(button.dataset.language);
+      try { localStorage.setItem(KEY, button.dataset.language); } catch (_) {}
       syncLanguageButtons();
     }));
     syncLanguageButtons();
