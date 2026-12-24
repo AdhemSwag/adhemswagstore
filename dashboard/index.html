@@ -3178,5 +3178,49 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 }
 </style>
 
+
+<style id="adhemswag-partners-final-equal-size-v4">
+/* Final override: identical card tracks and fixed frame dimensions, with a 3+2 layout. */
+@media (min-width:561px){
+  html body .as-partners-section > .as-partners-grid{
+    display:grid!important;
+    width:100%!important;
+    max-width:100%!important;
+    grid-template-columns:repeat(6,minmax(0,1fr))!important;
+    grid-auto-rows:260px!important;
+    grid-auto-flow:row!important;
+    align-items:stretch!important;
+    justify-items:stretch!important;
+    gap:18px!important;
+  }
+  html body .as-partners-section > .as-partners-grid > .as-partner-card{
+    display:flex!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    height:260px!important;
+    min-height:260px!important;
+    max-height:260px!important;
+    margin:0!important;
+    align-self:stretch!important;
+    justify-self:stretch!important;
+    box-sizing:border-box!important;
+  }
+  html body .as-partners-section > .as-partners-grid > .as-partner-card:nth-child(1){grid-column:1/span 2!important;grid-row:1!important}
+  html body .as-partners-section > .as-partners-grid > .as-partner-card:nth-child(2){grid-column:3/span 2!important;grid-row:1!important}
+  html body .as-partners-section > .as-partners-grid > .as-partner-card:nth-child(3){grid-column:5/span 2!important;grid-row:1!important}
+  html body .as-partners-section > .as-partners-grid > .as-partner-card:nth-child(4){grid-column:2/span 2!important;grid-row:2!important}
+  html body .as-partners-section > .as-partners-grid > .as-partner-card:nth-child(5){grid-column:4/span 2!important;grid-row:2!important}
+}
+@media(max-width:560px){
+  html body .as-partners-section > .as-partners-grid{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:260px!important;gap:18px!important;
+  }
+  html body .as-partners-section > .as-partners-grid > .as-partner-card{
+    grid-column:1!important;grid-row:auto!important;width:100%!important;height:260px!important;min-height:260px!important;max-height:260px!important;margin:0!important;
+  }
+}
+</style>
+
 </body>
 </html>
