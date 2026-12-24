@@ -3135,8 +3135,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   }
 }
 </style>
-<style id="adhemswag-partner-card-grid-alignment-v2">
-/* Desktop: three equal cards on row one, two centered cards on row two. */
+<style id="adhemswag-partner-card-grid-alignment-v3">
+/* Explicitly place every card: no CSS auto-placement can split the first row. */
 .as-partners-section .as-partners-grid{
   display:grid!important;
   width:100%!important;
@@ -3149,28 +3149,31 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .as-partners-section .as-partner-card,
 .as-partners-section .as-partner-card:nth-child(4),
 .as-partners-section .as-partner-card:nth-child(5){
-  grid-column:span 2!important;
   width:100%!important;
   min-width:0!important;
   max-width:none!important;
+  height:260px!important;
+  min-height:260px!important;
+  max-height:260px!important;
   justify-self:stretch!important;
   margin:0!important;
   box-sizing:border-box!important;
 }
-.as-partners-section .as-partner-card:nth-child(4){grid-column:2/span 2!important}
-.as-partners-section .as-partner-card:nth-child(5){grid-column:4/span 2!important}
-/* Keep the requested 3 + 2 composition on desktop and tablet.
-   Switch to one column only on narrow phones. */
+.as-partners-section .as-partner-card:nth-child(1){grid-column:1/span 2!important;grid-row:1!important}
+.as-partners-section .as-partner-card:nth-child(2){grid-column:3/span 2!important;grid-row:1!important}
+.as-partners-section .as-partner-card:nth-child(3){grid-column:5/span 2!important;grid-row:1!important}
+.as-partners-section .as-partner-card:nth-child(4){grid-column:2/span 2!important;grid-row:2!important}
+.as-partners-section .as-partner-card:nth-child(5){grid-column:4/span 2!important;grid-row:2!important}
 @media(max-width:560px){
-  .as-partners-section .as-partners-grid{grid-template-columns:minmax(0,1fr)!important;gap:36px!important}
+  .as-partners-section .as-partners-grid{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
   .as-partners-section .as-partner-card,
+  .as-partners-section .as-partner-card:nth-child(1),
+  .as-partners-section .as-partner-card:nth-child(2),
+  .as-partners-section .as-partner-card:nth-child(3),
   .as-partners-section .as-partner-card:nth-child(4),
-  .as-partners-section .as-partner-card:nth-child(5),
-  .as-partners-section .as-partner-card:last-child{
-    grid-column:1!important;
-    width:100%!important;
-    max-width:100%!important;
-    justify-self:stretch!important;
+  .as-partners-section .as-partner-card:nth-child(5){
+    grid-column:1!important;grid-row:auto!important;
+    width:100%!important;max-width:100%!important;
   }
 }
 </style>
