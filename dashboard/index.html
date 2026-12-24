@@ -1939,202 +1939,171 @@ footer .footer-copy .row{margin:0;}
     }
   }
 
-  // Dual-platform live detection: Twitch has priority for the player.
+  // Dual-platform live detection with automatic refresh and no stale LIVE cache.
   (async function(){
     const TWITCH_CHANNEL = 'adhemswag';
     const KICK_CHANNEL = 'adhemswag918';
     const twitchPlayer = 'https://player.twitch.tv/?channel=adhemswag&parent=adhemswag.github.io&parent=live.adhemswag.com&parent=adhemswag.com&parent=www.adhemswag.com&muted=true';
     const kickPlayer = 'https://player.kick.com/adhemswag918?autoplay=true&muted=true';
-
     const tag = document.getElementById('liveTag');
     const dot = document.getElementById('liveDot');
     const label = document.getElementById('liveText');
     const status = document.getElementById('statusText');
     const platform = document.getElementById('platformTag');
-    const player = document.getElementById('livePlayer');
+    const frame = document.getElementById('livePlayer');
     const offline = document.getElementById('streamOffline');
     const viewerCounts = document.getElementById('viewerCounts');
     const platformStatus = document.getElementById('platformStatus');
+    if(!tag||!dot||!label||!status||!platform||!frame||!offline)return;
+
+    let busy=false;
+    let lastPlatform='';
+    const withTimeout=(promise,ms,fallback)=>Promise.race([
+      promise,
+      new Promise(resolve=>window.setTimeout(()=>resolve(fallback),ms))
+    ]);
 
     async function getTwitch(){
-      // Reuse a very short per-tab status cache to avoid repeated Supabase
-      // invocations on rapid reloads, without hiding a stream transition for long.
-      const statusCacheKey = 'adhemswag_twitch_status_cache_v1';
-      const statusCacheTtl = 300000;
+      let workerLive=null;
       try{
-        const cached = JSON.parse(sessionStorage.getItem(statusCacheKey) || 'null');
-        if(cached && typeof cached.live === 'boolean' &&
-           Date.now() - Number(cached.checkedAt) >= 0 &&
-           Date.now() - Number(cached.checkedAt) < statusCacheTtl){
-          return {live:cached.live, viewers:cached.viewers ?? null};
-        }
-      }catch(_){}
-      const remember = result => {
-        try{
-          sessionStorage.setItem(statusCacheKey, JSON.stringify({
-            live:!!result.live, viewers:result.viewers ?? null, checkedAt:Date.now()
-          }));
-        }catch(_){}
-        return result;
-      };
-      // Use the site's Twitch Helix-backed status endpoint first.
-      try{
-        const response = await fetch('https://adhemswag-live-status-cache.adhemzino.workers.dev/', {
-          method:'GET',
-          cache:'no-store'
+        const response=await fetch('https://adhemswag-live-status-cache.adhemzino.workers.dev/?_='+Date.now(),{
+          method:'GET',cache:'no-store',headers:{'Cache-Control':'no-cache'}
         });
         if(response.ok){
-          const data = await response.json();
-          if(data.live === true){
-            let viewers = null;
-            try{
-              const raw = await fetch('https://decapi.me/twitch/viewercount/' + TWITCH_CHANNEL, {cache:'no-store'}).then(r=>r.text());
-              const n = parseInt(raw,10);
-              if(!Number.isNaN(n)) viewers=n;
-            }catch(_){}
-            return remember({live:true, viewers});
-          }
-          // Confirm OFFLINE through the independent Twitch uptime fallback below.
+          const data=await response.json();
+          if(typeof data.live==='boolean')workerLive=data.live;
         }
       }catch(_){}
+
+      // DecAPI uptime is checked on every refresh and overrides a stale worker LIVE.
       try{
-        const response = await fetch('https://decapi.me/twitch/uptime/' + TWITCH_CHANNEL, {cache:'no-store'});
-        if(!response.ok) throw new Error('Twitch uptime unavailable');
-        const uptime = (await response.text()).trim();
-        if(!uptime || /offline|error|not found|invalid|unknown/i.test(uptime))
-          return remember({live:false, viewers:null});
-        let viewers = null;
+        const response=await fetch('https://decapi.me/twitch/uptime/'+TWITCH_CHANNEL+'?_='+Date.now(),{
+          cache:'no-store',headers:{'Cache-Control':'no-cache'}
+        });
+        if(response.ok){
+          const uptime=(await response.text()).trim();
+          if(!uptime||/offline|error|not found|invalid|unknown/i.test(uptime))
+            return {live:false,viewers:null};
+          let viewers=null;
+          try{
+            const raw=await fetch('https://decapi.me/twitch/viewercount/'+TWITCH_CHANNEL+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text());
+            const n=parseInt(raw,10);
+            if(!Number.isNaN(n))viewers=n;
+          }catch(_){}
+          return {live:true,viewers};
+        }
+      }catch(_){}
+
+      if(workerLive===true){
+        let viewers=null;
         try{
-          const raw = await fetch('https://decapi.me/twitch/viewercount/' + TWITCH_CHANNEL, {cache:'no-store'}).then(r=>r.text());
-          const n = parseInt(raw,10);
-          if(!Number.isNaN(n)) viewers=n;
+          const raw=await fetch('https://decapi.me/twitch/viewercount/'+TWITCH_CHANNEL+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text());
+          const n=parseInt(raw,10);
+          if(!Number.isNaN(n))viewers=n;
         }catch(_){}
-        return remember({live:true, viewers});
-      }catch(e){
-        // Do not cache UNKNOWN/network failures as OFFLINE.
-        return {live:false, viewers:null, error:true};
+        return {live:true,viewers};
       }
+      if(workerLive===false)return {live:false,viewers:null};
+      return {live:false,viewers:null,error:true};
     }
 
     async function getKick(){
       try{
-        const data = await fetch('https://kick.com/api/v2/channels/' + KICK_CHANNEL, {cache:'no-store'}).then(r=>{
-          if(!r.ok) throw new Error('Kick status unavailable');
+        const data=await fetch('https://kick.com/api/v2/channels/'+KICK_CHANNEL+'?_='+Date.now(),{
+          cache:'no-store',headers:{'Cache-Control':'no-cache'}
+        }).then(r=>{
+          if(!r.ok)throw new Error('Kick status unavailable');
           return r.json();
         });
-        const live = !!data.livestream;
-        const viewers = live && Number.isFinite(Number(data.livestream.viewer_count))
-          ? Number(data.livestream.viewer_count) : null;
-        return {live, viewers};
-      }catch(e){ return {live:false, viewers:null, error:true}; }
+        const live=!!data.livestream;
+        const viewers=live&&Number.isFinite(Number(data.livestream.viewer_count))
+          ?Number(data.livestream.viewer_count):null;
+        return {live,viewers};
+      }catch(_){return {live:false,viewers:null,error:true};}
     }
 
-    // Never let a slow Twitch/Kick endpoint hold the dashboard status indefinitely.
-    const withTimeout = (promise, ms, fallback) => Promise.race([
-      promise,
-      new Promise(resolve => window.setTimeout(() => resolve(fallback), ms))
-    ]);
-    const [twitch, kick] = await Promise.all([
-      withTimeout(getTwitch(), 8000, {live:false, viewers:null, error:true, timeout:true}),
-      withTimeout(getKick(), 6000, {live:false, viewers:null, error:true, timeout:true})
-    ]);
-    // Keep a recently confirmed LIVE state during temporary API failures.
-    // An unavailable endpoint is UNKNOWN, never proof that the channel is OFFLINE.
-    const liveCacheKey = 'adhemswag_home_live_status_v1';
-    const hasStatusError = !!(twitch.error || kick.error || twitch.timeout || kick.timeout);
-    let cachedLive = null;
-    try {
-      const rawCache = sessionStorage.getItem(liveCacheKey);
-      if (rawCache) {
-        const parsed = JSON.parse(rawCache);
-        if (parsed && Date.now() - Number(parsed.checkedAt) <= 180000 &&
-            ['TWITCH','KICK'].includes(parsed.platform)) cachedLive = parsed;
+    function render(selected,twitch,kick){
+      const activePlayer=document.getElementById('adhemTwitchPlaybackPlayer')||frame;
+      const bothLive=twitch.live&&kick.live;
+      const viewerLabel=(name,value,cls)=>'<span class="'+cls+'">'+name+' '+(value==null?'—':value.toLocaleString())+' viewers</span>';
+      if(selected==='TWITCH'||selected==='KICK'){
+        const target=selected==='TWITCH'?twitchPlayer:kickPlayer;
+        if(activePlayer===frame){
+          if(frame.getAttribute('src')!==target)frame.src=target;
+          frame.style.display='block';
+        }else{
+          activePlayer.style.display='block';
+        }
+        offline.hidden=true;
+        tag.classList.remove('offline');
+        dot.classList.remove('offline');
+        label.textContent='LIVE NOW';
+        status.textContent='LIVE';
+        status.classList.add('status-live');
+        platform.innerHTML=selected==='TWITCH'
+          ?(bothLive?'<span class="live-platform-twitch">TWITCH</span><span class="live-platform-separator">·</span><span style="color:#53FC18">KICK</span>':'<span class="live-platform-twitch">TWITCH</span>')
+          :'<span style="color:#53FC18">KICK</span>';
+        const counts=selected==='TWITCH'
+          ?viewerLabel('TWITCH',twitch.viewers,'viewer-platform viewer-twitch')+(kick.live?'<span class="viewer-separator">·</span>'+viewerLabel('KICK',kick.viewers,'viewer-platform viewer-kick'):'')
+          :viewerLabel('KICK',kick.viewers,'viewer-platform viewer-kick');
+        platformStatus.innerHTML=counts;
+        viewerCounts.hidden=true;
+        viewerCounts.textContent='';
+        lastPlatform=selected;
+        return;
       }
-    } catch (_) {}
 
-    if (twitch.live || kick.live) {
-      const confirmedPlatform = twitch.live ? 'TWITCH' : 'KICK';
-      try {
-        sessionStorage.setItem(liveCacheKey, JSON.stringify({
-          platform: confirmedPlatform, checkedAt: Date.now(),
-          twitchViewers: twitch.viewers ?? null, kickViewers: kick.viewers ?? null
-        }));
-      } catch (_) {}
-    } else if (!hasStatusError) {
-      // Both providers answered successfully and confirmed offline.
-      try { sessionStorage.removeItem(liveCacheKey); } catch (_) {}
-    } else if (cachedLive) {
-      if (cachedLive.platform === 'TWITCH') {
-        twitch.live = true;
-        if (twitch.viewers == null) twitch.viewers = cachedLive.twitchViewers;
-      } else {
-        kick.live = true;
-        if (kick.viewers == null) kick.viewers = cachedLive.kickViewers;
+      // A failed provider check is UNKNOWN, never a reason to keep showing LIVE.
+      const active= document.getElementById('adhemTwitchPlaybackPlayer')||frame;
+      active.style.display='none';
+      offline.hidden=false;
+      tag.classList.add('offline');
+      dot.classList.add('offline');
+      status.classList.remove('status-live');
+      platform.textContent='';
+      platformStatus.textContent='';
+      viewerCounts.hidden=true;
+      viewerCounts.textContent='';
+      if(selected==='CHECKING'){
+        offline.querySelector('strong').textContent='CHECKING…';
+        offline.querySelector('span').textContent='Stream status temporarily unavailable. Checking again automatically.';
+        label.textContent='CHECKING…';
+        status.textContent='CHECKING…';
+      }else{
+        offline.querySelector('strong').textContent='OFFLINE';
+        offline.querySelector('span').textContent='Twitch and Kick are currently offline.';
+        label.textContent='OFFLINE';
+        status.textContent='OFFLINE';
       }
+      lastPlatform=selected;
     }
 
-    const bothLive = twitch.live && kick.live;
-    const selected = twitch.live ? 'TWITCH' : (kick.live ? 'KICK' : (hasStatusError ? 'CHECKING' : 'OFFLINE'));
-
-    const viewerLabel = (name, value, cls) => '<span class="'+cls+'">'+name+' '+(value == null ? '—' : value.toLocaleString())+' viewers</span>';
-
-    if(selected === 'TWITCH'){
-      player.src = twitchPlayer;
-      player.style.display = 'block';
-      offline.hidden = true;
-      tag.classList.remove('offline'); dot.classList.remove('offline');
-      label.textContent = 'LIVE NOW';
-      status.textContent = 'LIVE';
-      status.classList.add('status-live');
-      platform.innerHTML = bothLive
-        ? '<span class="live-platform-twitch">TWITCH</span><span class="live-platform-separator">·</span><span style="color:#53FC18">KICK</span>'
-        : '<span class="live-platform-twitch">TWITCH</span>';
-      platformStatus.innerHTML = viewerLabel('TWITCH', twitch.viewers, 'viewer-platform viewer-twitch') +
-        (kick.live ? '<span class="viewer-separator">·</span>' + viewerLabel('KICK', kick.viewers, 'viewer-platform viewer-kick') : '');
-      viewerCounts.hidden = true;
-      viewerCounts.textContent = '';
-    }else if(selected === 'KICK'){
-      player.src = kickPlayer;
-      player.style.display = 'block';
-      offline.hidden = true;
-      tag.classList.remove('offline'); dot.classList.remove('offline');
-      label.textContent = 'LIVE NOW';
-      status.textContent = 'LIVE';
-      status.classList.add('status-live');
-      platform.innerHTML = '<span style="color:#53FC18">KICK</span>';
-      platformStatus.innerHTML = viewerLabel('KICK', kick.viewers, 'viewer-platform viewer-kick');
-      viewerCounts.hidden = true;
-      viewerCounts.textContent = '';
-    }else if(selected === 'CHECKING'){
-      // Keep the player hidden, but do not show a false OFFLINE label.
-      player.style.display = 'none';
-      offline.hidden = false;
-      offline.querySelector('strong').textContent = 'CHECKING…';
-      offline.querySelector('span').textContent = 'Verifying Twitch and Kick stream status.';
-      tag.classList.add('offline'); dot.classList.add('offline');
-      label.textContent = 'CHECKING…';
-      status.textContent = 'CHECKING…';
-      status.classList.remove('status-live');
-      platform.textContent = '';
-      platformStatus.textContent = '';
-      viewerCounts.hidden = true;
-      viewerCounts.textContent = '';
-    }else{
-      player.style.display = 'none';
-      offline.hidden = false;
-      offline.querySelector('strong').textContent = 'OFFLINE';
-      offline.querySelector('span').textContent = 'Twitch and Kick are currently offline.';
-      tag.classList.add('offline'); dot.classList.add('offline');
-      label.textContent = 'OFFLINE';
-      status.textContent = 'OFFLINE';
-      status.classList.remove('status-live');
-      platform.textContent = '';
-      platformStatus.textContent = '';
-      viewerCounts.hidden = true;
-      viewerCounts.textContent = '';
+    async function refreshStatus(){
+      if(busy||document.visibilityState==='hidden')return;
+      busy=true;
+      try{
+        const [twitch,kick]=await Promise.all([
+          withTimeout(getTwitch(),9000,{live:false,viewers:null,error:true,timeout:true}),
+          withTimeout(getKick(),7000,{live:false,viewers:null,error:true,timeout:true})
+        ]);
+        const hasError=!!(twitch.error||kick.error||twitch.timeout||kick.timeout);
+        const selected=twitch.live?'TWITCH':(kick.live?'KICK':(hasError?'CHECKING':'OFFLINE'));
+        render(selected,twitch,kick);
+      }catch(error){
+        console.warn('[AdhemSwag] Live status refresh failed:',error);
+        render('CHECKING',{live:false},{live:false});
+      }finally{busy=false;}
     }
-  })();
-</script>
+
+    await refreshStatus();
+    // Refresh while the dashboard remains open; do not rely on a manual page reload.
+    window.setInterval(refreshStatus,30000);
+    document.addEventListener('visibilitychange',()=>{
+      if(document.visibilityState==='visible')refreshStatus();
+    });
+    window.addEventListener('focus',refreshStatus);
+    window.addEventListener('pageshow',refreshStatus);
+  })();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/auth.js"></script>
 <script id="adhem-pickem-admin-oauth-return-v1">
