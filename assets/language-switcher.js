@@ -1236,13 +1236,9 @@
     `;
     document.head.appendChild(rtlLayoutStyle);
     document.body.appendChild(wrap);
-    const topbar = document.querySelector('.adhem-topbar');
-    const account = topbar?.querySelector('.adhem-account, [data-account-menu], .adhem-topbar-account');
-    if (topbar) {
-      if (account) topbar.insertBefore(wrap, account);
-      else topbar.appendChild(wrap);
-      wrap.classList.add('adhem-language-in-topbar');
-    }
+    // Keep the language control attached directly to body and fixed to the viewport.
+    // Moving it into the topbar made it inherit header clipping/overflow and hide on some layouts.
+    wrap.classList.remove('adhem-language-in-topbar');
     const options = [...wrap.querySelectorAll('[data-language]')];
     function syncLanguageButtons() {
       const selected = getLang();
