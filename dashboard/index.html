@@ -1317,6 +1317,64 @@ footer .footer-copy .row{margin:0;}
 }
 </style>
 
+
+<style id="adhemswag-homepage-layout-polish-v2">
+/* Final responsive consistency pass — visual layout only; no stream/reward logic changed. */
+#home{width:100%!important;max-width:1360px!important;margin-inline:auto!important;box-sizing:border-box!important}
+#home .hero-grid{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:stretch!important;gap:clamp(22px,3vw,40px)!important}
+#home .hero-grid>div{min-width:0!important;width:100%!important}
+#home .hero-grid>div:first-child,#home .hero-grid>div:last-child{display:flex;flex-direction:column;min-width:0}
+#home .stream-card{width:100%!important;min-width:0!important;display:flex;flex-direction:column;border-radius:12px;overflow:hidden}
+#home .stream-body{width:100%!important;height:auto!important;aspect-ratio:16/9!important;min-height:220px!important;max-height:380px!important;flex:0 0 auto}
+#home .stream-body iframe,#home .stream-body video,#home .stream-body>div{max-width:100%!important}
+#home .follow-sub-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:10px!important;width:100%!important}
+#home .follow-sub-row>a{width:100%!important;min-width:0!important;min-height:46px!important;margin:0!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;white-space:normal!important;line-height:1.25!important;padding:10px 12px!important}
+#home .mission-home-card,#home .redeem-live-card{width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;border-radius:12px!important}
+#home .mission-home-card{gap:18px!important}
+#home .redeem-live-grid{min-width:0!important;align-items:center!important;gap:20px!important}
+#home .home-goal-skins-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:20px!important;width:100%!important;min-width:0!important}
+#home .home-goal-skins-column{display:flex!important;flex-direction:column!important;min-width:0!important;width:100%!important}
+#home .home-goal-column #adhemSkinGoal,#home .home-cs2-column .as-skins-promo{width:100%!important;max-width:none!important;min-width:0!important;height:100%!important;box-sizing:border-box!important;margin:0!important}
+#home .as-pickem-promo{width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;border-radius:12px!important}
+#home .as-socials-grid,#home .as-partners-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important;align-items:stretch!important;gap:14px!important}
+#home .as-social-card,#home .as-partner-card{width:100%!important;min-width:0!important;height:100%!important;min-height:112px!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;justify-content:center!important}
+#home .as-social-card img,#home .as-partner-card img{max-width:100%!important;object-fit:contain!important}
+@media(max-width:1024px){
+ #home .hero-grid{gap:22px!important}
+ #home .home-goal-skins-grid{gap:16px!important}
+ #home .as-socials-grid,#home .as-partners-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))!important}
+}
+@media(max-width:880px){
+ #home .hero-grid{grid-template-columns:minmax(0,1fr)!important;gap:24px!important}
+ #home .hero-grid>div:last-child{order:0}
+ #home .hero-grid>div:first-child{order:1}
+ #home .stream-body{min-height:200px!important}
+}
+@media(max-width:760px){
+ #home .home-goal-skins-grid{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
+ #home .home-goal-column #adhemSkinGoal,#home .home-cs2-column .as-skins-promo{height:auto!important}
+}
+@media(max-width:640px){
+ #home{padding:24px 14px 40px!important}
+ #home .hero-grid{gap:20px!important}
+ #home .stream-body{min-height:0!important;max-height:none!important}
+ #home .follow-sub-row{gap:8px!important}
+ #home .follow-sub-row>a{min-height:44px!important;padding:9px 7px!important;font-size:clamp(9px,2.7vw,11px)!important}
+ #home .mission-home-card{align-items:stretch!important;padding:16px!important}
+ #home .mission-home-card .btn{width:100%!important;justify-content:center!important;white-space:normal!important}
+ #home .redeem-live-card{padding:18px!important}
+ #home .redeem-live-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+ #home .redeem-live-ticket{width:100%!important;max-width:none!important}
+ #home .as-socials-grid,#home .as-partners-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ #home .as-social-card,#home .as-partner-card{min-height:100px!important;padding:14px 10px!important}
+}
+@media(max-width:380px){
+ #home{padding-inline:11px!important}
+ #home .as-socials-grid,#home .as-partners-grid{grid-template-columns:minmax(0,1fr)!important}
+ #home .follow-sub-row>a{font-size:9px!important;letter-spacing:0!important}
+}
+</style>
+
 </head>
 <body>
 
