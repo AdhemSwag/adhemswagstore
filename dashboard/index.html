@@ -1552,12 +1552,20 @@ footer .footer-copy .row{margin:0;}
           btn.setAttribute('aria-pressed',active?'true':'false');
         });
       }
+      // Capture the language click before account-menu handlers can swallow it.
       root.addEventListener('click',function(e){
         var btn=e.target.closest('[data-dashboard-lang]');
-        if(!btn) return;
-        try{localStorage.setItem(key,btn.getAttribute('data-dashboard-lang'))}catch(err){}
+        if(!btn || !root.contains(btn)) return;
+        e.preventDefault();
+        e.stopPropagation();
+        var selected=btn.getAttribute('data-dashboard-lang')==='dz'?'dz':'en';
+        try{localStorage.setItem(key,selected)}catch(err){}
+        // Apply immediately as well as persisting the choice across reloads.
+        document.documentElement.lang=selected==='dz'?'ar-DZ':'en';
+        document.documentElement.dir=selected==='dz'?'rtl':'ltr';
+        document.documentElement.classList.toggle('adhem-lang-dz',selected==='dz');
         window.location.reload();
-      });
+      },true);
       sync();
     })();
   </script>
