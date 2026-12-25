@@ -1188,25 +1188,26 @@
   }
   function placeSelectorInHeader() {
     const wrap = document.getElementById('adhemswag-language-switcher');
-    if (!wrap) return false;
-    const account = Array.from(document.querySelectorAll('button'))
-      .find(el => {
-        const t = (el.innerText || el.textContent || '').replace(/\\s+/g, ' ').toUpperCase();
-        return t.includes('FNC') && t.includes('LEVEL');
-      });
-    if (!account || !account.parentElement) return false;
-    const row = account.parentElement;
-    if (wrap.parentElement !== row || wrap.nextElementSibling !== account) row.insertBefore(wrap, account);
-    row.style.setProperty('display', 'flex', 'important');
-    row.style.setProperty('align-items', 'center', 'important');
-    row.style.setProperty('justify-content', 'flex-end', 'important');
-    row.style.setProperty('gap', '8px', 'important');
-    row.style.setProperty('flex-wrap', 'nowrap', 'important');
+    const account = document.querySelector('.adhem-topbar #adhemAccount, .adhem-topbar .adhem-account');
+    if (!wrap || !account) return false;
+    const topbar = account.closest('.adhem-topbar');
+    if (!topbar) return false;
+    let group = topbar.querySelector(':scope > .adhem-topbar-account-group');
+    if (!group) {
+      group = document.createElement('div');
+      group.className = 'adhem-topbar-account-group';
+      group.style.cssText = 'display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;flex:0 0 auto!important;flex-wrap:nowrap!important;margin-left:auto!important;position:relative!important;z-index:1002!important;';
+      topbar.insertBefore(group, account);
+      group.appendChild(account);
+    }
+    if (account.parentElement !== group) group.appendChild(account);
+    if (wrap.parentElement !== group) group.insertBefore(wrap, account);
     wrap.classList.add('adhem-language-in-topbar');
     for (const property of ['position','top','right','left','bottom','margin','transform']) wrap.style.removeProperty(property);
-    wrap.style.setProperty('position', 'relative', 'important');
-    wrap.style.setProperty('flex', '0 0 auto', 'important');
-    wrap.style.setProperty('z-index', '1002', 'important');
+    wrap.style.setProperty('position','relative','important');
+    wrap.style.setProperty('display','inline-flex','important');
+    wrap.style.setProperty('flex','0 0 auto','important');
+    wrap.style.setProperty('z-index','1003','important');
     return true;
   }
   function addSelector() {
