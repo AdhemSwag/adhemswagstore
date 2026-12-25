@@ -1,4 +1,4 @@
-/* AdhemSwag site language switcher: DZ default, EN optional. UI-only; no reward/auth logic. */
+/* AdhemSwag site language switcher: EN default, DZ optional. UI-only; no reward/auth logic. */
 (function () {
   'use strict';
   const KEY = 'adhemswag-language-v3';
@@ -995,7 +995,7 @@
   const labels = { en: 'EN', dz: 'DZ' };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function getLang() {
-    try { const v = localStorage.getItem(KEY); return ['en','dz'].includes(v) ? v : 'dz'; }
+    try { const v = localStorage.getItem(KEY); return ['en','dz'].includes(v) ? v : 'en'; }
     catch (_) { return 'dz'; }
   }
   const textNodeState = new WeakMap();
