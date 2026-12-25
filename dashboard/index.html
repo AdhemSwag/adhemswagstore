@@ -2027,6 +2027,28 @@ footer .footer-copy .row{margin:0;}
         }
       }catch(_){}
 
+      // Use the project's own Twitch Helix status endpoint as a direct fallback.
+      // The worker/DecAPI can be unavailable even while Supabase confirms LIVE.
+      try{
+        const response=await fetch('https://lpmocfdfpebcaseffugg.supabase.co/functions/v1/twitch-live-status?_='+Date.now(),{
+          method:'GET',cache:'no-store',headers:{'apikey':'sb_publishable_vNkDqYd81b2krZAisUhb2g_c_uwyvRp','Cache-Control':'no-cache'}
+        });
+        if(response.ok){
+          const data=await response.json();
+          if(data.ok===true&&typeof data.live==='boolean'){
+            let viewers=null;
+            if(data.live){
+              try{
+                const raw=await fetch('https://decapi.me/twitch/viewercount/'+TWITCH_CHANNEL+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text());
+                const n=parseInt(raw,10);
+                if(!Number.isNaN(n))viewers=n;
+              }catch(_){}
+            }
+            return {live:data.live,viewers};
+          }
+        }
+      }catch(_){}
+
       // DecAPI uptime is checked on every refresh and overrides a stale worker LIVE.
       try{
         const response=await fetch('https://decapi.me/twitch/uptime/'+TWITCH_CHANNEL+'?_='+Date.now(),{
