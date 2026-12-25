@@ -1382,40 +1382,38 @@ footer .footer-copy .row{margin:0;}
 
 
 
-<style id="adhemswag-stream-frame-clean-corners">
-/* Clean, balanced cyan corner accents around the Twitch/VOD frame. */
+
+<style id="adhemswag-stream-frame-four-corners">
+/* Keep the original subtle glowing flash, repeated evenly at all four corners. */
 #home .stream-card{
   position:relative!important;
   isolation:isolate;
-  box-shadow:0 0 0 1px rgba(17,217,247,.24),0 0 16px rgba(17,217,247,.08);
-  animation:asFrameEdgeGlow 4s ease-in-out infinite;
+  box-shadow:0 0 0 1px rgba(17,217,247,.22),0 0 18px rgba(17,217,247,.10);
+  animation:asStreamFrameGlow 4.8s ease-in-out infinite;
 }
 #home .stream-card::after{
   content:"";
   position:absolute;
   inset:0;
-  z-index:20;
+  z-index:8;
   pointer-events:none;
   border-radius:inherit;
-  background-image:
-    linear-gradient(#55eaff,#55eaff),linear-gradient(#55eaff,#55eaff),
-    linear-gradient(#55eaff,#55eaff),linear-gradient(#55eaff,#55eaff),
-    linear-gradient(#55eaff,#55eaff),linear-gradient(#55eaff,#55eaff),
-    linear-gradient(#55eaff,#55eaff),linear-gradient(#55eaff,#55eaff);
-  background-repeat:no-repeat;
-  background-size:26px 2px,2px 26px,26px 2px,2px 26px,26px 2px,2px 26px,26px 2px,2px 26px;
-  background-position:left 8px top 8px,left 8px top 8px,right 8px top 8px,right 8px top 8px,left 8px bottom 8px,left 8px bottom 8px,right 8px bottom 8px,right 8px bottom 8px;
-  opacity:.75;
-  filter:drop-shadow(0 0 3px rgba(17,217,247,.65));
-  animation:asFrameCornerPulse 3.8s ease-in-out infinite;
+  background:
+    radial-gradient(circle,rgba(91,232,255,.98) 0 1.5px,rgba(17,217,247,.48) 2px,transparent 12px) left 9px top 9px/24px 24px no-repeat,
+    radial-gradient(circle,rgba(91,232,255,.98) 0 1.5px,rgba(17,217,247,.48) 2px,transparent 12px) right 9px top 9px/24px 24px no-repeat,
+    radial-gradient(circle,rgba(91,232,255,.98) 0 1.5px,rgba(17,217,247,.48) 2px,transparent 12px) left 9px bottom 9px/24px 24px no-repeat,
+    radial-gradient(circle,rgba(91,232,255,.98) 0 1.5px,rgba(17,217,247,.48) 2px,transparent 12px) right 9px bottom 9px/24px 24px no-repeat;
+  opacity:.72;
+  animation:asStreamCornerFlash 3.2s ease-in-out infinite;
 }
-@keyframes asFrameEdgeGlow{
-  0%,100%{box-shadow:0 0 0 1px rgba(17,217,247,.18),0 0 12px rgba(17,217,247,.06)}
-  50%{box-shadow:0 0 0 1px rgba(17,217,247,.38),0 0 19px rgba(17,217,247,.13)}
+@keyframes asStreamFrameGlow{
+  0%,100%{box-shadow:0 0 0 1px rgba(17,217,247,.20),0 0 14px rgba(17,217,247,.08),inset 0 0 0 1px rgba(17,217,247,.04)}
+  50%{box-shadow:0 0 0 1px rgba(17,217,247,.55),0 0 26px rgba(17,217,247,.22),inset 0 0 14px rgba(17,217,247,.06)}
 }
-@keyframes asFrameCornerPulse{
-  0%,100%{opacity:.48}
-  50%{opacity:.95}
+@keyframes asStreamCornerFlash{
+  0%,100%{opacity:.48;filter:brightness(.9)}
+  45%{opacity:1;filter:brightness(1.35)}
+  60%{opacity:.72;filter:brightness(1.05)}
 }
 @media(prefers-reduced-motion:reduce){
   #home .stream-card,#home .stream-card::after{animation:none!important}
