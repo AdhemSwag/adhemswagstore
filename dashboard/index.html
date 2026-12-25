@@ -1437,12 +1437,8 @@ footer .footer-copy .row{margin:0;}
         e.preventDefault();
         e.stopPropagation();
         var selected=btn.getAttribute('data-dashboard-lang')==='dz'?'dz':'en';
-        try{localStorage.setItem(key,selected)}catch(err){}
-        // Apply immediately as well as persisting the choice across reloads.
-        document.documentElement.lang=selected==='dz'?'ar-DZ':'en';
-        document.documentElement.dir=selected==='dz'?'rtl':'ltr';
-        document.documentElement.classList.toggle('adhem-lang-dz',selected==='dz');
-        window.location.reload();
+        if(window.AdhemSwagSetLanguage){window.AdhemSwagSetLanguage(selected);}
+        else{try{localStorage.setItem(key,selected)}catch(err){}window.location.reload();}
       },true);
       sync();
     })();
@@ -2831,7 +2827,7 @@ footer .footer-copy .row{margin:0;}
 
 
 
-<script src="/assets/language-switcher.js?v=41" defer></script>
+<script src="/assets/language-switcher.js?v=42" defer></script>
 
 </body>
 </html>
