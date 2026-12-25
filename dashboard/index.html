@@ -1546,13 +1546,13 @@ footer .footer-copy .row{margin:0;}
       <div class="stream-card bracket">
         <span class="bc-tr"></span><span class="bc-bl"></span>
         <div class="stream-top">
-          <div class="live-tag offline" id="liveTag"><span class="live-dot offline" id="liveDot"></span> <span id="liveText">OFFLINE</span></div>
-          <div class="platform-tag" id="platformTag"></div>
+          <div class="live-tag" id="liveTag"><span class="live-dot" id="liveDot"></span> <span id="liveText">TWITCH PLAYER</span></div>
+          <div class="platform-tag" id="platformTag">TWITCH</div>
         </div>
         <div class="stream-body" id="streamBody">
           <iframe
             id="livePlayer"
-            src=""
+            src="https://player.twitch.tv/?channel=adhemswag&parent=adhemswag.github.io&parent=live.adhemswag.com&parent=adhemswag.com&parent=www.adhemswag.com&muted=true"
             title="AdhemSwag live stream"
             frameborder="0"
             allow="autoplay; fullscreen"
@@ -1560,7 +1560,7 @@ footer .footer-copy .row{margin:0;}
             scrolling="no"
             style="width:100%; height:100%; position:absolute; inset:0;">
           </iframe>
-          <div class="stream-offline" id="streamOffline">
+          <div class="stream-offline" id="streamOffline" hidden>
             <div class="stream-offline-icon">ADHEMSWAG · LIVE CHANNEL</div>
             <strong>OFFLINE</strong>
             <span>AdhemSwag is currently offline. Catch up on the latest streams or visit the Twitch channel.</span>
@@ -1571,7 +1571,7 @@ footer .footer-copy .row{margin:0;}
           </div>
         </div>
         <div class="stream-foot">
-          <span>STATUS <b id="statusText">OFFLINE</b></span>
+          <span>STATUS <b id="statusText">PLAYER</b></span>
           <span id="platformStatus" class="platform-status"></span>
           <span id="viewerCounts" class="viewer-counts" hidden></span>
         </div>
@@ -2076,11 +2076,27 @@ footer .footer-copy .row{margin:0;}
       const message=offline.querySelector('span');
       const actions=offline.querySelector('.stream-offline-actions');
       if(selected==='UNAVAILABLE'){
-        heading.textContent='STATUS UNAVAILABLE';
-        message.textContent='We could not confirm the live status right now. You can still open Twitch or watch recent VODs.';
-        label.textContent='STATUS UNAVAILABLE';
-        status.textContent='UNAVAILABLE';
-        if(actions)actions.hidden=false;
+        // Keep the Twitch embed visible when status APIs fail. The player itself
+        // can still play the live stream, avoiding a false OFFLINE/blank screen.
+        if(active===frame){
+          const target='https://player.twitch.tv/?channel=adhemswag&parent=adhemswag.github.io&parent=live.adhemswag.com&parent=adhemswag.com&parent=www.adhemswag.com&muted=true';
+          if(frame.getAttribute('src')!==target)frame.src=target;
+          frame.style.display='block';
+        }else{
+          active.style.display='block';
+        }
+        offline.hidden=true;
+        tag.classList.remove('offline');
+        dot.classList.remove('offline');
+        label.textContent='TWITCH PLAYER';
+        status.textContent='PLAYER ACTIVE';
+        status.classList.remove('status-live');
+        platform.textContent='TWITCH';
+        platformStatus.textContent='LIVE STATUS TEMPORARILY UNAVAILABLE';
+        viewerCounts.hidden=true;
+        viewerCounts.textContent='';
+        lastPlatform=selected;
+        return;
       }else{
         heading.textContent='OFFLINE';
         message.textContent='AdhemSwag is currently offline. Catch up on the latest streams or visit the Twitch channel.';
