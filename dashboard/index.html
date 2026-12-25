@@ -3281,7 +3281,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   if(document.getElementById('adhemswag-language-switcher')||document.getElementById('adhemswag-language-fallback'))return;
   var box=document.createElement('div');box.id='adhemswag-language-fallback';box.setAttribute('aria-label','Language selector');
   box.innerHTML='<button type="button" data-lang="en">EN</button><button type="button" data-lang="dz">DZ</button>';
-  var current='dz';try{current=localStorage.getItem('adhemswag-language-v3')||'dz'}catch(e){}
+  var current='en';try{current=localStorage.getItem('adhemswag-language-v3')||'en'}catch(e){}
   box.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===current));b.addEventListener('click',function(){try{localStorage.setItem('adhemswag-language-v3',b.dataset.lang)}catch(e){};location.reload()})});
   document.body.appendChild(box);
  }
