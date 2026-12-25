@@ -1546,7 +1546,7 @@ footer .footer-copy .row{margin:0;}
       <div class="stream-card bracket">
         <span class="bc-tr"></span><span class="bc-bl"></span>
         <div class="stream-top">
-          <div class="live-tag" id="liveTag"><span class="live-dot" id="liveDot"></span> <span id="liveText">TWITCH PLAYER</span></div>
+          <div class="live-tag" id="liveTag"><span class="live-dot" id="liveDot"></span> <span id="liveText">CONNECTING…</span></div>
           <div class="platform-tag" id="platformTag">TWITCH</div>
         </div>
         <div class="stream-body" id="streamBody">
@@ -1571,7 +1571,7 @@ footer .footer-copy .row{margin:0;}
           </div>
         </div>
         <div class="stream-foot">
-          <span>STATUS <b id="statusText">PLAYER</b></span>
+          <span>STATUS <b id="statusText">CONNECTING…</b></span>
           <span id="platformStatus" class="platform-status"></span>
           <span id="viewerCounts" class="viewer-counts" hidden></span>
         </div>
@@ -2088,8 +2088,8 @@ footer .footer-copy .row{margin:0;}
         offline.hidden=true;
         tag.classList.remove('offline');
         dot.classList.remove('offline');
-        label.textContent='TWITCH PLAYER';
-        status.textContent='PLAYER ACTIVE';
+        label.textContent='STATUS UNAVAILABLE';
+        status.textContent='UNAVAILABLE';
         status.classList.remove('status-live');
         platform.textContent='TWITCH';
         platformStatus.textContent='LIVE STATUS TEMPORARILY UNAVAILABLE';
