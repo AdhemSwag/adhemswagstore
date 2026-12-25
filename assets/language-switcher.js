@@ -1054,6 +1054,18 @@
     const select = document.querySelector('#adhemswag-language-switcher select');
     if (select) select.value = lang;
   }
+
+  // Public bridge for page-specific language buttons; keep one translation engine.
+  window.AdhemSwagSetLanguage = function(lang) {
+    if (!['en','dz'].includes(lang)) return;
+    try { localStorage.setItem(KEY, lang); } catch (_) {}
+    apply(lang);
+    document.querySelectorAll('#adhemswag-language-switcher [data-language]').forEach(button => {
+      const active = button.dataset.language === lang;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  };
   function ensureDarijaInterfaceStyles() {
     if (document.getElementById('adhem-dz-interface-styles')) return;
     const style = document.createElement('style');
