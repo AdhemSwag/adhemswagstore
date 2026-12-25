@@ -996,7 +996,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function getLang() {
     try { const v = localStorage.getItem(KEY); return ['en','dz'].includes(v) ? v : 'en'; }
-    catch (_) { return 'dz'; }
+    catch (_) { return 'en'; }
   }
   const textNodeState = new WeakMap();
   function translateTextNode(node, lang) {
@@ -1033,7 +1033,7 @@
     }
   }
   function apply(lang) {
-    if (!['en','dz'].includes(lang)) lang = 'dz';
+    if (!['en','dz'].includes(lang)) lang = 'en';
     document.documentElement.lang = lang === 'dz' ? 'ar-DZ' : lang;
     document.documentElement.dir = lang === 'dz' ? 'rtl' : 'ltr';
     document.documentElement.classList.toggle('adhem-lang-dz', lang === 'dz');
@@ -1193,7 +1193,7 @@
     wrap.setAttribute('data-no-translate','');
     wrap.innerHTML = '<span class="adhem-language-label">LANG</span><div class="adhem-language-options" role="group" aria-label="Choose language"><button type="button" class="adhem-language-option" data-language="en" aria-pressed="false">EN</button><button type="button" class="adhem-language-option" data-language="dz" aria-pressed="false">DZ</button></div>';
     const style = document.createElement('style');
-    style.textContent = '#adhemswag-language-switcher{position:fixed!important;top:12px!important;right:12px!important;left:auto!important;z-index:2147483647!important;display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;align-items:center;gap:5px;padding:4px 5px;background:rgba(5,10,14,.96);border:1px solid rgba(17,217,247,.28);border-radius:11px;box-shadow:0 4px 16px rgba(0,0,0,.28);font:700 10px/1.2 Inter,Arial,sans-serif;color:#11d9f7;flex:none}#adhemswag-language-switcher .adhem-language-label{font:700 8px/1 JetBrains Mono,monospace;letter-spacing:.08em;color:#82949b;padding:0 3px}#adhemswag-language-switcher .adhem-language-options{display:flex;align-items:center;gap:3px;padding:2px;background:rgba(0,0,0,.35);border-radius:8px}#adhemswag-language-switcher .adhem-language-option{appearance:none;min-width:32px;height:27px;padding:0 9px;border:1px solid transparent;border-radius:6px;background:transparent;color:#a8b5bb;font:800 10px/1 Inter,Arial,sans-serif;letter-spacing:.04em;cursor:pointer;transition:background .16s,border-color .16s,color .16s,box-shadow .16s}#adhemswag-language-switcher .adhem-language-option:hover{color:#eafcff;border-color:rgba(17,217,247,.24)}#adhemswag-language-switcher .adhem-language-option.is-active{background:#11d9f7;border-color:#11d9f7;color:#031317;box-shadow:0 2px 9px rgba(17,217,247,.18)}#adhemswag-language-switcher .adhem-language-option:focus-visible{outline:2px solid #11d9f7;outline-offset:2px}html.adhem-lang-dz #adhemswag-language-switcher{direction:ltr}#adhemswag-language-switcher.adhem-language-in-topbar{position:relative!important;top:auto!important;right:auto!important;left:auto!important;margin-left:auto!important;margin-right:8px!important;flex:none!important;box-shadow:none!important;backdrop-filter:none!important}#adhemswag-language-switcher.adhem-language-in-topbar + .adhem-account{margin-left:8px!important}@media(max-width:700px){#adhemswag-language-switcher{top:10px!important;right:8px!important;left:auto!important;padding:3px 4px;gap:2px}#adhemswag-language-switcher .adhem-language-label{display:none!important}#adhemswag-language-switcher .adhem-language-option{min-width:29px;height:25px;padding:0 7px}#adhemswag-language-switcher.adhem-language-in-topbar{margin-right:6px!important;padding:3px!important}}';
+    style.textContent = '#adhemswag-language-switcher{position:relative!important;top:auto!important;right:auto!important;left:auto!important;z-index:1002!important;display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;align-items:center;gap:5px;padding:4px 5px;background:rgba(5,10,14,.96);border:1px solid rgba(17,217,247,.28);border-radius:11px;box-shadow:0 4px 16px rgba(0,0,0,.28);font:700 10px/1.2 Inter,Arial,sans-serif;color:#11d9f7;flex:none}#adhemswag-language-switcher .adhem-language-label{font:700 8px/1 JetBrains Mono,monospace;letter-spacing:.08em;color:#82949b;padding:0 3px}#adhemswag-language-switcher .adhem-language-options{display:flex;align-items:center;gap:3px;padding:2px;background:rgba(0,0,0,.35);border-radius:8px}#adhemswag-language-switcher .adhem-language-option{appearance:none;min-width:32px;height:27px;padding:0 9px;border:1px solid transparent;border-radius:6px;background:transparent;color:#a8b5bb;font:800 10px/1 Inter,Arial,sans-serif;letter-spacing:.04em;cursor:pointer;transition:background .16s,border-color .16s,color .16s,box-shadow .16s}#adhemswag-language-switcher .adhem-language-option:hover{color:#eafcff;border-color:rgba(17,217,247,.24)}#adhemswag-language-switcher .adhem-language-option.is-active{background:#11d9f7;border-color:#11d9f7;color:#031317;box-shadow:0 2px 9px rgba(17,217,247,.18)}#adhemswag-language-switcher .adhem-language-option:focus-visible{outline:2px solid #11d9f7;outline-offset:2px}html.adhem-lang-dz #adhemswag-language-switcher{direction:ltr}#adhemswag-language-switcher.adhem-language-in-topbar{position:relative!important;top:auto!important;right:auto!important;left:auto!important;margin-left:auto!important;margin-right:8px!important;flex:none!important;box-shadow:none!important;backdrop-filter:none!important}#adhemswag-language-switcher.adhem-language-in-topbar + .adhem-account{margin-left:8px!important}@media(max-width:700px){#adhemswag-language-switcher{top:auto!important;right:auto!important;left:auto!important;padding:3px 4px;gap:2px}#adhemswag-language-switcher .adhem-language-label{display:none!important}#adhemswag-language-switcher .adhem-language-option{min-width:29px;height:25px;padding:0 7px}#adhemswag-language-switcher.adhem-language-in-topbar{margin-right:6px!important;padding:3px!important}}';
     style.textContent += 'html.adhem-lang-dz #adhemswag-language-switcher.adhem-language-in-topbar{position:relative!important;left:auto!important;right:auto!important;margin-left:8px!important;margin-right:0!important} html.adhem-lang-dz #adhemswag-language-switcher:not(.adhem-language-in-topbar){left:auto!important;right:14px!important} @media(max-width:700px){html.adhem-lang-dz #adhemswag-language-switcher.adhem-language-in-topbar{left:auto!important;right:auto!important;margin-left:6px!important;margin-right:0!important} html.adhem-lang-dz #adhemswag-language-switcher:not(.adhem-language-in-topbar){left:auto!important;right:8px!important}}';
     document.head.appendChild(style);
     const rtlLayoutStyle = document.createElement('style');
@@ -1234,14 +1234,42 @@
       }
     `;
     document.head.appendChild(rtlLayoutStyle);
-    document.body.appendChild(wrap);
-    // Force the selector above page chrome on every template and viewport.
-    // Inline !important prevents page-specific header/sidebar CSS from hiding it.
-    wrap.classList.remove('adhem-language-in-topbar');
+    // Keep EN/DZ beside the Twitch/account action in the shared top header.
+    const account = document.querySelector('.adhem-topbar .adhem-account');
+    const twitchAction = document.querySelector('.adhem-topbar .adhem-twitch-connect');
+    const anchor = account || twitchAction;
+    if (anchor && anchor.parentElement) {
+      const parent = anchor.parentElement;
+      let actions = parent.querySelector(':scope > .adhem-topbar-actions');
+      if (!actions) {
+        actions = document.createElement('div');
+        actions.className = 'adhem-topbar-actions';
+        actions.style.cssText = 'display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;flex:none';
+        parent.insertBefore(actions, anchor);
+        actions.appendChild(anchor);
+      }
+      actions.insertBefore(wrap, actions.firstChild);
+      wrap.classList.add('adhem-language-in-topbar');
+    } else {
+      // Templates without a shared Twitch/account header keep a compact in-flow fallback.
+      const header = document.querySelector('header,.site-header,.main-header');
+      if (header) {
+        header.appendChild(wrap);
+        wrap.style.setProperty('position','relative','important');
+        wrap.style.setProperty('top','auto','important');
+        wrap.style.setProperty('right','auto','important');
+        wrap.style.setProperty('left','auto','important');
+      } else {
+        document.body.appendChild(wrap);
+        wrap.style.setProperty('position','relative','important');
+        wrap.style.setProperty('top','auto','important');
+        wrap.style.setProperty('right','auto','important');
+        wrap.style.setProperty('left','auto','important');
+      }
+    }
     for (const [property, value] of Object.entries({
-      position: 'fixed', top: '64px', right: '12px', left: 'auto',
       display: 'inline-flex', visibility: 'visible', opacity: '1',
-      pointerEvents: 'auto', zIndex: '2147483647'
+      pointerEvents: 'auto', zIndex: '1002'
     })) wrap.style.setProperty(property.replace(/[A-Z]/g, m => '-' + m.toLowerCase()), value, 'important');
     wrap.setAttribute('aria-label', 'Language selector');
     const options = [...wrap.querySelectorAll('[data-language]')];
