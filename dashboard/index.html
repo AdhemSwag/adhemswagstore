@@ -269,11 +269,15 @@
   @keyframes pulse{ 0%,100%{ opacity:1;} 50%{ opacity:0.35; } }
   .live-dot.offline{ background:var(--muted); box-shadow:none; animation:none; }
   .live-tag.offline{ color:var(--muted); }
-  .stream-offline{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(circle at center,rgba(17,217,247,.06),rgba(5,7,10,.98) 62%);text-align:center;font-family:'JetBrains Mono',monospace}
+  .stream-offline{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;box-sizing:border-box;background:radial-gradient(ellipse at 50% 35%,rgba(17,217,247,.15),rgba(8,13,19,.94) 58%,#05070a 100%);text-align:center;font-family:'JetBrains Mono',monospace}
   .stream-offline[hidden]{display:none!important;}
-  .stream-offline-icon{font-size:34px;color:#71858a}
-  .stream-offline strong{font-size:18px;letter-spacing:.18em;color:#eaf6f8}
-  .stream-offline span{font-size:10px;color:#71858a;letter-spacing:.04em}
+  .stream-offline-icon{font-size:13px;font-weight:800;letter-spacing:.32em;color:#11d9f7;text-shadow:0 0 22px rgba(17,217,247,.35)}
+  .stream-offline strong{font-size:clamp(18px,3vw,24px);letter-spacing:.18em;color:#eaf6f8}
+  .stream-offline span{max-width:440px;font-size:10px;line-height:1.7;color:#91a4aa;letter-spacing:.04em}
+  .stream-offline-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:8px}
+  .stream-offline-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 13px;border:1px solid rgba(17,217,247,.35);border-radius:7px;background:rgba(17,217,247,.08);color:#bceff6;text-decoration:none;font:700 10px 'JetBrains Mono',monospace;letter-spacing:.06em;transition:background .2s,border-color .2s}
+  .stream-offline-actions a:hover{background:rgba(17,217,247,.16);border-color:#11d9f7}
+  .stream-offline-actions a.primary{background:#11d9f7;color:#041014;border-color:#11d9f7}
   .platform-tag{ font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--muted); letter-spacing:0.08em; }
   .live-platform-twitch{color:#9146FF;}
   .live-platform-separator{color:var(--muted);margin:0 4px;}
@@ -1542,8 +1546,8 @@ footer .footer-copy .row{margin:0;}
       <div class="stream-card bracket">
         <span class="bc-tr"></span><span class="bc-bl"></span>
         <div class="stream-top">
-          <div class="live-tag" id="liveTag"><span class="live-dot" id="liveDot"></span> <span id="liveText">CHECKING…</span></div>
-          <div class="platform-tag" id="platformTag">CHECKING</div>
+          <div class="live-tag offline" id="liveTag"><span class="live-dot offline" id="liveDot"></span> <span id="liveText">OFFLINE</span></div>
+          <div class="platform-tag" id="platformTag"></div>
         </div>
         <div class="stream-body" id="streamBody">
           <iframe
@@ -1556,10 +1560,14 @@ footer .footer-copy .row{margin:0;}
             scrolling="no"
             style="width:100%; height:100%; position:absolute; inset:0;">
           </iframe>
-          <div class="stream-offline" id="streamOffline" hidden>
-            <div class="stream-offline-icon">◉</div>
+          <div class="stream-offline" id="streamOffline">
+            <div class="stream-offline-icon">ADHEMSWAG · LIVE CHANNEL</div>
             <strong>OFFLINE</strong>
-            <span>Twitch and Kick are currently offline.</span>
+            <span>AdhemSwag is currently offline. Catch up on the latest streams or visit the Twitch channel.</span>
+            <div class="stream-offline-actions">
+              <a class="primary" href="https://www.twitch.tv/adhemswag/videos" target="_blank" rel="noopener">WATCH VODS ↗</a>
+              <a href="https://twitch.tv/AdhemSwag" target="_blank" rel="noopener">OPEN TWITCH ↗</a>
+            </div>
           </div>
         </div>
         <div class="stream-foot">
@@ -2064,16 +2072,21 @@ footer .footer-copy .row{margin:0;}
       platformStatus.textContent='';
       viewerCounts.hidden=true;
       viewerCounts.textContent='';
-      if(selected==='CHECKING'){
-        offline.querySelector('strong').textContent='CHECKING…';
-        offline.querySelector('span').textContent='Stream status temporarily unavailable. Checking again automatically.';
-        label.textContent='CHECKING…';
-        status.textContent='CHECKING…';
+      const heading=offline.querySelector('strong');
+      const message=offline.querySelector('span');
+      const actions=offline.querySelector('.stream-offline-actions');
+      if(selected==='UNAVAILABLE'){
+        heading.textContent='STATUS UNAVAILABLE';
+        message.textContent='We could not confirm the live status right now. You can still open Twitch or watch recent VODs.';
+        label.textContent='STATUS UNAVAILABLE';
+        status.textContent='UNAVAILABLE';
+        if(actions)actions.hidden=false;
       }else{
-        offline.querySelector('strong').textContent='OFFLINE';
-        offline.querySelector('span').textContent='Twitch and Kick are currently offline.';
+        heading.textContent='OFFLINE';
+        message.textContent='AdhemSwag is currently offline. Catch up on the latest streams or visit the Twitch channel.';
         label.textContent='OFFLINE';
         status.textContent='OFFLINE';
+        if(actions)actions.hidden=false;
       }
       lastPlatform=selected;
     }
@@ -2086,12 +2099,13 @@ footer .footer-copy .row{margin:0;}
           withTimeout(getTwitch(),9000,{live:false,viewers:null,error:true,timeout:true}),
           withTimeout(getKick(),7000,{live:false,viewers:null,error:true,timeout:true})
         ]);
-        const hasError=!!(twitch.error||kick.error||twitch.timeout||kick.timeout);
-        const selected=twitch.live?'TWITCH':(kick.live?'KICK':(hasError?'CHECKING':'OFFLINE'));
+        // Twitch is the primary stream. A Kick API failure must never turn a
+        // confirmed Twitch OFFLINE result into CHECKING, or hide a confirmed LIVE.
+        const selected=twitch.live?'TWITCH':(kick.live?'KICK':((twitch.error||twitch.timeout)?'UNAVAILABLE':'OFFLINE'));
         render(selected,twitch,kick);
       }catch(error){
         console.warn('[AdhemSwag] Live status refresh failed:',error);
-        render('CHECKING',{live:false},{live:false});
+        render('UNAVAILABLE',{live:false},{live:false});
       }finally{busy=false;}
     }
 
