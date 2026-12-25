@@ -1962,6 +1962,7 @@ footer .footer-copy .row{margin:0;}
     const offline = document.getElementById('streamOffline');
     const viewerCounts = document.getElementById('viewerCounts');
     const platformStatus = document.getElementById('platformStatus');
+    const streamFoot = document.querySelector('.stream-foot');
     if(!tag||!dot||!label||!status||!platform||!frame||!offline)return;
 
     let busy=false;
@@ -2031,6 +2032,7 @@ footer .footer-copy .row{margin:0;}
     }
 
     function render(selected,twitch,kick){
+      if(streamFoot)streamFoot.hidden=false;
       const activePlayer=document.getElementById('adhemTwitchPlaybackPlayer')||frame;
       const bothLive=twitch.live&&kick.live;
       const viewerLabel=(name,value,cls)=>'<span class="'+cls+'">'+name+' '+(value==null?'—':value.toLocaleString())+' viewers</span>';
@@ -2089,10 +2091,11 @@ footer .footer-copy .row{margin:0;}
         tag.classList.remove('offline');
         dot.classList.remove('offline');
         label.textContent='STATUS UNAVAILABLE';
-        status.textContent='UNAVAILABLE';
+        status.textContent='';
         status.classList.remove('status-live');
         platform.textContent='TWITCH';
-        platformStatus.textContent='LIVE STATUS TEMPORARILY UNAVAILABLE';
+        platformStatus.textContent='';
+        if(streamFoot)streamFoot.hidden=true;
         viewerCounts.hidden=true;
         viewerCounts.textContent='';
         lastPlatform=selected;
