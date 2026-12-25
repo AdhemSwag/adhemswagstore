@@ -2133,12 +2133,14 @@ footer .footer-copy .row{margin:0;}
         offline.hidden=true;
         tag.classList.remove('offline');
         dot.classList.remove('offline');
-        label.textContent='STATUS UNAVAILABLE';
-        status.textContent='';
+        // Provider failure is an unknown state, not a user-facing terminal status.
+        // Keep the player available and show CHECKING until Twitch confirms LIVE/OFFLINE.
+        label.textContent='CHECKING…';
+        status.textContent='CHECKING';
         status.classList.remove('status-live');
         platform.textContent='TWITCH';
         platformStatus.textContent='';
-        if(streamFoot)streamFoot.hidden=true;
+        if(streamFoot)streamFoot.hidden=false;
         viewerCounts.hidden=true;
         viewerCounts.textContent='';
         lastPlatform=selected;
