@@ -1189,24 +1189,13 @@
   function placeSelectorInHeader() {
     const wrap = document.getElementById('adhemswag-language-switcher');
     if (!wrap) return false;
-    const account = document.querySelector('.adhem-topbar .adhem-account');
-    const twitchAction = document.querySelector('.adhem-topbar .adhem-twitch-connect');
-    const anchor = account || twitchAction;
-    if (!anchor || !anchor.parentElement) return false;
-    const parent = anchor.parentElement;
-    let actions = parent.querySelector(':scope > .adhem-topbar-actions');
-    if (!actions) {
-      actions = document.createElement('div');
-      actions.className = 'adhem-topbar-actions';
-      actions.style.cssText = 'display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;flex:none';
-      parent.insertBefore(actions, anchor);
-      actions.appendChild(anchor);
-    }
-    if (wrap.parentElement !== actions || wrap.nextElementSibling !== anchor) {
-      actions.insertBefore(wrap, anchor);
-    }
+    // Keep the selector on the same top row, immediately to the left of the
+    // Twitch/account control. The account card is right-aligned in the header.
     wrap.classList.add('adhem-language-in-topbar');
-    for (const property of ['position','top','right','left']) wrap.style.setProperty(property, property === 'position' ? 'relative' : 'auto', 'important');
+    for (const [property, value] of Object.entries({
+      position: 'fixed', top: '8px', right: '220px', left: 'auto',
+      bottom: 'auto', margin: '0'
+    })) wrap.style.setProperty(property, value, 'important');
     return true;
   }
   function addSelector() {
@@ -1216,8 +1205,8 @@
     wrap.setAttribute('data-no-translate','');
     wrap.innerHTML = '<span class="adhem-language-label">LANG</span><div class="adhem-language-options" role="group" aria-label="Choose language"><button type="button" class="adhem-language-option" data-language="en" aria-pressed="false">EN</button><button type="button" class="adhem-language-option" data-language="dz" aria-pressed="false">DZ</button></div>';
     const style = document.createElement('style');
-    style.textContent = '#adhemswag-language-switcher{position:relative!important;top:auto!important;right:auto!important;left:auto!important;z-index:1002!important;display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;align-items:center;gap:5px;padding:4px 5px;background:rgba(5,10,14,.96);border:1px solid rgba(17,217,247,.28);border-radius:11px;box-shadow:0 4px 16px rgba(0,0,0,.28);font:700 10px/1.2 Inter,Arial,sans-serif;color:#11d9f7;flex:none}#adhemswag-language-switcher .adhem-language-label{font:700 8px/1 JetBrains Mono,monospace;letter-spacing:.08em;color:#82949b;padding:0 3px}#adhemswag-language-switcher .adhem-language-options{display:flex;align-items:center;gap:3px;padding:2px;background:rgba(0,0,0,.35);border-radius:8px}#adhemswag-language-switcher .adhem-language-option{appearance:none;min-width:32px;height:27px;padding:0 9px;border:1px solid transparent;border-radius:6px;background:transparent;color:#a8b5bb;font:800 10px/1 Inter,Arial,sans-serif;letter-spacing:.04em;cursor:pointer;transition:background .16s,border-color .16s,color .16s,box-shadow .16s}#adhemswag-language-switcher .adhem-language-option:hover{color:#eafcff;border-color:rgba(17,217,247,.24)}#adhemswag-language-switcher .adhem-language-option.is-active{background:#11d9f7;border-color:#11d9f7;color:#031317;box-shadow:0 2px 9px rgba(17,217,247,.18)}#adhemswag-language-switcher .adhem-language-option:focus-visible{outline:2px solid #11d9f7;outline-offset:2px}html.adhem-lang-dz #adhemswag-language-switcher{direction:ltr}#adhemswag-language-switcher.adhem-language-in-topbar{position:relative!important;top:auto!important;right:auto!important;left:auto!important;margin-left:auto!important;margin-right:8px!important;flex:none!important;box-shadow:none!important;backdrop-filter:none!important}#adhemswag-language-switcher.adhem-language-in-topbar + .adhem-account{margin-left:8px!important}@media(max-width:700px){#adhemswag-language-switcher{top:auto!important;right:auto!important;left:auto!important;padding:3px 4px;gap:2px}#adhemswag-language-switcher .adhem-language-label{display:none!important}#adhemswag-language-switcher .adhem-language-option{min-width:29px;height:25px;padding:0 7px}#adhemswag-language-switcher.adhem-language-in-topbar{margin-right:6px!important;padding:3px!important}}';
-    style.textContent += 'html.adhem-lang-dz #adhemswag-language-switcher.adhem-language-in-topbar{position:relative!important;left:auto!important;right:auto!important;margin-left:8px!important;margin-right:0!important} html.adhem-lang-dz #adhemswag-language-switcher:not(.adhem-language-in-topbar){left:auto!important;right:14px!important} @media(max-width:700px){html.adhem-lang-dz #adhemswag-language-switcher.adhem-language-in-topbar{left:auto!important;right:auto!important;margin-left:6px!important;margin-right:0!important} html.adhem-lang-dz #adhemswag-language-switcher:not(.adhem-language-in-topbar){left:auto!important;right:8px!important}}';
+    style.textContent = '#adhemswag-language-switcher{position:relative!important;top:auto!important;right:auto!important;left:auto!important;z-index:1002!important;display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;align-items:center;gap:5px;padding:4px 5px;background:rgba(5,10,14,.96);border:1px solid rgba(17,217,247,.28);border-radius:11px;box-shadow:0 4px 16px rgba(0,0,0,.28);font:700 10px/1.2 Inter,Arial,sans-serif;color:#11d9f7;flex:none}#adhemswag-language-switcher .adhem-language-label{font:700 8px/1 JetBrains Mono,monospace;letter-spacing:.08em;color:#82949b;padding:0 3px}#adhemswag-language-switcher .adhem-language-options{display:flex;align-items:center;gap:3px;padding:2px;background:rgba(0,0,0,.35);border-radius:8px}#adhemswag-language-switcher .adhem-language-option{appearance:none;min-width:32px;height:27px;padding:0 9px;border:1px solid transparent;border-radius:6px;background:transparent;color:#a8b5bb;font:800 10px/1 Inter,Arial,sans-serif;letter-spacing:.04em;cursor:pointer;transition:background .16s,border-color .16s,color .16s,box-shadow .16s}#adhemswag-language-switcher .adhem-language-option:hover{color:#eafcff;border-color:rgba(17,217,247,.24)}#adhemswag-language-switcher .adhem-language-option.is-active{background:#11d9f7;border-color:#11d9f7;color:#031317;box-shadow:0 2px 9px rgba(17,217,247,.18)}#adhemswag-language-switcher .adhem-language-option:focus-visible{outline:2px solid #11d9f7;outline-offset:2px}html.adhem-lang-dz #adhemswag-language-switcher{direction:ltr}#adhemswag-language-switcher.adhem-language-in-topbar{position:fixed!important;top:8px!important;right:220px!important;left:auto!important;bottom:auto!important;margin:0!important;flex:none!important;box-shadow:none!important;backdrop-filter:none!important}@media(max-width:700px){#adhemswag-language-switcher{top:auto!important;right:auto!important;left:auto!important;padding:3px 4px;gap:2px}#adhemswag-language-switcher .adhem-language-label{display:none!important}#adhemswag-language-switcher .adhem-language-option{min-width:29px;height:25px;padding:0 7px}#adhemswag-language-switcher.adhem-language-in-topbar{position:fixed!important;top:8px!important;right:174px!important;left:auto!important;margin:0!important;padding:3px!important}}';
+    style.textContent += 'html.adhem-lang-dz #adhemswag-language-switcher.adhem-language-in-topbar{position:fixed!important;left:auto!important;right:220px!important;margin:0!important} html.adhem-lang-dz #adhemswag-language-switcher:not(.adhem-language-in-topbar){left:auto!important;right:14px!important} @media(max-width:700px){html.adhem-lang-dz #adhemswag-language-switcher.adhem-language-in-topbar{left:auto!important;right:174px!important;margin:0!important} html.adhem-lang-dz #adhemswag-language-switcher:not(.adhem-language-in-topbar){left:auto!important;right:8px!important}}';
     document.head.appendChild(style);
     const rtlLayoutStyle = document.createElement('style');
     rtlLayoutStyle.id = 'adhemswag-dz-layout-fixes';
