@@ -2031,7 +2031,7 @@ footer .footer-copy .row{margin:0;}
       // The worker/DecAPI can be unavailable even while Supabase confirms LIVE.
       try{
         const response=await fetch('https://lpmocfdfpebcaseffugg.supabase.co/functions/v1/twitch-live-status?_='+Date.now(),{
-          method:'GET',cache:'no-store',headers:{'apikey':'sb_publishable_vNkDqYd81b2krZAisUhb2g_c_uwyvRp','Cache-Control':'no-cache'}
+          method:'GET',cache:'no-store',headers:{'apikey':'sb_publishable_vNkDqYd81b2krZAisUhb2g_c_uwyvRp'}
         });
         if(response.ok){
           const data=await response.json();
