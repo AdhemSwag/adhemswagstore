@@ -1258,6 +1258,9 @@
       }
     `;
     document.head.appendChild(rtlLayoutStyle);
+    // Attach the selector before looking it up; otherwise getElementById() returns null
+    // and the first placement attempt silently falls back to the page body.
+    document.body.appendChild(wrap);
     // Try immediately; init() also retries when the account header is rendered asynchronously.
     if (!placeSelectorInHeader()) {
       // Templates without a shared Twitch/account header keep a compact in-flow fallback.
