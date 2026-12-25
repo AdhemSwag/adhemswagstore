@@ -1186,6 +1186,29 @@
       sponsorPositionObserver.observe(document.body, {subtree:true, childList:true, attributes:true, attributeFilter:['style']});
     }
   }
+  function placeSelectorInHeader() {
+    const wrap = document.getElementById('adhemswag-language-switcher');
+    if (!wrap) return false;
+    const account = document.querySelector('.adhem-topbar .adhem-account');
+    const twitchAction = document.querySelector('.adhem-topbar .adhem-twitch-connect');
+    const anchor = account || twitchAction;
+    if (!anchor || !anchor.parentElement) return false;
+    const parent = anchor.parentElement;
+    let actions = parent.querySelector(':scope > .adhem-topbar-actions');
+    if (!actions) {
+      actions = document.createElement('div');
+      actions.className = 'adhem-topbar-actions';
+      actions.style.cssText = 'display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;flex:none';
+      parent.insertBefore(actions, anchor);
+      actions.appendChild(anchor);
+    }
+    if (wrap.parentElement !== actions || wrap.nextElementSibling !== anchor) {
+      actions.insertBefore(wrap, anchor);
+    }
+    wrap.classList.add('adhem-language-in-topbar');
+    for (const property of ['position','top','right','left']) wrap.style.setProperty(property, property === 'position' ? 'relative' : 'auto', 'important');
+    return true;
+  }
   function addSelector() {
     if (document.getElementById('adhemswag-language-switcher')) return;
     const wrap = document.createElement('div');
@@ -1234,23 +1257,8 @@
       }
     `;
     document.head.appendChild(rtlLayoutStyle);
-    // Keep EN/DZ beside the Twitch/account action in the shared top header.
-    const account = document.querySelector('.adhem-topbar .adhem-account');
-    const twitchAction = document.querySelector('.adhem-topbar .adhem-twitch-connect');
-    const anchor = account || twitchAction;
-    if (anchor && anchor.parentElement) {
-      const parent = anchor.parentElement;
-      let actions = parent.querySelector(':scope > .adhem-topbar-actions');
-      if (!actions) {
-        actions = document.createElement('div');
-        actions.className = 'adhem-topbar-actions';
-        actions.style.cssText = 'display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;flex:none';
-        parent.insertBefore(actions, anchor);
-        actions.appendChild(anchor);
-      }
-      actions.insertBefore(wrap, actions.firstChild);
-      wrap.classList.add('adhem-language-in-topbar');
-    } else {
+    // Try immediately; init() also retries when the account header is rendered asynchronously.
+    if (!placeSelectorInHeader()) {
       // Templates without a shared Twitch/account header keep a compact in-flow fallback.
       const header = document.querySelector('header,.site-header,.main-header');
       if (header) {
@@ -1309,6 +1317,8 @@
             }
           }
         }
+        // The account/Twitch header can be injected after DOMContentLoaded.
+        placeSelectorInHeader();
         if (lang === 'dz') {
           ensureDarijaInterfaceStyles();
           applyAdDirection(lang);
