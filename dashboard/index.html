@@ -1418,6 +1418,34 @@ footer .footer-copy .row{margin:0;}
 }
 </style>
 
+
+<style id="adhemswag-stream-corner-flashes-v2">
+/* Stronger L-shaped cyan corner flashes, matching the four frame corners. */
+#home .stream-card{overflow:hidden!important}
+#home .stream-card::after{
+  content:""!important;position:absolute!important;inset:0!important;z-index:30!important;
+  display:block!important;pointer-events:none!important;border-radius:inherit!important;
+  background:
+    linear-gradient(90deg,#8ff7ff 0%,#11d9f7 72%,rgba(17,217,247,0) 100%) left top/38px 3px no-repeat,
+    linear-gradient(180deg,#8ff7ff 0%,#11d9f7 72%,rgba(17,217,247,0) 100%) left top/3px 38px no-repeat,
+    linear-gradient(270deg,#8ff7ff 0%,#11d9f7 72%,rgba(17,217,247,0) 100%) right top/38px 3px no-repeat,
+    linear-gradient(180deg,#8ff7ff 0%,#11d9f7 72%,rgba(17,217,247,0) 100%) right top/3px 38px no-repeat,
+    linear-gradient(90deg,#8ff7ff 0%,#11d9f7 72%,rgba(17,217,247,0) 100%) left bottom/38px 3px no-repeat,
+    linear-gradient(0deg,#8ff7ff 0%,#11d9f7 72%,rgba(17,217,247,0) 100%) left bottom/3px 38px no-repeat,
+    linear-gradient(270deg,#8ff7ff 0%,#11d9f7 72%,rgba(17,217,247,0) 100%) right bottom/38px 3px no-repeat,
+    linear-gradient(0deg,#8ff7ff 0%,#11d9f7 72%,rgba(17,217,247,0) 100%) right bottom/3px 38px no-repeat;
+  opacity:.92!important;
+  filter:drop-shadow(0 0 3px rgba(17,217,247,.95)) drop-shadow(0 0 8px rgba(17,217,247,.55));
+  animation:asStreamCornerFlashV2 2.7s ease-in-out infinite!important;
+}
+@keyframes asStreamCornerFlashV2{
+  0%,100%{opacity:.55;filter:drop-shadow(0 0 2px rgba(17,217,247,.7)) drop-shadow(0 0 5px rgba(17,217,247,.35))}
+  45%{opacity:1;filter:drop-shadow(0 0 5px rgba(143,247,255,1)) drop-shadow(0 0 13px rgba(17,217,247,.9))}
+  62%{opacity:.78;filter:drop-shadow(0 0 3px rgba(17,217,247,.9)) drop-shadow(0 0 8px rgba(17,217,247,.55))}
+}
+@media(prefers-reduced-motion:reduce){#home .stream-card::after{animation:none!important;opacity:.8!important}}
+</style>
+
 </head>
 <body>
 
