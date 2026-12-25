@@ -3292,26 +3292,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </style>
 
 
-<!-- Emergency visible language control fallback: works even if the shared script is blocked/cached. -->
-<style id="adhemswag-language-fallback-style">
-#adhemswag-language-fallback{position:fixed!important;top:64px!important;right:12px!important;left:auto!important;z-index:2147483647!important;display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;gap:4px!important;padding:5px!important;background:#071116!important;border:1px solid #11d9f7!important;border-radius:10px!important;box-shadow:0 4px 18px #0009!important}
-#adhemswag-language-fallback button{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:38px!important;height:30px!important;padding:0 9px!important;background:#14242b!important;color:#fff!important;border:1px solid #42616c!important;border-radius:6px!important;font:800 12px Arial,sans-serif!important;cursor:pointer!important}
-#adhemswag-language-fallback button[aria-pressed="true"]{background:#11d9f7!important;color:#031317!important;border-color:#11d9f7!important}
-@media(max-width:700px){#adhemswag-language-fallback{top:54px!important;right:8px!important}}
-</style>
-<script>
-(function(){
- function mount(){
-  if(document.getElementById('adhemswag-language-switcher')||document.getElementById('adhemswag-language-fallback'))return;
-  var box=document.createElement('div');box.id='adhemswag-language-fallback';box.setAttribute('aria-label','Language selector');
-  box.innerHTML='<button type="button" data-lang="en">EN</button><button type="button" data-lang="dz">DZ</button>';
-  var current='en';try{current=localStorage.getItem('adhemswag-language-v3')||'en'}catch(e){}
-  box.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===current));b.addEventListener('click',function(){try{localStorage.setItem('adhemswag-language-v3',b.dataset.lang)}catch(e){};location.reload()})});
-  document.body.appendChild(box);
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
-})();
-</script>
+<script src="/assets/language-switcher.js?v=39" defer></script>
 
 </body>
 </html>
