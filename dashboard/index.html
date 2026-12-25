@@ -1253,132 +1253,10 @@ footer .footer-copy .row{margin:0;}
 </style>
   <link rel="stylesheet" href="/assets/typography-global.css?v=1">
 
-<style id="adhemswag-homepage-layout-polish-v1">
-/* Homepage-only layout polish: consistent alignment, spacing and responsive cards. */
-#home{
-  width:100%!important;
-  max-width:1360px!important;
-  margin-inline:auto!important;
-  padding:clamp(30px,4.2vw,64px) clamp(20px,3.4vw,48px) 56px!important;
-  box-sizing:border-box!important;
-}
-#home .hero-grid{
-  grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)!important;
-  gap:clamp(22px,2.8vw,38px)!important;
-  align-items:start!important;
-}
-#home .hero-grid>div{min-width:0!important;width:100%!important}
-#home .hero-grid>div:first-child>*{max-width:100%;min-width:0}
-#home .hero-top-row{align-items:center!important;margin-bottom:18px!important}
-#home h1{max-width:700px;line-height:1.04!important;text-wrap:balance}
-#home .lede{max-width:620px!important;line-height:1.65!important}
-#home .cta-row{gap:10px!important;margin-bottom:28px!important}
-#home .stream-card{width:100%!important;min-width:0!important;border-radius:12px;overflow:hidden}
-#home .stream-body{height:auto!important;aspect-ratio:16/9;min-height:220px;max-height:360px}
-#home .follow-sub-row{gap:10px!important}
-#home .follow-btn,#home .sub-btn{min-width:0!important;text-align:center!important;padding-inline:10px!important}
-#home .points-strip{margin-top:16px!important}
-#home .hero-faq{margin-top:22px!important}
-#home .mission-home-card{width:100%;box-sizing:border-box;align-items:center!important}
-#home .redeem-live-card{width:100%!important;max-width:none!important;box-sizing:border-box!important}
-#home .home-goal-skins-grid{width:100%;min-width:0}
-#home .as-pickem-promo{box-sizing:border-box}
-#home .as-socials-section,#home .as-partners-section,#home .as-business-section{
-  width:100%!important;max-width:1180px!important;margin-inline:auto!important;
-  box-sizing:border-box!important;
-}
-#home .as-socials-heading,#home .as-partners-heading{text-align:center}
-#home .as-socials-grid{align-items:stretch!important}
-#home .as-social-card{height:100%;min-width:0;box-sizing:border-box}
-#home .as-partners-grid{align-items:stretch!important}
-#home .as-partner-card{min-width:0!important;box-sizing:border-box!important}
-@media(max-width:1024px){
-  #home{padding-inline:clamp(18px,3vw,30px)!important}
-  #home .hero-grid{gap:24px!important}
-}
-@media(max-width:880px){
-  #home .hero-grid{grid-template-columns:minmax(0,1fr)!important;gap:28px!important}
-  #home .hero-grid>div:first-child{order:1}
-  #home .hero-grid>div:last-child{order:0}
-  #home .stream-body{min-height:200px}
-}
-@media(max-width:640px){
-  #home{padding:26px 16px 42px!important}
-  #home .hero-grid{gap:22px!important}
-  #home h1{font-size:clamp(30px,8vw,42px)!important;line-height:1.08!important}
-  #home .lede{font-size:14px!important;margin-bottom:22px!important}
-  #home .cta-row{gap:9px!important;margin-bottom:20px!important}
-  #home .stream-body{min-height:180px;max-height:none}
-  #home .follow-sub-row{gap:8px!important}
-  #home .as-socials-section,#home .as-partners-section,#home .as-business-section{padding-inline:0!important}
-}
-@media(max-width:380px){
-  #home{padding-inline:12px!important}
-  #home .hero-top-row{gap:10px!important}
-  #home .radar-wrap{width:44px;height:44px}
-}
-@media(prefers-reduced-motion:reduce){
-  #home .as-social-card,#home .as-partner-card{transition:none!important}
-}
-</style>
 
 
-<style id="adhemswag-homepage-layout-polish-v2">
-/* Final responsive consistency pass — visual layout only; no stream/reward logic changed. */
-#home{width:100%!important;max-width:1360px!important;margin-inline:auto!important;box-sizing:border-box!important}
-#home .hero-grid{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:stretch!important;gap:clamp(22px,3vw,40px)!important}
-#home .hero-grid>div{min-width:0!important;width:100%!important}
-#home .hero-grid>div:first-child,#home .hero-grid>div:last-child{display:flex;flex-direction:column;min-width:0}
-#home .stream-card{width:100%!important;min-width:0!important;display:flex;flex-direction:column;border-radius:12px;overflow:hidden}
-#home .stream-body{width:100%!important;height:auto!important;aspect-ratio:16/9!important;min-height:220px!important;max-height:380px!important;flex:0 0 auto}
-#home .stream-body iframe,#home .stream-body video,#home .stream-body>div{max-width:100%!important}
-#home .follow-sub-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:10px!important;width:100%!important}
-#home .follow-sub-row>a{width:100%!important;min-width:0!important;min-height:46px!important;margin:0!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;white-space:normal!important;line-height:1.25!important;padding:10px 12px!important}
-#home .mission-home-card,#home .redeem-live-card{width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;border-radius:12px!important}
-#home .mission-home-card{gap:18px!important}
-#home .redeem-live-grid{min-width:0!important;align-items:center!important;gap:20px!important}
-#home .home-goal-skins-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:20px!important;width:100%!important;min-width:0!important}
-#home .home-goal-skins-column{display:flex!important;flex-direction:column!important;min-width:0!important;width:100%!important}
-#home .home-goal-column #adhemSkinGoal,#home .home-cs2-column .as-skins-promo{width:100%!important;max-width:none!important;min-width:0!important;height:100%!important;box-sizing:border-box!important;margin:0!important}
-#home .as-pickem-promo{width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;border-radius:12px!important}
-#home .as-socials-grid,#home .as-partners-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important;align-items:stretch!important;gap:14px!important}
-#home .as-social-card,#home .as-partner-card{width:100%!important;min-width:0!important;height:100%!important;min-height:112px!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;justify-content:center!important}
-#home .as-social-card img,#home .as-partner-card img{max-width:100%!important;object-fit:contain!important}
-@media(max-width:1024px){
- #home .hero-grid{gap:22px!important}
- #home .home-goal-skins-grid{gap:16px!important}
- #home .as-socials-grid,#home .as-partners-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))!important}
-}
-@media(max-width:880px){
- #home .hero-grid{grid-template-columns:minmax(0,1fr)!important;gap:24px!important}
- #home .hero-grid>div:last-child{order:0}
- #home .hero-grid>div:first-child{order:1}
- #home .stream-body{min-height:200px!important}
-}
-@media(max-width:760px){
- #home .home-goal-skins-grid{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
- #home .home-goal-column #adhemSkinGoal,#home .home-cs2-column .as-skins-promo{height:auto!important}
-}
-@media(max-width:640px){
- #home{padding:24px 14px 40px!important}
- #home .hero-grid{gap:20px!important}
- #home .stream-body{min-height:0!important;max-height:none!important}
- #home .follow-sub-row{gap:8px!important}
- #home .follow-sub-row>a{min-height:44px!important;padding:9px 7px!important;font-size:clamp(9px,2.7vw,11px)!important}
- #home .mission-home-card{align-items:stretch!important;padding:16px!important}
- #home .mission-home-card .btn{width:100%!important;justify-content:center!important;white-space:normal!important}
- #home .redeem-live-card{padding:18px!important}
- #home .redeem-live-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
- #home .redeem-live-ticket{width:100%!important;max-width:none!important}
- #home .as-socials-grid,#home .as-partners-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
- #home .as-social-card,#home .as-partner-card{min-height:100px!important;padding:14px 10px!important}
-}
-@media(max-width:380px){
- #home{padding-inline:11px!important}
- #home .as-socials-grid,#home .as-partners-grid{grid-template-columns:minmax(0,1fr)!important}
- #home .follow-sub-row>a{font-size:9px!important;letter-spacing:0!important}
-}
-</style>
+
+
 
 
 
@@ -1906,37 +1784,58 @@ footer .footer-copy .row{margin:0;}
 
 
     <!-- ADHEMSWAG PARTNER BONUSES -->
-    <section class="as-partners-section" aria-labelledby="as-partners-title">
-      <div class="as-partners-kicker">ADHEMSWAG EXCLUSIVE BONUSES</div>
-      <h2 class="as-partners-title" id="as-partners-title">PARTNER BONUSES</h2>
-      <div class="as-partners-grid">
-        <a href="https://www.exitlag.com/refer/ADHEMSWAG" target="_blank" rel="noopener sponsored" class="as-partner-card">
-          <div class="as-partner-logo"><img src="https://cdn.brandfetch.io/domain/exitlag.com/fallback/lettermark/theme/dark/h/400/w/400/icon?c=1bfwsmEH20zzEfSNTed" alt="ExitLag logo" loading="lazy"></div>
-          <div class="as-partner-info"><span class="as-partner-gift" aria-hidden="true">♔</span><p>50% OFF + <strong>3 MONTHS FREE</strong></p></div>
-          <span class="as-partner-cta">USE CODE ADHEMSWAG</span>
-        </a>
-        <a href="https://nopi.ng/adhemswag" target="_blank" rel="noopener sponsored" class="as-partner-card">
-          <div class="as-partner-logo"><img src="https://noping.com/favicon.ico" alt="NoPing logo" loading="lazy"></div>
-          <div class="as-partner-info"><span class="as-partner-gift" aria-hidden="true">♔</span><p>LOWER YOUR PING AND <strong>BOOST FPS</strong></p></div>
-          <span class="as-partner-cta">USE CODE ADHEMSWAG</span>
-        </a>
-        <a href="https://allstar.gg/invite?ref=5f487c231114e969d4093e88" target="_blank" rel="noopener sponsored" class="as-partner-card">
-          <div class="as-partner-logo"><img src="https://allstar.gg/favicon.ico" alt="Allstar logo" loading="lazy"></div>
-          <div class="as-partner-info"><span class="as-partner-gift" aria-hidden="true">♔</span><p>CREATE AND SHARE YOUR <strong>CS2 HIGHLIGHTS</strong></p></div>
-          <span class="as-partner-cta">JOIN ALLSTAR</span>
-        </a>
-        <a href="https://fce.gg/ESEA-ADHEMSWAG" target="_blank" rel="noopener sponsored" class="as-partner-card">
-          <div class="as-partner-logo"><img src="https://cdn.simpleicons.org/esea/0E9648" alt="ESEA logo" loading="lazy"></div>
-          <div class="as-partner-info"><span class="as-partner-gift" aria-hidden="true">♔</span><p>SAVE <strong>10% INSTANTLY</strong> + UP TO 40% OFF</p></div>
-          <span class="as-partner-cta">VIEW BONUS</span>
-        </a>
-        <a href="https://tradeit.gg/?aff=AdhemSwag" target="_blank" rel="noopener sponsored" class="as-partner-card">
-          <div class="as-partner-logo"><img src="https://cdn.brandfetch.io/idHEz8ekb4/w/400/h/400/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1748730047184" alt="Tradeit.gg logo" loading="lazy"></div>
-          <div class="as-partner-info"><span class="as-partner-gift" aria-hidden="true">♔</span><p>TRADE CS2 SKINS WITH CODE <strong>ADHEMSWAG</strong></p></div>
-          <span class="as-partner-cta">USE CODE ADHEMSWAG</span>
-        </a>
-      </div>
-    </section>
+    <style id="adhemswag-shared-partner-bonuses-v1">
+.as-partners-section{margin:0 auto;width:100%;max-width:1100px;padding:0 8px 14px;text-align:center;position:relative}
+.as-partners-kicker{margin:0 0 8px;color:#b8c9d5;font:400 11px/1.5 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.as-partners-title{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 48px;color:#07101c;font:700 clamp(27px,3.5vw,38px)/1 'Rajdhani',sans-serif;letter-spacing:.015em;text-transform:uppercase}
+.as-partners-title>span{display:inline-block;padding:2px 5px 0;background:#08baf2}
+.as-partners-gift{width:23px;height:23px;color:#08baf2;flex:0 0 auto}
+.as-partners-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:54px 24px;align-items:stretch}
+.as-partner-card{grid-column:span 2;min-width:0;min-height:238px;display:flex;flex-direction:column;align-items:stretch;color:#dce8f2;text-decoration:none;background:#050d19;position:relative;transition:transform .2s ease,box-shadow .2s ease}
+.as-partner-card:nth-child(4){grid-column:2/span 2}.as-partner-card:nth-child(5){grid-column:4/span 2}
+.as-partner-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.28)}
+.as-partner-logo{min-height:104px;padding:20px 18px;display:flex;align-items:center;justify-content:center;background:#0b1524}
+.as-partner-logo img{display:block;width:auto;max-width:min(78%,220px);height:54px;object-fit:contain}
+.as-partner-info{flex:1;min-height:94px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:16px 14px 22px;font:400 11px/1.6 'JetBrains Mono',monospace;letter-spacing:.035em;text-align:center;text-transform:uppercase}
+.as-partner-info p{margin:0;max-width:100%;color:#aebdce}.as-partner-info strong{color:#08baf2;font-weight:700}
+.as-partner-gift{font-size:22px;line-height:1;color:#08baf2}
+.as-partner-cta{width:70%;min-height:44px;margin:0 auto -22px;padding:13px 8px 10px;display:flex;align-items:center;justify-content:center;background:#08baf2;color:#03101b;font:700 11px/1.2 'JetBrains Mono',monospace;letter-spacing:.04em;text-transform:uppercase;transform:skewX(-12deg);box-shadow:0 5px 14px rgba(0,0,0,.18);transition:background .2s ease,box-shadow .2s ease}
+.as-partner-card:hover .as-partner-cta{background:#35d0ff;box-shadow:0 0 18px rgba(8,186,242,.3)}
+@media(max-width:820px){.as-partners-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 18px}.as-partner-card,.as-partner-card:nth-child(4),.as-partner-card:nth-child(5){grid-column:auto}.as-partner-card:last-child{grid-column:1/-1;width:calc(50% - 9px);justify-self:center}}
+@media(max-width:560px){.as-partners-section{padding:0 2px 12px}.as-partners-title{font-size:clamp(25px,8vw,34px);gap:8px;margin-bottom:34px}.as-partners-gift{width:19px;height:19px}.as-partners-grid{grid-template-columns:minmax(0,1fr);gap:42px}.as-partner-card,.as-partner-card:nth-child(4),.as-partner-card:nth-child(5),.as-partner-card:last-child{grid-column:auto;width:100%;margin-left:0;min-height:214px}.as-partner-logo{min-height:92px}.as-partner-logo img{height:48px}.as-partner-info{min-height:84px}}
+@media(prefers-reduced-motion:reduce){.as-partner-card,.as-partner-cta{transition:none}}
+</style>
+<section class="as-partners-section" aria-labelledby="as-partners-title">
+    <div class="as-partners-kicker">ADHEMSWAG EXCLUSIVE BONUSES</div>
+    <h1 class="as-partners-title" id="as-partners-title">PARTNER BONUSES</h1>
+    <div class="as-partners-grid">
+      <a href="https://www.exitlag.com/refer/ADHEMSWAG" target="_blank" rel="noopener sponsored" class="as-partner-card">
+        <div class="as-partner-logo"><img src="https://cdn.brandfetch.io/domain/exitlag.com/fallback/lettermark/theme/dark/h/400/w/400/icon?c=1bfwsmEH20zzEfSNTed" alt="ExitLag logo" loading="lazy"></div>
+        <div class="as-partner-info"><span class="as-partner-gift" aria-hidden="true">♔</span><p><strong>50% OFF</strong> + 3 MONTHS FREE WITH CODE ADHEMSWAG</p></div>
+        <span class="as-partner-cta">USE CODE ADHEMSWAG</span>
+      </a>
+      <a href="https://nopi.ng/adhemswag" target="_blank" rel="noopener sponsored" class="as-partner-card">
+        <div class="as-partner-logo"><img src="https://noping.com/favicon.ico" alt="NoPing logo" loading="lazy"></div>
+        <div class="as-partner-info"><span class="as-partner-gift" aria-hidden="true">♔</span><p>LOWER YOUR PING AND <strong>BOOST FPS</strong></p></div>
+        <span class="as-partner-cta">USE CODE ADHEMSWAG</span>
+      </a>
+      <a href="https://allstar.gg/invite?ref=5f487c231114e969d4093e88" target="_blank" rel="noopener sponsored" class="as-partner-card">
+        <div class="as-partner-logo"><img src="https://allstar.gg/favicon.ico" alt="Allstar logo" loading="lazy"></div>
+        <div class="as-partner-info"><span class="as-partner-gift" aria-hidden="true">♔</span><p>CREATE AND SHARE YOUR <strong>CS2 HIGHLIGHTS</strong></p></div>
+        <span class="as-partner-cta">JOIN ALLSTAR</span>
+      </a>
+      <a href="https://fce.gg/ESEA-ADHEMSWAG" target="_blank" rel="noopener sponsored" class="as-partner-card">
+        <div class="as-partner-logo"><img src="https://cdn.simpleicons.org/esea/0E9648" alt="ESEA logo" loading="lazy"></div>
+        <div class="as-partner-info"><span class="as-partner-gift" aria-hidden="true">♔</span><p>SAVE <strong>10% INSTANTLY</strong> + UP TO 40% OFF</p></div>
+        <span class="as-partner-cta">JOIN ESEA</span>
+      </a>
+      <a href="https://tradeit.gg/?aff=AdhemSwag" target="_blank" rel="noopener sponsored" class="as-partner-card">
+        <div class="as-partner-logo"><img src="https://cdn.brandfetch.io/idHEz8ekb4/w/400/h/400/theme/dark/icon.jpeg?c=1bxid64Mup7aczewSAYMX&t=1748730047184" alt="Tradeit.gg logo" loading="lazy"></div>
+        <div class="as-partner-info"><span class="as-partner-gift" aria-hidden="true">♔</span><p>TRADE CS2 SKINS WITH CODE <strong>ADHEMSWAG</strong></p></div>
+        <span class="as-partner-cta">USE CODE ADHEMSWAG</span>
+      </a>
+    </div>
+  </section>
 
     <!-- BUSINESS / PARTNERSHIPS -->
     <section class="as-business-section" id="business" aria-labelledby="as-business-title">
@@ -2653,186 +2552,7 @@ footer .footer-copy .row{margin:0;}
 
 <link rel="stylesheet" href="/assets/mobile-sidebar.css?v=15" id="adhemswag-mobile-sidebar-final">
 
-<style id="adhemswag-dashboard-partner-cards-v1">
-/* Partner bonuses redesign — isolated to this dashboard section. */
-.as-partners-section{
-  margin:76px auto 18px;
-  width:100%;
-  max-width:1100px;
-  padding:0 8px 14px;
-  text-align:center;
-  position:relative;
-}
-.as-partners-kicker{
-  margin:0 0 8px;
-  color:#b8c9d5;
-  font:400 11px/1.5 'JetBrains Mono',monospace;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-}
-.as-partners-title{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:12px;
-  margin:0 0 48px;
-  color:#07101c;
-  font:700 clamp(27px,3.5vw,38px)/1 'Rajdhani',sans-serif;
-  letter-spacing:.015em;
-  text-transform:uppercase;
-}
-.as-partners-title>span{
-  display:inline-block;
-  padding:2px 5px 0;
-  background:#08baf2;
-}
-.as-partners-gift{width:23px;height:23px;color:#08baf2;flex:0 0 auto}
-.as-partners-grid{
-  display:grid;
-  grid-template-columns:repeat(6,minmax(0,1fr));
-  gap:54px 24px;
-  align-items:stretch;
-}
-.as-partner-card{
-  grid-column:span 2;
-  min-width:0;
-  min-height:238px;
-  display:flex;
-  flex-direction:column;
-  align-items:stretch;
-  color:#dce8f2;
-  text-decoration:none;
-  background:#050d19;
-  position:relative;
-  transition:transform .2s ease,box-shadow .2s ease;
-}
-.as-partner-card:nth-child(4){grid-column:2/span 2}
-.as-partner-card:nth-child(5){grid-column:4/span 2}
-.as-partner-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.28)}
-.as-partner-logo{
-  min-height:104px;
-  padding:20px 18px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:#0b1524;
-}
-.as-partner-logo img{
-  display:block;
-  width:auto;
-  max-width:min(78%,220px);
-  height:54px;
-  object-fit:contain;
-}
-.as-partner-info{
-  flex:1;
-  min-height:94px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  gap:12px;
-  padding:16px 14px 22px;
-  font:400 11px/1.6 'JetBrains Mono',monospace;
-  letter-spacing:.035em;
-  text-align:center;
-  text-transform:uppercase;
-}
-.as-partner-info p{margin:0;max-width:100%;color:#aebdce}
-.as-partner-info strong{color:#08baf2;font-weight:700}
-.as-partner-gift{font-size:22px;line-height:1;color:#08baf2}
-.as-partner-cta{
-  width:70%;
-  min-height:44px;
-  margin:0 auto -22px;
-  padding:13px 8px 10px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:#08baf2;
-  color:#03101b;
-  font:700 11px/1.2 'JetBrains Mono',monospace;
-  letter-spacing:.04em;
-  text-transform:uppercase;
-  transform:skewX(-12deg);
-  box-shadow:0 5px 14px rgba(0,0,0,.18);
-  transition:background .2s ease,box-shadow .2s ease;
-}
-.as-partner-card:hover .as-partner-cta{background:#35d0ff;box-shadow:0 0 18px rgba(8,186,242,.3)}
-@media(max-width:820px){
-  .as-partners-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 18px}
-  .as-partner-card,.as-partner-card:nth-child(4),.as-partner-card:nth-child(5){grid-column:auto}
-  .as-partner-card:last-child{grid-column:1/-1;width:calc(50% - 9px);justify-self:center}
-}
-@media(max-width:560px){
-  .as-partners-section{margin-top:50px;padding:0 2px 12px}
-  .as-partners-title{font-size:clamp(25px,8vw,34px);gap:8px;margin-bottom:34px}
-  .as-partners-gift{width:19px;height:19px}
-  .as-partners-grid{grid-template-columns:minmax(0,1fr);gap:42px}
-  .as-partner-card,.as-partner-card:nth-child(4),.as-partner-card:nth-child(5),.as-partner-card:last-child{
-    grid-column:auto;width:100%;margin-left:0;min-height:214px
-  }
-  .as-partner-logo{min-height:92px}
-  .as-partner-logo img{height:48px}
-  .as-partner-info{min-height:84px}
-}
-@media(prefers-reduced-motion:reduce){.as-partner-card,.as-partner-cta{transition:none}}
 
-/* Final AdhemSwag dark/cyan partner bonuses theme. */
-.as-partners-section{color:#eaf6f8!important}
-.as-partners-kicker{color:#11d9f7!important}
-.as-partners-title{color:#f4fbfc!important}
-.as-partners-title>span{background:rgba(17,217,247,.12)!important;color:#11d9f7!important;border:1px solid rgba(17,217,247,.42)!important;border-radius:5px!important}
-.as-partners-gift{color:#11d9f7!important}
-.as-partners-grid{gap:38px 20px!important}
-.as-partner-card{
-  background:linear-gradient(155deg,#10191f 0%,#080d11 100%)!important;
-  border:1px solid rgba(17,217,247,.24)!important;
-  border-radius:12px!important;
-  box-shadow:0 10px 28px rgba(0,0,0,.24)!important;
-  overflow:hidden!important;
-}
-.as-partner-card:hover{border-color:rgba(17,217,247,.7)!important;box-shadow:0 14px 34px rgba(0,0,0,.34),0 0 18px rgba(17,217,247,.08)!important}
-.as-partner-logo{background:linear-gradient(145deg,#0d171d,#080d11)!important;border-bottom:1px solid rgba(17,217,247,.16)!important}
-.as-partner-info{background:transparent!important}
-.as-partner-info p{color:#d0dce1!important}
-.as-partner-info strong{color:#11d9f7!important;background:rgba(17,217,247,.09)!important}
-.as-partner-gift{color:#11d9f7!important}
-.as-partner-cta{
-  width:82%!important;min-height:44px!important;margin:0 auto 14px!important;
-  padding:12px 10px!important;border:1px solid rgba(17,217,247,.58)!important;
-  border-radius:7px!important;background:rgba(17,217,247,.12)!important;
-  color:#11d9f7!important;box-shadow:none!important;transform:none!important;
-}
-.as-partner-card:hover .as-partner-cta{background:#11d9f7!important;color:#031317!important;box-shadow:0 0 18px rgba(17,217,247,.18)!important}
-@media(max-width:560px){.as-partner-card{border-radius:10px!important}.as-partner-cta{width:88%!important}}
-
-/* Partner cards typography polish — shared dashboard/bonuses treatment. */
-.as-partners-title{color:#eaf6f8!important;text-shadow:0 2px 18px rgba(0,0,0,.28)}
-.as-partners-title>span{color:#03101b!important;padding:3px 7px 1px!important}
-.as-partners-kicker{color:#8fa8b8!important;font-size:11px!important;letter-spacing:.16em!important}
-.as-partner-card{border:1px solid rgba(17,217,247,.16);border-radius:3px;overflow:visible}
-.as-partner-card:hover{border-color:rgba(8,186,242,.72)}
-.as-partner-logo{border-bottom:1px solid rgba(17,217,247,.12)}
-.as-partner-info{font-family:'Inter',sans-serif!important;font-size:13px!important;line-height:1.65!important;letter-spacing:.015em!important;padding:18px 18px 25px!important;gap:13px!important}
-.as-partner-info p{color:#c2d0dc!important;font-weight:500}
-.as-partner-info strong{display:inline-block;color:#11d9f7!important;font-weight:800!important;letter-spacing:.025em;padding:1px 4px;border-radius:2px;background:rgba(17,217,247,.09)}
-.as-partner-gift{font-size:21px!important;color:#11d9f7!important}
-.as-partner-cta{width:78%;min-height:46px;font-size:11.5px!important;letter-spacing:.055em!important;margin-bottom:-23px}
-@media(max-width:560px){
- .as-partners-section{padding-left:8px!important;padding-right:8px!important}
- .as-partners-title{margin-bottom:32px!important}
- .as-partner-info{font-size:13px!important;padding:17px 16px 25px!important}
- .as-partner-cta{width:84%;font-size:11px!important}
-}
-
-
-/* Plain Partner Bonuses heading: no highlighted words, colored backing, border or icon. */
-.as-partners-title,.as-partners-title>span{display:block!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#eaf6f8!important;text-shadow:none!important;padding:0!important}
-.as-partners-title{font:800 clamp(25px,3vw,34px)/1.2 'Inter',sans-serif!important;letter-spacing:.01em!important;text-align:center!important}
-.as-partners-kicker{color:#c2d0dc!important;text-shadow:none!important}
-.as-partner-info strong{display:inline!important;color:inherit!important;background:none!important;border:0!important;border-radius:0!important;padding:0!important;font-weight:700!important}
-</style>
 
 
 <style id="adhemswag-dashboard-pickem-skins-layout-v2">
@@ -3099,281 +2819,16 @@ footer .footer-copy .row{margin:0;}
 })();
 </script>
 
-<style id="adhemswag-professional-polish-v1">
-/* Premium visual consistency pass — presentation only; no feature or data logic changed. */
-:root{
-  --as-premium-line:rgba(148,190,205,.16);
-  --as-premium-panel:linear-gradient(155deg,rgba(17,27,34,.96),rgba(8,13,18,.98));
-  --as-premium-shadow:0 16px 38px rgba(0,0,0,.24);
-}
-body{
-  text-rendering:optimizeLegibility;
-  -webkit-font-smoothing:antialiased;
-  -moz-osx-font-smoothing:grayscale;
-}
-main{max-width:1240px!important}
-.hero-grid{
-  gap:clamp(22px,3vw,38px)!important;
-  align-items:stretch!important;
-}
-.hero-grid>*{min-width:0}
-h1{
-  letter-spacing:-.025em!important;
-  line-height:1.02!important;
-  text-wrap:balance;
-}
-.lede{
-  max-width:52ch!important;
-  color:#aebdc5!important;
-  line-height:1.72!important;
-}
-.eyebrow{
-  font-size:10px!important;
-  letter-spacing:.17em!important;
-}
-.btn,.fnc-faq-btn,.follow-btn,.sub-btn,
-.as-skins-cta,.as-pickem-cta,
-.as-partner-cta,.as-business-email-cta,.as-business-copy{
-  border-radius:8px!important;
-  transition:transform .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease!important;
-}
-.stream-card,.mission-home-card,.redeem-live-card,
-#adhemSkinGoal,.home-cs2-column>.as-skins-promo,
-.home-cs2-column>.as-pickem-promo,
-.as-social-card,.as-partner-card,.as-business-card{
-  border:1px solid var(--as-premium-line)!important;
-  border-radius:14px!important;
-  box-shadow:var(--as-premium-shadow)!important;
-}
-.stream-card,.mission-home-card,.redeem-live-card{
-  background:var(--as-premium-panel)!important;
-  overflow:hidden;
-}
-.stream-top,.stream-foot{padding-left:18px!important;padding-right:18px!important}
-.stream-body{background:#020406!important}
-.follow-sub-row{gap:12px!important}
-.follow-btn,.sub-btn{min-height:46px!important}
-.points-strip{
-  overflow:hidden;
-  border-color:var(--as-premium-line)!important;
-  border-radius:10px!important;
-  background:rgba(7,13,17,.72)!important;
-}
-.points-cell{padding:17px 18px!important}
-.home-goal-skins-grid{gap:22px!important}
-.as-socials-section,.as-partners-section{scroll-margin-top:28px}
-.as-socials-grid{gap:14px!important}
-.as-social-card{
-  background:var(--as-premium-panel)!important;
-  min-height:112px;
-  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease!important;
-}
-.as-social-card:hover,.as-partner-card:hover{
-  transform:translateY(-3px);
-  border-color:rgba(17,217,247,.48)!important;
-  box-shadow:0 20px 42px rgba(0,0,0,.3),0 0 20px rgba(17,217,247,.06)!important;
-}
-.as-partner-card{background:var(--as-premium-panel)!important}
-.as-business-card{
-  background:radial-gradient(ellipse at 50% 0%,rgba(17,217,247,.08),transparent 58%),var(--as-premium-panel)!important;
-}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
-  outline:2px solid #11d9f7!important;
-  outline-offset:3px!important;
-}
-@media(max-width:900px){
-  .hero-grid{gap:22px!important}
-  .home-goal-skins-grid{gap:18px!important}
-}
-@media(max-width:640px){
-  main{padding-left:14px!important;padding-right:14px!important}
-  .hero-grid{gap:18px!important}
-  h1{font-size:clamp(32px,9vw,46px)!important}
-  .lede{font-size:14px!important}
-  .stream-card,.mission-home-card,.redeem-live-card,
-  #adhemSkinGoal,.home-cs2-column>.as-skins-promo,
-  .home-cs2-column>.as-pickem-promo,
-  .as-social-card,.as-partner-card,.as-business-card{
-    border-radius:12px!important;
-  }
-  .points-cell{padding:13px 12px!important}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
-</style>
 
 
-<style id="adhemswag-partner-heading-alignment-v2">
-/* The partner section is outside #home on this page: align its real elements globally. */
-.as-partners-section{
-  display:block!important;
-  width:min(1180px,100%)!important;
-  max-width:1180px!important;
-  margin-left:auto!important;
-  margin-right:auto!important;
-  text-align:center!important;
-  box-sizing:border-box!important;
-}
-.as-partners-section > .as-partners-kicker,
-.as-partners-section > .as-partners-title{
-  display:block!important;
-  float:none!important;
-  position:static!important;
-  width:100%!important;
-  max-width:100%!important;
-  min-width:0!important;
-  margin-left:auto!important;
-  margin-right:auto!important;
-  text-align:center!important;
-  text-indent:0!important;
-  transform:none!important;
-  box-sizing:border-box!important;
-}
-.as-partners-section > .as-partners-kicker{margin-top:0!important;margin-bottom:8px!important}
-.as-partners-section > .as-partners-title{margin-top:0!important;margin-bottom:22px!important}
-.as-partners-section > .as-partners-grid{
-  width:100%!important;
-  margin-left:auto!important;
-  margin-right:auto!important;
-  justify-items:stretch!important;
-  box-sizing:border-box!important;
-}
-
-</style>
-
-<style id="adhemswag-partner-card-uniform-frame-size-v1">
-/* Make all five partner frames exactly the same dimensions. */
-.as-partners-section .as-partners-grid{
-  grid-auto-rows:260px!important;
-  align-items:stretch!important;
-}
-.as-partners-section .as-partner-card,
-.as-partners-section .as-partner-card:nth-child(4),
-.as-partners-section .as-partner-card:nth-child(5){
-  height:260px!important;
-  min-height:260px!important;
-  max-height:260px!important;
-  display:flex!important;
-  flex-direction:column!important;
-  box-sizing:border-box!important;
-  overflow:visible!important;
-}
-.as-partners-section .as-partner-logo{
-  height:104px!important;
-  min-height:104px!important;
-  max-height:104px!important;
-  flex:0 0 104px!important;
-  box-sizing:border-box!important;
-}
-.as-partners-section .as-partner-info{
-  height:112px!important;
-  min-height:112px!important;
-  max-height:112px!important;
-  flex:1 1 112px!important;
-  box-sizing:border-box!important;
-  overflow:hidden!important;
-}
-.as-partners-section .as-partner-cta{
-  flex:0 0 44px!important;
-  min-height:44px!important;
-  box-sizing:border-box!important;
-}
-@media(max-width:560px){
-  .as-partners-section .as-partners-grid{grid-auto-rows:260px!important}
-  .as-partners-section .as-partner-card,
-  .as-partners-section .as-partner-card:nth-child(4),
-  .as-partners-section .as-partner-card:nth-child(5){
-    height:260px!important;min-height:260px!important;max-height:260px!important;
-  }
-}
-</style>
-<style id="adhemswag-partner-card-grid-alignment-v3">
-/* Explicitly place every card: no CSS auto-placement can split the first row. */
-.as-partners-section .as-partners-grid{
-  display:grid!important;
-  width:100%!important;
-  grid-template-columns:repeat(6,minmax(0,1fr))!important;
-  grid-auto-flow:row!important;
-  gap:18px!important;
-  align-items:stretch!important;
-  justify-items:stretch!important;
-}
-.as-partners-section .as-partner-card,
-.as-partners-section .as-partner-card:nth-child(4),
-.as-partners-section .as-partner-card:nth-child(5){
-  width:100%!important;
-  min-width:0!important;
-  max-width:none!important;
-  height:260px!important;
-  min-height:260px!important;
-  max-height:260px!important;
-  justify-self:stretch!important;
-  margin:0!important;
-  box-sizing:border-box!important;
-}
-.as-partners-section .as-partner-card:nth-child(1){grid-column:1/span 2!important;grid-row:1!important}
-.as-partners-section .as-partner-card:nth-child(2){grid-column:3/span 2!important;grid-row:1!important}
-.as-partners-section .as-partner-card:nth-child(3){grid-column:5/span 2!important;grid-row:1!important}
-.as-partners-section .as-partner-card:nth-child(4){grid-column:2/span 2!important;grid-row:2!important}
-.as-partners-section .as-partner-card:nth-child(5){grid-column:4/span 2!important;grid-row:2!important}
-@media(max-width:560px){
-  .as-partners-section .as-partners-grid{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
-  .as-partners-section .as-partner-card,
-  .as-partners-section .as-partner-card:nth-child(1),
-  .as-partners-section .as-partner-card:nth-child(2),
-  .as-partners-section .as-partner-card:nth-child(3),
-  .as-partners-section .as-partner-card:nth-child(4),
-  .as-partners-section .as-partner-card:nth-child(5){
-    grid-column:1!important;grid-row:auto!important;
-    width:100%!important;max-width:100%!important;
-  }
-}
-</style>
 
 
-<style id="adhemswag-partners-final-equal-size-v4">
-/* Final override: identical card tracks and fixed frame dimensions, with a 3+2 layout. */
-@media (min-width:561px){
-  html body .as-partners-section > .as-partners-grid{
-    display:grid!important;
-    width:100%!important;
-    max-width:100%!important;
-    grid-template-columns:repeat(6,minmax(0,1fr))!important;
-    grid-auto-rows:260px!important;
-    grid-auto-flow:row!important;
-    align-items:stretch!important;
-    justify-items:stretch!important;
-    gap:18px!important;
-  }
-  html body .as-partners-section > .as-partners-grid > .as-partner-card{
-    display:flex!important;
-    width:100%!important;
-    min-width:0!important;
-    max-width:none!important;
-    height:260px!important;
-    min-height:260px!important;
-    max-height:260px!important;
-    margin:0!important;
-    align-self:stretch!important;
-    justify-self:stretch!important;
-    box-sizing:border-box!important;
-  }
-  html body .as-partners-section > .as-partners-grid > .as-partner-card:nth-child(1){grid-column:1/span 2!important;grid-row:1!important}
-  html body .as-partners-section > .as-partners-grid > .as-partner-card:nth-child(2){grid-column:3/span 2!important;grid-row:1!important}
-  html body .as-partners-section > .as-partners-grid > .as-partner-card:nth-child(3){grid-column:5/span 2!important;grid-row:1!important}
-  html body .as-partners-section > .as-partners-grid > .as-partner-card:nth-child(4){grid-column:2/span 2!important;grid-row:2!important}
-  html body .as-partners-section > .as-partners-grid > .as-partner-card:nth-child(5){grid-column:4/span 2!important;grid-row:2!important}
-}
-@media(max-width:560px){
-  html body .as-partners-section > .as-partners-grid{
-    display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:260px!important;gap:18px!important;
-  }
-  html body .as-partners-section > .as-partners-grid > .as-partner-card{
-    grid-column:1!important;grid-row:auto!important;width:100%!important;height:260px!important;min-height:260px!important;max-height:260px!important;margin:0!important;
-  }
-}
-</style>
+
+
+
+
+
+
 
 
 <script src="/assets/language-switcher.js?v=41" defer></script>
