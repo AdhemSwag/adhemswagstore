@@ -1381,69 +1381,45 @@ footer .footer-copy .row{margin:0;}
 </style>
 
 
-<style id="adhemswag-stream-frame-blue-glow">
-/* Subtle animated blue corner flashes for the Twitch/VOD frame. */
+
+<style id="adhemswag-stream-frame-clean-corners">
+/* Clean, balanced cyan corner accents around the Twitch/VOD frame. */
 #home .stream-card{
   position:relative!important;
   isolation:isolate;
-  box-shadow:0 0 0 1px rgba(17,217,247,.22),0 0 18px rgba(17,217,247,.10);
-  animation:asStreamFrameGlow 4.8s ease-in-out infinite;
+  box-shadow:0 0 0 1px rgba(17,217,247,.24),0 0 16px rgba(17,217,247,.08);
+  animation:asFrameEdgeGlow 4s ease-in-out infinite;
 }
 #home .stream-card::after{
   content:"";
   position:absolute;
   inset:0;
-  z-index:8;
+  z-index:20;
   pointer-events:none;
   border-radius:inherit;
-  background:
-    radial-gradient(circle,rgba(91,232,255,.98) 0 1.5px,rgba(17,217,247,.48) 2px,transparent 12px) left 9px top 9px/24px 24px no-repeat,
-    radial-gradient(circle,rgba(91,232,255,.98) 0 1.5px,rgba(17,217,247,.48) 2px,transparent 12px) right 9px top 9px/24px 24px no-repeat,
-    radial-gradient(circle,rgba(91,232,255,.98) 0 1.5px,rgba(17,217,247,.48) 2px,transparent 12px) left 9px bottom 9px/24px 24px no-repeat,
-    radial-gradient(circle,rgba(91,232,255,.98) 0 1.5px,rgba(17,217,247,.48) 2px,transparent 12px) right 9px bottom 9px/24px 24px no-repeat;
-  opacity:.72;
-  animation:asStreamCornerFlash 3.2s ease-in-out infinite;
+  background-image:
+    linear-gradient(#55eaff,#55eaff),linear-gradient(#55eaff,#55eaff),
+    linear-gradient(#55eaff,#55eaff),linear-gradient(#55eaff,#55eaff),
+    linear-gradient(#55eaff,#55eaff),linear-gradient(#55eaff,#55eaff),
+    linear-gradient(#55eaff,#55eaff),linear-gradient(#55eaff,#55eaff);
+  background-repeat:no-repeat;
+  background-size:26px 2px,2px 26px,26px 2px,2px 26px,26px 2px,2px 26px,26px 2px,2px 26px;
+  background-position:left 8px top 8px,left 8px top 8px,right 8px top 8px,right 8px top 8px,left 8px bottom 8px,left 8px bottom 8px,right 8px bottom 8px,right 8px bottom 8px;
+  opacity:.75;
+  filter:drop-shadow(0 0 3px rgba(17,217,247,.65));
+  animation:asFrameCornerPulse 3.8s ease-in-out infinite;
 }
-@keyframes asStreamFrameGlow{
-  0%,100%{box-shadow:0 0 0 1px rgba(17,217,247,.20),0 0 14px rgba(17,217,247,.08),inset 0 0 0 1px rgba(17,217,247,.04)}
-  50%{box-shadow:0 0 0 1px rgba(17,217,247,.55),0 0 26px rgba(17,217,247,.22),inset 0 0 14px rgba(17,217,247,.06)}
+@keyframes asFrameEdgeGlow{
+  0%,100%{box-shadow:0 0 0 1px rgba(17,217,247,.18),0 0 12px rgba(17,217,247,.06)}
+  50%{box-shadow:0 0 0 1px rgba(17,217,247,.38),0 0 19px rgba(17,217,247,.13)}
 }
-@keyframes asStreamCornerFlash{
-  0%,100%{opacity:.48;filter:brightness(.9)}
-  45%{opacity:1;filter:brightness(1.35)}
-  60%{opacity:.72;filter:brightness(1.05)}
+@keyframes asFrameCornerPulse{
+  0%,100%{opacity:.48}
+  50%{opacity:.95}
 }
 @media(prefers-reduced-motion:reduce){
   #home .stream-card,#home .stream-card::after{animation:none!important}
 }
-</style>
-
-
-<style id="adhemswag-stream-corner-flashes-v2">
-/* Stronger L-shaped cyan corner flashes, matching the four frame corners. */
-#home .stream-card{overflow:hidden!important}
-#home .stream-card::after{
-  content:""!important;position:absolute!important;inset:0!important;z-index:30!important;
-  display:block!important;pointer-events:none!important;border-radius:inherit!important;
-  background:
-    linear-gradient(90deg,#8ff7ff 0%,#11d9f7 72%,rgba(17,217,247,0) 100%) left top/38px 3px no-repeat,
-    linear-gradient(180deg,#8ff7ff 0%,#11d9f7 72%,rgba(17,217,247,0) 100%) left top/3px 38px no-repeat,
-    linear-gradient(270deg,#8ff7ff 0%,#11d9f7 72%,rgba(17,217,247,0) 100%) right top/38px 3px no-repeat,
-    linear-gradient(180deg,#8ff7ff 0%,#11d9f7 72%,rgba(17,217,247,0) 100%) right top/3px 38px no-repeat,
-    linear-gradient(90deg,#8ff7ff 0%,#11d9f7 72%,rgba(17,217,247,0) 100%) left bottom/38px 3px no-repeat,
-    linear-gradient(0deg,#8ff7ff 0%,#11d9f7 72%,rgba(17,217,247,0) 100%) left bottom/3px 38px no-repeat,
-    linear-gradient(270deg,#8ff7ff 0%,#11d9f7 72%,rgba(17,217,247,0) 100%) right bottom/38px 3px no-repeat,
-    linear-gradient(0deg,#8ff7ff 0%,#11d9f7 72%,rgba(17,217,247,0) 100%) right bottom/3px 38px no-repeat;
-  opacity:.92!important;
-  filter:drop-shadow(0 0 3px rgba(17,217,247,.95)) drop-shadow(0 0 8px rgba(17,217,247,.55));
-  animation:asStreamCornerFlashV2 2.7s ease-in-out infinite!important;
-}
-@keyframes asStreamCornerFlashV2{
-  0%,100%{opacity:.55;filter:drop-shadow(0 0 2px rgba(17,217,247,.7)) drop-shadow(0 0 5px rgba(17,217,247,.35))}
-  45%{opacity:1;filter:drop-shadow(0 0 5px rgba(143,247,255,1)) drop-shadow(0 0 13px rgba(17,217,247,.9))}
-  62%{opacity:.78;filter:drop-shadow(0 0 3px rgba(17,217,247,.9)) drop-shadow(0 0 8px rgba(17,217,247,.55))}
-}
-@media(prefers-reduced-motion:reduce){#home .stream-card::after{animation:none!important;opacity:.8!important}}
 </style>
 
 </head>
