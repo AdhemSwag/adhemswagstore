@@ -1235,9 +1235,15 @@
     `;
     document.head.appendChild(rtlLayoutStyle);
     document.body.appendChild(wrap);
-    // Keep the language control attached directly to body and fixed to the viewport.
-    // Moving it into the topbar made it inherit header clipping/overflow and hide on some layouts.
+    // Force the selector above page chrome on every template and viewport.
+    // Inline !important prevents page-specific header/sidebar CSS from hiding it.
     wrap.classList.remove('adhem-language-in-topbar');
+    for (const [property, value] of Object.entries({
+      position: 'fixed', top: '64px', right: '12px', left: 'auto',
+      display: 'inline-flex', visibility: 'visible', opacity: '1',
+      pointerEvents: 'auto', zIndex: '2147483647'
+    })) wrap.style.setProperty(property.replace(/[A-Z]/g, m => '-' + m.toLowerCase()), value, 'important');
+    wrap.setAttribute('aria-label', 'Language selector');
     const options = [...wrap.querySelectorAll('[data-language]')];
     function syncLanguageButtons() {
       const selected = getLang();
