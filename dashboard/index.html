@@ -1384,16 +1384,28 @@ footer .footer-copy .row{margin:0;}
 
 
 
+
 <style id="adhemswag-stream-frame-four-corners">
-/* Animate the four existing bracket corners; never replace the card pseudo-elements. */
-#home .stream-card.bracket::before,
-#home .stream-card.bracket::after,
+/* Use four explicit corner spans; disable the old pseudo corner that showed as a ring. */
+#home .stream-card.bracket::before{display:none!important;content:none!important}
+#home .stream-card.bracket .bc-tl,
 #home .stream-card.bracket .bc-tr,
+#home .stream-card.bracket .bc-bl{
+  content:"";position:absolute;width:14px;height:14px;
+  border-color:var(--cyan);border-style:solid;opacity:.85;z-index:12;
+}
+#home .stream-card.bracket .bc-tl{top:-1px;left:-1px;border-width:2px 0 0 2px}
+#home .stream-card.bracket .bc-tr{top:-1px;right:-1px;border-width:2px 2px 0 0}
+#home .stream-card.bracket::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+#home .stream-card.bracket .bc-bl{bottom:-1px;left:-1px;border-width:0 0 2px 2px}
+#home .stream-card.bracket .bc-tl,
+#home .stream-card.bracket .bc-tr,
+#home .stream-card.bracket::after,
 #home .stream-card.bracket .bc-bl{
   animation:asOriginalCornerFlash 2.8s ease-in-out infinite;
   filter:drop-shadow(0 0 3px rgba(17,217,247,.55));
 }
-#home .stream-card.bracket::before{animation-delay:0s}
+#home .stream-card.bracket .bc-tl{animation-delay:0s}
 #home .stream-card.bracket .bc-tr{animation-delay:.35s}
 #home .stream-card.bracket::after{animation-delay:.7s}
 #home .stream-card.bracket .bc-bl{animation-delay:1.05s}
@@ -1403,9 +1415,9 @@ footer .footer-copy .row{margin:0;}
   65%{opacity:.72;filter:drop-shadow(0 0 2px rgba(17,217,247,.55))}
 }
 @media(prefers-reduced-motion:reduce){
-  #home .stream-card.bracket::before,
-  #home .stream-card.bracket::after,
+  #home .stream-card.bracket .bc-tl,
   #home .stream-card.bracket .bc-tr,
+  #home .stream-card.bracket::after,
   #home .stream-card.bracket .bc-bl{animation:none!important;opacity:.85!important}
 }
 </style>
@@ -1575,7 +1587,7 @@ footer .footer-copy .row{margin:0;}
     <!-- RIGHT COLUMN -->
     <div>
       <div class="stream-card bracket">
-        <span class="bc-tr"></span><span class="bc-bl"></span>
+        <span class="bc-tl"></span><span class="bc-tr"></span><span class="bc-bl"></span>
         <div class="stream-top">
           <div class="live-tag" id="liveTag"><span class="live-dot" id="liveDot"></span> <span id="liveText">CONNECTING…</span></div>
           <div class="platform-tag" id="platformTag">TWITCH</div>
