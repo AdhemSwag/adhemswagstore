@@ -344,7 +344,6 @@
   };
 
   // FAQ page copy: exact text-node translations for DZ.
-);
 
   // Additional exact-copy coverage for the public DZ interface.
   Object.assign(translations.dz, {
