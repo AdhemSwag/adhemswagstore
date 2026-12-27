@@ -541,10 +541,13 @@ body.mobile-menu-open{overflow:hidden!important}
     if(!session){status.textContent='Connect Twitch first.';return;}
     const payload={
       email:document.getElementById('profileEmail').value.trim()||null,
-      steam_profile_url:document.getElementById('steamProfileUrl').value.trim()||null,
-      steam_trade_url:document.getElementById('steamTradeUrl').value.trim()||null,
       discord_username:document.getElementById('discordUsername').value.trim()||null
     };
+    // Preserve legacy Steam links: an empty input must never erase a saved profile or Trade URL.
+    const steamProfileValue=document.getElementById('steamProfileUrl').value.trim();
+    const steamTradeValue=document.getElementById('steamTradeUrl').value.trim();
+    if(steamProfileValue) payload.steam_profile_url=steamProfileValue;
+    if(steamTradeValue) payload.steam_trade_url=steamTradeValue;
     saveInFlight=true;
     status.textContent='SAVING…';
     try{
