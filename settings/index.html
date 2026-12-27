@@ -461,7 +461,7 @@ body.mobile-menu-open{overflow:hidden!important}
       steamConnectBtn.disabled=true;
       steamConnectStatus.textContent='Checking your AdhemSwag session…';
       try{
-        const sessionResult=await window.AdhemSwagAuth.client.auth.getSession();
+        const sessionResult=await window.AdhemAuth.client.auth.getSession();
         const session=sessionResult.data?.session;
         if(!session){
           steamConnectStatus.textContent='Connect your Twitch account to AdhemSwag first.';
@@ -512,7 +512,7 @@ body.mobile-menu-open{overflow:hidden!important}
     document.getElementById('adhemAccountXpBar').style.width=xpProgress+'%';
     document.getElementById('adhemAccountXpProgress').textContent=xp.toLocaleString()+' / '+nextThreshold.toLocaleString();
     const steamComplete=!!p.steam_profile_url;
-    document.getElementById('settingsSteamStatus').textContent=steamComplete?'Added':'Required';
+    document.getElementById('settingsSteamStatus').textContent=steamComplete?'Connected':'Required';
     document.getElementById('settingsProfileStatus').textContent='Complete';
     const fields=[p.email,p.steam_profile_url,p.steam_trade_url,p.discord_username];
     const pct=Math.round(fields.filter(Boolean).length/4*100);
@@ -536,7 +536,7 @@ body.mobile-menu-open{overflow:hidden!important}
 
   async function saveProfile(showSaved=true){
     if(saveInFlight){saveQueued=true;return;}
-    const sessionResult=await window.AdhemSwagAuth.client.auth.getSession();
+    const sessionResult=await window.AdhemAuth.client.auth.getSession();
     const session=sessionResult.data?.session;
     if(!session){status.textContent='Connect Twitch first.';return;}
     const payload={
@@ -551,12 +551,12 @@ body.mobile-menu-open{overflow:hidden!important}
     saveInFlight=true;
     status.textContent='SAVING…';
     try{
-      const {error}=await window.AdhemSwagAuth.client.from('users').update(payload).eq('id',session.user.id);
+      const {error}=await window.AdhemAuth.client.from('users').update(payload).eq('id',session.user.id);
       if(error){status.textContent='SAVE ERROR: '+error.message;return;}
       // Legacy StreamElements recovery is retired; saving profile settings no longer triggers imports.
       profileDirty=false;
       status.textContent=showSaved?'PROFILE SAVED.':'AUTO-SAVED.';
-      await window.AdhemSwagAuth.refreshAccountUI();
+      await window.AdhemAuth.refreshAccountUI();
     }catch(error){
       status.textContent='SAVE ERROR: '+(error?.message||'Please try again.');
     }finally{
