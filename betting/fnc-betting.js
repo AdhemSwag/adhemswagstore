@@ -14,6 +14,48 @@
   let matches = [];
   let predictions = [];
   const time = value => new Date(value).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});
+  // Public practice mode: intentionally isolated from Supabase writes and FNC wallets.
+  // It always takes precedence until a licensed/authorized fixture feed and compliance gate exist.
+  const DEMO_MATCHES = [
+    {id:'demo-ancient',code:'PRACTICE 01',a:'NAVI',b:'FaZe',when:'2027-01-03T18:00:00Z'},
+    {id:'demo-mirage',code:'PRACTICE 02',a:'Vitality',b:'G2',when:'2027-01-04T19:30:00Z'},
+    {id:'demo-inferno',code:'PRACTICE 03',a:'Spirit',b:'MOUZ',when:'2027-01-05T17:00:00Z'}
+  ];
+  let demoBalance = 500;
+  const demoPicks = new Map();
+  function bootPracticeMode() {
+    eventSelect.innerHTML = '<option value="practice">PRACTICE MODE · DEMO FIXTURES</option>';
+    eventSelect.disabled = true;
+    const renderPractice = () => {
+      list.innerHTML = DEMO_MATCHES.map(m => {
+        const pick = demoPicks.get(m.id);
+        const locked = !!pick;
+        return '<article class="match" data-demo-match="'+m.id+'">'+
+          '<div class="match-top"><span class="match-code">'+m.code+' · TEST DATA</span><span class="match-time">'+time(m.when)+'</span></div>'+
+          '<div class="teams"><button class="team" type="button" data-demo-team="'+m.a+'" '+(locked?'disabled':'')+'>'+m.a+'</button><div class="vs">VS</div><button class="team" type="button" data-demo-team="'+m.b+'" '+(locked?'disabled':'')+'>'+m.b+'</button></div>'+
+          '<div class="stake-row" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px">'+
+          '<label style="font-size:11px;color:var(--muted)">DEMO STAKE <select class="stake-select" aria-label="Practice credits" '+(locked?'disabled':'')+' style="margin-left:8px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#0b151c;color:var(--white)"><option value="10">10 credits</option><option value="25">25 credits</option><option value="50">50 credits</option><option value="100">100 credits</option></select></label>'+
+          '<span style="font:10px JetBrains Mono,monospace;color:var(--muted)">'+(pick?'YOUR PRACTICE PICK: '+pick.team+' · '+pick.stake+' credits':'CHOOSE A TEAM TO PRACTICE')+'</span></div>'+
+          '<div class="match-foot"><span class="'+(locked?'saved':'')+'">'+(locked?'PRACTICE PICK SAVED':'SIMULATED ONLY')+'</span><span>NO FNC · NO WALLET · NO REAL MATCH</span></div></article>';
+      }).join('');
+      say('PRACTICE MODE · Demo balance: '+fmt(demoBalance)+' credits. Picks are simulated in this page only and reset when you leave or refresh.');
+    };
+    list.addEventListener('click', e => {
+      const btn=e.target.closest('button[data-demo-team]');
+      if(!btn || btn.disabled) return;
+      const card=btn.closest('[data-demo-match]');
+      const match=DEMO_MATCHES.find(x=>x.id===card?.dataset.demoMatch);
+      if(!match) return;
+      const stake=Number(card.querySelector('.stake-select')?.value||10);
+      if(![10,25,50,100].includes(stake) || stake>demoBalance) { say('Not enough practice credits.'); return; }
+      demoBalance-=stake;
+      demoPicks.set(match.id,{team:btn.dataset.demoTeam,stake});
+      renderPractice();
+    });
+    renderPractice();
+  }
+  bootPracticeMode();
+  return;
   async function loadViewer() {
     const {data,error} = await db.auth.getSession();
     if (error) throw error;
