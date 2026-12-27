@@ -461,10 +461,18 @@ body.mobile-menu-open{overflow:hidden!important}
       steamConnectBtn.disabled=true;
       steamConnectStatus.textContent='Checking your AdhemSwag session…';
       try{
-        const sessionResult=await window.AdhemSwagAuth.client.auth.getSession();
+        let auth=window.AdhemSwagAuth;
+        for(let attempt=0;!auth?.client&&attempt<40;attempt++){
+          await new Promise(resolve=>setTimeout(resolve,100));
+          auth=window.AdhemSwagAuth;
+        }
+        if(!auth?.client?.auth) throw new Error('AdhemSwag authentication did not load. Refresh and check /auth.js.');
+        const sessionResult=await auth.client.auth.getSession();
+        if(sessionResult.error) throw sessionResult.error;
         const session=sessionResult.data?.session;
         if(!session){
-          steamConnectStatus.textContent='Connect your Twitch account to AdhemSwag first.';
+          steamConnectStatus.textContent='Your Twitch session is missing. Sign in with Twitch, then reconnect Steam.';
+          steamConnectBtn.disabled=false;
           return;
         }
         const callback='https://adhemswag.com/steam-callback/';
@@ -478,9 +486,10 @@ body.mobile-menu-open{overflow:hidden!important}
           'openid.claimed_id':'http://specs.openid.net/auth/2.0/identifier_select'
         });
         steamConnectStatus.textContent='Redirecting securely to Steam…';
-        window.location.assign('https://steamcommunity.com/openid/login?'+params.toString());
+        window.location.href='https://steamcommunity.com/openid/login?'+params.toString();
       }catch(error){
-        console.error('[AdhemSwag] Steam connection start failed:',error); steamConnectStatus.textContent='Could not start Steam connection: '+(error?.message||'Please reload and try again.');
+        console.error('[AdhemSwag] Steam connection start failed:',error);
+        steamConnectStatus.textContent='Steam connection could not start: '+(error?.message||'Unknown error. Please reload and try again.');
         steamConnectBtn.disabled=false;
       }
     });
