@@ -461,7 +461,7 @@ body.mobile-menu-open{overflow:hidden!important}
       steamConnectBtn.disabled=true;
       steamConnectStatus.textContent='Checking your AdhemSwag session…';
       try{
-        const sessionResult=await window.AdhemAuth.client.auth.getSession();
+        const sessionResult=await window.AdhemSwagAuth.client.auth.getSession();
         const session=sessionResult.data?.session;
         if(!session){
           steamConnectStatus.textContent='Connect your Twitch account to AdhemSwag first.';
@@ -480,7 +480,7 @@ body.mobile-menu-open{overflow:hidden!important}
         steamConnectStatus.textContent='Redirecting securely to Steam…';
         window.location.assign('https://steamcommunity.com/openid/login?'+params.toString());
       }catch(error){
-        steamConnectStatus.textContent='Could not start Steam connection. Please try again.';
+        console.error('[AdhemSwag] Steam connection start failed:',error); steamConnectStatus.textContent='Could not start Steam connection: '+(error?.message||'Please reload and try again.');
         steamConnectBtn.disabled=false;
       }
     });
@@ -536,7 +536,7 @@ body.mobile-menu-open{overflow:hidden!important}
 
   async function saveProfile(showSaved=true){
     if(saveInFlight){saveQueued=true;return;}
-    const sessionResult=await window.AdhemAuth.client.auth.getSession();
+    const sessionResult=await window.AdhemSwagAuth.client.auth.getSession();
     const session=sessionResult.data?.session;
     if(!session){status.textContent='Connect Twitch first.';return;}
     const payload={
@@ -551,7 +551,7 @@ body.mobile-menu-open{overflow:hidden!important}
     saveInFlight=true;
     status.textContent='SAVING…';
     try{
-      const {error}=await window.AdhemAuth.client.from('users').update(payload).eq('id',session.user.id);
+      const {error}=await window.AdhemSwagAuth.client.from('users').update(payload).eq('id',session.user.id);
       if(error){status.textContent='SAVE ERROR: '+error.message;return;}
       // Legacy StreamElements recovery is retired; saving profile settings no longer triggers imports.
       profileDirty=false;
