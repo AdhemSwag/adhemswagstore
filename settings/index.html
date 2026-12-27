@@ -413,11 +413,7 @@ body.mobile-menu-open{overflow:hidden!important}
       <form id="profileForm" class="settings-form">
         <div class="settings-field full"><label for="profileEmail">Email <span class="field-required">REQUIRED</span></label><input id="profileEmail" type="email" autocomplete="email" placeholder="your@email.com"></div>
         <div class="settings-field full"><label for="steamProfileUrl">Steam Profile URL <span class="field-required">REQUIRED</span></label><input id="steamProfileUrl" type="url" autocomplete="url" placeholder="https://steamcommunity.com/id/yourname/">
-          <div class="steam-connect-panel" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:10px;padding:14px;border:1px solid rgba(17,217,247,.18);background:rgba(17,217,247,.035);">
-            <div style="flex:1;min-width:180px;"><strong style="display:block;color:#eaf6f8;font-size:12px;letter-spacing:.06em;">AUTO-LINK YOUR STEAM PROFILE</strong><span style="display:block;margin-top:4px;color:#81939a;font-size:11px;line-height:1.5;">Secure sign-in with Steam. Your SteamID and profile URL will be saved automatically.</span></div>
-            <button class="settings-save" id="connectSteamBtn" type="button" style="white-space:nowrap;">CONNECT WITH STEAM</button>
-            <span id="steamConnectStatus" role="status" aria-live="polite" style="width:100%;color:#81939a;font-size:11px;">Steam profile not connected.</span>
-          </div>
+          <div class="settings-note" style="margin-top:8px;">Paste your public Steam profile link here. <a href="https://steamcommunity.com/my/profile" target="_blank" rel="noopener noreferrer" style="color:#11d9f7;text-decoration:underline;">Open my Steam profile</a> to copy it.</div>
         </div>
         <div class="settings-field full"><label for="steamTradeUrl">Steam Trade URL <span class="field-required">REQUIRED</span> <a href="https://steamcommunity.com/login/home/?goto=%2Fid%2Fme%2Ftradeoffers%2Fprivacy#trade_offer_access_url" target="_blank" rel="noopener noreferrer" style="margin-left:8px;color:#11d9f7;font-size:10px;text-decoration:underline;letter-spacing:0;text-transform:none;">Where to get Trade URL?</a></label><input id="steamTradeUrl" type="url" autocomplete="url" placeholder="https://steamcommunity.com/tradeoffer/new/…"></div>
         <div class="settings-field full"><label for="discordUsername">Discord ID <span class="field-required">REQUIRED</span></label><input id="discordUsername" type="text" maxlength="100" autocomplete="off" placeholder="username or Discord ID"></div>
@@ -454,46 +450,6 @@ body.mobile-menu-open{overflow:hidden!important}
 (function(){
   const form=document.getElementById('profileForm');
   const status=document.getElementById('profileSaveStatus');
-  const steamConnectBtn=document.getElementById('connectSteamBtn');
-  const steamConnectStatus=document.getElementById('steamConnectStatus');
-  if(steamConnectBtn){
-    steamConnectBtn.addEventListener('click',async function(){
-      steamConnectBtn.disabled=true;
-      steamConnectStatus.textContent='Checking your AdhemSwag session…';
-      try{
-        let auth=window.AdhemSwagAuth;
-        for(let attempt=0;!auth?.client&&attempt<40;attempt++){
-          await new Promise(resolve=>setTimeout(resolve,100));
-          auth=window.AdhemSwagAuth;
-        }
-        if(!auth?.client?.auth) throw new Error('AdhemSwag authentication did not load. Refresh and check /auth.js.');
-        const sessionResult=await auth.client.auth.getSession();
-        if(sessionResult.error) throw sessionResult.error;
-        const session=sessionResult.data?.session;
-        if(!session){
-          steamConnectStatus.textContent='Your Twitch session is missing. Sign in with Twitch, then reconnect Steam.';
-          steamConnectBtn.disabled=false;
-          return;
-        }
-        const callback='https://adhemswag.com/steam-callback/';
-        const realm='https://adhemswag.com/';
-        const params=new URLSearchParams({
-          'openid.ns':'http://specs.openid.net/auth/2.0',
-          'openid.mode':'checkid_setup',
-          'openid.return_to':callback,
-          'openid.realm':realm,
-          'openid.identity':'http://specs.openid.net/auth/2.0/identifier_select',
-          'openid.claimed_id':'http://specs.openid.net/auth/2.0/identifier_select'
-        });
-        steamConnectStatus.textContent='Redirecting securely to Steam…';
-        window.location.href='https://steamcommunity.com/openid/login?'+params.toString();
-      }catch(error){
-        console.error('[AdhemSwag] Steam connection start failed:',error);
-        steamConnectStatus.textContent='Steam connection could not start: '+(error?.message||'Unknown error. Please reload and try again.');
-        steamConnectBtn.disabled=false;
-      }
-    });
-  }
   function fill(p,viewer){
     if(!p)return;
     document.getElementById('profileEmail').value=p.email||'';
@@ -521,7 +477,7 @@ body.mobile-menu-open{overflow:hidden!important}
     document.getElementById('adhemAccountXpBar').style.width=xpProgress+'%';
     document.getElementById('adhemAccountXpProgress').textContent=xp.toLocaleString()+' / '+nextThreshold.toLocaleString();
     const steamComplete=!!p.steam_profile_url;
-    document.getElementById('settingsSteamStatus').textContent=steamComplete?'Connected':'Required';
+    document.getElementById('settingsSteamStatus').textContent=steamComplete?'Added':'Required';
     document.getElementById('settingsProfileStatus').textContent='Complete';
     const fields=[p.email,p.steam_profile_url,p.steam_trade_url,p.discord_username];
     const pct=Math.round(fields.filter(Boolean).length/4*100);
