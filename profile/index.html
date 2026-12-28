@@ -1902,12 +1902,19 @@ body.public-viewer-profile .badge-collection .section-head h2{
 body.public-viewer-profile .profile-sections .note{font-size:11px!important;line-height:1.55!important}
 body.public-viewer-profile .profile-extra{
   display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  grid-template-areas:"requirements livecode" "missions missions" "skin history"!important;
+  grid-template-areas:"requirements livecode" "skin history"!important;
   gap:16px!important;align-items:stretch!important;margin:0 0 16px!important;
 }
 body.public-viewer-profile .profile-extra>.requirements-card{display:block!important;grid-area:requirements!important;min-width:0!important}
 body.public-viewer-profile .profile-extra>.live-code-redeem-card{display:block!important;grid-area:livecode!important;min-width:0!important}
-body.public-viewer-profile .profile-extra>.profile-missions-panel{display:block!important;grid-area:missions!important;min-width:0!important;margin:0!important}
+
+
+body.public-viewer-profile .profile-missions-panel{
+  display:block!important;width:100%!important;min-width:0!important;margin:0 0 16px!important;
+  padding:19px!important;border-radius:12px!important;
+  border:1px solid rgba(17,217,247,.14)!important;
+  background:linear-gradient(155deg,rgba(14,20,25,.98),rgba(8,12,16,.98))!important;
+}
 body.public-viewer-profile .profile-extra>.profile-skin-goal{display:block!important;grid-area:skin!important;min-width:0!important;margin:0!important}
 body.public-viewer-profile .profile-extra>.public-history-card{display:block!important;grid-area:history!important;min-width:0!important;margin:0!important}
 body.public-viewer-profile .profile-extra>.admin-private-details-card,
