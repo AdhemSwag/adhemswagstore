@@ -1856,4 +1856,108 @@ body:has(.profile-hero) main{max-width:1160px;padding-top:48px}
 </script>
 
 <script src="/assets/sponsor-rotation.js?v=11" defer></script>
+
+<style id="profile-public-polish-v3">
+/* Presentation-only refresh for public viewer profiles. No data, RPC, auth or interaction logic is changed. */
+body.public-viewer-profile main{
+  width:min(100% - 48px,1160px)!important;
+  max-width:1160px!important;
+  padding:38px 0 64px!important;
+}
+body.public-viewer-profile .profile-hero{
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:flex-start!important;gap:22px!important;
+  margin:0 0 18px!important;padding:22px 24px!important;
+  border:1px solid rgba(17,217,247,.18)!important;border-radius:14px!important;
+  background:linear-gradient(120deg,rgba(17,217,247,.075),rgba(11,15,18,.96) 52%,rgba(11,15,18,.9))!important;
+}
+body.public-viewer-profile .profile-hero-identity{align-items:center!important;gap:18px!important;min-width:0!important}
+body.public-viewer-profile .profile-hero-copy{min-width:0!important}
+body.public-viewer-profile .profile-hero .eyebrow{margin-bottom:5px!important}
+body.public-viewer-profile .profile-hero .lede{margin-top:6px!important;max-width:620px!important;font-size:12px!important;line-height:1.55!important}
+body.public-viewer-profile .profile-sections{
+  display:grid!important;grid-template-columns:minmax(0,.92fr) minmax(0,1.35fr)!important;
+  gap:16px!important;align-items:stretch!important;margin:0 0 16px!important;
+}
+body.public-viewer-profile .profile-sections>.card{
+  min-width:0!important;min-height:100%!important;margin:0!important;
+  padding:20px!important;border-radius:12px!important;
+  border:1px solid rgba(17,217,247,.14)!important;
+  background:linear-gradient(155deg,rgba(14,20,25,.98),rgba(8,12,16,.98))!important;
+}
+body.public-viewer-profile .profile-sections>.profile-account-card{grid-column:auto!important}
+body.public-viewer-profile .profile-sections>.profile-rewards-card{grid-column:auto!important}
+body.public-viewer-profile .profile-sections>.profile-career-card{grid-column:1/-1!important}
+body.public-viewer-profile .profile-sections .section-head,
+body.public-viewer-profile .profile-extra .section-head,
+body.public-viewer-profile .badge-collection .section-head{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:10px!important;flex-wrap:wrap!important;margin-bottom:14px!important;
+}
+body.public-viewer-profile .profile-sections .section-head h2,
+body.public-viewer-profile .profile-extra .section-head h2,
+body.public-viewer-profile .badge-collection .section-head h2{
+  margin:0!important;font-size:19px!important;line-height:1.15!important;letter-spacing:.035em!important;
+}
+body.public-viewer-profile .profile-sections .note{font-size:11px!important;line-height:1.55!important}
+body.public-viewer-profile .profile-extra{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-areas:"requirements livecode" "missions missions" "skin history"!important;
+  gap:16px!important;align-items:stretch!important;margin:0 0 16px!important;
+}
+body.public-viewer-profile .profile-extra>.requirements-card{display:block!important;grid-area:requirements!important;min-width:0!important}
+body.public-viewer-profile .profile-extra>.live-code-redeem-card{display:block!important;grid-area:livecode!important;min-width:0!important}
+body.public-viewer-profile .profile-extra>.profile-missions-panel{display:block!important;grid-area:missions!important;min-width:0!important;margin:0!important}
+body.public-viewer-profile .profile-extra>.profile-skin-goal{display:block!important;grid-area:skin!important;min-width:0!important;margin:0!important}
+body.public-viewer-profile .profile-extra>.public-history-card{display:block!important;grid-area:history!important;min-width:0!important;margin:0!important}
+body.public-viewer-profile .profile-extra>.admin-private-details-card,
+body.public-viewer-profile .profile-extra>.access-codes-card{display:none!important}
+body.public-viewer-profile .profile-extra>.card{
+  min-width:0!important;padding:19px!important;border-radius:12px!important;
+  border:1px solid rgba(17,217,247,.14)!important;
+  background:linear-gradient(155deg,rgba(14,20,25,.98),rgba(8,12,16,.98))!important;
+}
+body.public-viewer-profile .requirements-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+body.public-viewer-profile .requirements-grid .requirement{min-width:0!important;padding:11px!important;border-radius:8px!important}
+body.public-viewer-profile .requirements-grid .requirement span{font-size:10px!important}
+body.public-viewer-profile .requirements-grid .requirement b{font-size:10px!important;overflow-wrap:anywhere!important}
+body.public-viewer-profile .profile-missions-panel .profile-missions-grid,
+body.public-viewer-profile .profile-missions-panel .profile-missions-list{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;
+}
+body.public-viewer-profile .profile-missions-panel .profile-mission-card{min-width:0!important}
+body.public-viewer-profile .public-history-card .history-list{display:grid!important;gap:8px!important}
+body.public-viewer-profile .badge-collection{
+  margin:0 0 18px!important;padding:20px!important;border-radius:12px!important;
+  border:1px solid rgba(17,217,247,.14)!important;
+  background:linear-gradient(155deg,rgba(14,20,25,.98),rgba(8,12,16,.98))!important;
+}
+body.public-viewer-profile .badge-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
+body.public-viewer-profile .badge-item{min-width:0!important;border-radius:9px!important}
+@media(max-width:900px){
+  body.public-viewer-profile main{width:min(100% - 36px,720px)!important;padding-top:28px!important}
+  body.public-viewer-profile .profile-sections{grid-template-columns:minmax(0,1fr)!important}
+  body.public-viewer-profile .profile-sections>.profile-career-card{grid-column:1!important}
+  body.public-viewer-profile .profile-extra{
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-areas:"requirements" "livecode" "missions" "skin" "history"!important;
+  }
+  body.public-viewer-profile .profile-missions-panel .profile-missions-grid,
+  body.public-viewer-profile .profile-missions-panel .profile-missions-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:600px){
+  body.public-viewer-profile main{width:calc(100% - 28px)!important;padding:22px 0 48px!important}
+  body.public-viewer-profile .profile-hero{padding:16px!important;gap:12px!important;border-radius:11px!important}
+  body.public-viewer-profile .profile-hero-identity{gap:11px!important}
+  body.public-viewer-profile .profile-hero .lede{font-size:10px!important;line-height:1.45!important}
+  body.public-viewer-profile .profile-sections>.card,
+  body.public-viewer-profile .profile-extra>.card,
+  body.public-viewer-profile .badge-collection{padding:15px!important}
+  body.public-viewer-profile .requirements-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  body.public-viewer-profile .profile-missions-panel .profile-missions-grid,
+  body.public-viewer-profile .profile-missions-panel .profile-missions-list{grid-template-columns:minmax(0,1fr)!important}
+  body.public-viewer-profile .badge-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+</style>
+
 </body></html>
