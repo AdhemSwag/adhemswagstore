@@ -532,27 +532,29 @@ body.mobile-menu-open{overflow:hidden!important}
 
   async function saveProfile(showSaved=true){
     if(saveInFlight){saveQueued=true;return;}
-    const sessionResult=await window.AdhemSwagAuth.client.auth.getSession();
-    const session=sessionResult.data?.session;
-    if(!session){status.textContent='Connect Twitch first.';return;}
-    const payload={
-      email:document.getElementById('profileEmail').value.trim()||null,
-      discord_username:document.getElementById('discordUsername').value.trim()||null
-    };
-    // Preserve legacy Steam links: an empty input must never erase a saved profile or Trade URL.
-    const steamProfileValue=document.getElementById('steamProfileUrl').value.trim();
-    const steamTradeValue=document.getElementById('steamTradeUrl').value.trim();
-    if(steamProfileValue) payload.steam_profile_url=steamProfileValue;
-    if(steamTradeValue) payload.steam_trade_url=steamTradeValue;
     saveInFlight=true;
     status.textContent='SAVING…';
     try{
-      const {error}=await window.AdhemSwagAuth.client.from('users').update(payload).eq('id',session.user.id);
-      if(error){status.textContent='SAVE ERROR: '+error.message;return;}
-      // Legacy StreamElements recovery is retired; saving profile settings no longer triggers imports.
+      const authClient=window.AdhemSwagAuth?.client;
+      if(!authClient)throw new Error('Account connection is not ready. Refresh the page and try again.');
+      const sessionResult=await authClient.auth.getSession();
+      const session=sessionResult.data?.session;
+      if(!session){status.textContent='Connect Twitch first.';return;}
+      const payload={
+        email:document.getElementById('profileEmail').value.trim()||null,
+        discord_username:document.getElementById('discordUsername').value.trim()||null
+      };
+      // Preserve saved Steam links when their fields are left blank.
+      const steamProfileValue=document.getElementById('steamProfileUrl').value.trim();
+      const steamTradeValue=document.getElementById('steamTradeUrl').value.trim();
+      if(steamProfileValue)payload.steam_profile_url=steamProfileValue;
+      if(steamTradeValue)payload.steam_trade_url=steamTradeValue;
+      const {error}=await authClient.from('users').update(payload).eq('id',session.user.id);
+      if(error)throw error;
       profileDirty=false;
       status.textContent=showSaved?'PROFILE SAVED.':'AUTO-SAVED.';
-      await window.AdhemSwagAuth?.refreshAccountUI?.();
+      // Saving is complete once Supabase confirms the update. Header refresh is optional
+      // and is intentionally not called here because this page does not expose that method.
     }catch(error){
       status.textContent='SAVE ERROR: '+(error?.message||'Please try again.');
     }finally{
@@ -560,7 +562,6 @@ body.mobile-menu-open{overflow:hidden!important}
       if(saveQueued){saveQueued=false;saveProfile(showSaved);}
     }
   }
-
   form.querySelectorAll('input').forEach(function(input){
     input.addEventListener('input',function(){
       profileDirty=true;
