@@ -552,7 +552,7 @@ body.mobile-menu-open{overflow:hidden!important}
       // Legacy StreamElements recovery is retired; saving profile settings no longer triggers imports.
       profileDirty=false;
       status.textContent=showSaved?'PROFILE SAVED.':'AUTO-SAVED.';
-      await window.AdhemAuth.refreshAccountUI();
+      await window.AdhemSwagAuth?.refreshAccountUI?.();
     }catch(error){
       status.textContent='SAVE ERROR: '+(error?.message||'Please try again.');
     }finally{
