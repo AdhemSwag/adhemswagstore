@@ -301,7 +301,7 @@
     title.textContent=name;
     activeSkinName=name;
     window.dispatchEvent(new CustomEvent('adhem:skin-recent',{detail:{name}}));
-    activeMarketHashName=card.dataset.marketHashName||name;
+    activeMarketHashName=(()=>{let base=String(card.dataset.marketHashName||name).trim().replace(/\s+\((?:Factory New|Minimal Wear|Field-Tested|Well-Worn|Battle-Scarred)\)$/i,'');if(/stattrak/i.test(name)&&!/stattrak/i.test(base))base='StatTrak™ '+base;return base;})();
     activeItemType=card.dataset.itemType||'weapon';
     activeWear='Field-Tested';
     const isWeapon=activeItemType==='weapon';
