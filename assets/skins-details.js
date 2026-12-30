@@ -40,7 +40,7 @@
   retryPriceButton.addEventListener('click',()=>loadVariantPrices());
 
   const rangeButtons=[...document.querySelectorAll('#skinHistoryRanges button')],wears=['Factory New','Minimal Wear','Field-Tested','Well-Worn','Battle-Scarred'];
-  const labels={steam:'Steam',skinport:'Skinport',buff:'BUFF163',youpin:'YouPin',csfloat:'CSFloat',waxpeer:'Waxpeer',skincash:'SkinCash'};
+  const labels={steam:'Steam',skinport:'Skinport',buff:'BUFF163',youpin:'YouPin',csfloat:'CSFloat',waxpeer:'Waxpeer',skincash:'SkinCash',seekskins:'SeekSkins · best of 30+'};
   const OPEN_SKIN_API='/api/cs2-skins-market';
   let activeSkinName='',activeMarketHashName='',activeItemType='weapon',activeWear='Field-Tested',priceRequest=0,historyRequest=0,historyRange=30,variantPrices={},variantSources={},variantErrors={},displayCurrency='USD',eurUsdRate=null;
   try{const v=localStorage.getItem('adhem_skins_currency');if(v==='USD'||v==='EUR')displayCurrency=v;}catch(_){}
@@ -151,7 +151,18 @@
     if(markets.includes('skincash')){
       try{const quote=await fetchSkinCashQuote(name);if(req!==priceRequest)return null;if(quote)prices.skincash=quote;}catch(_){}
     }
-    const openSkinHasQuote=markets.some(m=>m!=='skincash'&&hasPositiveQuote(prices[m]));
+    let seekSkinsHasQuote=false;
+    if(markets.includes('seekskins')){
+      try{
+        const seek=await fetchJson('/api/seekskins-prices?item='+encodeURIComponent(name));
+        if(req!==priceRequest)return null;
+        if(seek?.available&&hasPositiveQuote(seek.quote)){
+          prices.seekskins={...seek.quote,seekskins_markets_count:Number(seek.quote.markets_count)||0,seekskins_stale_count:Number(seek.stale_markets)||0};
+          seekSkinsHasQuote=true;
+        }
+      }catch(error){setPriceDiagnostic(name,{seekSkins:'SeekSkins unavailable: '+(error.message||error.code||'request failed')});}
+    }
+    const openSkinHasQuote=markets.some(m=>!['skincash','seekskins'].includes(m)&&hasPositiveQuote(prices[m]));
     const skinCashHasQuote=markets.includes('skincash')&&hasPositiveQuote(prices.skincash);
     let fallbackUsed=false;
     if(markets.includes('steam')&&!hasPositiveQuote(prices.steam)){
@@ -166,8 +177,8 @@
     }
     const anyQuote=markets.some(m=>hasPositiveQuote(prices[m]));
     if(anyQuote){
-      const source=fallbackUsed?(openSkinHasQuote?'mixed':'supabase'):openSkinHasQuote?'openskin':skinCashHasQuote?'skincash':'openskin';
-      setPriceDiagnostic(name,{result:source==='supabase'?'Steam backup quote':source==='mixed'?'OpenSkin plus Steam backup':source==='skincash'?'SkinCash direct quote':'OpenSkin V1 quote'});
+      const source=fallbackUsed?(openSkinHasQuote?'mixed':'supabase'):openSkinHasQuote?'openskin':seekSkinsHasQuote?'seekskins':skinCashHasQuote?'skincash':'openskin';
+      setPriceDiagnostic(name,{result:source==='supabase'?'Steam backup quote':source==='mixed'?'OpenSkin plus Steam backup':source==='seekskins'?'SeekSkins aggregated quote':source==='skincash'?'SkinCash direct quote':'OpenSkin V1 quote'});
       return {item:name,prices,source};
     }
     if(openSkinData){
@@ -227,8 +238,8 @@
   };
   const renderHistory=async()=>{
     if(!historyChart)return;
-    const req=priceRequest,historyReq=++historyRequest,markets=selectedMarkets(),market=markets.includes('steam')?'steam':markets[0];
-    if(!market){historyChart.textContent='Select a marketplace to view history.';if(historySource)historySource.textContent='';return;}
+    const req=priceRequest,historyReq=++historyRequest,markets=selectedMarkets(),market=markets.includes('steam')?'steam':markets.find(value=>value!=='seekskins');
+    if(!market){historyChart.textContent='SeekSkins provides current aggregated marketplace quotes; historical prices are not connected for this source.';if(historySource)historySource.textContent='SeekSkins · current quotes only';return;}
     historyChart.textContent='Loading '+labels[market]+' history…';
     try{
       const name=activeMarketHashName+(activeItemType==='weapon'?' ('+activeWear+')':'');
@@ -270,12 +281,13 @@
     const native=v?.native_currency,nativeAsk=typeof native?.ask==='number'&&Number.isFinite(native.ask)&&native.ask>0?native.ask:null;
     const nativeText=nativeAsk&&typeof native?.code==='string'?' · '+native.code+' '+nativeAsk.toFixed(2)+' native ask':'';
     const backup=m==='steam'&&(source==='supabase'||source==='mixed')?' · backup':'';
-    return labels[m]+' '+quote+(ask&&bid?' · '+sourceMoney(bid)+' bid':'')+nativeText+freshness+backup;
+    const seekMeta=m==='seekskins'?' · best: '+String(v?.platform||'marketplace')+' · '+(Number(v?.seekskins_markets_count)||0)+' fresh markets':'';
+    return labels[m]+' '+quote+(ask&&bid?' · '+sourceMoney(bid)+' bid':'')+nativeText+freshness+seekMeta+backup;
   }).filter(Boolean).join(' · ')||'Not listed on selected markets';
   const loadVariantPrices=async()=>{if(!activeSkinName||!variantList)return;const req=++priceRequest;variantPrices={};variantSources={};variantErrors={};retryPriceButton.hidden=true;const skin=activeItemType==='weapon';if(!skin){const label=activeItemType==='agent'?'Agent':activeItemType==='sticker'?'Sticker':activeItemType==='case'?'Case':'Collection';if(activeItemType==='collection'){variantList.innerHTML='<div class="skin-variant-row"><span>Collection</span><strong>—</strong></div>';marketStatus.textContent='Collections are not individually tradable.';historyChart.textContent='No direct market history for a collection.';retryPriceButton.hidden=true;return;}variantList.innerHTML='<div class="skin-variant-row selected" data-wear="base"><span>'+label+'</span><strong>Loading…</strong></div>';}else variantList.innerHTML=wears.map(w=>'<button type="button" class="skin-variant-row'+(w===activeWear?' selected':'')+'" data-wear="'+w+'"><span>'+w+'</span><strong>Loading…</strong></button>').join('');marketStatus.textContent='Loading marketplace prices…';if(!selectedMarkets().length){marketStatus.textContent='Select a supported marketplace.';retryPriceButton.hidden=true;return;}if(displayCurrency==='EUR'){try{await getRate();}catch(_){marketStatus.textContent='EUR conversion is temporarily unavailable. USD prices can still be viewed; switch to USD and try again later.';return;}}const list=skin?wears:['base'];await Promise.all(list.map(async wear=>{try{const name=skin?activeMarketHashName+' ('+wear+')':activeMarketHashName,d=await fetchPrices(name,req);if(req!==priceRequest||!d)return;variantPrices[wear]=d.prices;variantSources[wear]=d.source||'openskin';const el=variantList.querySelector('[data-wear="'+wear+'"] strong');if(el)el.textContent=formatPrices(d.prices,d.source);}catch(error){if(req!==priceRequest)return;variantPrices[wear]={};variantErrors[wear]=error?.code||'request_failed';const el=variantList.querySelector('[data-wear="'+wear+'"] strong');if(el)el.textContent=(error?.code==='item_unpriced'||error?.code==='item_not_found')?'Not listed':'Temporarily unavailable';}}));if(req!==priceRequest)return;const requestedMarkets=selectedMarkets();const hasAnyPrice=Object.values(variantPrices).some(prices=>requestedMarkets.some(m=>hasPositiveQuote(prices?.[m])));const allUnlisted=list.every(w=>['item_unpriced','item_not_found'].includes(variantErrors[w]));const failedCount=list.filter(w=>variantErrors[w]).length;
     const usedBackup=Object.values(variantSources).some(source=>source==='supabase'||source==='mixed');
     marketStatus.textContent=hasAnyPrice
-      ?(usedBackup?'Steam backup data is being used where OpenSkin has no quote. ':'OpenSkin market data loaded. ')+'Prices are indicative and are not guaranteed trade quotes.'
+      ?(usedBackup?'Steam backup data is being used where OpenSkin has no quote. ':requestedMarkets.includes('seekskins')?'SeekSkins aggregated quotes loaded where available. ':'OpenSkin market data loaded. ')+'Prices are indicative and are not guaranteed trade quotes.'
       :allUnlisted?'No current quote is listed for this item on the selected marketplace.':failedCount===list.length?'Market data is temporarily unavailable. Please try again shortly.':'Some marketplace prices are unavailable for this item.';
     retryPriceButton.hidden=allUnlisted||failedCount===0;
     renderHistory();};
