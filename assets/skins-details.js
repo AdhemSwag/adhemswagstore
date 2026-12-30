@@ -286,7 +286,7 @@
   currencySelect?.addEventListener('change',async()=>{displayCurrency=currencySelect.value==='USD'?'USD':'EUR';try{localStorage.setItem('adhem_skins_currency',displayCurrency);}catch(_){}if(displayCurrency==='EUR'){try{await getRate();}catch(_){marketStatus.textContent='EUR conversion is temporarily unavailable. Prices are available in USD; switch currency to continue.';return;}}renderMarketRows();renderHistory();});
   variantList?.addEventListener('click',e=>{const row=e.target.closest('[data-wear]');if(!row)return;activeWear=row.dataset.wear;variantList.querySelectorAll('[data-wear]').forEach(x=>x.classList.toggle('selected',x===row));renderHistory();});
   rangeButtons.forEach(b=>b.addEventListener('click',()=>{historyRange=Number(b.dataset.range)||30;rangeButtons.forEach(x=>x.classList.toggle('active',x===b));const h=document.querySelector('.skin-history-head strong');if(h)h.textContent='PRICE HISTORY · '+(historyRange===180?'6 MONTHS':historyRange===365?'1 YEAR':historyRange+' DAYS');renderHistory();}));
-  marketChecks.forEach(check=>{check.checked=check.value==='steam';});
+  marketChecks.forEach(check=>{check.checked=true;});
   refreshMarketButton();
   updateDiagnostics();
   const showViewer=()=>{
