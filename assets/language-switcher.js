@@ -1799,7 +1799,7 @@
     'No data available.':'ما كاين حتى معلومة متاحة.',
     'No results found':'ما لقينا حتى نتيجة',
     'Nothing here yet.':'مازال ما كاين والو هنا.',
-    'Coming soon':'قريباً',
+    'Coming soon':'قريباً','Live notifications':'إشعارات اللايف','Get notified when AdhemSwag goes live on Twitch.':'توصلك إشعارات كي يدخل AdhemSwag لايف على Twitch.','Latest VODs':'آخر الفيديوهات المسجلة','Find and watch recent stream recordings.':'شوف آخر الفيديوهات المسجلة تاع اللايفات.','Links & partners':'الروابط والشركاء','Access social links and partner offers in one place.':'تلقى روابط السوشيال والشركاء كامل في بلاصة وحدة.',
     'Available':'متوفر',
     'Unavailable':'ماهوش متوفر',
     'Active':'خدام',
