@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#040608">
+<title>Browser Extension — Coming Soon | AdhemSwag</title>
+<meta name="description" content="The official AdhemSwag browser extension is coming soon. Get Twitch live notifications, watch VODs and access links and partners in one place.">
+<link rel="canonical" href="https://adhemswag.com/extension/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adhemswag.com/extension/">
+<meta property="og:title" content="AdhemSwag Browser Extension — Coming Soon">
+<meta property="og:description" content="Twitch live notifications, VODs, links and partners in one place. Coming soon.">
+<meta property="og:image" content="https://adhemswag.com/og-image.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/mobile-sidebar.css?v=15">
+<link rel="stylesheet" href="/assets/typography-global.css?v=1">
+<style>
+:root{color-scheme:dark;--bg:#040608;--panel:#0b1116;--line:rgba(17,217,247,.18);--cyan:#11d9f7;--white:#eaf6f8;--muted:#8a9ba2}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}body{background-image:linear-gradient(rgba(17,217,247,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(17,217,247,.025) 1px,transparent 1px);background-size:42px 42px}
+.sidebar{background:#070b0e}.sidebar-brand img{width:54px;height:54px;object-fit:contain}
+main{min-height:100vh;padding:34px clamp(20px,5vw,64px) 70px;display:flex;flex-direction:column}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:58px}
+.menu-button{display:none;border:1px solid var(--line);background:#0b1116;color:var(--cyan);border-radius:8px;padding:10px 13px;font-weight:700}
+.back{color:var(--muted);text-decoration:none;font:600 11px 'JetBrains Mono',monospace;letter-spacing:.06em}
+.back:hover{color:var(--cyan)}
+.hero{width:min(900px,100%);margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding:54px 28px 60px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(17,217,247,.055),rgba(10,15,19,.94) 48%,rgba(17,217,247,.025));box-shadow:0 24px 80px rgba(0,0,0,.38),inset 0 0 50px rgba(17,217,247,.025);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);box-shadow:0 0 18px var(--cyan)}
+.eyebrow{font:700 10px 'JetBrains Mono',monospace;letter-spacing:.22em;color:var(--cyan);text-transform:uppercase}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-.04em;margin:17px 0 12px}
+.subtitle{color:#a7b8bf;font-size:16px;line-height:1.7;max-width:640px;margin:0}
+.status{display:inline-flex;align-items:center;gap:9px;margin-top:32px;padding:11px 17px;border:1px solid rgba(17,217,247,.3);border-radius:999px;background:rgba(17,217,247,.07);color:var(--cyan);font:700 11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(900px,100%);margin:18px auto 0}
+.feature{border:1px solid rgba(17,217,247,.13);border-radius:12px;background:rgba(11,17,22,.85);padding:19px 16px;text-align:center}
+.feature-icon{font-size:22px;margin-bottom:9px}.feature strong{display:block;font-size:13px;margin-bottom:6px}.feature span{font-size:11px;color:var(--muted);line-height:1.5}
+footer{margin:auto auto 0;padding-top:42px;color:#64757c;font:10px 'JetBrains Mono',monospace;text-align:center}
+@media(max-width:700px){main{padding:18px 15px 40px}.topline{margin-bottom:28px}.menu-button{display:inline-flex}.hero{padding:42px 18px;border-radius:14px}.subtitle{font-size:14px}.features{grid-template-columns:1fr}.feature{display:flex;align-items:center;text-align:left;gap:13px;padding:14px}.feature-icon{margin:0;width:30px}.feature strong{margin:0}.feature span{display:block}}
+</style>
+<script src="/assets/language-switcher.js?v=46" defer></script>
+<script src="/assets/sidebar-categories.js?v=20" defer></script>
+</head>
+<body>
+<nav class="sidebar" aria-label="Main navigation">
+  <div class="sidebar-brand"><a href="/" class="logo-link" aria-label="AdhemSwag home"><img src="/icon-192.png" alt="AdhemSwag"></a></div>
+  <a class="sidebar-link" href="/dashboard/"><span>Dashboard</span></a>
+  <a class="sidebar-link" href="/leaderboard/"><span>Leaderboard</span></a>
+  <a class="sidebar-link" href="/store/"><span>STORE</span></a>
+  <a class="sidebar-link" href="/bonuses/"><span>Bonus</span></a>
+  <a class="sidebar-link" href="/profile/"><span>My Profile</span></a>
+  <a class="sidebar-link" href="/config/"><span>CONFIG</span></a>
+  <a class="sidebar-link" href="/donate/"><span>Donate</span></a>
+</nav>
+<div class="mobile-nav-scrim" data-mobile-scrim></div>
+<main>
+  <div class="topline">
+    <button class="menu-button" type="button" data-mobile-menu aria-expanded="false">☰ MENU</button>
+    <a class="back" href="/">← BACK TO ADHEMSWAG</a>
+  </div>
+  <section class="hero">
+    <div class="eyebrow">ADHEMSWAG • BROWSER EXTENSION</div>
+    <h1>Browser Extension</h1>
+    <p class="subtitle">The AdhemSwag browser extension is on the way.</p>
+    <div class="status"><span class="dot"></span> Coming soon</div>
+  </section>
+  <section class="features" aria-label="Extension features">
+    <article class="feature"><div class="feature-icon">🔴</div><div><strong>Live notifications</strong><span>Get notified when AdhemSwag goes live on Twitch.</span></div></article>
+    <article class="feature"><div class="feature-icon">🎬</div><div><strong>Latest VODs</strong><span>Find and watch recent stream recordings.</span></div></article>
+    <article class="feature"><div class="feature-icon">🔗</div><div><strong>Links &amp; partners</strong><span>Access social links and partner offers in one place.</span></div></article>
+  </section>
+  <footer>© AdhemSwag • THE HOME OF YOUR FAVORITE STREAMER</footer>
+</main>
+</body>
+</html>
