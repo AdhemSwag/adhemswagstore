@@ -1007,20 +1007,111 @@ footer .footer-copy .row{margin:0;}
 
 
 </div><main class="faq-page extension-page">
-  <div class="faq-header">
-    <div class="eyebrow">// ADHEMSWAG • BROWSER EXTENSION</div>
-    <h1>Browser Extension <span>COMING SOON</span></h1>
-    <div class="faq-intro-row">
-      <p>The official AdhemSwag browser extension is on the way. A simple place to see when the Twitch stream goes live, catch up on VODs and access community links.</p>
+  <style>
+    .extension-page{max-width:1180px!important}
+    .ext-hero{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;margin-bottom:34px}
+    .ext-kicker{font:700 10px 'JetBrains Mono',monospace;letter-spacing:.18em;color:#11d9f7;text-transform:uppercase;margin-bottom:12px}
+    .ext-hero h1{font:700 clamp(34px,5vw,52px)/1.02 'Rajdhani',sans-serif;margin:0 0 14px;color:#eaf6f8}
+    .ext-hero h1 span{color:#11d9f7}
+    .ext-lede{color:#9aaeb5;font-size:14px;line-height:1.75;max-width:520px}
+    .ext-status{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(17,217,247,.3);background:rgba(17,217,247,.06);padding:8px 11px;margin-top:18px;color:#11d9f7;font:700 10px 'JetBrains Mono',monospace;letter-spacing:.1em}
+    .ext-status i{width:7px;height:7px;border-radius:50%;background:#ffb347;box-shadow:0 0 9px #ffb347}
+    .ext-preview-wrap{display:flex;justify-content:center;align-items:center;padding:12px}
+    .ext-device{width:min(100%,380px);border:1px solid rgba(17,217,247,.48);border-radius:17px;background:#080d12;box-shadow:0 18px 60px rgba(0,0,0,.5),0 0 30px rgba(17,217,247,.08);overflow:hidden}
+    .ext-device-top{height:28px;background:#111a21;border-bottom:1px solid rgba(17,217,247,.15);display:flex;align-items:center;gap:6px;padding:0 12px}
+    .ext-device-top i{width:6px;height:6px;border-radius:50%;background:#43545c}
+    .ext-device-top span{margin-left:auto;color:#71858e;font:9px 'JetBrains Mono',monospace}
+    .ext-app-head{display:flex;align-items:center;gap:10px;padding:14px 15px 12px}
+    .ext-avatar{width:39px;height:39px;border-radius:50%;object-fit:cover;border:1px solid #11d9f7}
+    .ext-brand{font:800 15px 'JetBrains Mono',monospace;letter-spacing:.04em;color:#f1fbff}
+    .ext-brand em{font-style:normal;color:#11d9f7}
+    .ext-offline{font:700 9px 'JetBrains Mono',monospace;color:#94a3aa;margin-top:4px}
+    .ext-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(17,217,247,.13);border-bottom:1px solid rgba(17,217,247,.13);background:#0d151b}
+    .ext-tab{border:0;background:transparent;color:#80949d;padding:11px 2px;font:700 9px 'Inter',sans-serif;cursor:pointer}
+    .ext-tab.active{color:#11d9f7;background:rgba(17,217,247,.07);box-shadow:inset 0 -2px #11d9f7}
+    .ext-screen{padding:13px;min-height:285px}
+    .ext-screen-title{font:700 11px 'Inter',sans-serif;color:#eaf6f8;margin-bottom:10px}
+    .ext-player{height:142px;background:radial-gradient(circle at 50% 40%,#18303a,#05080b 70%);border:1px solid rgba(17,217,247,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#11d9f7}
+    .ext-play{font-size:28px;text-shadow:0 0 16px rgba(17,217,247,.6)}
+    .ext-player strong{font:800 13px 'JetBrains Mono',monospace;color:#f0fbff;letter-spacing:.1em}
+    .ext-player small{font:9px 'Inter',sans-serif;color:#9db1ba}
+    .ext-preview-meta{display:flex;justify-content:space-between;align-items:center;padding:10px 2px;color:#9eb0b8;font:9px 'Inter',sans-serif}
+    .ext-preview-meta b{color:#f3fbff;font-size:10px}
+    .ext-preview-link{display:flex;align-items:center;gap:8px;padding:9px 10px;margin-top:7px;border:1px solid rgba(17,217,247,.13);background:#0d151b;color:#d9e7eb;font:10px 'Inter',sans-serif}
+    .ext-preview-link span{margin-left:auto;color:#11d9f7}
+    .ext-vod{display:grid;grid-template-columns:82px 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(17,217,247,.1)}
+    .ext-vod-thumb{height:49px;background:linear-gradient(135deg,#142a34,#263e4b 55%,#10171c);display:grid;place-items:center;color:#11d9f7;font-size:17px}
+    .ext-vod b{display:block;color:#eaf6f8;font:600 10px 'Inter',sans-serif}
+    .ext-vod small{display:block;color:#8499a2;font:9px 'Inter',sans-serif;margin-top:5px}
+    .ext-preview-note{padding:10px 12px;color:#8499a2;font:9px/1.5 'Inter',sans-serif;border:1px dashed rgba(17,217,247,.2);margin-top:10px}
+    .ext-device-foot{border-top:1px solid rgba(17,217,247,.13);padding:10px 14px;display:flex;justify-content:space-between;color:#71858e;font:8px 'JetBrains Mono',monospace}
+    .ext-lower{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+    .ext-info-card{border:1px solid rgba(17,217,247,.17);background:#0b1015;padding:18px}
+    .ext-info-card h2{font:700 14px 'Rajdhani',sans-serif;letter-spacing:.08em;color:#eaf6f8;margin-bottom:12px}
+    .ext-feature{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid rgba(17,217,247,.09);color:#9aadb5;font:12px/1.5 'Inter',sans-serif}
+    .ext-feature:last-child{border:0}.ext-feature b{color:#11d9f7;font-size:15px}
+    .ext-browsers{display:flex;flex-wrap:wrap;gap:8px}
+    .ext-browser{display:flex;align-items:center;gap:7px;border:1px solid rgba(17,217,247,.15);background:#0d151b;padding:8px 10px;color:#c7d7dc;font:10px 'Inter',sans-serif}
+    .ext-browser img{width:17px;height:17px;object-fit:contain}
+    @media(max-width:800px){.ext-hero,.ext-lower{grid-template-columns:1fr}.ext-preview-wrap{padding:8px 0}.ext-hero{gap:18px}}
+  </style>
+  <section class="ext-hero">
+    <div>
+      <div class="ext-kicker">// ADHEMSWAG • OFFICIAL BROWSER EXTENSION</div>
+      <h1>ADHEMSWAG<br><span>EXTENSION PREVIEW</span></h1>
+      <p class="ext-lede">Take AdhemSwag with you in your browser. Get Twitch live alerts, browse the latest VODs, and open official social and partner links — all from one compact extension.</p>
+      <div class="ext-status"><i></i> OFFICIAL RELEASE — COMING SOON</div>
     </div>
-  </div>
-  <div class="faq-list extension-feature-list">
-    <div class="fnc-faq-section-label">Coming soon</div>
-    <div class="fnc-faq-item active"><div class="fnc-faq-q">🔴 Live notifications</div><div class="fnc-faq-a">Get notified when AdhemSwag goes live on Twitch.</div></div>
-    <div class="fnc-faq-item active"><div class="fnc-faq-q">🎬 Latest VODs</div><div class="fnc-faq-a">Find and watch recent stream recordings from the extension.</div></div>
-    <div class="fnc-faq-item active"><div class="fnc-faq-q">🔗 Links &amp; partners</div><div class="fnc-faq-a">Access AdhemSwag’s social links and partner offers in one place.</div></div>
-    <div class="fnc-faq-item active"><div class="fnc-faq-q">🚀 Coming soon</div><div class="fnc-faq-a">The extension is being prepared. The download link will appear here when the official release is ready.</div></div>
-  </div>
+    <div class="ext-preview-wrap">
+      <div class="ext-device" aria-label="Visual preview of the AdhemSwag browser extension">
+        <div class="ext-device-top"><i></i><i></i><i></i><span>ADHEMSWAG DZ · EXTENSION</span></div>
+        <div class="ext-app-head"><img class="ext-avatar" src="https://adhemswag.com/og-image.jpg" alt="AdhemSwag"><div><div class="ext-brand">ADHEM<em>SWAG</em></div><div class="ext-offline">● OFFLINE · TWITCH</div></div></div>
+        <div class="ext-tabs">
+          <button class="ext-tab active" data-ext-tab="live">⌂ LIVE</button><button class="ext-tab" data-ext-tab="vods">▣ VODS</button><button class="ext-tab" data-ext-tab="social">↗ LINKS</button><button class="ext-tab" data-ext-tab="partners">♧ PARTNERS</button>
+        </div>
+        <div class="ext-screen" id="extPreviewScreen">
+          <div class="ext-screen-title">🔴 TWITCH STREAM</div>
+          <div class="ext-player"><div class="ext-play">▶</div><strong>ADHEMSWAG</strong><small>Waiting for the next live stream</small></div>
+          <div class="ext-preview-meta"><b>AdhemSwag</b><span>TWITCH CHANNEL ↗</span></div>
+          <div class="ext-preview-note">Live notifications will appear here when the stream starts.</div>
+        </div>
+        <div class="ext-device-foot"><span>ADHEMSWAG.COM</span><span>WATCH · VODS · CONNECT</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="ext-lower">
+    <div class="ext-info-card">
+      <h2>BUILT FOR THE COMMUNITY</h2>
+      <div class="ext-feature"><b>◉</b><span><strong>Live notifications</strong> — know when AdhemSwag goes live on Twitch.</span></div>
+      <div class="ext-feature"><b>▣</b><span><strong>Latest VODs</strong> — catch up on recent streams.</span></div>
+      <div class="ext-feature"><b>↗</b><span><strong>Social links</strong> — reach all official AdhemSwag platforms.</span></div>
+      <div class="ext-feature"><b>♧</b><span><strong>Partner offers</strong> — access community partner links.</span></div>
+    </div>
+    <div class="ext-info-card">
+      <h2>COMING TO YOUR BROWSER</h2>
+      <div class="ext-browsers">
+        <div class="ext-browser"><img src="https://cdn.simpleicons.org/googlechrome/11d9f7" alt=""> Chrome</div>
+        <div class="ext-browser"><img src="https://cdn.simpleicons.org/microsoftedge/11d9f7" alt=""> Edge</div>
+        <div class="ext-browser"><img src="https://cdn.simpleicons.org/opera/11d9f7" alt=""> Opera</div>
+        <div class="ext-browser"><img src="https://cdn.simpleicons.org/firefoxbrowser/11d9f7" alt=""> Firefox</div>
+        <div class="ext-browser"><img src="https://cdn.simpleicons.org/brave/11d9f7" alt=""> Brave</div>
+      </div>
+      <div class="ext-preview-note">One official AdhemSwag experience, adapted and tested for each browser before release.</div>
+    </div>
+  </section>
+  <script>
+    (function(){
+      const screen=document.getElementById('extPreviewScreen');
+      const tabs=document.querySelectorAll('[data-ext-tab]');
+      const views={
+        live:'<div class="ext-screen-title">🔴 TWITCH STREAM</div><div class="ext-player"><div class="ext-play">▶</div><strong>ADHEMSWAG</strong><small>Waiting for the next live stream</small></div><div class="ext-preview-meta"><b>AdhemSwag</b><span>TWITCH CHANNEL ↗</span></div><div class="ext-preview-note">Live notifications will appear here when the stream starts.</div>',
+        vods:'<div class="ext-screen-title">🎬 LATEST VODS</div><div class="ext-vod"><div class="ext-vod-thumb">▶</div><div><b>Latest Twitch stream</b><small>Recent broadcast · Twitch VOD</small></div></div><div class="ext-vod"><div class="ext-vod-thumb">▶</div><div><b>CS2 community highlights</b><small>Recent broadcast · Twitch VOD</small></div></div><div class="ext-preview-note">Browse recent AdhemSwag broadcasts directly from the extension.</div>',
+        social:'<div class="ext-screen-title">↗ OFFICIAL SOCIAL LINKS</div><div class="ext-preview-link">Twitch <span>OPEN ↗</span></div><div class="ext-preview-link">YouTube <span>OPEN ↗</span></div><div class="ext-preview-link">TikTok <span>OPEN ↗</span></div><div class="ext-preview-link">Instagram <span>OPEN ↗</span></div><div class="ext-preview-link">Discord <span>OPEN ↗</span></div>',
+        partners:'<div class="ext-screen-title">♧ PARTNER OFFERS</div><div class="ext-preview-link">ExitLag <span>VIEW OFFER ↗</span></div><div class="ext-preview-link">Tradeit.gg <span>VIEW OFFER ↗</span></div><div class="ext-preview-link">ESEA <span>VIEW OFFER ↗</span></div><div class="ext-preview-note">Official partner links and promo offers in one place.</div>'
+      };
+      tabs.forEach(tab=>tab.addEventListener('click',()=>{tabs.forEach(t=>t.classList.toggle('active',t===tab));screen.innerHTML=views[tab.dataset.extTab]||views.live;}));
+    })();
+  </script>
 </main><footer>
   <div class="footer-inner">
     <div class="footer-copy">
