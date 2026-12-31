@@ -5,7 +5,7 @@
     {id:"general",label:"GENERAL",match:u=>["/dashboard/","/profile/"].includes(u.pathname)},
     {id:"rewards",label:"REWARDS",match:u=>["/missions/","/store/","/bonuses/","/leaderboard/"].includes(u.pathname)},
     {id:"cs2",label:"CS2",match:u=>["/config/","/skins/","/faceit/","/pickem/"].includes(u.pathname)},
-    {id:"community",label:"COMMUNITY",match:u=>["/donate/","/faq/","/business/"].includes(u.pathname)},
+    {id:"community",label:"COMMUNITY",match:u=>["/donate/","/faq/","/business/","/extension/"].includes(u.pathname)},
     {id:"social",label:"SOCIAL",match:u=>["twitch.tv","kick.com","instagram.com","t.me","x.com","tiktok.com","discord.gg","discord.com","youtube.com"].some(h=>u.hostname===h||u.hostname.endsWith("."+h))},
     {id:"more",label:"MORE",match:()=>true}
   ];
@@ -13,6 +13,7 @@
     "/skins/": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.3 7.6 7.7 4.5 7.7-4.5M12 21v-9"/></svg>',
     "/pickem/": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7z"/><path d="m9 12 2 2 4-4"/></svg>',
     "/business/": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/></svg>',
+    "/extension/": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 8v8m6-8v8M9 12h6"/></svg>',
     "/faq/": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.3 1.7c-1.1 1-1.9 1.3-1.9 2.8M12 17h.01"/></svg>'
   };
   const canonical = href => {
@@ -74,6 +75,7 @@ const key=u.origin+u.pathname;
     };
     ensure("/skins/","CS2 SKINS");
     ensure("/faq/","FAQ");
+    ensure("/extension/","Browser Extension");
     ensure("/business/","Business");
     ensure("/pickem/","PICK'EM");
     const buckets=new Map(groups.map(g=>[g.id,[]]));
