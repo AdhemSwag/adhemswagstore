@@ -13,10 +13,10 @@
 }
 /* adhem-account-mobile-size-v1 */
 </style>
-<title>AdhemSwag DZ Browser Extension | Official Preview</title>
+<title>AdhemSwag Browser Extension — Coming Soon</title>
 
 <!-- SEO -->
-<meta name="description" content="Preview the AdhemSwag DZ browser extension for Twitch live alerts, VODs, community links and partner offers. Coming soon for Chrome, Edge, Opera, Firefox and Brave.">
+<meta name="description" content="The official AdhemSwag browser extension is currently in development. Coming soon.">
 <meta name="keywords" content="AdhemSwag, CS2, Counter-Strike 2, Twitch streamer, FNC Points, CS2 skins, esports, Faceit, gaming rewards">
 <meta name="author" content="AdhemSwag">
 <meta name="robots" content="index, follow">
@@ -25,8 +25,8 @@
 <!-- Open Graph (Facebook, Discord, LinkedIn) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://adhemswag.com/extension/">
-<meta property="og:title" content="AdhemSwag DZ Browser Extension — Official Preview">
-<meta property="og:description" content="Explore the AdhemSwag DZ browser extension preview and supported browsers: Chrome, Edge, Opera, Firefox and Brave.">
+<meta property="og:title" content="AdhemSwag Browser Extension — Coming Soon">
+<meta property="og:description" content="The official AdhemSwag browser extension is in development and will be available soon.">
 <meta property="og:image" content="https://adhemswag.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -35,8 +35,8 @@
 <!-- Twitter / X Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://adhemswag.com/extension/">
-<meta name="twitter:title" content="AdhemSwag — Turn Watch Time Into Real Rewards">
-<meta name="twitter:description" content="Watch AdhemSwag live, earn FNC Points every minute, and redeem exclusive CS2 rewards.">
+<meta name="twitter:title" content="AdhemSwag Browser Extension — Coming Soon">
+<meta name="twitter:description" content="The official AdhemSwag browser extension is currently in development. Coming soon.">
 <meta name="twitter:image" content="https://adhemswag.com/og-image.jpg">
 
 <!-- Favicon -->
@@ -1007,138 +1007,26 @@ footer .footer-copy .row{margin:0;}
 
 
 </div><main class="faq-page extension-page">
-  <style>
-    .extension-page{max-width:1180px!important}
-    .ext-hero{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;margin-bottom:34px}
-    .ext-kicker{font:700 10px 'JetBrains Mono',monospace;letter-spacing:.18em;color:#11d9f7;text-transform:uppercase;margin-bottom:12px}
-    .ext-hero h1{font:700 clamp(34px,5vw,52px)/1.02 'Rajdhani',sans-serif;margin:0 0 14px;color:#eaf6f8}
-    .ext-hero h1 span{color:#11d9f7}
-    .ext-lede{color:#9aaeb5;font-size:14px;line-height:1.75;max-width:520px}
-    .ext-status{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(17,217,247,.3);background:rgba(17,217,247,.06);padding:8px 11px;margin-top:18px;color:#11d9f7;font:700 10px 'JetBrains Mono',monospace;letter-spacing:.1em}
-    .ext-status i{width:7px;height:7px;border-radius:50%;background:#ffb347;box-shadow:0 0 9px #ffb347}
-    .ext-preview-wrap{display:flex;justify-content:center;align-items:center;padding:12px}
-    .ext-device{width:min(100%,380px);border:1px solid rgba(17,217,247,.48);border-radius:17px;background:#080d12;box-shadow:0 18px 60px rgba(0,0,0,.5),0 0 30px rgba(17,217,247,.08);overflow:hidden}
-    .ext-device-top{height:28px;background:#111a21;border-bottom:1px solid rgba(17,217,247,.15);display:flex;align-items:center;gap:6px;padding:0 12px}
-    .ext-device-top i{width:6px;height:6px;border-radius:50%;background:#43545c}
-    .ext-device-top span{margin-left:auto;color:#71858e;font:9px 'JetBrains Mono',monospace}
-    .ext-app-head{display:flex;align-items:center;gap:10px;padding:14px 15px 12px}
-    .ext-avatar{width:39px;height:39px;border-radius:50%;object-fit:cover;border:1px solid #11d9f7}
-    .ext-brand{font:800 15px 'JetBrains Mono',monospace;letter-spacing:.04em;color:#f1fbff}
-    .ext-brand em{font-style:normal;color:#11d9f7}
-    .ext-offline{font:700 9px 'JetBrains Mono',monospace;color:#94a3aa;margin-top:4px}
-    .ext-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(17,217,247,.13);border-bottom:1px solid rgba(17,217,247,.13);background:#0d151b}
-    .ext-tab{border:0;background:transparent;color:#80949d;padding:11px 2px;font:700 9px 'Inter',sans-serif;cursor:pointer}
-    .ext-tab.active{color:#11d9f7;background:rgba(17,217,247,.07);box-shadow:inset 0 -2px #11d9f7}
-    .ext-screen{padding:13px;min-height:285px}
-    .ext-screen-title{font:700 11px 'Inter',sans-serif;color:#eaf6f8;margin-bottom:10px}
-    .ext-player{height:142px;background:radial-gradient(circle at 50% 40%,#18303a,#05080b 70%);border:1px solid rgba(17,217,247,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#11d9f7}
-    .ext-play{font-size:28px;text-shadow:0 0 16px rgba(17,217,247,.6)}
-    .ext-player strong{font:800 13px 'JetBrains Mono',monospace;color:#f0fbff;letter-spacing:.1em}
-    .ext-player small{font:9px 'Inter',sans-serif;color:#9db1ba}
-    .ext-preview-meta{display:flex;justify-content:space-between;align-items:center;padding:10px 2px;color:#9eb0b8;font:9px 'Inter',sans-serif}
-    .ext-preview-meta b{color:#f3fbff;font-size:10px}
-    .ext-preview-link{display:flex;align-items:center;gap:8px;padding:9px 10px;margin-top:7px;border:1px solid rgba(17,217,247,.13);background:#0d151b;color:#d9e7eb;font:10px 'Inter',sans-serif}
-    .ext-preview-link span{margin-left:auto;color:#11d9f7}
-    .ext-vod{display:grid;grid-template-columns:82px 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(17,217,247,.1)}
-    .ext-vod-thumb{height:49px;background:linear-gradient(135deg,#142a34,#263e4b 55%,#10171c);display:grid;place-items:center;color:#11d9f7;font-size:17px}
-    .ext-vod b{display:block;color:#eaf6f8;font:600 10px 'Inter',sans-serif}
-    .ext-vod small{display:block;color:#8499a2;font:9px 'Inter',sans-serif;margin-top:5px}
-    .ext-preview-note{padding:10px 12px;color:#8499a2;font:9px/1.5 'Inter',sans-serif;border:1px dashed rgba(17,217,247,.2);margin-top:10px}
-    .ext-device-foot{border-top:1px solid rgba(17,217,247,.13);padding:10px 14px;display:flex;justify-content:space-between;color:#71858e;font:8px 'JetBrains Mono',monospace}
-    .ext-lower{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
-    .ext-info-card{border:1px solid rgba(17,217,247,.17);background:#0b1015;padding:18px}
-    .ext-info-card h2{font:700 14px 'Rajdhani',sans-serif;letter-spacing:.08em;color:#eaf6f8;margin-bottom:12px}
-    .ext-feature{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid rgba(17,217,247,.09);color:#9aadb5;font:12px/1.5 'Inter',sans-serif}
-    .ext-feature:last-child{border:0}.ext-feature b{color:#11d9f7;font-size:15px}
-    .ext-browsers{display:flex;flex-wrap:wrap;gap:8px}
-    .ext-browser{display:flex;align-items:center;gap:7px;border:1px solid rgba(17,217,247,.15);background:#0d151b;padding:8px 10px;color:#c7d7dc;font:10px 'Inter',sans-serif}
-    .ext-browser img{width:17px;height:17px;object-fit:contain}
-    @media(max-width:800px){.ext-hero,.ext-lower{grid-template-columns:1fr}.ext-preview-wrap{padding:8px 0}.ext-hero{gap:18px}}
-  </style>
-  
-<style id="ext-preview-gallery-css">.ext-gallery{margin:34px 0 8px}.ext-gallery h2{font:700 22px 'Rajdhani',sans-serif;letter-spacing:.08em;color:#eaf6f8;margin-bottom:8px}.ext-gallery p{color:#8499a2;font:13px/1.6 'Inter',sans-serif;margin-bottom:18px}.ext-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.ext-gallery-card{background:#0b1015;border:1px solid rgba(17,217,247,.2);padding:10px}.ext-gallery-card img{display:block;width:100%;height:auto;border:1px solid rgba(17,217,247,.12)}.ext-gallery-card h3{font:700 13px 'JetBrains Mono',monospace;color:#11d9f7;margin:11px 3px 4px}.ext-gallery-card span{display:block;color:#91aab4;font:11px 'Inter',sans-serif;margin:0 3px 4px}@media(max-width:650px){.ext-gallery-grid{grid-template-columns:1fr}}</style>
-<section class="ext-download-page" aria-label="AdhemSwag DZ browser extension">
-  <style>
-    .ext-download-page{max-width:1080px;margin:0 auto;padding:clamp(36px,6vw,72px) 20px 70px}
-    .ext-download-head{text-align:center;margin:0 auto 34px;max-width:760px}
-    .ext-download-head .eyebrow{color:#11d9f7;font:11px 'JetBrains Mono',monospace;letter-spacing:.18em}
-    .ext-download-head h1{font:700 clamp(36px,5vw,56px)/1.05 'Rajdhani',sans-serif;margin:14px 0;color:#eaf6f8}
-    .ext-download-head h1 span{color:#11d9f7}
-    .ext-download-head p{color:#a2b4bb;font:15px/1.75 'Inter',sans-serif;max-width:690px;margin:auto}
-    .ext-download-visual{max-width:760px;margin:0 auto 22px;padding:12px;background:linear-gradient(145deg,#101b22,#080d11);border:1px solid rgba(17,217,247,.3);box-shadow:0 20px 65px rgba(0,0,0,.42),0 0 35px rgba(17,217,247,.07)}
-    .ext-download-visual img{display:block;width:100%;height:auto}
-    .ext-download-status{display:inline-flex;align-items:center;gap:9px;margin-top:20px;padding:11px 15px;border:1px solid rgba(17,217,247,.3);background:rgba(17,217,247,.06);color:#11d9f7;font:11px 'JetBrains Mono',monospace;letter-spacing:.08em}
-    .ext-download-status i{width:7px;height:7px;border-radius:50%;background:#11d9f7;box-shadow:0 0 9px #11d9f7}
-    .ext-gallery{margin:44px 0 12px}
-    .ext-gallery-heading{text-align:center;margin-bottom:18px}
-    .ext-gallery-heading h2{font:700 25px 'Rajdhani',sans-serif;letter-spacing:.07em;color:#eaf6f8;margin-bottom:6px}
-    .ext-gallery-heading p{color:#8ea3ac;font:12px/1.6 'Inter',sans-serif}
-    .ext-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-    .ext-gallery-card{overflow:hidden;background:#0b1015;border:1px solid rgba(17,217,247,.2);padding:10px;transition:border-color .2s,transform .2s}
-    .ext-gallery-card:hover{border-color:rgba(17,217,247,.55);transform:translateY(-2px)}
-    .ext-gallery-card img{display:block;width:100%;height:auto;border:1px solid rgba(17,217,247,.13);background:#070b0f}
-    .ext-gallery-card h3{font:700 14px 'Rajdhani',sans-serif;color:#11d9f7;margin:12px 3px 4px;letter-spacing:.06em}
-    .ext-gallery-card p{color:#91aab4;font:11px/1.6 'Inter',sans-serif;margin:0 3px 4px}
-    .ext-download-platforms{margin-top:46px}
-    .ext-download-platforms>h2{text-align:center;font:700 25px 'Rajdhani',sans-serif;letter-spacing:.07em;color:#eaf6f8;margin-bottom:7px}
-    .ext-download-platforms>.intro{text-align:center;color:#8ea3ac;font:12px/1.6 'Inter',sans-serif;margin-bottom:20px}
-    .ext-download-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px}
-    .ext-download-card{min-width:0;text-align:center;background:linear-gradient(160deg,#0d151b,#090d11);border:1px solid rgba(17,217,247,.18);padding:19px 10px 16px}
-    .ext-download-card img{width:40px;height:40px;object-fit:contain;margin:0 auto 12px;display:block}
-    .ext-download-card h3{font:700 14px 'Rajdhani',sans-serif;color:#eaf6f8;margin-bottom:5px}
-    .ext-download-card p{font:10px/1.5 'Inter',sans-serif;color:#8499a2;min-height:30px}
-    .ext-download-card .disabled-link{display:block;margin-top:13px;padding:10px 6px;background:#132129;border:1px solid rgba(17,217,247,.22);color:#11d9f7;font:10px 'JetBrains Mono',monospace;letter-spacing:.04em;opacity:.75}
-    .ext-download-foot{text-align:center;color:#71858e;font:11px/1.7 'Inter',sans-serif;margin:20px auto 0;max-width:700px}
-    @media(max-width:800px){.ext-download-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-    @media(max-width:650px){.ext-gallery-grid{grid-template-columns:1fr}.ext-download-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ext-download-card:last-child{grid-column:1/-1}}
-    @media(max-width:420px){.ext-download-grid{gap:8px}.ext-download-card{padding:14px 7px}.ext-download-card img{width:34px;height:34px}}
-  </style>
-  <div class="ext-download-head">
-    <div class="eyebrow">// ADHEMSWAG DZ · OFFICIAL BROWSER EXTENSION</div>
-    <h1>ADHEMSWAG <span>EXTENSION</span></h1>
-    <p>Your AdhemSwag companion for Twitch live alerts, VOD access, community links and partner offers — all in one clean browser popup.</p>
-    <div class="ext-download-status"><i></i> DOWNLOADS COMING SOON</div>
-  </div>
-  <div class="ext-download-visual">
-    <img src="/extension/assets/preview-live.svg" alt="AdhemSwag DZ extension preview showing Twitch live status">
-  </div>
-  <section class="ext-gallery" aria-label="Extension feature previews">
-    <div class="ext-gallery-heading">
-      <h2>TAKE A LOOK INSIDE</h2>
-      <p>Explore the main screens of the AdhemSwag DZ extension.</p>
-    </div>
-    <div class="ext-gallery-grid">
-      <article class="ext-gallery-card">
-        <img src="/extension/assets/preview-live.svg" alt="Live Twitch status and viewer information preview">
-        <h3>LIVE STREAM</h3><p>See when AdhemSwag is live and jump straight to the Twitch stream.</p>
-      </article>
-      <article class="ext-gallery-card">
-        <img src="/extension/assets/preview-vods.svg" alt="Twitch VOD browsing and playback preview">
-        <h3>VODS & HIGHLIGHTS</h3><p>Find past broadcasts and catch up on streams you missed.</p>
-      </article>
-      <article class="ext-gallery-card">
-        <img src="/extension/assets/preview-links.svg" alt="AdhemSwag social and community links preview">
-        <h3>COMMUNITY LINKS</h3><p>Open AdhemSwag's social channels and community pages quickly.</p>
-      </article>
-      <article class="ext-gallery-card">
-        <img src="/extension/assets/preview-partners.svg" alt="AdhemSwag partner offers and affiliate links preview">
-        <h3>PARTNER OFFERS</h3><p>Access official partner links and creator offers in one place.</p>
-      </article>
-    </div>
+  <section class="extension-coming-soon" aria-labelledby="extension-title">
+    <style>
+      .extension-coming-soon{min-height:62vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:72px 22px;max-width:850px;margin:0 auto}
+      .extension-coming-soon .soon-mark{width:74px;height:74px;display:grid;place-items:center;border:1px solid rgba(17,217,247,.45);border-radius:18px;color:#11d9f7;background:rgba(17,217,247,.06);box-shadow:0 0 35px rgba(17,217,247,.1);font-size:34px;margin-bottom:28px}
+      .extension-coming-soon .soon-kicker{font:600 11px/1.5 'JetBrains Mono',monospace;letter-spacing:.2em;color:#11d9f7;text-transform:uppercase;margin-bottom:14px}
+      .extension-coming-soon h1{font:700 clamp(38px,7vw,66px)/1.02 'Rajdhani',sans-serif;letter-spacing:.03em;color:#eaf6f8;margin:0 0 18px}
+      .extension-coming-soon h1 span{color:#11d9f7;text-shadow:0 0 24px rgba(17,217,247,.28)}
+      .extension-coming-soon p{max-width:560px;color:#9aabb2;font:15px/1.8 'Inter',sans-serif;margin:0 0 28px}
+      .extension-coming-soon .soon-status{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border:1px solid rgba(17,217,247,.35);background:rgba(17,217,247,.06);color:#11d9f7;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.12em}
+      .extension-coming-soon .soon-status i{width:8px;height:8px;border-radius:50%;background:#11d9f7;box-shadow:0 0 10px #11d9f7}
+      .extension-coming-soon .soon-follow{margin-top:24px;color:#71858e;font:12px/1.7 'Inter',sans-serif}
+      .extension-coming-soon .soon-follow a{color:#eaf6f8;text-decoration:none;border-bottom:1px solid rgba(17,217,247,.5)}
+    </style>
+    <div class="soon-mark" aria-hidden="true">⌁</div>
+    <div class="soon-kicker">ADHEMSWAG · OFFICIAL BROWSER EXTENSION</div>
+    <h1 id="extension-title">COMING <span>SOON</span></h1>
+    <p>The AdhemSwag browser extension is currently in development. We’re working to bring you a better way to follow the stream and stay connected. It will be available soon.</p>
+    <div class="soon-status"><i></i> COMING SOON</div>
+    <div class="soon-follow">Stay tuned for the official release. <a href="https://www.twitch.tv/AdhemSwag" target="_blank" rel="noopener">Follow AdhemSwag on Twitch</a>.</div>
   </section>
-  <section class="ext-download-platforms" aria-label="Supported browsers">
-    <h2>CHOOSE YOUR BROWSER</h2>
-    <p class="intro">Separate packages will be provided for each supported browser.</p>
-    <div class="ext-download-grid">
-      <article class="ext-download-card"><img src="https://cdn.simpleicons.org/googlechrome/11d9f7" alt="Google Chrome logo"><h3>Google Chrome</h3><p>Chromium edition</p><span class="disabled-link">COMING SOON</span></article>
-      <article class="ext-download-card"><img src="https://cdn.simpleicons.org/microsoftedge/11d9f7" alt="Microsoft Edge logo"><h3>Microsoft Edge</h3><p>Chromium edition</p><span class="disabled-link">COMING SOON</span></article>
-      <article class="ext-download-card"><img src="https://cdn.simpleicons.org/opera/11d9f7" alt="Opera logo"><h3>Opera</h3><p>Chromium edition</p><span class="disabled-link">COMING SOON</span></article>
-      <article class="ext-download-card"><img src="https://cdn.simpleicons.org/firefoxbrowser/11d9f7" alt="Mozilla Firefox logo"><h3>Mozilla Firefox</h3><p>Firefox edition</p><span class="disabled-link">COMING SOON</span></article>
-      <article class="ext-download-card"><img src="https://cdn.simpleicons.org/brave/11d9f7" alt="Brave logo"><h3>Brave</h3><p>Chromium edition</p><span class="disabled-link">COMING SOON</span></article>
-    </div>
-    <p class="ext-download-foot">The five browser packages and official store links will appear here once each version is ready and approved. Brave will use its compatible Chromium package.</p>
-  </section>
-</section>
 </main><footer>
   <div class="footer-inner">
     <div class="footer-copy">
