@@ -38,3 +38,10 @@
 .adhem-account-menu .account-rewards-grid > div.account-xp-card > span + strong{
   display:block!important;margin-top:5px!important;letter-spacing:.035em!important;
 }
+
+/* v3: stronger page-safe Twitch sign-in treatment */
+.adhem-account .adhem-account-connect{min-height:42px!important;padding:10px 16px 10px 13px!important;gap:10px!important;border:1px solid rgba(145,70,255,.72)!important;border-radius:10px!important;background:linear-gradient(120deg,rgba(145,70,255,.17),rgba(17,217,247,.055) 78%,#05070a)!important;color:#f4efff!important;box-shadow:0 0 0 1px rgba(145,70,255,.08),0 5px 20px rgba(0,0,0,.36),inset 0 0 16px rgba(145,70,255,.06)!important}
+.adhem-account .adhem-account-connect .adhem-twitch-icon{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:20px!important;height:20px!important;flex:0 0 20px!important;color:#a970ff!important;font-size:initial!important;line-height:1!important}
+.adhem-account .adhem-account-connect .adhem-twitch-icon svg{display:block!important;width:100%!important;height:100%!important;fill:currentColor!important;filter:drop-shadow(0 0 5px rgba(145,70,255,.48))!important}
+.adhem-account .adhem-account-connect:hover,.adhem-account .adhem-account-connect:focus-visible{border-color:#b58aff!important;background:linear-gradient(120deg,rgba(145,70,255,.24),rgba(17,217,247,.09) 78%,#05070a)!important;box-shadow:0 0 0 2px rgba(145,70,255,.12),0 0 22px rgba(145,70,255,.2),0 7px 22px rgba(0,0,0,.4)!important}
+@media(max-width:700px){.adhem-account .adhem-account-connect{min-height:38px!important;padding:8px 11px!important;gap:8px!important;font-size:8px!important}.adhem-account .adhem-account-connect .adhem-twitch-icon{width:17px!important;height:17px!important;flex-basis:17px!important}}
