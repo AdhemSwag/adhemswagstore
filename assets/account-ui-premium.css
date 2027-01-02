@@ -45,3 +45,14 @@
 .adhem-account .adhem-account-connect .adhem-twitch-icon svg{display:block!important;width:100%!important;height:100%!important;fill:currentColor!important;filter:drop-shadow(0 0 5px rgba(145,70,255,.48))!important}
 .adhem-account .adhem-account-connect:hover,.adhem-account .adhem-account-connect:focus-visible{border-color:#b58aff!important;background:linear-gradient(120deg,rgba(145,70,255,.24),rgba(17,217,247,.09) 78%,#05070a)!important;box-shadow:0 0 0 2px rgba(145,70,255,.12),0 0 22px rgba(145,70,255,.2),0 7px 22px rgba(0,0,0,.4)!important}
 @media(max-width:700px){.adhem-account .adhem-account-connect{min-height:38px!important;padding:8px 11px!important;gap:8px!important;font-size:8px!important}.adhem-account .adhem-account-connect .adhem-twitch-icon{width:17px!important;height:17px!important;flex-basis:17px!important}}
+
+/* v4 fix: keep a single Twitch mark (SVG only), remove legacy CSS mask duplicate */
+.adhem-account .adhem-account-connect .adhem-twitch-icon{
+  background:none!important;
+  -webkit-mask:none!important;
+  mask:none!important;
+  filter:none!important;
+}
+.adhem-account .adhem-account-connect .adhem-twitch-icon svg{
+  filter:drop-shadow(0 0 5px rgba(145,70,255,.48))!important;
+}
