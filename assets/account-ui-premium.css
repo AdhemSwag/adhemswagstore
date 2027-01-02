@@ -108,3 +108,23 @@
   word-spacing:4px!important;
   font-variant-numeric:tabular-nums!important;
 }
+
+/* v10 — top account summary: separate compact stat labels and values */
+.adhem-account-name{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  column-gap:9px!important;
+  row-gap:3px!important;
+  word-spacing:normal!important;
+}
+.adhem-account-name > *{
+  display:inline-flex!important;
+  align-items:center!important;
+  margin:0!important;
+}
+.adhem-account-name strong,
+.adhem-account-name b{
+  margin-left:3px!important;
+  font-variant-numeric:tabular-nums!important;
+}
